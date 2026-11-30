@@ -306,10 +306,14 @@
 천안 격자 nx=62 ny=110
   단기예보 20261130 2000: 1000건
   단기예보 20261130 0200: 944건
+  응답 오류: HTTP Error 429: Too Many Requests
+  응답 오류: HTTP Error 429: Too Many Requests
   날씨: {'sky': '맑음', 'icon': '☀️', 'lo': 2, 'hi': 18, 'pop': 20} 미세먼지: {'pm10': '보통', 'pm25': '보통'}
 저장: output/weather.json
 아산 격자 nx=60 ny=110
   단기예보 20261130 2000: 1000건
   단기예보 20261130 0200: 944건
+  응답 오류: HTTP Error 429: Too Many Requests
+  응답 오류: HTTP Error 429: Too Many Requests
   날씨: {'sky': '맑음', 'icon': '☀️', 'lo': 3, 'hi': 17, 'pop': 20} 미세먼지: {'pm10': '보통', 'pm25': '보통'}
 저장: output/weather.json
