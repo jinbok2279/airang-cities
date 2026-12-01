@@ -77,6 +77,36 @@ jobs:
           - { city: 계양, d: gyeyang }
           - { city: 천안, d: cheonan }
           - { city: 아산, d: asan }
+          - { city: 제물포, d: jemulpo }
+          - { city: 영종, d: yeongjong }
+          - { city: 서해, d: seohae }
+          - { city: 검단, d: geomdan }
+          - { city: 강화, d: ganghwa }
+          - { city: 옹진, d: ongjin }
+          - { city: 공주, d: gongju }
+          - { city: 보령, d: boryeong }
+          - { city: 서산, d: seosan }
+          - { city: 논산, d: nonsan }
+          - { city: 계룡, d: gyeryong }
+          - { city: 당진, d: dangjin }
+          - { city: 금산, d: geumsan }
+          - { city: 부여, d: buyeo }
+          - { city: 서천, d: seocheon }
+          - { city: 청양, d: cheongyang }
+          - { city: 홍성, d: hongseong }
+          - { city: 예산, d: yesan }
+          - { city: 태안, d: taean }
+          - { city: 청주, d: cheongju }
+          - { city: 충주, d: chungju }
+          - { city: 제천, d: jecheon }
+          - { city: 보은, d: boeun }
+          - { city: 옥천, d: okcheon }
+          - { city: 영동, d: yeongdong }
+          - { city: 증평, d: jeungpyeong }
+          - { city: 진천, d: jincheon }
+          - { city: 괴산, d: goesan }
+          - { city: 음성, d: eumseong }
+          - { city: 단양, d: danyang }
     env:
       CITY: ${{ matrix.city }}
       WEATHER_KEY: ${{ secrets.WEATHER_KEY }}
