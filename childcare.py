@@ -3,7 +3,7 @@
 시군구 코드(city.py 의 gus, 유치원과 같은 5자리)마다 불러서 output/childcare.json 으로 저장한다.
 - 원장 이름(CRREPNAME)·팩스는 저장하지 않는다 (개인정보는 모으지 않음)
 - 휴지·폐지된 어린이집은 뺀다 (운영 상태 '정상'만)
-- 구가 새로 생긴 시(화성·부천)처럼 새 구 코드로 0곳이 나오면 옛 시 코드(앞 4자리+0)로 한 번 더 묻고 주소로 구를 나눈다
+- 구가 있는 시는 시 코드(앞 4자리+0)로도 한 번 더 묻고(국공립이 시 코드에만 있는 곳이 있음) 새로 나온 곳은 주소로 구를 나눈다
 """
 
 import json
@@ -19,6 +19,7 @@ from kinder import dong_finder
 
 KST = timezone(timedelta(hours=9))
 KEY = os.environ.get("CHILDCARE_KEY", "").strip()
+OLD = {"41670": "41730"}   # 여주시(2013 시 승격 전 여주군 41730)
 URL = "https://api.childcare.go.kr/mediate/rest/cpmsapi030/cpmsapi030/request"
 FIELDS = ["stcode", "crname", "crtypename", "crstatusname", "sigunname", "craddr", "crtelno", "crhome", "nrtrroomcnt",
           "plgrdco", "cctvinstlcnt", "chcrtescnt", "crcapat", "crchcnt", "la", "lo", "crcargbname", "crcnfmdt", "crspec", "datastdrdt"]
@@ -90,31 +91,21 @@ def main():
     if not KEY:
         raise SystemExit("CHILDCARE_KEY가 없습니다. 저장소 Secrets에 CHILDCARE_KEY를 넣어 주세요.")
     guess = dong_finder()
-    out, asked = {}, set()
-    for gu, code in C["gus"].items():
-        rows = call(code)
-        if rows is None:
-            raise SystemExit(f"{gu or C['area']}({code}) 어린이집을 가져오지 못했습니다")
-        whole = False
-        if not rows and str(code)[-1] != "0":
-            old = str(code)[:4] + "0"
-            if old in asked:
-                continue
-            asked.add(old)
-            rows = call(old) or []
-            whole = True
-            print(f"  {gu}({code}) 0곳 → 옛 시 코드 {old} 로 {len(rows)}곳")
-        print(f"{gu or C['area']}({code}): 어린이집 {len(rows)}곳")
+    out = {}
+
+    def add(rows, gu, whole):
         for d in rows:
             if d["crstatusname"] and d["crstatusname"] != "정상":
                 continue
-            if not d["stcode"] or not d["crname"]:
+            if not d["stcode"] or not d["crname"] or (whole and d["stcode"] in out):
                 continue
             addr = d["craddr"]
             g = gu
-            if whole or GUS == [""]:
-                g = "" if GUS == [""] else (gu_of(addr) if gu_of(addr) in C["gus"] else
-                                           next((x for x in GUS if x and x in d["sigunname"]), ""))
+            if GUS == [""]:
+                g = ""
+            elif whole:
+                g0 = gu_of(addr)
+                g = g0 if g0 in C["gus"] else next((x for x in GUS if x and x in d["sigunname"]), "")
             dong = dong_of(addr) or guess(g, addr)
             out[d["stcode"]] = {
                 "id": d["stcode"], "n": d["crname"], "type": d["crtypename"], "gu": g, "dong": dong,
@@ -125,6 +116,21 @@ def main():
                 "bus": d["crcargbname"] == "운영", "spec": d["crspec"], "open": d["crcnfmdt"],
                 "lat": d["la"][:9], "lng": d["lo"][:10], "std": d["datastdrdt"],
             }
+
+    for gu, code in C["gus"].items():
+        rows = call(code)
+        if rows is None:
+            raise SystemExit(f"{gu or C['area']}({code}) 어린이집을 가져오지 못했습니다")
+        print(f"{gu or C['area']}({code}): 어린이집 {len(rows)}곳")
+        add(rows, gu, False)
+    # 구가 있는 시: 시 코드(앞 4자리+0)로도 한 번 더 — 수원·안양·부천은 국공립이 시 코드에만 올라 있음 (2026-12-01 확인)
+    # 코드가 바뀐 시(여주 41670 → 예전 41730)는 옛 코드로 한 번 더
+    extra = {str(c)[:4] + "0" for c in C["gus"].values() if str(c)[-1] != "0"} | {OLD[str(c)] for c in C["gus"].values() if str(c) in OLD}
+    for code in sorted(extra):
+        rows = call(code) or []
+        before = len(out)
+        add(rows, "", True)
+        print(f"  시·옛 코드 {code}: {len(rows)}곳 중 새로 {len(out) - before}곳")
     if not out:
         raise SystemExit("어린이집 정보를 하나도 가져오지 못했습니다 (시군구 코드를 확인하세요)")
     lst = sorted(out.values(), key=lambda x: (x["gu"], x["n"]))
