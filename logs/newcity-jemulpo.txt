@@ -1,166 +1,27 @@
-== collect
-제물포구 초등학교 14곳
-제물포구 중학교 8곳
-제물포구 고등학교 11곳
-  영화초등학교: 학교 일정 0건
-  인성초등학교: 학교 일정 22건
-  인천동명초등학교: 학교 일정 7건
-  인천만석초등학교: 학교 일정 25건
-  인천서림초등학교: 학교 일정 32건
-  인천서흥초등학교: 학교 일정 27건
-  인천송림초등학교: 학교 일정 26건
-  인천송월초등학교: 학교 일정 25건
-  인천송현초등학교: 학교 일정 24건
-  인천신광초등학교: 학교 일정 33건
-  인천신선초등학교: 학교 일정 25건
-  인천신흥초등학교: 학교 일정 18건
-  인천연안초등학교: 학교 일정 21건
-  인천창영초등학교: 학교 일정 26건
-  광성중학교: 학교 일정 31건
-  동산중학교: 학교 일정 27건
-  송도중학교: 학교 일정 0건
-  신흥여자중학교: 학교 일정 32건
-  신흥중학교: 학교 일정 29건
-  인성여자중학교: 학교 일정 33건
-  재능중학교: 학교 일정 20건
-  화도진중학교: 학교 일정 2건
-  광성고등학교: 학교 일정 0건
-  동산고등학교: 학교 일정 0건
-  영화국제관광고등학교: 학교 일정 45건
-  인성여자고등학교: 학교 일정 55건
-  인일여자고등학교: 학교 일정 36건
-  인천반도체고등학교: 학교 일정 28건
-  인천여자상업고등학교: 학교 일정 29건
-  인천중앙여자고등학교: 학교 일정 28건
-  인천해사고등학교: 학교 일정 27건
-  재능고등학교: 학교 일정 27건
-  제물포고등학교: 학교 일정 27건
-저장 완료: 주요 일정 672건, 공휴일 2건
 == academies
-1쪽: 6건 (전체 6)
-개원 학원·교습소 6곳 저장: {'구 미상': 6}
-동 모름: 0 곳
-수강료 공개: 0 곳
-== kinder
-  필드: addr, ag3fpcnt, ag4fpcnt, ag5fpcnt, clcnt3, clcnt4, clcnt5, edate, establish, faxno, hpaddr, key, kindercode, kindername, ldgrname, lngtcdnt, lttdcdnt, mixclcnt, mixfpcnt, mixppcnt, odate, officeedu, opertime, pbnttmng, ppcnt3, ppcnt4, ppcnt5, prmstfcnt, rppnname, rpst_yn, shclcnt, shppcnt, spcnfpcnt, subofficeedu, telno
-(28125): 유치원 19곳, 통학차량 19, 방과후 19
-유치원 19곳 저장 · 설립유형 {'사립(법인)': 2, '사립(사인)': 6, '공립(병설)': 10, '공립(단설)': 1}
-  예: 박문유치원 사립(법인)  답동 정원 168 현원 138 차량 {'yn': 'Y', 'cnt': 3}
-  예: 산새소리유치원 사립(사인)  송림동 정원 217 현원 10 차량 {'yn': 'Y', 'cnt': 1}
-  예: 솔빛유치원 사립(사인)  송현동 정원 168 현원 99 차량 {'yn': 'Y', 'cnt': 2}
-== meals
-학교 33곳 중 33곳 확인 (실패 0), 식단 있는 학교 31곳
-== libs
-  주소로 더 찾은 도서관 2곳
-  표준데이터로 더한 도서관 3곳
-제물포구 도서관 5곳 저장
-  [] 꿈드림어린이영어도서관 · 평일 09:00~18:00, 토요일 09:00~17:0 · 휴관 금, 공휴일
-  [] 송림도서관 · 평일 08:00~22:00, 토요일 08:00~22:0 · 휴관 월, 공휴일
-  [] 이룸청소년도서관 · 평일 10:00~21:00, 토요일 10:00~18:0 · 휴관 월, 공휴일
-  [] 인천 제물포구 꿈벗도서관 · 평일 09:00~18:00 (목요일: 09:00~20: · 휴관 매주 월요일 / 법정공휴일
-  [] 인천광역시 율목도서관 · [일반자료실, 디지털자료코너, 정기간행물코너: 평일(화 · 휴관 매주 월요일
-== books
-[초등 인기 도서]
-  시도 전체 인기 도서로 대신함: 60권
-  1. 흔한남매 / 원작: 흔한남매, 유난희 (대출 29)
-  2. 흔한남매 이상한 나라의 고전 읽기 / 최재훈 글, 정주연 그림 (대출 28)
-  3. 흔한남매의 흔한 호기심 :일상에서 만나는 과학 상식 / 원작: 흔한남매, 유난희 (대출 26)
-  4. 설민석의 한국사 대모험 / 설민석,정현희 (대출 26)
-  5. 너구리 라면 가게 / 최설희, 김덕영 (대출 22)
-[청소년 인기 도서]
-  시도 전체 인기 도서로 대신함: 60권
-  1. 소년이 온다 :한강 장편소설 / 한강 (대출 11)
-  2. 미적분의 쓸모 :미래를 예측하는 새로운 언어 / 한화택 지음 (대출 8)
-  3. 노트북 :니컬러스 스파크스 장편소설 / 니컬러스 스파크스, 박설영 (대출 8)
-  4. 돈으로 살 수 없는 것들 :무엇이 가치를 결정하는가 / 마이클 샌델, 안기순 (대출 7)
-  5. 정의란 무엇인가 / 마이클 샌델, 김명철 (대출 7)
-[제물포구 대출 베스트]
-  시도 전체 인기 도서로 대신함: 60권
-  1. 소년이 온다 :한강 장편소설 / 한강 (대출 114)
-  2. 안녕이라 그랬어 :김애란 소설 / 김애란 (대출 103)
-  3. 모순 :양귀자 장편소설 / 양귀자 (대출 101)
-  4. 혼모노 :성해나 소설집 / 성해나 (대출 100)
-  5. 투명한 나선 / 히가시노 게이고, 김선영 (대출 91)
-== events
-  다시 시도 1/2: <urlopen error timed out>
-  다시 시도 2/2: <urlopen error timed out>
-  다시 시도 1/1: <urlopen error timed out>
-  KOPIS 실패: 접속 실패: http://kopis.or.kr/openApi/restful/pblprfr
-  관광공사 응답: {'response': {'header': {'resultCode': '0000', 'resultMsg': 'OK'}, 'body': {'items': '', 'numOfRows': 0, 'pageNo': 1, 'totalCount': 0}}}
-  관광공사 제물포 축제·행사 0건
-  다시 시도 1/1: HTTP Error 429: Too Many Requests
-  문화포털 건너뜀: 접속 실패: https://api.kcisa.kr/openapi/CNV_060/request
-  문화포털 제물포 가족 행사 0건
-공연·축제 0건, 체험·교육 0건 저장
-== jobs
-경기도가 아니라 채용 정보는 건너뜀
-== sports
-제물포 : 운동교실 준비 중
-== deals
-모르는 도시: 제물포
-== elite
-서울: 학교 1416곳 확인
-부산: 학교 672곳 확인
-대구: 학교 484곳 확인
-인천: 학교 586곳 확인
-광주: 학교 336곳 확인
-대전: 학교 329곳 확인
-울산: 학교 256곳 확인
-세종: 학교 109곳 확인
-경기: 학교 2673곳 확인
-강원: 학교 660곳 확인
-충북: 학교 514곳 확인
-충남: 학교 756곳 확인
-전북: 학교 771곳 확인
-전남: 학교 882곳 확인
-경북: 학교 942곳 확인
-경남: 학교 1021곳 확인
-제주: 학교 205곳 확인
-저장: {'영재학교': 8, '과학고': 23, '자사고(전국)': 10, '외고': 30, '국제고': 10, '자사고(광역)': 22}
-고등학교 구분 값: [(('일반고', ''), 1759), (('특성화고', ''), 518), (('자율고', ''), 114), (('특목고', '산업수요 맞춤형 고등학교'), 40), (('특목고', ''), 33), (('특목고', '과학계열'), 23), (('특목고', '예술계열'), 22), (('특목고', '외국어계열'), 22), (('특목고', '체육계열'), 13), (('특목고', '국제계열'), 7), (('특성화고', '예술계열'), 1), (('일반고', '산업수요 맞춤형 고등학교'), 1), (('일반고', '외국어계열'), 1), (('일반고', '과학계열'), 1), (('일반고', '예술계열'), 1), (('특성화고', '산업수요 맞춤형 고등학교'), 1)]
-== weather
-제물포 격자 nx=54 ny=125
-  단기예보 20261201 1400: 798건
-  단기예보 20261201 0200: 944건
-  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': 6, 'hi': 12, 'pop': 0} 미세먼지: {'pm10': '보통', 'pm25': '보통'}
-저장: output/weather.json
-== benefits
-    (서버 전체 461건, 한 번에 100건)
-  나라 혜택 461건 중 아이·가족 106건
-    (서버 전체 14건, 한 번에 14건)
-  시 혜택 칸: ['bizChrDeptNm', 'ctpvNm', 'inqNum', 'intrsThemaNmArray', 'lastModYmd', 'lifeNmArray', 'servDgst', 'servDtlLink', 'servId', 'servNm', 'sggNm', 'sprtCycNm', 'srvPvsnNm']
-  제물포시 혜택 14건 중 아이·가족 4건
-  저장: 66 KB, 110 건
-== hospitals
-  병·의원 139곳 받음. 종류: {'의원': 60, '치과의원': 44, '한의원': 24, '종합병원': 4, '병원': 2, '한방병원': 2, '요양병원': 2, '보건소': 1}
-  칸: ['dutyAddr', 'dutyDiv', 'dutyDivNam', 'dutyEmcls', 'dutyEmclsName', 'dutyEryn', 'dutyInf', 'dutyMapimg', 'dutyName', 'dutyTel1', 'dutyTel3', 'dutyTime1c', 'dutyTime1s', 'dutyTime2c', 'dutyTime2s', 'dutyTime3c', 'dutyTime3s', 'dutyTime4c', 'dutyTime4s', 'dutyTime5c', 'dutyTime5s', 'dutyTime6c', 'dutyTime6s', 'hpid', 'postCdn1', 'postCdn2', 'rnum', 'wgs84Lat', 'wgs84Lon']
-  진료과 내과 D001: 42곳 (이름에 과가 있는 12곳 중 100% 포함)
-  진료과 소아청소년과 D002: 34곳 (이름에 과가 있는 2곳 중 100% 포함)
-  진료과 피부과 D005: 28곳 (이름에 과가 있는 0곳 중 100% 포함)
-  진료과 정형외과 D008: 22곳 (이름에 과가 있는 8곳 중 88% 포함)
-  진료과 산부인과 D011: 7곳 (이름에 과가 있는 3곳 중 100% 포함)
-  진료과 안과 D012: 5곳 (이름에 과가 있는 3곳 중 100% 포함)
-  진료과 이비인후과 D013: 24곳 (이름에 과가 있는 5곳 중 100% 포함)
-  진료과 가정의학과 D022: 7곳 (이름에 과가 있는 1곳 중 100% 포함)
-  의원 105곳, 병원 6곳
-  응급의료기관 서비스 실패 → 병·의원 목록에서 응급실 운영 기관을 씀: HTTP Error 403: Forbidden
-  응급실 4곳
-  약국 7곳 (전화 있는 곳 7)
-  저장: 28 KB
+제물포구 1쪽: 6건 (전체 6)
+중구 1쪽: 341건 (전체 341)
+  옛 구 중구에서 이 구 주소 33건
+동구 1쪽: 60건 (전체 60)
+  옛 구 동구에서 이 구 주소 60건
+개원 학원·교습소 99곳 저장: {'구 미상': 99}
+동 모름: 3 곳
+수강료 공개: 18 곳
 == 결과 파일
-total 468
-drwxr-xr-x  2 runner runner   4096 Dec  1 06:55 .
-drwxr-xr-x 66 runner runner   4096 Dec  1 06:49 ..
--rw-r--r--  1 runner runner   1464 Dec  1 06:55 academies.json
--rw-r--r--  1 runner runner  68263 Dec  1 06:55 benefits.json
--rw-r--r--  1 runner runner  26135 Dec  1 06:55 books.json
--rw-r--r--  1 runner runner  35626 Dec  1 06:55 elite.json
--rw-r--r--  1 runner runner    141 Dec  1 06:55 events.json
--rw-r--r--  1 runner runner  28758 Dec  1 06:55 hospitals.json
--rw-r--r--  1 runner runner     77 Dec  1 06:55 jobs.json
--rw-r--r--  1 runner runner  11484 Dec  1 06:55 kinder.json
--rw-r--r--  1 runner runner 220612 Dec  1 06:55 latest.json
--rw-r--r--  1 runner runner   2831 Dec  1 06:55 libs.json
--rw-r--r--  1 runner runner  43350 Dec  1 06:55 meals.json
--rw-r--r--  1 runner runner    119 Dec  1 06:55 sports.json
--rw-r--r--  1 runner runner    219 Dec  1 06:55 weather.json
+total 512
+drwxr-xr-x  2 runner runner   4096 Dec  1 07:43 .
+drwxr-xr-x 84 runner runner   4096 Dec  1 07:43 ..
+-rw-r--r--  1 runner runner  27098 Dec  1 07:43 academies.json
+-rw-r--r--  1 runner runner  68263 Dec  1 07:43 benefits.json
+-rw-r--r--  1 runner runner  26135 Dec  1 07:43 books.json
+-rw-r--r--  1 runner runner  18057 Dec  1 07:43 childcare.json
+-rw-r--r--  1 runner runner  35626 Dec  1 07:43 elite.json
+-rw-r--r--  1 runner runner    141 Dec  1 07:43 events.json
+-rw-r--r--  1 runner runner  28758 Dec  1 07:43 hospitals.json
+-rw-r--r--  1 runner runner     77 Dec  1 07:43 jobs.json
+-rw-r--r--  1 runner runner  11484 Dec  1 07:43 kinder.json
+-rw-r--r--  1 runner runner 220612 Dec  1 07:43 latest.json
+-rw-r--r--  1 runner runner   2831 Dec  1 07:43 libs.json
+-rw-r--r--  1 runner runner  43350 Dec  1 07:43 meals.json
+-rw-r--r--  1 runner runner    119 Dec  1 07:43 sports.json
+-rw-r--r--  1 runner runner    219 Dec  1 07:43 weather.json
