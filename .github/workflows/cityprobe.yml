@@ -1,0 +1,12 @@
+name: cityprobe (새 도시 코드 확인)
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    env:
+      LIB_KEY: ${{ secrets.LIB_KEY }}
+      KINDER_KEY: ${{ secrets.KINDER_KEY }}
+      CHILDCARE_KEY: ${{ secrets.CHILDCARE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u tools/cityprobe.py
