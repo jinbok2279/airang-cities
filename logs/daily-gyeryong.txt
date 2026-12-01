@@ -1,0 +1,84 @@
+계룡시 초등학교 6곳
+계룡시 중학교 3곳
+계룡시 고등학교 2곳
+  계룡대실초등학교: 학교 일정 23건
+  금암초등학교: 학교 일정 32건
+  두마초등학교: 학교 일정 24건
+  신도초등학교: 학교 일정 25건
+  엄사초등학교: 학교 일정 24건
+  용남초등학교: 학교 일정 33건
+  계룡중학교: 학교 일정 27건
+  엄사중학교: 학교 일정 26건
+  용남중학교: 학교 일정 52건
+  계룡고등학교: 학교 일정 37건
+  용남고등학교: 학교 일정 36건
+저장 완료: 주요 일정 313건, 공휴일 2건
+계룡시 1쪽: 117건 (전체 117)
+개원 학원·교습소 117곳 저장: {'구 미상': 117}
+동 모름: 0 곳
+수강료 공개: 29 곳
+  필드: addr, ag3fpcnt, ag4fpcnt, ag5fpcnt, clcnt3, clcnt4, clcnt5, edate, establish, faxno, hpaddr, key, kindercode, kindername, ldgrname, lngtcdnt, lttdcdnt, mixclcnt, mixfpcnt, mixppcnt, odate, officeedu, opertime, pbnttmng, ppcnt3, ppcnt4, ppcnt5, prmstfcnt, rppnname, rpst_yn, shclcnt, shppcnt, spcnfpcnt, subofficeedu, telno
+(44250): 유치원 8곳, 통학차량 8, 방과후 8
+유치원 8곳 저장 · 설립유형 {'사립(사인)': 3, '공립(병설)': 3, '사립(법인)': 2}
+  예: 계룡솔빛유치원 사립(사인)  엄사면 정원 180 현원 30 차량 {'yn': 'Y', 'cnt': 1}
+  예: 금암초등학교병설유치원 공립(병설)  금암동 정원 52 현원 48 차량 {'yn': 'Y', 'cnt': 1}
+  예: 두마초등학교병설유치원 공립(병설)  두마면 정원 36 현원 26 차량 {'yn': 'N', 'cnt': 0}
+학교 11곳 중 11곳 확인 (실패 0), 식단 있는 학교 11곳
+  libSrch 다시 시도 1/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  libSrch 다시 시도 2/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  libSrch 다시 시도 3/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+Traceback (most recent call last):
+  File "/home/runner/work/airang-cities/airang-cities/libs.py", line 128, in <module>
+    main()
+  File "/home/runner/work/airang-cities/airang-cities/libs.py", line 90, in main
+    resp = lib4.call("libSrch", region=lib4.REGION, pageNo=1, pageSize=500)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/airang-cities/airang-cities/lib4.py", line 41, in call
+    raise RuntimeError(f"{name} 실패: {last}")
+RuntimeError: libSrch 실패: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+[초등 인기 도서]
+  loanItemSrch 다시 시도 1/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 2/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 3/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  시도 전체도 실패: loanItemSrch 실패: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  실패: 4개 구 모두 실패
+  1. 흔한남매 / 원작: 흔한남매, 유난희 (대출 33)
+  2. 흔한남매의 흔한 호기심 :일상에서 만나는 과학 상식 / 원작: 흔한남매, 유난희 (대출 25)
+  3. 에그박사 :Egg&bugs / 원작: 에그박사, 홍종현 (대출 22)
+  4. 흔한남매 과학 탐험대 / 원작: 흔한남매, 임혜영 (대출 20)
+  5. (처음 읽는) 그리스 로마 신화 =First Greek mythology / 최설희, 한현동 (대출 19)
+[청소년 인기 도서]
+  loanItemSrch 다시 시도 1/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 2/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 3/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  시도 전체도 실패: loanItemSrch 실패: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  실패: 4개 구 모두 실패
+  1. 불편한 편의점 :김호연 장편소설 / 김호연 (대출 8)
+  2. 오늘 밤, 세계에서 이 사랑이 사라진다 해도 / 이치조 미사키 지음, 권영주 옮김 (대출 7)
+  3. 혼모노 :성해나 소설집 / 성해나 (대출 6)
+  4. 홍학의 자리 :정해연 장편소설 / 정해연 (대출 6)
+  5. 모순 :양귀자 장편소설 / 양귀자 (대출 6)
+[계룡시 대출 베스트]
+  loanItemSrch 다시 시도 1/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 2/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 3/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  시도 전체도 실패: loanItemSrch 실패: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  실패: 4개 구 모두 실패
+  1. 흔한남매 / 원작: 흔한남매, 유난희 (대출 107)
+  2. 모순 :양귀자 장편소설 / 양귀자 (대출 98)
+  3. 안녕이라 그랬어 :김애란 소설 / 김애란 (대출 98)
+  4. 혼모노 :성해나 소설집 / 성해나 (대출 81)
+  5. 소년이 온다 :한강 장편소설 / 한강 (대출 79)
+  KOPIS 계룡 아동공연 1건
+  KOPIS 계룡 아동공연 0건
+  관광공사 응답: {'response': {'header': {'resultCode': '0000', 'resultMsg': 'OK'}, 'body': {'items': '', 'numOfRows': 0, 'pageNo': 1, 'totalCount': 0}}}
+  관광공사 계룡 축제·행사 0건
+  다시 시도 1/2: HTTP Error 429: Too Many Requests
+  다시 시도 2/2: HTTP Error 429: Too Many Requests
+  문화포털 건너뜀: 접속 실패: https://api.kcisa.kr/openapi/CNV_060/request
+  문화포털 계룡 가족 행사 0건
+공연·축제 0건, 체험·교육 0건 저장
+경기도가 아니라 채용 정보는 건너뜀
+계룡 : 운동교실 준비 중
+모르는 도시: 계룡
+gyeryong: 좌석 연결 없음 (건너뜀)
