@@ -113,7 +113,10 @@ def probe():
             if not allowed(url):
                 print(f"[막힘] {city} {lib} — robots.txt가 막음 ({url})")
                 continue
-            title, rooms = PARSERS[kind](fetch(url))
+            page = fetch(url)
+            title, rooms = PARSERS[kind](page)
+            if not rooms:
+                print("   (받은 내용 앞부분)", re.sub(r"\s+", " ", page)[:300])
             s = " / ".join(f"{r['name']} 전체{r['total']} 잔여{r['left']}" for r in rooms)
             print(f"[{'성공' if rooms else '빈값'}] {city} {lib} ({kind}, {time.time() - t0:.1f}초) 제목='{title}' | {s or '숫자 못 찾음'}")
             ok += bool(rooms)
