@@ -1,31 +1,11 @@
 키 길이: 32
-cpmsapi020 ['arcode'] item 0 | <response><errcode>ERROR-100</errcode><errmsg>필수 값이 누락되어 있습니다. 필수 값을 확인하십시오!</errmsg></response>
-cpmsapi020 ['arcode', 'stcode'] item 0 | <response><errcode>ERROR-100</errcode><errmsg>필수 값이 누락되어 있습니다. 필수 값을 확인하십시오!</errmsg></response>
-cpmsapi020 ['sidocode', 'sigungucode'] item 0 | <response><errcode>ERROR-100</errcode><errmsg>필수 값이 누락되어 있습니다. 필수 값을 확인하십시오!</errmsg></response>
-cpmsapi020 ['arcode', 'type'] item 0 | <response><errcode>ERROR-100</errcode><errmsg>필수 값이 누락되어 있습니다. 필수 값을 확인하십시오!</errmsg></response>
-cpmsapi020 ['arname'] item 0 | <response><errcode>INFO-100</errcode><errmsg>인증키가 유효하지 않습니다. 인증키를 확인하십시오!</errmsg></response>
-cpmsapi020 ['stcode'] item 0 | <response><errcode>ERROR-100</errcode><errmsg>필수 값이 누락되어 있습니다. 필수 값을 확인하십시오!</errmsg></response>
-cpmsapi022 ['arcode'] item 0 | <response><errcode>ERROR-100</errcode><errmsg>필수 값이 누락되어 있습니다. 필수 값을 확인하십시오!</errmsg></response>
-cpmsapi022 ['arcode', 'stcode'] item 0 | <response><errcode>ERROR-100</errcode><errmsg>필수 값이 누락되어 있습니다. 필수 값을 확인하십시오!</errmsg></response>
-cpmsapi022 ['sidocode', 'sigungucode'] item 0 | <response><errcode>ERROR-100</errcode><errmsg>필수 값이 누락되어 있습니다. 필수 값을 확인하십시오!</errmsg></response>
-cpmsapi022 ['arcode', 'type'] item 0 | <response><errcode>ERROR-100</errcode><errmsg>필수 값이 누락되어 있습니다. 필수 값을 확인하십시오!</errmsg></response>
-cpmsapi022 ['arname'] item 0 | <response><errcode>ERROR-100</errcode><errmsg>필수 값이 누락되어 있습니다. 필수 값을 확인하십시오!</errmsg></response>
-cpmsapi022 ['stcode'] item 0 | <response><errcode>ERROR-100</errcode><errmsg>필수 값이 누락되어 있습니다. 필수 값을 확인하십시오!</errmsg></response>
-cpmsapi030 ['arcode'] item 1 | <response><item><sidoname>01</sidoname><sigunname>02</sigunname><stcode>03</stcode><crname>04</crname><crtypename>05</crtypename><crstatusname>06</crstatusname><zipcode>07</zipcode><craddr>08</craddr><crtelno>09</crtelno
-cpmsapi030 ['arcode', 'stcode'] item 1 | <response><item><sidoname>01</sidoname><sigunname>02</sigunname><stcode>03</stcode><crname>04</crname><crtypename>05</crtypename><crstatusname>06</crstatusname><zipcode>07</zipcode><craddr>08</craddr><crtelno>09</crtelno
-cpmsapi030 ['sidocode', 'sigungucode'] item 0 | <response><errmsg>필수 값이 누락되어 있습니다. 필수 값을 확인하십시오!</errmsg><errcode>ERROR-100</errcode></response>
-cpmsapi030 ['arcode', 'type'] item 1 | <response><item><sidoname>01</sidoname><sigunname>02</sigunname><stcode>03</stcode><crname>04</crname><crtypename>05</crtypename><crstatusname>06</crstatusname><zipcode>07</zipcode><craddr>08</craddr><crtelno>09</crtelno
-cpmsapi030 ['arname'] item 0 | <response><errmsg>필수 값이 누락되어 있습니다. 필수 값을 확인하십시오!</errmsg><errcode>ERROR-100</errcode></response>
-cpmsapi030 ['stcode'] item 0 | <response><errmsg>필수 값이 누락되어 있습니다. 필수 값을 확인하십시오!</errmsg><errcode>ERROR-100</errcode></response>
-cpmsapi018 ['arcode'] item 0 | <response><errcode>ERROR-100</errcode><errmsg>필수 값이 누락되어 있습니다. 필수 값을 확인하십시오!</errmsg></response>
-cpmsapi018 ['arcode', 'stcode'] item 0 | <response><errcode>ERROR-100</errcode><errmsg>필수 값이 누락되어 있습니다. 필수 값을 확인하십시오!</errmsg></response>
-cpmsapi018 ['sidocode', 'sigungucode'] item 0 | <response><errcode>ERROR-100</errcode><errmsg>필수 값이 누락되어 있습니다. 필수 값을 확인하십시오!</errmsg></response>
-cpmsapi018 ['arcode', 'type'] item 0 | <response><errcode>ERROR-100</errcode><errmsg>필수 값이 누락되어 있습니다. 필수 값을 확인하십시오!</errmsg></response>
-cpmsapi018 ['arname'] item 0 | <response><errcode>ERROR-100</errcode><errmsg>필수 값이 누락되어 있습니다. 필수 값을 확인하십시오!</errmsg></response>
-cpmsapi018 ['stcode'] item 0 | <response><errcode>ERROR-100</errcode><errmsg>필수 값이 누락되어 있습니다. 필수 값을 확인하십시오!</errmsg></response>
-cpmsapi019 ['arcode'] item 0 | <response><errcode>ERROR-100</errcode><errmsg>필수 값이 누락되어 있습니다. 필수 값을 확인하십시오!</errmsg></response>
-cpmsapi019 ['arcode', 'stcode'] item 0 | <response><errcode>ERROR-100</errcode><errmsg>필수 값이 누락되어 있습니다. 필수 값을 확인하십시오!</errmsg></response>
-cpmsapi019 ['sidocode', 'sigungucode'] item 0 | <response><errcode>ERROR-100</errcode><errmsg>필수 값이 누락되어 있습니다. 필수 값을 확인하십시오!</errmsg></response>
-cpmsapi019 ['arcode', 'type'] item 0 | <response><errcode>ERROR-100</errcode><errmsg>필수 값이 누락되어 있습니다. 필수 값을 확인하십시오!</errmsg></response>
-cpmsapi019 ['arname'] item 0 | <response><errcode>ERROR-100</errcode><errmsg>필수 값이 누락되어 있습니다. 필수 값을 확인하십시오!</errmsg></response>
-cpmsapi019 ['stcode'] item 0 | <response><errcode>ERROR-100</errcode><errmsg>필수 값이 누락되어 있습니다. 필수 값을 확인하십시오!</errmsg></response>
+cpmsapi030 용인 처인구 41461 item 1 | 칸: CHILD_CNT_00,CHILD_CNT_01,CHILD_CNT_02,CHILD_CNT_03,CHILD_CNT_04,CHILD_CNT_05,CHILD_CNT_M2,CHILD_CNT_M3,CHILD_CNT_M5,CHILD_CNT_SP,CHILD_CNT_TOT,CLASS_CNT_00,CLASS_CNT_01,CLASS_CNT_02,CLASS_CNT_03,CLASS_CNT_04,CLASS_CNT_05,CLASS_CNT_M2,CLASS_CNT_M3,CLASS_CNT_M5,CLASS_CNT_SP,CLASS_CNT_TOT,CRREPNAME,EM_CNT_0Y,EM_CNT_1Y,EM_CNT_2Y,EM_CNT_4Y,EM_CNT_6Y,EM_CNT_A1,EM_CNT_A10,EM_CNT_A2,EM_CNT_A3,EM_CNT_A4,E
+cpmsapi030 수원 영통구 41117 item 1 | 칸: CHILD_CNT_00,CHILD_CNT_01,CHILD_CNT_02,CHILD_CNT_03,CHILD_CNT_04,CHILD_CNT_05,CHILD_CNT_M2,CHILD_CNT_M3,CHILD_CNT_M5,CHILD_CNT_SP,CHILD_CNT_TOT,CLASS_CNT_00,CLASS_CNT_01,CLASS_CNT_02,CLASS_CNT_03,CLASS_CNT_04,CLASS_CNT_05,CLASS_CNT_M2,CLASS_CNT_M3,CLASS_CNT_M5,CLASS_CNT_SP,CLASS_CNT_TOT,CRREPNAME,EM_CNT_0Y,EM_CNT_1Y,EM_CNT_2Y,EM_CNT_4Y,EM_CNT_6Y,EM_CNT_A1,EM_CNT_A10,EM_CNT_A2,EM_CNT_A3,EM_CNT_A4,E
+cpmsapi030 성남 분당구 41135 item 1 | 칸: CHILD_CNT_00,CHILD_CNT_01,CHILD_CNT_02,CHILD_CNT_03,CHILD_CNT_04,CHILD_CNT_05,CHILD_CNT_M2,CHILD_CNT_M3,CHILD_CNT_M5,CHILD_CNT_SP,CHILD_CNT_TOT,CLASS_CNT_00,CLASS_CNT_01,CLASS_CNT_02,CLASS_CNT_03,CLASS_CNT_04,CLASS_CNT_05,CLASS_CNT_M2,CLASS_CNT_M3,CLASS_CNT_M5,CLASS_CNT_SP,CLASS_CNT_TOT,CRREPNAME,EM_CNT_0Y,EM_CNT_1Y,EM_CNT_2Y,EM_CNT_4Y,EM_CNT_6Y,EM_CNT_A1,EM_CNT_A10,EM_CNT_A2,EM_CNT_A3,EM_CNT_A4,E
+cpmsapi030 서울 강남구 11680 item 1 | 칸: CHILD_CNT_00,CHILD_CNT_01,CHILD_CNT_02,CHILD_CNT_03,CHILD_CNT_04,CHILD_CNT_05,CHILD_CNT_M2,CHILD_CNT_M3,CHILD_CNT_M5,CHILD_CNT_SP,CHILD_CNT_TOT,CLASS_CNT_00,CLASS_CNT_01,CLASS_CNT_02,CLASS_CNT_03,CLASS_CNT_04,CLASS_CNT_05,CLASS_CNT_M2,CLASS_CNT_M3,CLASS_CNT_M5,CLASS_CNT_SP,CLASS_CNT_TOT,CRREPNAME,EM_CNT_0Y,EM_CNT_1Y,EM_CNT_2Y,EM_CNT_4Y,EM_CNT_6Y,EM_CNT_A1,EM_CNT_A10,EM_CNT_A2,EM_CNT_A3,EM_CNT_A4,E
+cpmsapi030 인천 연수구 28185 item 1 | 칸: CHILD_CNT_00,CHILD_CNT_01,CHILD_CNT_02,CHILD_CNT_03,CHILD_CNT_04,CHILD_CNT_05,CHILD_CNT_M2,CHILD_CNT_M3,CHILD_CNT_M5,CHILD_CNT_SP,CHILD_CNT_TOT,CLASS_CNT_00,CLASS_CNT_01,CLASS_CNT_02,CLASS_CNT_03,CLASS_CNT_04,CLASS_CNT_05,CLASS_CNT_M2,CLASS_CNT_M3,CLASS_CNT_M5,CLASS_CNT_SP,CLASS_CNT_TOT,CRREPNAME,EM_CNT_0Y,EM_CNT_1Y,EM_CNT_2Y,EM_CNT_4Y,EM_CNT_6Y,EM_CNT_A1,EM_CNT_A10,EM_CNT_A2,EM_CNT_A3,EM_CNT_A4,E
+cpmsapi020 용인 처인구 41461 item 0 | 칸: <response><errcode>ERROR-100</errcode><errmsg>필수 값이 누락되어 있습니다. 필수 값을 확인하십시오!</errmsg></response>
+cpmsapi020 수원 영통구 41117 item 0 | 칸: <response><errcode>ERROR-100</errcode><errmsg>필수 값이 누락되어 있습니다. 필수 값을 확인하십시오!</errmsg></response>
+cpmsapi020 성남 분당구 41135 item 0 | 칸: <response><errcode>ERROR-100</errcode><errmsg>필수 값이 누락되어 있습니다. 필수 값을 확인하십시오!</errmsg></response>
+cpmsapi020 서울 강남구 11680 item 0 | 칸: <response><errcode>ERROR-100</errcode><errmsg>필수 값이 누락되어 있습니다. 필수 값을 확인하십시오!</errmsg></response>
+cpmsapi020 인천 연수구 28185 item 0 | 칸: <response><errcode>ERROR-100</errcode><errmsg>필수 값이 누락되어 있습니다. 필수 값을 확인하십시오!</errmsg></response>
