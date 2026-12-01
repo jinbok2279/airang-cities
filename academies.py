@@ -19,9 +19,9 @@ KEY = os.environ.get("NEIS_KEY", "")
 URL = "https://open.neis.go.kr/hub/acaInsTiInfo"
 
 
-def fetch_page(page):
+def fetch_page(page, zone=None):
     params = {"KEY": KEY, "Type": "json", "pIndex": page, "pSize": 1000,
-              "ATPT_OFCDC_SC_CODE": SIDO["neis"], "ADMST_ZONE_NM": C.get("aca_zone", AREA)}
+              "ATPT_OFCDC_SC_CODE": SIDO["neis"], "ADMST_ZONE_NM": zone or C.get("aca_zone", AREA)}
     url = URL + "?" + urllib.parse.urlencode(params)
     for i in range(3):
         try:
@@ -134,14 +134,23 @@ def fill_dong(lst, city):
 def main():
     if not KEY:
         raise SystemExit("NEIS_KEY가 없습니다. 저장소 Secrets에 NEIS_KEY를 넣어 주세요.")
-    rows, page = [], 1
-    while True:
-        total, got = fetch_page(page)
-        rows += got
-        print(f"{page}쪽: {len(got)}건 (전체 {total})")
-        if not got or len(rows) >= total:
-            break
-        page += 1
+    rows = []
+    # 행정구역이 바뀐 곳(인천 2026-07 개편): 교육청 학원 자료에 옛 구 이름(중구·동구·서구)으로 남은 학원도 함께 받고, 주소로 이 구 것만 고름
+    old_zones = C.get("aca_old_zones", {})
+    for zone in [None] + list(old_zones):
+        got_all, page = [], 1
+        while True:
+            total, got = fetch_page(page, zone)
+            got_all += got
+            print(f"{zone or AREA} {page}쪽: {len(got)}건 (전체 {total})")
+            if not got or len(got_all) >= total:
+                break
+            page += 1
+        if zone:
+            keep = re.compile(old_zones[zone])
+            got_all = [r for r in got_all if keep.search(clean(r.get("FA_RDNMA")) + " " + clean(r.get("FA_RDNDA")))]
+            print(f"  옛 구 {zone}에서 이 구 주소 {len(got_all)}건")
+        rows += got_all
     acas = {}
     for r in rows:
         if clean(r.get("REG_STTUS_NM")) != "개원":
