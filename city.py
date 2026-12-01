@@ -682,6 +682,95 @@ CITIES = {
         "not_places": r"서산|당진|보령|홍성",
         "domain": "taean", "lib_home": "",
     },
+    # ── 2026-12-01 충북 11곳
+    "청주": {
+        "sido": "충북", "sgg": "청주시",
+        "area": "청주시", "gus": {"상당구": 43111, "서원구": 43112, "흥덕구": 43113, "청원구": 43114}, "lib": {}, "signgu": "", "kopis": "4311",
+        "lat": 36.6424, "lon": 127.489, "stations": [], "region": "충북",
+        "places": r"청주|상당|서원구|흥덕|청원|오창|오송|가경|복대|율량|용암|분평|산남|성안길|무심천|상당산성|문암생태공원|청남대|수암골",
+        "not_places": r"세종|대전|증평|진천|천안|괴산",
+        "domain": "cheongju", "lib_home": "",
+    },
+    "충주": {
+        "sido": "충북", "sgg": "충주시",
+        "area": "충주시", "gus": {"": 43130}, "lib": {}, "signgu": "", "kopis": "4313",
+        "lat": 36.991, "lon": 127.926, "stations": [], "region": "충북",
+        "places": r"충주|탄금|호암|칠금|교현|목행|주덕|수안보|앙성|중앙탑|노은|대소원",
+        "not_places": r"제천|음성|괴산|원주|여주",
+        "domain": "chungju", "lib_home": "",
+    },
+    "제천": {
+        "sido": "충북", "sgg": "제천시",
+        "area": "제천시", "gus": {"": 43150}, "lib": {}, "signgu": "", "kopis": "4315",
+        "lat": 37.1326, "lon": 128.191, "stations": [], "region": "충북",
+        "places": r"제천|의림지|청풍|봉양|금성면|수산면|덕산면|백운면|송학|청전|신백|하소",
+        "not_places": r"충주|단양|원주|영월",
+        "domain": "jecheon", "lib_home": "",
+    },
+    "보은": {
+        "sido": "충북", "sgg": "보은군",
+        "area": "보은군", "gus": {"": 43720}, "lib": {}, "signgu": "", "kopis": "4372",
+        "lat": 36.4894, "lon": 127.7295, "stations": [], "region": "충북",
+        "places": r"보은|속리산|법주사|마로|탄부|삼승|수한|회남|회인|내북|산외면|장안면",
+        "not_places": r"옥천|청주|상주|괴산",
+        "domain": "boeun", "lib_home": "",
+    },
+    "옥천": {
+        "sido": "충북", "sgg": "옥천군",
+        "area": "옥천군", "gus": {"": 43730}, "lib": {}, "signgu": "", "kopis": "4373",
+        "lat": 36.3064, "lon": 127.5713, "stations": [], "region": "충북",
+        "places": r"옥천|이원면|군서|군북|동이면|안남|안내면|청성|청산면|정지용|대청호",
+        "not_places": r"대전|영동|보은|금산",
+        "domain": "okcheon", "lib_home": "",
+    },
+    "영동": {
+        "sido": "충북", "sgg": "영동군",
+        "area": "영동군", "gus": {"": 43740}, "lib": {}, "signgu": "", "kopis": "4374",
+        "lat": 36.175, "lon": 127.7835, "stations": [], "region": "충북",
+        "places": r"영동|황간|추풍령|용산면|심천|양강|양산면|학산면|매곡|상촌|난계",
+        "not_places": r"옥천|김천|무주|금산",
+        "domain": "yeongdong", "lib_home": "",
+    },
+    "증평": {
+        "sido": "충북", "sgg": "증평군",
+        "area": "증평군", "gus": {"": 43745}, "lib": {}, "signgu": "", "kopis": "4374",
+        "lat": 36.7853, "lon": 127.5815, "stations": [], "region": "충북",
+        "places": r"증평|도안면|보강천|좌구산",
+        "not_places": r"청주|괴산|진천|음성",
+        "domain": "jeungpyeong", "lib_home": "",
+    },
+    "진천": {
+        "sido": "충북", "sgg": "진천군",
+        "area": "진천군", "gus": {"": 43750}, "lib": {}, "signgu": "", "kopis": "4375",
+        "lat": 36.8554, "lon": 127.4355, "stations": [], "region": "충북",
+        "places": r"진천|덕산읍|초평|문백|백곡|이월|광혜원|농다리",
+        "not_places": r"음성|청주|안성|천안|증평",
+        "domain": "jincheon", "lib_home": "",
+    },
+    "괴산": {
+        "sido": "충북", "sgg": "괴산군",
+        "area": "괴산군", "gus": {"": 43760}, "lib": {}, "signgu": "", "kopis": "4376",
+        "lat": 36.8154, "lon": 127.7866, "stations": [], "region": "충북",
+        "places": r"괴산|청천면|불정|칠성면|연풍|감물|장연|문광|청안|사리면|소수면|산막이",
+        "not_places": r"증평|충주|청주|문경|음성",
+        "domain": "goesan", "lib_home": "",
+    },
+    "음성": {
+        "sido": "충북", "sgg": "음성군",
+        "area": "음성군", "gus": {"": 43770}, "lib": {}, "signgu": "", "kopis": "4377",
+        "lat": 36.9403, "lon": 127.6905, "stations": [], "region": "충북",
+        "places": r"음성|금왕|대소면|맹동|삼성면|생극|감곡|원남|소이면|꽃동네",
+        "not_places": r"진천|충주|이천|괴산",
+        "domain": "eumseong", "lib_home": "",
+    },
+    "단양": {
+        "sido": "충북", "sgg": "단양군",
+        "area": "단양군", "gus": {"": 43800}, "lib": {}, "signgu": "", "kopis": "4380",
+        "lat": 36.9845, "lon": 128.3655, "stations": [], "region": "충북",
+        "places": r"단양|매포|도담삼봉|영춘|가곡면|어상천|적성면|대강면|고수동굴",
+        "not_places": r"제천|영주|영월|충주",
+        "domain": "danyang", "lib_home": "",
+    },
 }
 # 시도마다 다른 코드 (도시 칸에 "sido" 가 없으면 경기)
 SIDOS = {
@@ -689,6 +778,7 @@ SIDOS = {
     "서울": {"full": "서울특별시", "neis": "B10", "lib": 11, "kinder": 11, "kopis": "11", "hira": "110000", "air": "서울"},
     "인천": {"full": "인천광역시", "neis": "E10", "lib": 23, "kinder": 28, "kopis": "28", "hira": "220000", "air": "인천"},
     "충남": {"full": "충청남도", "neis": "N10", "lib": 34, "kinder": 44, "kopis": "44", "hira": "340000", "air": "충남"},
+    "충북": {"full": "충청북도", "neis": "M10", "lib": 33, "kinder": 43, "kopis": "43", "hira": "330000", "air": "충북"},
 }
 CITY = os.environ.get("CITY", "성남").strip()
 if CITY not in CITIES:
@@ -700,7 +790,7 @@ GU_RE = "|".join(g for g in GUS if g) or "(?!)"
 PLACES = re.compile(C["places"], re.I)
 NOT_PLACES = re.compile(C["not_places"])
 SCRIPTS = C.get("scripts", {})       # 그 도시만 다른 수집기 (없으면 공통)
-SIDO_NAME = C.get("sido", "경기")     # 경기 / 서울 / 인천 / 충남
+SIDO_NAME = C.get("sido", "경기")     # 경기 / 서울 / 인천 / 충남 / 충북
 SIDO = SIDOS[SIDO_NAME]
 SGG = C.get("sgg", CITY + "시")       # 병원·복지 API의 시군구 이름 (경기: 용인시, 서울: 강남구)
 

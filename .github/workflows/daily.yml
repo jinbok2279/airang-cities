@@ -30,7 +30,7 @@ jobs:
     timeout-minutes: 90
     strategy:
       fail-fast: false
-      max-parallel: 3      # 도시 82곳 — 3곳씩. 도서관 정보나루 하루 요청 한도를 넘지 않게 천천히
+      max-parallel: 3      # 도시 93곳 — 3곳씩. 도서관 정보나루 하루 요청 한도를 넘지 않게 천천히
       matrix:
         include:
           - { city: 성남, d: seongnam }
@@ -115,6 +115,17 @@ jobs:
           - { city: 홍성, d: hongseong }
           - { city: 예산, d: yesan }
           - { city: 태안, d: taean }
+          - { city: 청주, d: cheongju }
+          - { city: 충주, d: chungju }
+          - { city: 제천, d: jecheon }
+          - { city: 보은, d: boeun }
+          - { city: 옥천, d: okcheon }
+          - { city: 영동, d: yeongdong }
+          - { city: 증평, d: jeungpyeong }
+          - { city: 진천, d: jincheon }
+          - { city: 괴산, d: goesan }
+          - { city: 음성, d: eumseong }
+          - { city: 단양, d: danyang }
     env:
       CITY: ${{ matrix.city }}
       NEIS_KEY: ${{ secrets.NEIS_KEY }}
