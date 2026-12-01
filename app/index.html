@@ -199,6 +199,7 @@ a.ev{color:inherit;text-decoration:none}
 
 <nav class="nav glass" aria-label="주요 메뉴">
   <button class="navi" data-tab="home" style="--pill:#E8EBFF"><span class="ic"><img src="assets/nav-home.webp" alt="" width="32" height="32" decoding="async" onerror="this.replaceWith(document.createTextNode('🏠'))"></span>홈</button>
+  <button class="navi" data-tab="kinders" style="--pill:#FFF3CC"><span class="ic"><img src="assets/icon-kindergarten.webp" alt="" width="32" height="32" decoding="async" onerror="this.replaceWith(document.createTextNode('🧸'))"></span>유치원</button>
   <button class="navi" data-tab="events" style="--pill:#FFE8EE"><span class="ic"><img src="assets/nav-culture.webp" alt="" width="32" height="32" decoding="async" onerror="this.replaceWith(document.createTextNode('🎪'))"></span>문화생활</button>
   <button class="navi" data-tab="bene"><span class="ic"><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Wrapped%20gift/3D/wrapped_gift_3d.png" alt="" width="32" height="32" decoding="async" onerror="this.replaceWith(document.createTextNode('🎁'))"></span>혜택</button>
   <button class="navi" data-tab="hosp"><span class="ic"><img src="assets/icon-hospital.webp" alt="" width="32" height="32" decoding="async" onerror="this.replaceWith(document.createTextNode('🏥'))"></span>동네병원</button>
@@ -2015,7 +2016,8 @@ function viewElite() {
 const NEWS = [
   { d: "2026-12-01", v: "1.0.70", t: "어린이집도 찾아볼 수 있어요", items: [
     "🧸 <b>유치원·어린이집</b> 메뉴에서 <b>어린이집</b> 탭을 누르면 우리 동네 어린이집을 국공립·민간·가정·직장별로 볼 수 있어요.",
-    "👶 정원·현원·여유, 통학차량, 시간제보육, CCTV·놀이터까지 한눈에 보고 <b>아이사랑 입소 대기</b>로 바로 갈 수 있어요. 매일 아침 새로 모아요."] },
+    "👶 정원·현원·여유, 통학차량, 시간제보육, CCTV·놀이터까지 한눈에 보고 <b>아이사랑 입소 대기</b>로 바로 갈 수 있어요. 매일 아침 새로 모아요.",
+    "📱 아래 메뉴에 <b>유치원</b> 버튼이 생겨서 한 번에 들어갈 수 있어요."] },
   { d: "2026-11-03", v: "1.0.65", t: "지금 문 연 소아과 · 경기도 31곳 모두", items: [
     "🩺 홈에 <b>지금 문 연 소아과</b>가 생겼어요. 누르면 지금 진료 중인 소아청소년과만 바로 골라 보여 줘요.",
     "🌙 <b>동네병원</b>에서 <b>지금 진료 중 · 밤 8시 이후 · 일요일·공휴일</b>로 골라 볼 수 있어요.",
@@ -2153,7 +2155,7 @@ const NEWS = [
 ];
 function newsDate(d) { const [y, m, dd] = d.split("-").map(Number); return `${m}월 ${dd}일`; }
 // 새 버전으로 바뀐 걸 홈 맨 위에 한 번 알려 줌 (닫거나 소식을 보면 사라짐)
-const APP_VER = "1.0.70";
+const APP_VER = "1.0.71";
 let UPDATED_FROM = null;
 const IS_NEW_PHONE = !store("edu.appVer");   // 이 휴대폰에서 처음 열었는지 (예전에 쓴 적 있으면 앱 버전이 남아 있음)
 (function () { const last = store("edu.appVer"); if (last && last !== APP_VER) UPDATED_FROM = last; if (!last) store("edu.appVer", APP_VER); })();
@@ -2750,7 +2752,7 @@ function viewBene(keepFocus) {
 function render() {
   if (!DATA) return;
   const r = (location.hash || "#home").slice(1);
-  const tab = r.startsWith("school") ? "home" : r === "events" ? "events" : r === "bene" ? "bene" : r === "hosp" ? "hosp" : r === "home" || r === "" ? "home" : r.startsWith("myev/") ? "home" : "my";
+  const tab = r.startsWith("school") ? "home" : r === "events" ? "events" : r === "bene" ? "bene" : r === "hosp" ? "hosp" : /^(kinders|kinder\/|cares|care\/)/.test(r) ? "kinders" : r === "home" || r === "" ? "home" : r.startsWith("myev/") ? "home" : "my";
   document.querySelectorAll(".navi").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
 {{#if yongin}}
   if (r !== "admin") { adminOpen = false; ADMIN = null; adminMonths = null; }
