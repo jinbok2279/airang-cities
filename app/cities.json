@@ -1838,6 +1838,264 @@
       },
       "sido": "충남",
       "sgg": "태안군"
+    },
+    "cheongju": {
+      "name": "청주",
+      "colors": {
+        "city": "#7530A6",
+        "ink": "#59257E",
+        "deep": "#401B5B",
+        "soft": "#F1E8F7"
+      },
+      "areas": "상당 · 서원 · 흥덕 · 청원",
+      "lat": 36.6424,
+      "lon": 127.489,
+      "searchEx": "오창, 가경",
+      "domain": "cheongju.songgollab.co.kr",
+      "pages": "airang-all",
+      "has404": true,
+      "gus": [
+        "상당구",
+        "서원구",
+        "흥덕구",
+        "청원구"
+      ],
+      "fields": {
+        "start": "2026-12-01",
+        "startVer": "1.0.73"
+      },
+      "sido": "충북",
+      "sgg": "청주시"
+    },
+    "chungju": {
+      "name": "충주",
+      "colors": {
+        "city": "#307FA6",
+        "ink": "#25607E",
+        "deep": "#1B465B",
+        "soft": "#E8F2F7"
+      },
+      "areas": "호암·연수·칠금",
+      "lat": 36.991,
+      "lon": 127.926,
+      "searchEx": "연수, 호암",
+      "domain": "chungju.songgollab.co.kr",
+      "pages": "airang-all",
+      "has404": true,
+      "gus": [],
+      "fields": {
+        "start": "2026-12-01",
+        "startVer": "1.0.73"
+      },
+      "sido": "충북",
+      "sgg": "충주시"
+    },
+    "jecheon": {
+      "name": "제천",
+      "colors": {
+        "city": "#A66B30",
+        "ink": "#7E5125",
+        "deep": "#5B3B1B",
+        "soft": "#F7F0E8"
+      },
+      "areas": "청전·하소·의림지",
+      "lat": 37.1326,
+      "lon": 128.191,
+      "searchEx": "청전, 하소",
+      "domain": "jecheon.songgollab.co.kr",
+      "pages": "airang-all",
+      "has404": true,
+      "gus": [],
+      "fields": {
+        "start": "2026-12-01",
+        "startVer": "1.0.73"
+      },
+      "sido": "충북",
+      "sgg": "제천시"
+    },
+    "boeun": {
+      "name": "보은",
+      "colors": {
+        "city": "#30A657",
+        "ink": "#257E42",
+        "deep": "#1B5B30",
+        "soft": "#E8F7ED"
+      },
+      "areas": "보은읍·속리산",
+      "lat": 36.4894,
+      "lon": 127.7295,
+      "searchEx": "보은읍, 속리산",
+      "domain": "boeun.songgollab.co.kr",
+      "pages": "airang-all",
+      "has404": true,
+      "gus": [],
+      "fields": {
+        "start": "2026-12-01",
+        "startVer": "1.0.73"
+      },
+      "sido": "충북",
+      "sgg": "보은군"
+    },
+    "okcheon": {
+      "name": "옥천",
+      "colors": {
+        "city": "#A63057",
+        "ink": "#7E2542",
+        "deep": "#5B1B30",
+        "soft": "#F7E8ED"
+      },
+      "areas": "옥천읍·이원·청산",
+      "lat": 36.3064,
+      "lon": 127.5713,
+      "searchEx": "옥천읍, 이원",
+      "domain": "okcheon.songgollab.co.kr",
+      "pages": "airang-all",
+      "has404": true,
+      "gus": [],
+      "fields": {
+        "start": "2026-12-01",
+        "startVer": "1.0.73"
+      },
+      "sido": "충북",
+      "sgg": "옥천군"
+    },
+    "yeongdong": {
+      "name": "영동",
+      "colors": {
+        "city": "#A6A630",
+        "ink": "#7E7E25",
+        "deep": "#5B5B1B",
+        "soft": "#F7F7E8"
+      },
+      "areas": "영동읍·황간·심천",
+      "lat": 36.175,
+      "lon": 127.7835,
+      "searchEx": "영동읍, 황간",
+      "domain": "yeongdong.songgollab.co.kr",
+      "pages": "airang-all",
+      "has404": true,
+      "gus": [],
+      "fields": {
+        "start": "2026-12-01",
+        "startVer": "1.0.73"
+      },
+      "sido": "충북",
+      "sgg": "영동군"
+    },
+    "jeungpyeong": {
+      "name": "증평",
+      "colors": {
+        "city": "#30A6A6",
+        "ink": "#257E7E",
+        "deep": "#1B5B5B",
+        "soft": "#E8F7F7"
+      },
+      "areas": "증평읍·도안",
+      "lat": 36.7853,
+      "lon": 127.5815,
+      "searchEx": "증평읍, 도안",
+      "domain": "jeungpyeong.songgollab.co.kr",
+      "pages": "airang-all",
+      "has404": true,
+      "gus": [],
+      "fields": {
+        "start": "2026-12-01",
+        "startVer": "1.0.73"
+      },
+      "sido": "충북",
+      "sgg": "증평군"
+    },
+    "jincheon": {
+      "name": "진천",
+      "colors": {
+        "city": "#A64430",
+        "ink": "#7E3425",
+        "deep": "#5B251B",
+        "soft": "#F7EBE8"
+      },
+      "areas": "진천읍·덕산·광혜원",
+      "lat": 36.8554,
+      "lon": 127.4355,
+      "searchEx": "진천읍, 덕산",
+      "domain": "jincheon.songgollab.co.kr",
+      "pages": "airang-all",
+      "has404": true,
+      "gus": [],
+      "fields": {
+        "start": "2026-12-01",
+        "startVer": "1.0.73"
+      },
+      "sido": "충북",
+      "sgg": "진천군"
+    },
+    "goesan": {
+      "name": "괴산",
+      "colors": {
+        "city": "#44A630",
+        "ink": "#347E25",
+        "deep": "#255B1B",
+        "soft": "#EBF7E8"
+      },
+      "areas": "괴산읍·청천·연풍",
+      "lat": 36.8154,
+      "lon": 127.7866,
+      "searchEx": "괴산읍, 청천",
+      "domain": "goesan.songgollab.co.kr",
+      "pages": "airang-all",
+      "has404": true,
+      "gus": [],
+      "fields": {
+        "start": "2026-12-01",
+        "startVer": "1.0.73"
+      },
+      "sido": "충북",
+      "sgg": "괴산군"
+    },
+    "eumseong": {
+      "name": "음성",
+      "colors": {
+        "city": "#304EA6",
+        "ink": "#253B7E",
+        "deep": "#1B2B5B",
+        "soft": "#E8ECF7"
+      },
+      "areas": "음성읍·금왕·맹동",
+      "lat": 36.9403,
+      "lon": 127.6905,
+      "searchEx": "금왕, 맹동",
+      "domain": "eumseong.songgollab.co.kr",
+      "pages": "airang-all",
+      "has404": true,
+      "gus": [],
+      "fields": {
+        "start": "2026-12-01",
+        "startVer": "1.0.73"
+      },
+      "sido": "충북",
+      "sgg": "음성군"
+    },
+    "danyang": {
+      "name": "단양",
+      "colors": {
+        "city": "#A63089",
+        "ink": "#7E2568",
+        "deep": "#5B1B4B",
+        "soft": "#F7E8F4"
+      },
+      "areas": "단양읍·매포·영춘",
+      "lat": 36.9845,
+      "lon": 128.3655,
+      "searchEx": "단양읍, 매포",
+      "domain": "danyang.songgollab.co.kr",
+      "pages": "airang-all",
+      "has404": true,
+      "gus": [],
+      "fields": {
+        "start": "2026-12-01",
+        "startVer": "1.0.73"
+      },
+      "sido": "충북",
+      "sgg": "단양군"
     }
   },
   "entry": {

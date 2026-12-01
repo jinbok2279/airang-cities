@@ -16,7 +16,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CFG = json.load(open(os.path.join(HERE, "cities.json"), encoding="utf-8"))
 # 시도: 이름 → (정식 이름, 템플릿 태그, 시군구 끝 글자). 순서 = 다른 도시 둘러보기·입구 탭 순서
 SIDOS = {"경기": ("경기도", "gyeonggi", "시"), "서울": ("서울특별시", "seoul", "구"),
-         "인천": ("인천광역시", "incheon", "구"), "충남": ("충청남도", "chungnam", "시")}
+         "인천": ("인천광역시", "incheon", "구"), "충남": ("충청남도", "chungnam", "시"),
+         "충북": ("충청북도", "chungbuk", "시")}
 SIDO_ORDER = list(SIDOS)
 TEMPLATES = ["index.html", "sw.js", "manifest.webmanifest", "404.html"]
 COND = re.compile(r"^\{\{#(if|elif) ([a-z,]+)\}\}$|^\{\{#else\}\}$|^\{\{/if\}\}$")
@@ -48,7 +49,7 @@ def tokens(city):
 
 
 def tags(city):
-    """{{#if …}} 에 쓸 수 있는 이름: 도시 키 + 시도 묶음 (gyeonggi / seoul / incheon / chungnam)
+    """{{#if …}} 에 쓸 수 있는 이름: 도시 키 + 시도 묶음 (gyeonggi / seoul / incheon / chungnam / chungbuk)
     + nojobs (엄마 일자리 자료가 없는 시도 = 경기 밖 전부)"""
     sido = CFG["cities"][city].get("sido", "경기")
     t = {city, SIDOS[sido][1]}
@@ -116,7 +117,7 @@ def build_entry(out):
     src = src.replace("/*CITIES*/[]", json.dumps(rows, ensure_ascii=False))
     # 검색용 페이지로 가는 링크 (검색 로봇이 따라가도록 HTML에 바로 적음)
     g = ""
-    for sd, label in (("경기", "경기도"), ("서울", "서울"), ("인천", "인천"), ("충남", "충남")):
+    for sd, label in (("경기", "경기도"), ("서울", "서울"), ("인천", "인천"), ("충남", "충남"), ("충북", "충북")):
         cs = sorted([(k, c) for k, c in CFG["cities"].items() if c.get("sido", "경기") == sd], key=lambda kc: kc[1]["name"])
         if cs:
             g += f'<p>{label}</p>' + "".join(f'<a href="https://{k}.songgollab.co.kr/guide/">{c.get("sgg") or c["name"] + SIDOS[sd][2]} 학원·유치원·소아과</a>' for k, c in cs)

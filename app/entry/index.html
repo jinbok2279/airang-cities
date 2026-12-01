@@ -69,7 +69,7 @@ h1 em{font-style:normal;background:linear-gradient(transparent 62%,#FFE08A 62%)}
 
   <div class="lift soon">
     <h3>🌱 다른 지역도 열어 드릴까요?</h3>
-    <p>경기도 31개 시·군, 서울 25개 구, 인천 9개 구·2개 군, 충남 15개 시·군이 모두 열렸어요. 다른 지역도 열었으면 좋겠다면 알려 주세요.</p>
+    <p>경기도 31개 시·군, 서울 25개 구, 인천 9개 구·2개 군, 충남 15개 시·군, 충북 11개 시·군이 모두 열렸어요. 다른 지역도 열었으면 좋겠다면 알려 주세요.</p>
     <a class="ask" href="mailto:songgollab@gmail.com?subject=%EC%95%84%EC%9D%B4%EB%9E%91%20%EC%9A%B0%EB%A6%AC%20%EB%8F%99%EB%84%A4%EB%8F%84%20%EC%97%B4%EC%96%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94">✉️ 우리 동네도 열어 주세요</a>
   </div>
   <!--GUIDES-->
@@ -86,7 +86,7 @@ const ev = p => gc(g => g.count({ path: p, title: p, event: true }));
 (function () { const d = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
   ev("입구-보기"); if (store.get("airang.eDay") !== d) gc(g => { g.count({ path: "입구-하루", title: "입구-하루", event: true }); store.set("airang.eDay", d); }); })();
 function pick(k) { store.set("airang.city", k); ev("입구-선택"); }
-const TABS = [["경기", "경기"], ["서울", "서울"], ["인천", "인천"], ["충남", "충남"], ["etc", "다른 지역"]];
+const TABS = [["경기", "경기"], ["서울", "서울"], ["인천", "인천"], ["충남", "충남"], ["충북", "충북"], ["etc", "다른 지역"]];
 const ASK = document.querySelector(".soon .ask").href;
 let tab = (CITIES.find(x => x[0] === store.get("airang.city")) || [])[6] || "경기";
 let nearKey = null;
@@ -104,8 +104,8 @@ function render(near) {
   document.getElementById("tabs").innerHTML = TABS.map(([s, label]) =>
     `<button class="tab ${tab === s ? "on" : ""}" onclick="setTab('${s}')">${label}${s !== "etc" ? `<small>${n(s)}</small>` : ""}</button>`).join("");
   document.getElementById("groups").innerHTML = tab === "etc"
-    ? `<div class="lift other"><b>🌱 다른 지역은 준비 중이에요</b><p>아이랑은 지금 경기도·서울·인천·충남에서 먼저 열고 있어요.<br>우리 지역도 열렸으면 좋겠다면 알려 주세요.</p>
-        <div class="list">${["강원", "충북", "세종", "대전", "전북", "전남", "광주", "경북", "경남", "대구", "울산", "부산", "제주"].map(x => `<span>${x}</span>`).join("")}</div>
+    ? `<div class="lift other"><b>🌱 다른 지역은 준비 중이에요</b><p>아이랑은 지금 경기도·서울·인천·충남·충북에서 열려 있어요.<br>우리 지역도 열렸으면 좋겠다면 알려 주세요.</p>
+        <div class="list">${["강원", "세종", "대전", "전북", "전남광주", "경북", "경남", "대구", "울산", "부산", "제주"].map(x => `<span>${x}</span>`).join("")}</div>
         <a class="ask" href="${ASK}">✉️ 우리 지역도 열어 주세요</a></div>`
     : `<div class="grid">${CITIES.filter(x => x[6] === tab).map(card).join("")}</div>`;
   lazyPics();
