@@ -19,7 +19,7 @@ from kinder import dong_finder
 
 KST = timezone(timedelta(hours=9))
 KEY = os.environ.get("CHILDCARE_KEY", "").strip()
-OLD = {"41670": "41730"}   # 여주시(2013 시 승격 전 여주군 41730)
+OLD = {"41670": "41730", "44270": "44830"}   # 여주시(2013 시 승격 전 여주군 41730), 당진시(2012 시 승격 전 당진군 44830)
 URL = "https://api.childcare.go.kr/mediate/rest/cpmsapi030/cpmsapi030/request"
 FIELDS = ["stcode", "crname", "crtypename", "crstatusname", "sigunname", "craddr", "crtelno", "crhome", "nrtrroomcnt",
           "plgrdco", "cctvinstlcnt", "chcrtescnt", "crcapat", "crchcnt", "la", "lo", "crcargbname", "crcnfmdt", "crspec", "datastdrdt"]

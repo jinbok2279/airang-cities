@@ -17,6 +17,7 @@ jobs:
     env:
       NEIS_KEY: ${{ secrets.NEIS_KEY }}
       KINDER_KEY: ${{ secrets.KINDER_KEY }}
+      CHILDCARE_KEY: ${{ secrets.CHILDCARE_KEY }}
       CULTURE_KEY: ${{ secrets.CULTURE_KEY }}
       LIB_KEY: ${{ secrets.LIB_KEY }}
       KOPIS_KEY: ${{ secrets.KOPIS_KEY }}
@@ -35,7 +36,7 @@ jobs:
           for i in "${!CS[@]}"; do
             export CITY="${CS[$i]}"; d="${DS[$i]}"; log=logs/newcity-$d.txt; : > $log
             rm -rf output; mkdir -p output data/$d; cp data/$d/*.json output/ 2>/dev/null || true
-            LIST="${{ github.event.inputs.only }}"; [ -z "$LIST" ] && LIST="collect academies kinder meals libs books events jobs sports deals elite weather benefits hospitals"
+            LIST="${{ github.event.inputs.only }}"; [ -z "$LIST" ] && LIST="collect academies kinder childcare meals libs books events jobs sports deals elite weather benefits hospitals"
             for s in $LIST; do
               f=$(python3 -c "import city;print(city.SCRIPTS.get('$s','$s'))")
               echo "::group::$CITY $s"; echo "== $s" >> $log
