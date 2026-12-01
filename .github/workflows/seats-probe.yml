@@ -1,0 +1,16 @@
+name: seats-probe (도서관 열람실 좌석 서버 접속 시험)
+# GitHub 서버에서 도시별 좌석 서버(ezlib·SeatMate 등)에 접속되는지 한 번 확인한다. 앱·데이터는 바꾸지 않고 시험 기록만 남긴다.
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p logs
+          python3 seatlib.py --probe > logs/seats-probe.txt 2>&1 || true
+          cat logs/seats-probe.txt
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add logs/seats-probe.txt; git commit -qm "좌석 서버 접속 시험 기록" && for i in 1 2 3; do git pull --rebase --autostash && git push && break; sleep 5; done || true
