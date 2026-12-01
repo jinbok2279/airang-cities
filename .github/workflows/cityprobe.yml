@@ -1,5 +1,8 @@
 name: cityprobe (새 도시 코드 확인)
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      script: { description: "tools/ 아래 스크립트 이름 (cityprobe, neiszone)", default: "cityprobe" }
 jobs:
   p:
     runs-on: ubuntu-latest
@@ -7,6 +10,7 @@ jobs:
       LIB_KEY: ${{ secrets.LIB_KEY }}
       KINDER_KEY: ${{ secrets.KINDER_KEY }}
       CHILDCARE_KEY: ${{ secrets.CHILDCARE_KEY }}
+      NEIS_KEY: ${{ secrets.NEIS_KEY }}
     steps:
       - uses: actions/checkout@v4
-      - run: PYTHONPATH=. python3 -u tools/cityprobe.py
+      - run: PYTHONPATH=. python3 -u tools/${{ github.event.inputs.script }}.py
