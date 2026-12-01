@@ -14,15 +14,22 @@
   guide/events.html                아이와 갈 만한 행사
   guide/winter.html                학교별 겨울방학 날짜 (나이스 학사일정)
   guide/school-start.html          초등학교 입학 준비 + 초등학교 목록
-  sitemap.xml, robots.txt
+  sitemap.xml, robots.txt, favicon.ico (app/cities/<도시>/favicon.ico 복사)
+
+검색에 넣는 페이지 (2026-12-01, 구글이 비슷한 자동 페이지 수천 장을 '색인 안 함'으로 미뤄서 줄임)
+  · 도시 대표 안내(guide 첫 화면·도서관·소아과·유치원·겨울방학·입학 준비)는 모두
+  · 과목별·동네별 학원은 학원 MIN_ACADEMIES곳 이상이거나 seo_keep.json(구글에 노출된 적 있는 페이지)에 있을 때만
+  · 나머지(행사 포함)는 페이지는 그대로 두고 noindex + 사이트맵에서 뺌 → 이용자 화면은 같음
+  · 사이트맵 lastmod는 --state 파일로 내용이 바뀐 날만 바꿈
 개인정보는 쓰지 않는다 (공공데이터의 기관 이름·주소·전화만).
 """
-import argparse, html, json, os, re, statistics
+import argparse, hashlib, html, json, os, re, shutil, statistics
 from datetime import datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CFG = json.load(open(os.path.join(HERE, "cities.json"), encoding="utf-8"))
 KST = timezone(timedelta(hours=9))
+STATE = {}   # 사이트맵 lastmod 기록 {주소: [내용 지문, 바뀐 날]}
 E = lambda s: html.escape(str(s or ""), quote=True)
 
 SUBJECTS = [  # 주소용 이름, 화면 이름, 학원 이름·강좌 이름에서 찾을 말
@@ -35,6 +42,24 @@ SUBJECTS = [  # 주소용 이름, 화면 이름, 학원 이름·강좌 이름에
     ("coding", "코딩", r"코딩|소프트웨어|로봇|컴퓨터|프로그래밍"),
 ]
 DAYS = ["월", "화", "수", "목", "금", "토", "일", "공휴일"]
+MIN_ACADEMIES = 100   # 학원 페이지를 검색에 넣는 최소 학원 수 (낮추면 검색에 넣는 페이지가 늘어남: 80→약 913장, 60→약 1,003장)
+try:
+    KEEP = json.load(open(os.path.join(HERE, "seo_keep.json"), encoding="utf-8")).get("pages") or {}
+except Exception:
+    KEEP = {}
+
+
+def indexable(key, pretty, title):
+    """검색에 넣을 페이지인가 (False면 noindex + 사이트맵 제외, 페이지는 그대로)"""
+    path = "/" + pretty
+    if path in (KEEP.get(key) or []):
+        return True
+    if path.startswith("/guide/events"):
+        return False                          # 행사가 없는 날은 비는 페이지
+    if path.startswith("/guide/academy/"):
+        m = re.search(r"([0-9][0-9,]*)곳", title)   # 제목의 학원 수 (예: '반포동 수학학원 67곳 교습비')
+        return bool(m) and int(m.group(1).replace(",", "")) >= MIN_ACADEMIES
+    return True
 
 
 def load(data, key, name):
@@ -54,8 +79,8 @@ def won(n):
     return f"{n:,}원" if n else ""
 
 
-def page(c, key, path, title, desc, body, crumbs):
-    """공통 틀: 제목·설명·주소 표준·앱으로 가기"""
+def page(c, key, path, title, desc, body, crumbs, index=True):
+    """공통 틀: 제목·설명·주소 표준·앱으로 가기 (index=False면 검색 제외 표시)"""
     site = f"https://{key}.songgollab.co.kr"
     col = c["colors"]
     nav = " › ".join(f'<a href="{u}">{E(t)}</a>' if u else E(t) for t, u in crumbs)
@@ -63,10 +88,10 @@ def page(c, key, path, title, desc, body, crumbs):
     return f"""<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
-<link rel="canonical" href="{site}/{path}">
+<link rel="canonical" href="{site}/{path}">{'' if index else chr(10) + '<meta name="robots" content="noindex,follow">'}
 <meta property="og:type" content="website"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{site}/{path}"><meta property="og:image" content="{site}/icon-512.png"><meta property="og:locale" content="ko_KR">
-<link rel="icon" href="/icon-192.png">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/icon-192.png" type="image/png">
 <style>
 :root{{--c:{col['city']};--ink:{col['ink']};--soft:{col['soft']}}}
 *{{box-sizing:border-box}}body{{margin:0;background:#F7F5F0;color:#1B2033;font:15px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}}
@@ -120,10 +145,11 @@ def build_city(key, out, data):
         p = os.path.join(root, path)
         os.makedirs(os.path.dirname(p), exist_ok=True)
         pretty = re.sub(r"(index)?\.html$", "", path)   # Cloudflare Pages는 .html 없는 주소로 보여 줌
-        doc = page(c, key, pretty, title, desc, body, crumbs)
+        idx = indexable(key, pretty, title)
+        doc = page(c, key, pretty, title, desc, body, crumbs, idx)
         doc = re.sub(r'(href="/guide/[^"]*?)\.html"', r'\1"', doc)
         open(p, "w", encoding="utf-8").write(doc)
-        pages.append(pretty)
+        pages.append((pretty, idx, hashlib.sha1((title + desc + body).encode("utf-8")).hexdigest()[:16]))   # 지문: 날짜 같은 매일 바뀌는 글자는 빼고 내용만
 
     home = ("아이랑 " + nm, "/guide/")
     aca = (load(data, key, "academies") or {}).get("academies") or []
@@ -219,12 +245,12 @@ def build_city(key, out, data):
     # ── 행사
     today = datetime.now(KST).strftime("%Y-%m-%d")
     evs = [e for e in (ev.get("city") or []) + (ev.get("lib") or []) if (e.get("end") or e.get("start") or "9") >= today]
-    if evs:
+    if True:   # 행사가 없어도 주소는 남김 (예전엔 사라져서 404) — 검색에는 안 넣음
         rows = "".join(f"<tr><td><b>{E(e['title'])}</b><div class='sub'>{E(e.get('place') or e.get('lib'))}</div></td><td class='num'>{E(e.get('start', '')[5:].replace('-', '/'))}{' ~ ' + E(e.get('end', '')[5:].replace('-', '/')) if e.get('end') and e.get('end') != e.get('start') else ''}</td></tr>" for e in evs[:60])
         write("guide/events.html", f"{sgg} 아이와 갈 만한 곳 · 행사 {len(evs)}개 | 아이랑 {nm}",
               f"{sgg}에서 아이와 함께 갈 만한 공연·축제·체험 프로그램 {len(evs)}개를 날짜순으로 모았어요.",
-              f"""<h1>{E(sgg)} 아이와 갈 만한 곳 · 행사</h1><p class="lead">앞으로 열리는 아이·가족 공연, 축제, 체험 프로그램 {len(evs)}개예요.</p>
-<div class="card"><table><tr><th>행사</th><th class="num">날짜</th></tr>{rows}</table></div>""", [home, ("행사", None)])
+              f"""<h1>{E(sgg)} 아이와 갈 만한 곳 · 행사</h1><p class="lead">{f"앞으로 열리는 아이·가족 공연, 축제, 체험 프로그램 {len(evs)}개예요." if evs else "지금은 예정된 행사가 없어요. 새 행사가 올라오면 여기에 보여 드려요."}</p>
+{f'<div class="card"><table><tr><th>행사</th><th class="num">날짜</th></tr>{rows}</table></div>' if evs else ''}""", [home, ("행사", None)])
 
     # ── 겨울방학: 학교별 방학 시작일·졸업식 (나이스 학사일정)
     lat = load(data, key, "latest") or {}
@@ -302,12 +328,20 @@ def build_city(key, out, data):
     # ── 사이트맵·robots
     site = f"https://{key}.songgollab.co.kr"
     from urllib.parse import quote
-    urls = [site + "/"] + [site + "/" + quote(p) for p in pages]
+    def lastmod(u, h):
+        old = STATE.get(u)
+        if not old or old[0] != h:
+            STATE[u] = [h, today]
+        return STATE[u][1]
+    urls = [(site + "/", None)] + [(site + "/" + quote(p), h) for p, idx, h in pages if idx]
     open(os.path.join(root, "sitemap.xml"), "w", encoding="utf-8").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join(f"<url><loc>{E(u)}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+        + "".join(f"<url><loc>{E(u)}</loc>" + (f"<lastmod>{lastmod(u, h)}</lastmod>" if h else "") + "</url>\n" for u, h in urls) + "</urlset>\n")
     open(os.path.join(root, "robots.txt"), "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\nSitemap: {site}/sitemap.xml\n")
-    return len(pages)
+    ico = os.path.join(HERE, "cities", key, "favicon.ico")   # 도시 아이콘으로 만든 것 (icon-192.png → 16·32·48)
+    if os.path.exists(ico):
+        shutil.copyfile(ico, os.path.join(root, "favicon.ico"))
+    return len(pages), sum(1 for _, idx, _ in pages if idx)
 
 
 if __name__ == "__main__":
@@ -315,20 +349,27 @@ if __name__ == "__main__":
     ap.add_argument("--out", required=True)
     ap.add_argument("--data", default=os.path.join(os.path.dirname(HERE), "data"))
     ap.add_argument("--city", action="append")
+    ap.add_argument("--state", help="사이트맵 lastmod 기록 파일 (내용이 바뀐 날만 날짜를 바꿈). 없으면 오늘 날짜")
     a = ap.parse_args()
-    tot = 0
+    if a.state and os.path.exists(a.state):
+        STATE.update(json.load(open(a.state, encoding="utf-8")))
+    tot = ntot = 0
     for k in a.city or list(CFG["cities"]):
         if not os.path.isdir(os.path.join(a.out, k)):
             continue
-        n = build_city(k, a.out, a.data); tot += n
+        n, ni = build_city(k, a.out, a.data); tot += n; ntot += ni
     ent = os.path.join(a.out, "entry")
     if os.path.isdir(ent):   # 입구(airang.songgollab.co.kr): 사이트맵·robots
         today = datetime.now(KST).strftime("%Y-%m-%d")
         # 사이트맵 묶음: 입구 + 모든 도시 사이트맵 (구글 '도메인' 등록이면 다른 하위 주소 사이트맵도 한 번에 받음)
         open(os.path.join(ent, "sitemap.xml"), "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-            f"<url><loc>https://airang.songgollab.co.kr/</loc><lastmod>{today}</lastmod></url>\n</urlset>\n")
+            "<url><loc>https://airang.songgollab.co.kr/</loc></url>\n</urlset>\n")
         open(os.path.join(ent, "sitemap-all.xml"), "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-            + "".join(f"<sitemap><loc>https://{k}.songgollab.co.kr/sitemap.xml</loc><lastmod>{today}</lastmod></sitemap>\n" for k in CFG["cities"])
+            + "".join(f"<sitemap><loc>https://{k}.songgollab.co.kr/sitemap.xml</loc></sitemap>\n" for k in CFG["cities"])
             + "<sitemap><loc>https://airang.songgollab.co.kr/sitemap.xml</loc></sitemap>\n</sitemapindex>\n")
         open(os.path.join(ent, "robots.txt"), "w", encoding="utf-8").write("User-agent: *\nAllow: /\nSitemap: https://airang.songgollab.co.kr/sitemap.xml\n")
-    print(f"검색용 페이지 {tot}개")
+        if os.path.exists(os.path.join(HERE, "entry", "favicon.ico")):
+            shutil.copyfile(os.path.join(HERE, "entry", "favicon.ico"), os.path.join(ent, "favicon.ico"))
+    if a.state:
+        json.dump(STATE, open(a.state, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    print(f"검색용 페이지 {tot}개 (검색에 넣는 페이지 {ntot}개)")
