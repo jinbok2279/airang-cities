@@ -6,9 +6,17 @@
     {
       "name": "강북문화정보도서관",
       "gu": "",
-      "status": "none",
+      "status": "open",
       "message": "",
-      "rooms": [],
+      "rooms": [
+        {
+          "name": "일반열람실 Ⅱ",
+          "total": 144,
+          "used": 0,
+          "left": 144,
+          "wait": 0
+        }
+      ],
       "link": "",
       "home": "https://www.gblib.or.kr/gangbuk/",
       "code": "111037",
@@ -18,14 +26,23 @@
       "closed": "매월 둘째주, 넷째주 월요일 / 정부지정 공휴일, 특별한 사유로 관장이 필요하다고 인정한 경우",
       "books": 211869,
       "lat": "37.6248352",
-      "lng": "127.0360823"
+      "lng": "127.0360823",
+      "seat_link": "https://www.gblib.or.kr/gangbuk/reading_room_info.do"
     },
     {
       "name": "강북청소년문화정보도서관",
       "gu": "",
-      "status": "none",
+      "status": "open",
       "message": "",
-      "rooms": [],
+      "rooms": [
+        {
+          "name": "일반열람실",
+          "total": 104,
+          "used": 13,
+          "left": 91,
+          "wait": 0
+        }
+      ],
       "link": "",
       "home": "https://www.gblib.or.kr/youth/",
       "code": "111038",
@@ -35,7 +52,8 @@
       "closed": "매월 둘째주, 넷째주 월요일 / 정부지정 공휴일, 특별한 사유로 관장이 필요하다고 인정한 경우",
       "books": 45440,
       "lat": "37.6230299",
-      "lng": "127.0215671"
+      "lng": "127.0215671",
+      "seat_link": "https://www.gblib.or.kr/youth/reading_room_info.do"
     },
     {
       "name": "미아문화정보도서관",
@@ -91,9 +109,24 @@
     {
       "name": "송중문화정보도서관",
       "gu": "",
-      "status": "none",
+      "status": "open",
       "message": "",
-      "rooms": [],
+      "rooms": [
+        {
+          "name": "일반열람실 Ⅰ",
+          "total": 37,
+          "used": 4,
+          "left": 33,
+          "wait": 0
+        },
+        {
+          "name": "일반열람실 Ⅱ",
+          "total": 24,
+          "used": 1,
+          "left": 23,
+          "wait": 0
+        }
+      ],
       "link": "",
       "home": "https://www.gblib.or.kr/songjung/",
       "code": "111174",
@@ -103,7 +136,8 @@
       "closed": "매월 첫째주, 셋째주 월요일 / 정부지정 공휴일, 특별한 사유로 관장이 필요하다고 인정한 경우",
       "books": 27352,
       "lat": "37.6182711",
-      "lng": "127.0299121"
+      "lng": "127.0299121",
+      "seat_link": "https://www.gblib.or.kr/songjung/reading_room_info.do"
     },
     {
       "name": "수유문화정보도서관",
@@ -122,5 +156,6 @@
       "lat": "37.6300001",
       "lng": "127.017532"
     }
-  ]
+  ],
+  "seats_at": "2026-12-01 12:18:51"
 }

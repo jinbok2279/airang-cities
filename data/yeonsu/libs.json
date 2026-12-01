@@ -125,9 +125,31 @@
     {
       "name": "인천광역시교육청연수도서관",
       "gu": "",
-      "status": "none",
+      "status": "open",
       "message": "",
-      "rooms": [],
+      "rooms": [
+        {
+          "name": "제1열람실",
+          "total": 132,
+          "used": 22,
+          "left": 110,
+          "wait": 0
+        },
+        {
+          "name": "제2열람실",
+          "total": 204,
+          "used": 59,
+          "left": 145,
+          "wait": 0
+        },
+        {
+          "name": "제3열람실",
+          "total": 148,
+          "used": 21,
+          "left": 127,
+          "wait": 0
+        }
+      ],
       "link": "",
       "home": "https://lib.ice.go.kr/yeonsu/index.do",
       "code": "123010",
@@ -137,7 +159,8 @@
       "closed": "매주 수요일",
       "books": 402923,
       "lat": "37.4178811",
-      "lng": "126.6853117"
+      "lng": "126.6853117",
+      "seat_link": "http://seat15.ice.go.kr:8081/RoomStatus.aspx"
     },
     {
       "name": "인천광역시교육청평생학습관",
@@ -190,5 +213,6 @@
       "lat": "37.3857867",
       "lng": "126.6590555"
     }
-  ]
+  ],
+  "seats_at": "2026-12-01 12:18:39"
 }

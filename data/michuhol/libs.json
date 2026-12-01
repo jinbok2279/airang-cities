@@ -159,9 +159,24 @@
     {
       "name": "인천광역시교육청주안도서관",
       "gu": "",
-      "status": "none",
+      "status": "open",
       "message": "",
-      "rooms": [],
+      "rooms": [
+        {
+          "name": "1열람실",
+          "total": 140,
+          "used": 58,
+          "left": 82,
+          "wait": 0
+        },
+        {
+          "name": "2열람실",
+          "total": 130,
+          "used": 23,
+          "left": 107,
+          "wait": 0
+        }
+      ],
       "link": "",
       "home": "https://lib.ice.go.kr/juan",
       "code": "123005",
@@ -171,7 +186,8 @@
       "closed": "매주 목요일 / 법정공휴일",
       "books": 265215,
       "lat": "37.4556812",
-      "lng": "126.6927926"
+      "lng": "126.6927926",
+      "seat_link": "http://seat11.ice.go.kr/seatmate/SeatMate.php?classInfo=1"
     },
     {
       "name": "장사래어린이도서관",
@@ -224,5 +240,6 @@
       "lat": "37.4637642",
       "lng": "126.6765574"
     }
-  ]
+  ],
+  "seats_at": "2026-12-01 12:18:44"
 }
