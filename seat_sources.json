@@ -1,0 +1,20 @@
+{
+  "_note": "도시별 열람실 좌석 서버 (libseats.py가 읽음). lib = data/<도시>/libs.json 의 도서관 이름과 똑같이. kind = seatlib.py 해석기(ezlib·seatmate·gblib). 2026-12-01 접속 시험 통과한 곳부터",
+  "seongnam": [
+    {"lib": "성남시 중앙도서관", "kind": "ezlib", "url": "http://211.253.111.152:8061/"}
+  ],
+  "yeonsu": [
+    {"lib": "인천광역시교육청연수도서관", "kind": "ezlib", "url": "http://seat15.ice.go.kr:8081/RoomStatus.aspx"}
+  ],
+  "bupyeong": [
+    {"lib": "인천광역시교육청신트리도서관", "kind": "ezlib", "url": "http://seat8.ice.go.kr/EZ5500/SEAT/RoomStatus.aspx"}
+  ],
+  "michuhol": [
+    {"lib": "인천광역시교육청주안도서관", "kind": "seatmate", "url": "http://seat11.ice.go.kr/seatmate/SeatMate.php?classInfo=1"}
+  ],
+  "gangbuk": [
+    {"lib": "송중문화정보도서관", "kind": "gblib", "url": "https://www.gblib.or.kr/songjung/reading_room_info.do"},
+    {"lib": "강북청소년문화정보도서관", "kind": "gblib", "url": "https://www.gblib.or.kr/youth/reading_room_info.do"},
+    {"lib": "강북문화정보도서관", "kind": "gblib", "url": "https://www.gblib.or.kr/gangbuk/reading_room_info.do"}
+  ]
+}
