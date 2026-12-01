@@ -24,13 +24,16 @@ jobs:
               with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "airang/1.0"}), timeout=60) as r:
                   return r.read().decode("utf-8", "replace")
           # 2026-12-01: arcode 는 행정표준 시군구 코드 5자리 (용인 처인구 41461 …). 옛 31191 형식이라 '필수 값 누락'이 났던 것
-          for api in ["cpmsapi030", "cpmsapi020"]:
+          for api in ["cpmsapi030"]:
               for name, ar in [("용인 처인구", "41461"), ("수원 영통구", "41117"), ("성남 분당구", "41135"), ("서울 강남구", "11680"), ("인천 연수구", "28185")]:
                   u = f"https://api.childcare.go.kr/mediate/rest/{api}/{api}/request?" + urllib.parse.urlencode({"key": K, "arcode": ar})
                   try:
                       t = get(u); items = re.findall(r"<item>(.*?)</item>", t, re.S)
-                      tags = sorted(set(re.findall(r"<(\w+)>", items[0]))) if items else []
-                      print(api, name, ar, "item", len(items), "| 칸:", ",".join(tags)[:400] if tags else re.sub(r"\s+", " ", t.replace(K, "***"))[:220])
+                      tags = sorted(set(x for x in re.findall(r"<(\w+)>", t) if "CNT" not in x))
+                      n = max(len(re.findall(r"<crname>", t, re.I)), len(items))
+                      print(api, name, ar, "어린이집", n, "| 칸:", ",".join(tags)[:900])
+                      if n and name == "용인 처인구":
+                          print("   예시:", re.sub(r"\s+", " ", re.sub(r"<(\w*CNT\w*)>[^<]*</\1>", "", t))[:900])
                   except Exception as e:
                       print(api, name, "실패", str(e).replace(K, "***")[:120])
           PY
