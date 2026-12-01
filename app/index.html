@@ -998,6 +998,17 @@ function agoText(n) { return n === null ? "" : n < 1 ? "방금" : n < 60 ? `${n}
 {{#if yongin}}
 function seatColor(r) { const p = r.total ? r.left / r.total : 0; return p >= 0.3 ? ["#2FC4A4", "#13795F", "여유"] : p >= 0.1 ? ["#FFC53D", "#8A5300", "보통"] : ["#FF7A59", "#C93D22", "혼잡"]; }
 {{#else}}
+// 열람실 빈자리 (좌석 서버를 연결한 도서관만 — seat_sources.json → libseats.py)
+function seatColor(r) { const p = r.total ? r.left / r.total : 0; return p >= 0.3 ? ["#2FC4A4", "#13795F", "여유"] : p >= 0.1 ? ["#FFC53D", "#8A5300", "보통"] : ["#FF7A59", "#C93D22", "혼잡"]; }
+function hasSeats(l) { return l.status === "open" && (l.rooms || []).length > 0; }
+function seatSum(l) { return l.rooms.reduce((a, x) => ({ left: a.left + x.left, total: a.total + x.total, used: a.used + x.used }), { left: 0, total: 0, used: 0 }); }
+function seatRoomRow(r) {
+  const [bar, ink, label] = seatColor(r);
+  const pct = r.total ? Math.round(r.used / r.total * 100) : 0;
+  return `<div class="room"><div class="room-top"><span>${esc(r.name)} <span class="pill" style="color:${ink};background:${bar}22;margin-left:4px">${label}</span></span>
+    <span><b style="color:${ink}">${r.left}</b><span style="font-size:12px;color:var(--muted)"> / ${r.total}석 남음${r.wait ? " · 대기 " + r.wait : ""}</span></span></div>
+    <div class="seatbar" role="img" aria-label="${esc(r.name)} ${r.total}석 중 ${r.used}석 사용"><i style="width:${pct}%;background:linear-gradient(180deg,${bar},${ink})"></i></div></div>`;
+}
 {{/if}}
 let libGu = null;
 {{#if yongin}}
@@ -1013,10 +1024,10 @@ function allLibs() {
 // {{f.sgg}} 공공도서관 목록 (도서관 정보나루 · libs.json). {{f.sgg}}는 실시간 좌석을 공개하지 않아 운영 정보만 보여 줘요.
 function allLibs() { return (SEATS && SEATS.libraries) || []; }
 {{#elif seongnam}}
-// {{f.sgg}} 공공도서관 목록 (도서관 정보나루 · libs.json). {{f.sgg}}도서관은 좌석 자동 수집을 막아 두어 운영 정보만 보여 줘요.
+// {{f.sgg}} 공공도서관 목록 (도서관 정보나루 · libs.json). 시립도서관 홈페이지는 자동 수집을 막아 두어, 별도 좌석 서버(robots 없음)를 연결한 중앙도서관만 빈자리를 보여 줘요 (seat_sources.json).
 function allLibs() { return (SEATS && SEATS.libraries) || []; }
 {{#else}}
-// {{f.sgg}} 공공도서관 목록 (도서관 정보나루 · libs.json). 열람실 좌석은 아직 연결하지 않아 운영 정보만 보여 줘요.
+// {{f.sgg}} 공공도서관 목록 (도서관 정보나루 · libs.json). 좌석 서버를 연결한 도서관(seat_sources.json)만 열람실 빈자리를 보여 줘요.
 function allLibs() { return (SEATS && SEATS.libraries) || []; }
 {{/if}}
 function libList() { const g = libGu ?? (region().gu || ""); return { g, list: allLibs().filter(l => !g || l.gu === g) }; }
@@ -1093,7 +1104,8 @@ function libCard(l) {
   const off = closedToday(l);
   return `<button class="school" onclick="go('library/${jsq(libKey(l))}')"><span class="tile ${off ? "t-lilac" : "t-mint"}" style="width:40px;height:40px">${icon.book}</span>
     <div style="flex:1;min-width:0"><div class="nm">${esc(l.name)}</div><div class="ad">${esc(l.gu)}${l.closed ? " · 휴관 " + esc(l.closed.length > 22 ? l.closed.slice(0, 22) + "…" : l.closed) : ""}</div></div>
-    <span class="pill ${off ? "pill-gray" : "pill-mint"}" style="white-space:nowrap">${off ? "오늘 휴관일" : "오늘 운영"}</span></button>`;
+    ${hasSeats(l) ? (() => { const t = seatSum(l), [bar, ink] = seatColor(t); return `<span class="pill" style="white-space:nowrap;color:${ink};background:${bar}22">빈자리 ${t.left}석</span>`; })()
+      : `<span class="pill ${off ? "pill-gray" : "pill-mint"}" style="white-space:nowrap">${off ? "오늘 휴관일" : "오늘 운영"}</span>`}</button>`;
 {{/if}}
 }
 function viewLibraryDetail(key) {
@@ -1128,13 +1140,14 @@ function viewLibraryDetail(key) {
 {{#else}}
       <div><h1 style="font-size:26px;font-weight:800">${esc(l.name)}</h1><p style="font-size:13px;color:var(--muted);margin-top:4px">{{name}} ${esc(l.gu)}</p></div>
       <span class="pill ${off ? "pill-gray" : "pill-mint"}">${off ? "오늘 휴관일" : "오늘 운영"}</span></div>
+    ${hasSeats(l) ? `<div class="lift card-pad" style="margin-top:16px"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px"><b style="font-size:15px">열람실 빈자리</b><span style="font-size:12px;color:var(--muted)">${agoText(minsAgo(SEATS.seats_at))} 기준</span></div>${l.rooms.map(seatRoomRow).join("")}</div>` : ""}
     <div class="lift card-pad" style="margin-top:16px">
       ${row("운영시간", esc(libHours(l.hours)))}${row("휴관일", esc(l.closed))}${row("주소", esc(l.addr))}
       ${row("전화", l.tel ? `<a href="tel:${esc(l.tel)}" style="color:var(--indigo);font-weight:700;text-decoration:none">${esc(l.tel)}</a>` : "")}
       ${row("장서", l.books ? l.books.toLocaleString() + "권" : "")}</div>
     <a class="btn btn-soft" style="width:100%;height:48px;margin-top:18px;font-size:14px" href="${esc(safeUrl(map))}" target="_blank" rel="noopener">지도에서 보기 ↗</a>
     ${l.home ? `<a class="btn btn-soft" style="width:100%;height:48px;margin-top:12px;font-size:14px" href="${esc(safeUrl(l.home))}" target="_blank" rel="noopener">도서관 홈페이지 ↗</a>` : ""}
-    <div class="foot">오늘 운영 여부는 휴관일 안내 문구로 계산한 것이라 공휴일·임시 휴관은 반영되지 않을 수 있어요.<br>열람실 좌석은 도서관 홈페이지에서 확인해 주세요.</div>`;
+    <div class="foot">오늘 운영 여부는 휴관일 안내 문구로 계산한 것이라 공휴일·임시 휴관은 반영되지 않을 수 있어요.<br>${hasSeats(l) ? "열람실 빈자리는 운영시간에 30분마다 도서관 좌석 시스템에서 모아 와요. 실제와 조금 다를 수 있어요." : "열람실 좌석은 도서관 홈페이지에서 확인해 주세요."}</div>`;
 {{/if}}
 }
 {{#if yongin}}
@@ -2052,7 +2065,7 @@ const NEWS = [
 ];
 function newsDate(d) { const [y, m, dd] = d.split("-").map(Number); return `${m}월 ${dd}일`; }
 // 새 버전으로 바뀐 걸 홈 맨 위에 한 번 알려 줌 (닫거나 소식을 보면 사라짐)
-const APP_VER = "1.0.67";
+const APP_VER = "1.0.68";
 let UPDATED_FROM = null;
 const IS_NEW_PHONE = !store("edu.appVer");   // 이 휴대폰에서 처음 열었는지 (예전에 쓴 적 있으면 앱 버전이 남아 있음)
 (function () { const last = store("edu.appVer"); if (last && last !== APP_VER) UPDATED_FROM = last; if (!last) store("edu.appVer", APP_VER); })();
