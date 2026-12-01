@@ -9,4 +9,4 @@ jobs:
       CHILDCARE_KEY: ${{ secrets.CHILDCARE_KEY }}
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -u tools/cityprobe.py
+      - run: PYTHONPATH=. python3 -u tools/cityprobe.py
