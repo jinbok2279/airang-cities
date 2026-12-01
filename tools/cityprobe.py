@@ -7,19 +7,20 @@ def get(url, t=60):
     with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "airang/1.0"}), timeout=t) as r:
         return r.read().decode("utf-8", "replace")
 
-print("== 도서관 정보나루 세부지역")
-for region, codes in ((23, list(range(23010, 23110, 10)) + [23015, 23025, 23085, 23090, 23095, 23310, 23320, 23330]),
-                      (34, [34011, 34012] + list(range(34010, 34110, 10)) + list(range(34310, 34400, 10)))):
-    for c in codes:
-        try:
-            r = lib4.call("libSrch", region=region, dtl_region=c, pageNo=1, pageSize=3)
-            libs = r.get("libs") or []
-            n = r.get("numFound")
-            first = (libs[0].get("lib") or {}) if libs else {}
-            if n:
-                print(region, c, n, first.get("libName"), "|", (first.get("address") or "")[:30])
-        except Exception as e:
-            print(region, c, "오류", str(e)[:80])
+if "lib" in sys.argv:
+    print("== 도서관 정보나루 세부지역")
+    for region, codes in ((23, list(range(23010, 23110, 10)) + [23015, 23025, 23085, 23090, 23095, 23310, 23320, 23330]),
+                          (34, [34011, 34012] + list(range(34010, 34110, 10)) + list(range(34310, 34400, 10)))):
+        for c in codes:
+            try:
+                r = lib4.call("libSrch", region=region, dtl_region=c, pageNo=1, pageSize=3)
+                libs = r.get("libs") or []
+                n = r.get("numFound")
+                first = (libs[0].get("lib") or {}) if libs else {}
+                if n:
+                    print(region, c, n, first.get("libName"), "|", (first.get("address") or "")[:30])
+            except Exception as e:
+                print(region, c, "오류", str(e)[:80])
 
 KK = os.environ.get("KINDER_KEY", ""); CK = os.environ.get("CHILDCARE_KEY", "")
 CODES = {"제물포": [28125, 28110, 28140], "영종": [28155], "서해": [28275, 28260], "검단": [28290], "강화": [28710], "옹진": [28720],
