@@ -1,26 +1,82 @@
-== academies
-서해구 1쪽: 1000건 (전체 1065)
-서해구 2쪽: 65건 (전체 1065)
-서구 1쪽: 1건 (전체 1)
-  옛 구 서구에서 이 구 주소 1건
-개원 학원·교습소 1066곳 저장: {'구 미상': 1066}
-동 모름: 1 곳
-수강료 공개: 164 곳
+== libs
+  주소로 더 찾은 도서관 9곳
+  표준데이터로 더한 도서관 2곳
+서해구 도서관 11곳 저장
+  [] 가재울꿈어린이도서관 · 평일 09:00~18:00, 토요일 09:00~17:0 · 휴관 매주금요일, 법정공휴일
+  [] 검단도서관 · 평일 09:00~22:00, 토요일 09:00~18:0 · 휴관 매주월요일, 법정공휴일
+  [] 검암도서관 · (평일) 1, 2, 3층 09:00~22:00 (주말) · 휴관 매주 월요일 / 법정공휴일, 특별한 사유로 구청장의 승
+  [] 석남도서관 · - · 휴관 그린 리모델링으로 인해 26.10.1 ~ 27.2.28
+  [] 신석도서관 · (평일) 꿈터/자람터 09:00~20:00, 열림터/정 · 휴관 매주 월요일 / 법정공휴일, 특별한 사유로 구청장의 승
+== books
+[초등 인기 도서]
+  시도 전체 인기 도서로 대신함: 60권
+  1. 흔한남매 / 원작: 흔한남매, 유난희 (대출 29)
+  2. 흔한남매 이상한 나라의 고전 읽기 / 최재훈 글, 정주연 그림 (대출 28)
+  3. 흔한남매의 흔한 호기심 :일상에서 만나는 과학 상식 / 원작: 흔한남매, 유난희 (대출 26)
+  4. 설민석의 한국사 대모험 / 설민석,정현희 (대출 26)
+  5. 너구리 라면 가게 / 최설희, 김덕영 (대출 22)
+[청소년 인기 도서]
+  시도 전체 인기 도서로 대신함: 60권
+  1. 소년이 온다 :한강 장편소설 / 한강 (대출 11)
+  2. 미적분의 쓸모 :미래를 예측하는 새로운 언어 / 한화택 지음 (대출 8)
+  3. 노트북 :니컬러스 스파크스 장편소설 / 니컬러스 스파크스, 박설영 (대출 8)
+  4. 돈으로 살 수 없는 것들 :무엇이 가치를 결정하는가 / 마이클 샌델, 안기순 (대출 7)
+  5. 정의란 무엇인가 / 마이클 샌델, 김명철 (대출 7)
+[서해구 대출 베스트]
+  시도 전체 인기 도서로 대신함: 60권
+  1. 소년이 온다 :한강 장편소설 / 한강 (대출 114)
+  2. 안녕이라 그랬어 :김애란 소설 / 김애란 (대출 103)
+  3. 모순 :양귀자 장편소설 / 양귀자 (대출 101)
+  4. 혼모노 :성해나 소설집 / 성해나 (대출 100)
+  5. 투명한 나선 / 히가시노 게이고, 김선영 (대출 91)
+== events
+  KOPIS 서해 아동공연 7건
+  KOPIS 서해 아동공연 5건
+  관광공사 응답: {'response': {'header': {'resultCode': '0000', 'resultMsg': 'OK'}, 'body': {'items': '', 'numOfRows': 0, 'pageNo': 1, 'totalCount': 0}}}
+  관광공사 서해 축제·행사 0건
+  다시 시도 1/2: HTTP Error 429: Too Many Requests
+  다시 시도 2/2: HTTP Error 429: Too Many Requests
+  문화포털 건너뜀: 접속 실패: https://api.kcisa.kr/openapi/CNV_060/request
+  문화포털 서해 가족 행사 0건
+공연·축제 5건, 체험·교육 0건 저장
+  [행사] 2026-12-10 서천꽃밭 이야기 [인천] | 청라복합문화센터 블루노바홀 | 아동공연 
+  [행사] 2026-12-12 루돌프의 크리스마스 선물 [인천] | 청라복합문화센터 블루노바홀 | 아동공연 
+  [행사] 2026-12-19 호두까기 인형 [인천] | 청라복합문화센터 블루노바홀 | 아동공연 
+  [행사] 2026-12-25 정글북 [인천] | 인천서해구문화회관(구. 인천서구문화회관) | 아동공연 
+  [행사] 2026-12-25 호두까기인형 [인천 서해] | 인천서해구문화회관(구. 인천서구문화회관) | 아동공연 
+== hospitals
+  병·의원 430곳 받음. 종류: {'의원': 202, '치과의원': 118, '한의원': 82, '요양병원': 8, '병원': 7, '한방병원': 5, '종합병원': 3, '조산원': 2, '기타(구급차)': 1, '보건소': 1, '치과병원': 1}
+  칸: ['dutyAddr', 'dutyDiv', 'dutyDivNam', 'dutyEmcls', 'dutyEmclsName', 'dutyEryn', 'dutyEtc', 'dutyInf', 'dutyMapimg', 'dutyName', 'dutyTel1', 'dutyTel3', 'dutyTime1c', 'dutyTime1s', 'dutyTime2c', 'dutyTime2s', 'dutyTime3c', 'dutyTime3s', 'dutyTime4c', 'dutyTime4s', 'dutyTime5c', 'dutyTime5s', 'dutyTime6c', 'dutyTime6s', 'hpid', 'postCdn1', 'postCdn2', 'rnum', 'wgs84Lat', 'wgs84Lon']
+  진료과 내과 D001: 129곳 (이름에 과가 있는 33곳 중 100% 포함)
+  진료과 소아청소년과 D002: 109곳 (이름에 과가 있는 19곳 중 95% 포함)
+  진료과 피부과 D005: 97곳 (이름에 과가 있는 7곳 중 100% 포함)
+  진료과 정형외과 D008: 64곳 (이름에 과가 있는 21곳 중 100% 포함)
+  진료과 산부인과 D011: 17곳 (이름에 과가 있는 9곳 중 100% 포함)
+  진료과 안과 D012: 20곳 (이름에 과가 있는 9곳 중 100% 포함)
+  진료과 이비인후과 D013: 79곳 (이름에 과가 있는 21곳 중 100% 포함)
+  진료과 가정의학과 D022: 44곳 (이름에 과가 있는 3곳 중 100% 포함)
+  의원 321곳, 병원 11곳
+  응급의료기관 서비스 실패 → 병·의원 목록에서 응급실 운영 기관을 씀: HTTP Error 403: Forbidden
+  응급실 4곳
+  약국 25곳 (전화 있는 곳 25)
+  저장: 87 KB
+== sports
+서해 : 운동교실 준비 중
 == 결과 파일
-total 1232
-drwxr-xr-x  2 runner runner   4096 Dec  1 07:43 .
+total 1236
+drwxr-xr-x  2 runner runner   4096 Dec  1 07:46 .
 drwxr-xr-x 84 runner runner   4096 Dec  1 07:43 ..
--rw-r--r--  1 runner runner 305992 Dec  1 07:43 academies.json
--rw-r--r--  1 runner runner  65642 Dec  1 07:43 benefits.json
--rw-r--r--  1 runner runner  26123 Dec  1 07:43 books.json
--rw-r--r--  1 runner runner  70006 Dec  1 07:43 childcare.json
--rw-r--r--  1 runner runner  35626 Dec  1 07:43 elite.json
--rw-r--r--  1 runner runner    141 Dec  1 07:43 events.json
--rw-r--r--  1 runner runner  89751 Dec  1 07:43 hospitals.json
--rw-r--r--  1 runner runner     77 Dec  1 07:43 jobs.json
--rw-r--r--  1 runner runner  29745 Dec  1 07:43 kinder.json
--rw-r--r--  1 runner runner 503787 Dec  1 07:43 latest.json
--rw-r--r--  1 runner runner   2418 Dec  1 07:43 libs.json
--rw-r--r--  1 runner runner  89066 Dec  1 07:43 meals.json
--rw-r--r--  1 runner runner    116 Dec  1 07:43 sports.json
--rw-r--r--  1 runner runner    216 Dec  1 07:43 weather.json
+-rw-r--r--  1 runner runner 305992 Dec  1 07:49 academies.json
+-rw-r--r--  1 runner runner  65642 Dec  1 07:49 benefits.json
+-rw-r--r--  1 runner runner  26123 Dec  1 07:49 books.json
+-rw-r--r--  1 runner runner  70006 Dec  1 07:49 childcare.json
+-rw-r--r--  1 runner runner  35626 Dec  1 07:49 elite.json
+-rw-r--r--  1 runner runner   2629 Dec  1 07:49 events.json
+-rw-r--r--  1 runner runner  89751 Dec  1 07:49 hospitals.json
+-rw-r--r--  1 runner runner     77 Dec  1 07:49 jobs.json
+-rw-r--r--  1 runner runner  29745 Dec  1 07:49 kinder.json
+-rw-r--r--  1 runner runner 503787 Dec  1 07:49 latest.json
+-rw-r--r--  1 runner runner   6183 Dec  1 07:49 libs.json
+-rw-r--r--  1 runner runner  89066 Dec  1 07:49 meals.json
+-rw-r--r--  1 runner runner    116 Dec  1 07:49 sports.json
+-rw-r--r--  1 runner runner    216 Dec  1 07:49 weather.json
