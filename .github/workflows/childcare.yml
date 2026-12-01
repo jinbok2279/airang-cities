@@ -1,0 +1,45 @@
+name: childcare (어린이집 정보 수집)
+# 매일 아침 6시 10분(한국시간) 63개 도시 어린이집을 어린이집정보공개포털 API로 모은다 → data/<도시>/childcare.json
+# 원장 이름·팩스는 저장하지 않음, 휴지·폐지 제외. 한 도시가 실패하면 그 도시는 이전 파일 유지.
+on:
+  schedule:
+    - cron: "10 21 * * *"
+  workflow_dispatch:
+    inputs:
+      only: { description: "도시 이름만 (띄어쓰기로 여러 곳, 비우면 전체)", required: false, default: "" }
+permissions:
+  contents: write
+concurrency: { group: childcare, cancel-in-progress: false }
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      CHILDCARE_KEY: ${{ secrets.CHILDCARE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: 수집
+        run: |
+          mkdir -p logs; : > logs/childcare.txt
+          LIST="${{ github.event.inputs.only }}"
+          [ -z "$LIST" ] && LIST=$(CITY=성남 python3 -c "import city;print(' '.join(city.CITIES))")
+          ok=0; bad=""
+          for c in $LIST; do
+            d=$(CITY=$c python3 -c "import city;print(city.C['domain'])")
+            rm -rf output; mkdir -p output; cp data/$d/*.json output/ 2>/dev/null || true
+            echo "::group::$c"
+            if CITY=$c timeout 600 python -u childcare.py 2>&1 | tee -a logs/childcare.txt; [ ${PIPESTATUS[0]} = 0 ]; then
+              mkdir -p data/$d && cp output/childcare.json data/$d/ && ok=$((ok+1))
+            else bad="$bad $c"; echo "::warning::$c 어린이집 실패 (이전 파일 유지)"; fi
+            echo "::endgroup::"
+          done
+          echo "성공 $ok 곳 · 실패:${bad:- 없음}" | tee -a logs/childcare.txt
+          [ $ok -gt 0 ]
+      - name: 저장
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/*/childcare.json logs/childcare.txt; git diff --cached --quiet && exit 0
+          git commit -qm "어린이집 수집"
+          for i in 1 2 3 4 5 6; do git pull --rebase -X theirs --autostash && git push && break; sleep $((i*7)); done
