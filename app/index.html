@@ -908,9 +908,9 @@ function viewMy() {
 {{/if}}
       <div style="flex:1;min-width:0"><div class="nm">${esc(k.name)}</div><div class="ad">${sc ? esc((kidGradeText(k, sc) ? levelShort(sc).replace("등", "") + " " + kidGradeText(k, sc) : levelShort(sc)) + " · " + sc.name) : "학교 정보 없음"}${k.acas && k.acas.length ? ` · 학원 ${k.acas.length}곳` : ""}${sc && !k.grade ? ` · <b style="color:var(--coral-ink)">학년을 넣어 주세요</b>` : ""}</div></div><span style="font-size:13px;color:var(--indigo);font-weight:700">수정</span></button>`; }).join("");
 {{#if yongin}}
-  const M = [["acas", "✏️", "t-indigo", "학원·<br>수강료"], ["kinders", "🧸", "t-sun", "유치원<br>찾기"], ["library", "📚", "t-mint", "도서관<br>빈자리"], ["books", "📖", "t-coral", "대출<br>베스트"],
+  const M = [["acas", "✏️", "t-indigo", "학원·<br>수강료"], ["kinders", "🧸", "t-sun", "유치원·<br>어린이집"], ["library", "📚", "t-mint", "도서관<br>빈자리"], ["books", "📖", "t-coral", "대출<br>베스트"],
 {{#else}}
-  const M = [["acas", "✏️", "t-indigo", "학원·<br>수강료"], ["kinders", "🧸", "t-sun", "유치원<br>찾기"], ["library", "📚", "t-mint", "도서관<br>찾기"], ["books", "📖", "t-coral", "대출<br>베스트"],
+  const M = [["acas", "✏️", "t-indigo", "학원·<br>수강료"], ["kinders", "🧸", "t-sun", "유치원·<br>어린이집"], ["library", "📚", "t-mint", "도서관<br>찾기"], ["books", "📖", "t-coral", "대출<br>베스트"],
 {{/if}}
 {{#if nojobs}}
     ["schools", "🏫", "t-lilac", "학교<br>일정"], ["elite", "🎓", "t-indigo", "특목·<br>자사고", 1], ["deals", "🏷️", "t-coral", "동네<br>할인"], ["sports", "🏊", "t-mint", "운동<br>교실"], ["safety", "🛡️", "t-lilac", "성범죄자<br>알림e"]];
@@ -1645,8 +1645,8 @@ function kPublic(k) { return /공립|국립/.test(k.type); }
 function kTerm(t) { return t && t.length === 5 ? `${t.slice(0, 4)}년 ${t[4]}차 공시` : ""; }
 function kinFilter() { if (!kinF) { const rg = region(); kinF = { gu: rg.gu || "", dong: "", type: "전체", age: "", q: "" }; } return kinF; }
 function viewKinders() {
-  const head = `<h1 style="font-size:27px;font-weight:800">유치원 찾기</h1>
-    <div class="seg" role="tablist"><button class="on" role="tab">유치원</button><button role="tab" onclick="toast('어린이집 정보는 인증키 승인 후 추가돼요')">어린이집 · 준비 중</button></div>`;
+  const head = `<h1 style="font-size:27px;font-weight:800">유치원·어린이집</h1>
+    <div class="seg" role="tablist"><button class="on" role="tab" aria-selected="true">유치원</button><button role="tab" onclick="go('cares')">어린이집</button></div>`;
   if (!KINDER) { $view.innerHTML = head + `<div class="lift empty">유치원 정보를 불러오는 중이에요…</div>`; loadKinder().then(() => { if (location.hash === "#kinders") render(); }).catch(() => { $view.innerHTML = head + `<div class="lift empty">유치원 정보를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.</div>`; }); return; }
   const f = kinFilter();
   const q = f.q.replace(/\s/g, "");
@@ -1728,6 +1728,90 @@ function viewKinder(id) {
     </div>
     <a class="btn btn-3d" style="width:100%;height:50px;margin-top:10px;font-size:14px" href="https://www.go-firstschool.go.kr" target="_blank" rel="noopener">입학 신청 · 처음학교로 ↗</a>
     <div class="foot">데이터 · 유치원 알리미 ${esc(kTerm(k.term))}<br>원비(교육비)는 유치원 알리미에서 확인해 주세요.</div>`;
+}
+
+
+// ---------- 화면: 어린이집 (어린이집정보공개포털 · 매일 아침 갱신) ----------
+let CARE = null, careLoading = null, careF = null, careShow = 40;
+function loadCare() {
+  if (CARE) return Promise.resolve(CARE);
+  if (!careLoading) careLoading = dataFetch("childcare.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(j => (CARE = j)).catch(e => { careLoading = null; throw e; });
+  return careLoading;
+}
+const CARE_TYPES = [["전체", ""], ["국공립", "국공립"], ["민간", "민간"], ["가정", "가정"], ["직장", "직장"], ["법인·협동", "기타"]];
+function cGroup(c) { const t = c.type || ""; return /국공립/.test(t) ? "국공립" : /민간/.test(t) ? "민간" : /가정/.test(t) ? "가정" : /직장/.test(t) ? "직장" : "기타"; }
+function cPill(c) { const g = cGroup(c); return `<span class="pill ${g === "국공립" ? "pill-mint" : g === "직장" ? "pill-indigo" : g === "가정" ? "pill-coral" : "pill-gray"}" style="min-width:44px;text-align:center">${esc(g === "기타" ? (c.type || "기타").replace(/·단체등|단체등/, "").slice(0, 4) : g)}</span>`; }
+function cLeft(c) { return Math.max(0, (c.cap || 0) - (c.kids || 0)); }
+function careFilter() { if (!careF) { const rg = region(); careF = { gu: rg.gu || "", dong: "", type: "", sort: "", bus: false, q: "" }; } return careF; }
+function viewCares() {
+  const head = `<h1 style="font-size:27px;font-weight:800">유치원·어린이집</h1>
+    <div class="seg" role="tablist"><button role="tab" onclick="go('kinders')">유치원</button><button class="on" role="tab" aria-selected="true">어린이집</button></div>`;
+  if (!CARE) { $view.innerHTML = head + `<div class="lift empty">어린이집 정보를 불러오는 중이에요…</div>`; loadCare().then(() => { if (location.hash === "#cares") render(); }).catch(() => { $view.innerHTML = head + `<div class="lift empty">어린이집 정보를 아직 준비하고 있어요. 잠시 뒤 다시 열어 주세요.</div>`; }); return; }
+  const f = careFilter();
+  const q = f.q.replace(/\s/g, "");
+  const list = CARE.cares.filter(c => (!f.gu || c.gu === f.gu) && (!f.dong || c.dong === f.dong)
+    && (!f.type || cGroup(c) === f.type) && (!f.bus || c.bus)
+    && (!q || (c.n + c.addr + c.dong).replace(/\s/g, "").includes(q)))
+    .sort((a, b) => f.sort === "left" ? cLeft(b) - cLeft(a) : 0);
+  const dongs = [...new Set(CARE.cares.filter(c => !f.gu || c.gu === f.gu).map(c => c.dong).filter(Boolean))].sort((x, y) => x.localeCompare(y));
+  const chip = (label, on, fn) => `<button class="btn ${on ? "btn-3d" : "btn-soft"}" style="height:36px;font-size:13px;padding:0 13px;flex:0 0 auto" onclick="${fn}">${esc(label)}</button>`;
+  const cap = list.reduce((a, c) => a + (c.cap || 0), 0), kids = list.reduce((a, c) => a + (c.kids || 0), 0);
+  const rows = list.slice(0, careShow).map(c => {
+    const left = cLeft(c), pct = c.cap ? Math.min(100, Math.round((c.kids || 0) / c.cap * 100)) : 0;
+    const badge = [c.bus ? "통학차량" : "", /시간제/.test(c.spec || "") ? "시간제" : "", /장애/.test(c.spec || "") ? "장애아" : "", /야간|24시간|휴일/.test(c.spec || "") ? (c.spec.match(/야간연장|야간|24시간|휴일/) || [""])[0] : ""].filter(Boolean).map(b => `<span class="pill pill-gray" style="font-size:10px;padding:2px 7px">${b}</span>`).join(" ");
+    return `<button class="school" onclick="go('care/${jsq(encodeURIComponent(c.id))}')">${cPill(c)}
+      <div style="flex:1;min-width:0"><div class="nm">${esc(c.n)}</div><div class="ad">${esc(c.dong || c.gu || "")} · 정원 ${c.cap} · 현원 ${c.kids} · <b style="color:${left ? "var(--mint-ink,#13795F)" : "var(--coral-ink)"}">여유 ${left}</b> ${badge}</div>
+      <div class="seatbar" style="margin-top:6px;height:6px"><i style="width:${pct}%;background:${pct >= 95 ? "#FF7A59" : pct >= 80 ? "#FFC53D" : "#2FC4A4"}"></i></div></div><span style="color:var(--muted)">›</span></button>`;
+  }).join("");
+  $view.innerHTML = `${head}
+    <label class="search lift">${icon.search}<input id="careq" placeholder="어린이집 이름·동 검색" value="${esc(f.q)}" aria-label="어린이집 검색"></label>
+    ${GUS.filter(Boolean).length ? `<div style="display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px">${chip("{{name}} 전체", !f.gu, "pickCare('gu','')")}${GUS.filter(Boolean).map(g => chip(g, f.gu === g, `pickCare('gu','${g}')`)).join("")}</div>` : ""}
+    ${(f.gu || !GUS.filter(Boolean).length) && dongs.length ? `<div style="padding:6px 2px 4px"><select id="caredong" class="lift" style="width:100%;height:44px;border:0;border-radius:14px;padding:0 14px;font:inherit;font-size:14px;background:#fff" aria-label="동·읍·면 선택"><option value="">${esc(f.gu || "{{name}}")} 전체 동·읍·면</option>${dongs.map(d => `<option value="${esc(d)}" ${d === f.dong ? "selected" : ""}>${esc(d)}</option>`).join("")}</select></div>` : ""}
+    <div style="display:flex;gap:8px;overflow-x:auto;padding:8px 2px 4px">${CARE_TYPES.map(([l, t]) => chip(l, f.type === t, `pickCare('type','${t}')`)).join("")}</div>
+    <div style="display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px">${chip("이름순", !f.sort, "pickCare('sort','')")}${chip("여유 많은 순", f.sort === "left", "pickCare('sort','left')")}${chip("통학차량", f.bus, "pickCare('bus')")}</div>
+    <div class="lift" style="padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px">
+      <div><div style="font-size:13px;color:var(--muted)">${esc((f.dong || f.gu || "{{f.sgg}}") + (f.type ? " " + (CARE_TYPES.find(x => x[1] === f.type) || [""])[0] : ""))}</div><div style="font-size:24px;font-weight:800">${list.length}<span style="font-size:14px;color:var(--muted);font-weight:600">곳</span></div></div>
+      <div style="text-align:right"><div style="font-size:12px;color:var(--muted)">정원 ${cap.toLocaleString()} · 현원 ${kids.toLocaleString()}</div><div style="font-size:20px;font-weight:800;color:var(--indigo)">여유 ${Math.max(0, cap - kids).toLocaleString()}</div></div></div>
+    <div class="lift list" style="margin-top:14px">${rows || `<div class="empty">조건에 맞는 어린이집이 없어요.</div>`}</div>
+    ${list.length > careShow ? `<button class="btn btn-soft" style="width:100%;height:46px;margin-top:12px" onclick="careMore()">더 보기 (${list.length - careShow}곳 더)</button>` : ""}
+    <a class="btn btn-soft" style="width:100%;height:46px;margin-top:16px;font-size:14px" href="https://www.childcare.go.kr" target="_blank" rel="noopener">입소 대기 신청 · 아이사랑 ↗</a>
+    <div class="foot">데이터 · ${esc(CARE.source || "어린이집정보공개포털")}${CARE.std ? " · " + esc(CARE.std) + " 기준" : ""}<br>여유 = 정원 − 현원이에요. 반(나이)마다 자리가 달라서 실제 입소 가능 여부는 어린이집에 꼭 확인해 주세요.</div>`;
+  const qi = document.getElementById("careq");
+  qi.addEventListener("input", e => { f.q = e.target.value; careShow = 40; clearTimeout(qi._t); qi._t = setTimeout(() => { const pos = qi.selectionStart; render(); const n = document.getElementById("careq"); n.focus(); try { n.setSelectionRange(pos, pos); } catch (er) {} }, 350); });
+  const ds = document.getElementById("caredong");
+  if (ds) ds.addEventListener("change", e => { f.dong = e.target.value; careShow = 40; render(); });
+}
+function careMore() { const y = window.scrollY; careShow += 40; render(); window.scrollTo(0, y); }
+function pickCare(k, v) { const f = careFilter(); if (k === "bus") f.bus = !f.bus; else f[k] = v; if (k === "gu") f.dong = ""; careShow = 40; render(); }
+function viewCare(id) {
+  const back = `<button class="back glass" onclick="history.back()" aria-label="뒤로">${icon.back}</button>`;
+  if (!CARE) { $view.innerHTML = back + `<div class="lift empty" style="margin-top:16px">불러오는 중이에요…</div>`; loadCare().then(() => { if (location.hash.startsWith("#care/")) render(); }).catch(() => {}); return; }
+  const c = CARE.cares.find(x => x.id === id);
+  if (!c) { $view.innerHTML = back + `<div class="lift empty" style="margin-top:16px">어린이집 정보를 찾지 못했어요.</div>`; return; }
+  const row = (a, b) => b ? `<div class="row"><span>${a}</span><span class="val" style="text-align:right;max-width:65%">${b}</span></div>` : "";
+  const g = cGroup(c);
+  const map = "https://map.naver.com/p/search/" + encodeURIComponent(c.n + " " + (c.dong || ""));
+  $view.innerHTML = `${back}
+    <div style="display:flex;gap:14px;align-items:center;margin-top:14px"><span class="tile ${g === "국공립" ? "t-mint" : g === "가정" ? "t-coral" : "t-lilac"}" style="width:54px;height:54px;font-size:22px;font-weight:800">${esc(c.n[0])}</span>
+      <div style="min-width:0"><h1 style="font-size:23px;font-weight:800;line-height:1.3">${esc(c.n)}</h1><p style="font-size:13px;color:var(--muted);margin-top:4px">${esc(c.type)} 어린이집 · ${esc(c.gu)} ${esc(c.dong)}</p></div></div>
+    <div class="lift" style="margin-top:18px;padding:16px 18px;display:flex;justify-content:space-around;text-align:center">
+      <div><div style="font-size:12px;color:var(--muted)">정원</div><div style="font-size:22px;font-weight:800">${c.cap}</div></div>
+      <div><div style="font-size:12px;color:var(--muted)">현원</div><div style="font-size:22px;font-weight:800">${c.kids}</div></div>
+      <div><div style="font-size:12px;color:var(--muted)">여유</div><div style="font-size:22px;font-weight:800;color:var(--indigo)">${cLeft(c)}</div></div></div>
+    <div class="lift card-pad" style="margin-top:14px">
+      ${row("제공 서비스", esc(c.spec))}${row("통학차량", c.bus ? "운영" : "미운영")}
+      ${row("보육실", c.rooms ? c.rooms + "개" : "")}${row("보육교직원", c.staff ? c.staff + "명" : "")}
+      ${row("CCTV", c.cctv ? c.cctv + "대" : "없음")}${row("놀이터", c.play ? c.play + "곳" : "없음")}
+      ${row("인가일", esc(c.open))}${row("주소", esc(c.addr))}${row("전화", c.tel ? `<a href="tel:${esc(c.tel)}">${esc(c.tel)}</a>` : "")}
+    </div>
+    <div style="display:flex;gap:10px;margin-top:16px">
+      <a class="btn btn-soft" style="flex:1;height:46px;font-size:14px" href="${map}" target="_blank" rel="noopener">지도 ↗</a>
+      ${c.hp ? `<a class="btn btn-soft" style="flex:1;height:46px;font-size:14px" href="${esc(safeUrl(c.hp))}" target="_blank" rel="noopener">홈페이지 ↗</a>` : ""}
+    </div>
+    <a class="btn btn-3d" style="width:100%;height:50px;margin-top:10px;font-size:14px" href="https://www.childcare.go.kr" target="_blank" rel="noopener">입소 대기 신청 · 아이사랑 ↗</a>
+    <a class="btn btn-soft" style="width:100%;height:46px;margin-top:10px;font-size:14px" href="https://info.childcare.go.kr" target="_blank" rel="noopener">보육료·평가 결과 · 어린이집정보공개포털 ↗</a>
+    <div class="foot">데이터 · 어린이집정보공개포털 (한국보육진흥원)${CARE.std ? " · " + esc(CARE.std) + " 기준" : ""}<br>여유 = 정원 − 현원 (반마다 자리가 달라요). 입소 가능 여부는 어린이집에 확인해 주세요.</div>`;
 }
 
 
@@ -1929,6 +2013,9 @@ function viewElite() {
 // ---------- 이용 안내 · 개인정보 ----------
 // ---------- 업데이트 소식 (날짜별) ----------
 const NEWS = [
+  { d: "2026-12-01", v: "1.0.70", t: "어린이집도 찾아볼 수 있어요", items: [
+    "🧸 <b>유치원·어린이집</b> 메뉴에서 <b>어린이집</b> 탭을 누르면 우리 동네 어린이집을 국공립·민간·가정·직장별로 볼 수 있어요.",
+    "👶 정원·현원·여유, 통학차량, 시간제보육, CCTV·놀이터까지 한눈에 보고 <b>아이사랑 입소 대기</b>로 바로 갈 수 있어요. 매일 아침 새로 모아요."] },
   { d: "2026-11-03", v: "1.0.65", t: "지금 문 연 소아과 · 경기도 31곳 모두", items: [
     "🩺 홈에 <b>지금 문 연 소아과</b>가 생겼어요. 누르면 지금 진료 중인 소아청소년과만 바로 골라 보여 줘요.",
     "🌙 <b>동네병원</b>에서 <b>지금 진료 중 · 밤 8시 이후 · 일요일·공휴일</b>로 골라 볼 수 있어요.",
@@ -2066,7 +2153,7 @@ const NEWS = [
 ];
 function newsDate(d) { const [y, m, dd] = d.split("-").map(Number); return `${m}월 ${dd}일`; }
 // 새 버전으로 바뀐 걸 홈 맨 위에 한 번 알려 줌 (닫거나 소식을 보면 사라짐)
-const APP_VER = "1.0.69";
+const APP_VER = "1.0.70";
 let UPDATED_FROM = null;
 const IS_NEW_PHONE = !store("edu.appVer");   // 이 휴대폰에서 처음 열었는지 (예전에 쓴 적 있으면 앱 버전이 남아 있음)
 (function () { const last = store("edu.appVer"); if (last && last !== APP_VER) UPDATED_FROM = last; if (!last) store("edu.appVer", APP_VER); })();
@@ -2177,7 +2264,7 @@ function adminTap() {
   if (adminTaps >= 5) { adminTaps = 0; adminViaTap = true; go("admin"); }
 {{/if}}
 }
-const PATH_NAMES = { "/premium": "수강료 비교", "/deals": "동네 할인", "/kinders": "유치원 찾기", "/acas": "학원 찾기", "/home": "홈", "/schools": "학교 일정", "/library": "도서관 좌석", "/books": "인기 도서", "/my": "마이", "/region": "지역 설정",
+const PATH_NAMES = { "/premium": "수강료 비교", "/deals": "동네 할인", "/kinders": "유치원 찾기", "/cares": "어린이집 찾기", "/acas": "학원 찾기", "/home": "홈", "/schools": "학교 일정", "/library": "도서관 좌석", "/books": "인기 도서", "/my": "마이", "/region": "지역 설정",
   "/kid/new": "아이 추가 화면", "/kid/edit": "아이 수정 화면", "/admin": "관리자" };
 function pathName(p) {
   if (PATH_NAMES[p]) return PATH_NAMES[p];
@@ -2687,6 +2774,8 @@ function render() {
   else if (r === "acas") viewAcaList();
   else if (r === "kinders") viewKinders();
   else if (r.startsWith("kinder/")) viewKinder(decodeURIComponent(r.slice(7)));
+  else if (r === "cares") viewCares();
+  else if (r.startsWith("care/")) viewCare(decodeURIComponent(r.slice(5)));
   else if (r.startsWith("school/")) viewSchool(r.split("/")[1]);
   else if (r === "schools") viewSchools();
   else if (r === "library") viewLibrary();
