@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-02 12:11:46",
+ "updated_at": "2026-12-03 02:09:15",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -31,9 +31,44 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160119&menuNo=200008",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=09fc850cf00b49369308633cc92c6225&thumb=Y"
+  },
+  {
+   "id": "S1664b1b204",
+   "title": "2026 삼청각 새로운 판을 열다! [K-POP 댄스 페스티벌]",
+   "start": "2026-12-27",
+   "end": "2026-12-27",
+   "place": "삼청각 일화당 공연장",
+   "time": "17:00~18:35",
+   "grade": "누구나",
+   "price": "",
+   "free": true,
+   "kind": "축제-기타",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160343&menuNo=200010",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=780cb53bb4c843a3aa1351f94d727c5c&thumb=Y"
   }
  ],
  "lib": [
+  {
+   "id": "RS261125130959701784",
+   "title": "[북악산생태체험관]유아단체 - 12월 원데이 북악산밧줄놀이터",
+   "lib": "북악산 생태체험관",
+   "target": "유아(7세 이상 유아단체)",
+   "place": "북악산 생태체험관",
+   "start": "2026-12-02",
+   "end": "2026-12-04",
+   "period": "",
+   "applyStart": "2026-11-30",
+   "applyEnd": "2026-12-03",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": false,
+   "src": "yeyak",
+   "kind": "교육체험",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261125130959701784"
+  },
   {
    "id": "RXML-SB240201",
    "title": "서울형 키즈카페 성북구 벌집어린이공원점",
