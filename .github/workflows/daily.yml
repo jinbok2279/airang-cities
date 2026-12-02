@@ -30,7 +30,7 @@ jobs:
     timeout-minutes: 90
     strategy:
       fail-fast: false
-      max-parallel: 3      # 도시 93곳 — 3곳씩. 도서관 정보나루 하루 요청 한도를 넘지 않게 천천히
+      max-parallel: 5      # 도시 93곳 — 5곳씩 (약 2~3시간). 도서관 정보나루는 요일을 나눠 호출해서 한도 걱정 적음
       matrix:
         include:
           - { city: 성남, d: seongnam }
