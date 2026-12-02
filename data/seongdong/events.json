@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-02 12:03:08",
+ "updated_at": "2026-12-03 01:58:48",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -48,6 +48,21 @@
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=49cc1453e49b4428927c847e89865a34&thumb=Y"
   },
   {
+   "id": "S50c124a979",
+   "title": "[성동문화재단] 크리스마스 발레 [호두까기 인형]",
+   "start": "2026-12-18",
+   "end": "2026-12-19",
+   "place": "소월아트홀",
+   "time": "12.18.(금) 19:30 / 12.19.(토) 15:00",
+   "grade": "누구나",
+   "price": "전석3만원 (성동구민 1만5천원)",
+   "free": false,
+   "kind": "무용",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160340&menuNo=200008",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=240d3af5e0784667b2f880ce619fa34b&thumb=Y"
+  },
+  {
    "id": "KPF301745",
    "title": "루돌프의 크리스마스선물 [서울 성동]",
    "start": "2026-12-19",
@@ -94,6 +109,46 @@
   }
  ],
  "lib": [
+  {
+   "id": "RS260909164007890753",
+   "title": "[주말/토 오후/초등 3~6학년]크게 보는 작은 세계: 미생물 관찰하기",
+   "lib": "서울하수도과학관(주차료 변경)",
+   "target": "어린이(초등3~6학년)",
+   "place": "서울하수도과학관(주차료 변경)",
+   "start": "2026-09-09",
+   "end": "2026-12-12",
+   "period": "",
+   "applyStart": "2026-09-16",
+   "applyEnd": "2026-12-12",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": true,
+   "src": "yeyak",
+   "kind": "자연/과학",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260909164007890753"
+  },
+  {
+   "id": "RS260909165201790436",
+   "title": "[주말/토 오후/초등 1~3학년]물방울의 변신",
+   "lib": "서울하수도과학관(주차료 변경)",
+   "target": "어린이(초등1~6학년)",
+   "place": "서울하수도과학관(주차료 변경)",
+   "start": "2026-09-09",
+   "end": "2026-12-12",
+   "period": "",
+   "applyStart": "2026-09-16",
+   "applyEnd": "2026-12-12",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": true,
+   "src": "yeyak",
+   "kind": "자연/과학",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260909165201790436"
+  },
   {
    "id": "RXML-SD221201",
    "title": "서울형 키즈카페 성동구 금호2·3가동점(금호 키즈카페)",
@@ -317,26 +372,6 @@
  ],
  "adult": [
   {
-   "id": "RS261118152535942411",
-   "title": "(서울숲)(토) 신기한 곤충나라 (2026서울숲 곤충아카데미③)",
-   "lib": "서울숲>서울숲 곤충식물원",
-   "target": "어린이(초등학생 이상)",
-   "place": "서울숲>서울숲 곤충식물원",
-   "start": "2026-11-20",
-   "end": "2026-12-26",
-   "period": "",
-   "applyStart": "2026-11-20",
-   "applyEnd": "2026-12-25",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": false,
-   "src": "yeyak",
-   "kind": "자연/과학",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261118152535942411"
-  },
-  {
    "id": "S0f91aea63b",
    "title": "[서울디자인재단] 2025 [Now for Zero-Waste Vol.2 : 새로제로] 展",
    "start": "2026-01-02",
@@ -445,6 +480,21 @@
    "src": "yeyak",
    "kind": "전시/관람",
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S221229095405951078"
+  },
+  {
+   "id": "Sd99909553f",
+   "title": "[성동문화재단] 2026 송년 콘서트 [고마웠어, 올해도!]",
+   "start": "2026-12-30",
+   "end": "2026-12-30",
+   "place": "소월아트홀",
+   "time": "19:30",
+   "grade": "누구나",
+   "price": "전석3만원 (성동구민 1만5천원)",
+   "free": false,
+   "kind": "콘서트",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160341&menuNo=200008",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=6f5a227ef95c4bbdada5e3a8174d20c9&thumb=Y"
   }
  ]
 }
