@@ -591,7 +591,7 @@ function viewHome() {
   }
 
   const install = "";
-  const notice = homeNews() + homeInstall();  // 앱처럼 쓰기 카드는 소식과 상관없이 항상 (닫기 전까지)
+  const notice = homeNews() + homeShare() + homeInstall();  // 앱처럼 쓰기 카드는 소식과 상관없이 항상 (닫기 전까지)
 {{#if yongin}}
   const addrNote = !location.hostname.endsWith("github.io") || store("edu.noteAddr") === "1" ? "" : `<div class="lift" style="padding:12px 14px;margin:0 0 12px;display:flex;gap:10px;align-items:flex-start;border:1px solid #FFD9A8;background:#FFF8EC">
       <span style="font-size:18px;line-height:1.2">📢</span>
@@ -1139,7 +1139,8 @@ function viewLibraryDetail(key) {
     : `<div class="lift empty" style="margin-top:16px">${esc(l.message || "지금은 좌석 정보가 없어요.")}<br>운영하는 날 다시 확인해 주세요.</div>`}
     ${l.link ? `<a class="btn btn-soft" style="width:100%;height:48px;margin-top:18px;font-size:14px" href="${esc(safeUrl(l.link))}" target="_blank" rel="noopener">좌석 배치도 보기 (도서관 사이트) ↗</a>` : ""}
     ${l.home ? `<a class="btn btn-soft" style="width:100%;height:48px;margin-top:18px;font-size:14px" href="${esc(safeUrl(l.home))}" target="_blank" rel="noopener">도서관 홈페이지 ↗</a>` : ""}
-    ${l.status === "none" ? "" : `<div class="foot">좌석 수는 운영시간에 30분마다 모아 와요. 몇 번 자리가 비었는지는 도서관 사이트에서 볼 수 있어요.</div>`}`;
+    ${shareBtn("이 도서관 정보 보내기", `shareLib('${jsq(l.name)}')`)}
+    ${l.status === "none" ? "" : `<div class="foot">좌석 수는 운영시간에 1시간마다 모아 와요. 몇 번 자리가 비었는지는 도서관 사이트에서 볼 수 있어요.</div>`}`;
 {{#else}}
       <div><h1 style="font-size:26px;font-weight:800">${esc(l.name)}</h1><p style="font-size:13px;color:var(--muted);margin-top:4px">{{name}} ${esc(l.gu)}</p></div>
       <span class="pill ${off ? "pill-gray" : "pill-mint"}">${off ? "오늘 휴관일" : "오늘 운영"}</span></div>
@@ -1183,7 +1184,7 @@ function viewLibrary() {
 {{/if}}
   $view.innerHTML = `${libHead("seats")}
 {{#if yongin}}
-    <p style="font-size:13px;color:var(--muted);margin:0 0 12px">열람실 빈자리 · ${agoText(ago)} 기준 · 운영시간에 30분마다 갱신</p>
+    <p style="font-size:13px;color:var(--muted);margin:0 0 12px">열람실 빈자리 · ${agoText(ago)} 기준 · 운영시간에 1시간마다 갱신</p>
 {{#else}}
     <p style="font-size:13px;color:var(--muted);margin:0 0 12px">{{f.sgg}} 공공도서관 ${allLibs().length}곳 · 운영시간·휴관일</p>
 {{/if}}
@@ -1346,7 +1347,7 @@ function viewEvents() {
     markEvSeen(); evVisit = true;
   }
   const back = `<button class="back glass" onclick="history.back()" aria-label="뒤로">${icon.back}</button>
-    <h1 style="font-size:25px;font-weight:800;margin-top:14px">아이랑 문화생활</h1>`;
+    <div style="display:flex;align-items:center;gap:10px;margin-top:14px"><h1 style="font-size:25px;font-weight:800;flex:1">아이랑 문화생활</h1><button class="btn btn-soft" style="height:36px;font-size:13px;padding:0 12px;color:var(--indigo)" onclick="shareThis('{{name}} 아이랑 갈 만한 행사 · 아이랑', '[아이랑 {{name}}] 이번 주말 아이랑 갈 만한 공연·축제·체험 모아 봤어요', 'events', '행사')">💬 알려주기</button></div>`;
   if (!EVENTS) { $view.innerHTML = back + `<div class="lift empty" style="margin-top:16px">행사 정보를 불러오는 중이에요…</div>`; return; }
   const c = cityEvents(), l = libEvents();
   if (evTab === "city" && !c.length && l.length) evTab = "lib";
@@ -1729,6 +1730,7 @@ function viewKinder(id) {
 {{/if}}
     </div>
     <a class="btn btn-3d" style="width:100%;height:50px;margin-top:10px;font-size:14px" href="https://www.go-firstschool.go.kr" target="_blank" rel="noopener">입학 신청 · 처음학교로 ↗</a>
+    ${shareBtn("이 유치원 정보 보내기", `shareKinder('${jsq(k.id)}')`)}
     <div class="foot">데이터 · 유치원 알리미 ${esc(kTerm(k.term))}<br>원비(교육비)는 유치원 알리미에서 확인해 주세요.</div>`;
 }
 
@@ -1812,6 +1814,7 @@ function viewCare(id) {
       ${c.hp ? `<a class="btn btn-soft" style="flex:1;height:46px;font-size:14px" href="${esc(safeUrl(c.hp))}" target="_blank" rel="noopener">홈페이지 ↗</a>` : ""}
     </div>
     <a class="btn btn-3d" style="width:100%;height:50px;margin-top:10px;font-size:14px" href="https://www.childcare.go.kr" target="_blank" rel="noopener">입소 대기 신청 · 아이사랑 ↗</a>
+    ${shareBtn("이 어린이집 정보 보내기", `shareCare('${jsq(c.id)}')`)}
     <a class="btn btn-soft" style="width:100%;height:46px;margin-top:10px;font-size:14px" href="https://info.childcare.go.kr" target="_blank" rel="noopener">보육료·평가 결과 · 어린이집정보공개포털 ↗</a>
     <div class="foot">데이터 · 어린이집정보공개포털 (한국보육진흥원)${CARE.std ? " · " + esc(CARE.std) + " 기준" : ""}<br>여유 = 정원 − 현원 (반마다 자리가 달라요). 입소 가능 여부는 어린이집에 확인해 주세요.</div>`;
 }
@@ -2015,6 +2018,9 @@ function viewElite() {
 // ---------- 이용 안내 · 개인정보 ----------
 // ---------- 업데이트 소식 (날짜별) ----------
 const NEWS = [
+  { d: "2026-12-02", v: "1.0.74", t: "이웃에게 바로 보내기", items: [
+    "💬 어린이집·유치원·도서관 상세 화면에서 <b>이 정보 보내기</b>를 누르면 그 화면이 바로 열리는 링크를 카톡으로 보낼 수 있어요.",
+    "🏥 동네 병원·🎪 문화생활 화면 맨 위 <b>알려주기</b> 버튼도 생겼어요."] },
   { d: "2026-12-01", v: "1.0.73", t: "충북 11곳이 새로 열렸어요", items: [
     "🏙️ 충북 <b>청주·충주·제천·보은·옥천·영동·증평·진천·괴산·음성·단양</b>이 열렸어요.",
     "🗺️ 이제 경기·서울·인천·충남·충북 <b>93곳</b>에서 아이랑을 볼 수 있어요. <b>다른 도시 둘러보기</b>에 <b>충북</b> 버튼이 생겼어요."] },
@@ -2162,7 +2168,7 @@ const NEWS = [
 ];
 function newsDate(d) { const [y, m, dd] = d.split("-").map(Number); return `${m}월 ${dd}일`; }
 // 새 버전으로 바뀐 걸 홈 맨 위에 한 번 알려 줌 (닫거나 소식을 보면 사라짐)
-const APP_VER = "1.0.73";
+const APP_VER = "1.0.74";
 let UPDATED_FROM = null;
 const IS_NEW_PHONE = !store("edu.appVer");   // 이 휴대폰에서 처음 열었는지 (예전에 쓴 적 있으면 앱 버전이 남아 있음)
 (function () { const last = store("edu.appVer"); if (last && last !== APP_VER) UPDATED_FROM = last; if (!last) store("edu.appVer", APP_VER); })();
@@ -2646,7 +2652,7 @@ function viewHosp(keepFocus) {
   const city = (HOSP && HOSP.city) || document.title.replace("아이랑 ", "");
   const sos = `<a href="tel:119" onclick="trackEvent('병원-119')" style="display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#FF6B5A,#E0402E);color:#fff;text-decoration:none;font-weight:800;font-size:14px;box-shadow:0 6px 16px rgba(224,64,46,.28)">${ico3d("🚑", 34, 28)}<span style="flex:1">위급하면 바로 119에 전화하세요</span><span style="background:rgba(255,255,255,.22);padding:6px 12px;border-radius:10px">📞 119</span></a>`;
   const head = `<button class="back glass" onclick="history.back()" aria-label="뒤로">${icon.back}</button>
-    <h1 style="font-size:25px;font-weight:800;margin-top:14px">동네 병원</h1>
+    <div style="display:flex;align-items:center;gap:10px;margin-top:14px"><h1 style="font-size:25px;font-weight:800;flex:1">동네 병원</h1><button class="btn btn-soft" style="height:36px;font-size:13px;padding:0 12px;color:var(--indigo)" onclick="shareThis('{{name}} 지금 문 연 병원 · 아이랑', '[아이랑 {{name}}] 밤·주말에 문 연 소아과·약국·응급실 한 번에 찾기', 'hosp', '병원')">💬 알려주기</button></div>
     <p style="font-size:13px;color:var(--muted);margin-top:4px">${esc(city)}의 의원·병원·약국·응급실을 모았어요. 일주일마다 새로 받아 와요.</p>${sos}`;
   if (!HOSP) { loadHosp(); $view.innerHTML = head + `<div class="lift empty" style="margin-top:16px">병원 정보를 불러오는 중이에요…</div>`; return; }
   const all = { clinic: HOSP.clinics || [], hosp: HOSP.hospitals || [], pharm: HOSP.pharm || [], er: HOSP.er || [] };
@@ -2823,12 +2829,35 @@ function devInfo() {
 }
 function siteUrl() { return location.origin + location.pathname; }
 // 지인에게 알려주기: 휴대폰 공유창(카톡·문자 등), 안 되면 주소 복사
-function shareApp() {
-  const url = siteUrl();
-  const data = { title: "아이랑 {{name}}", text: "{{name}} 아이 학교 급식·일정, 도서관, 학원, 유치원, 행사를 한곳에서 보는 무료 서비스예요.", url };
-  trackEvent("지인-공유");
-  if (navigator.share) { navigator.share(data).catch(() => {}); return; }
-  (navigator.clipboard ? navigator.clipboard.writeText(data.text + "\n" + url) : Promise.reject()).then(() => toast("소개 글과 주소를 복사했어요. 카톡에 붙여 넣어 알려 주세요")).catch(() => toast(url));
+function shareApp(from) {
+  shareThis("아이랑 {{name}}", "{{name}} 학부모라면 꼭! 급식·학교 일정, 어린이집·유치원 빈자리, 지금 문 연 소아과, 도서관 열람실 자리까지 한 번에 보는 무료 앱이에요 (가입·설치 없이)", "", from || "앱");
+}
+// 화면마다 '이 정보 보내기' — 받은 사람이 누르면 그 화면이 바로 열림
+function shareThis(title, text, hash, kind) {
+  const url = siteUrl() + (hash ? "#" + hash : "");
+  trackEvent("지인-공유"); trackEvent("공유-" + kind);
+  const done = () => { store("edu.shareAt", String(Date.now())); toast("알려 주셔서 고마워요 💛"); if (location.hash === "" || location.hash === "#home") render(); };
+  if (navigator.share) { navigator.share({ title, text, url }).then(done).catch(() => {}); return; }
+  (navigator.clipboard ? navigator.clipboard.writeText(text + "\n" + url) : Promise.reject())
+    .then(() => { store("edu.shareAt", String(Date.now())); toast("글과 주소를 복사했어요. 카톡·단톡방에 붙여 넣어 주세요"); })
+    .catch(() => toast(url));
+}
+function shareBtn(label, onclick) {
+  return `<button class="btn btn-soft" style="width:100%;height:46px;margin-top:10px;font-size:14px;color:var(--indigo)" onclick="${onclick}">💬 ${label}</button>`;
+}
+function shareCare(id) {
+  const c = CARE && CARE.cares.find(x => x.id === id); if (!c) return shareApp("어린이집");
+  shareThis(`${c.n} · 아이랑 {{name}}`, `[아이랑 {{name}}] ${c.n} (${c.type}) · 정원 ${c.cap} · 현원 ${c.kids} · 여유 ${cLeft(c)}자리 — 통학차량·CCTV·놀이터도 여기서 봐요`, "care/" + encodeURIComponent(id), "어린이집");
+}
+function shareKinder(id) {
+  const k = KINDER && KINDER.kinders.find(x => x.id === id); if (!k) return shareApp("유치원");
+  const left = AGES.reduce((a, [g]) => a + Math.max(0, (k.capBy[g] || 0) - (k.kids[g] || 0)), 0);
+  shareThis(`${k.n} · 아이랑 {{name}}`, `[아이랑 {{name}}] ${k.n} (${k.type}) · 만3~5세 빈자리 ${left}자리 — 반별 정원·방과후·통학버스도 여기서 봐요`, "kinder/" + encodeURIComponent(id), "유치원");
+}
+function shareLib(name) {
+  const l = allLibs().find(x => x.name === name); if (!l) return shareApp("도서관");
+  const left = (l.rooms || []).reduce((a, x) => a + (x.left || 0), 0);
+  shareThis(`${l.name} 열람실 · 아이랑 {{name}}`, `[아이랑 {{name}}] ${l.name} 열람실${l.rooms && l.rooms.length ? ` 지금 빈자리 ${left}석` : ""} — 가기 전에 남은 자리 확인해요`, "library/" + encodeURIComponent(name), "도서관");
 }
 function copyLink() {
   const url = siteUrl();
@@ -2988,6 +3017,25 @@ function installGuide() {
   if (d.standalone) return `<div class="lift" style="padding:18px;font-size:14px;line-height:1.65"><b>✓ 지금 홈 화면 앱으로 쓰고 있어요.</b><br><span style="color:var(--muted)">홈 화면 아이콘을 누르면 바로 열려요.</span></div>`;
   return `<div class="lift" style="padding:18px;font-size:14px;line-height:1.65">홈 화면에 아이콘을 만들어 두면 <b>앱처럼 한 번에</b> 열려요.
     <button class="btn btn-3d" style="width:100%;height:52px;margin-top:12px;font-size:15px" onclick="openInstall()">📲 앱처럼 쓰기</button></div>`;
+}
+// 지인에게 알려주기 카드 — 처음 온 날은 안 보이고, 다른 날 다시 온 분께 (닫으면 14일, 공유하면 30일 쉼)
+function visitDays() {
+  const today = new Date().toISOString().slice(0, 10);
+  if (store("edu.lastDay") !== today) { store("edu.lastDay", today); store("edu.days", String((+store("edu.days") || 0) + 1)); }
+  return +store("edu.days") || 1;
+}
+function homeShare() {
+  const days = visitDays(), now = Date.now();
+  if (days < 2) return "";
+  if (now - (+store("edu.shareAt") || 0) < 30 * 864e5) return "";
+  if (now - (+store("edu.shareHide") || 0) < 14 * 864e5) return "";
+  return `<section class="section"><div class="lift" style="padding:16px;background:linear-gradient(135deg,#FFF6D6,#FFE9F0);border:1px solid #FFE0A3">
+    <div style="display:flex;align-items:flex-start;gap:12px">
+      <span class="tile t-sun" style="width:44px;height:44px;font-size:22px;flex:0 0 auto">📣</span>
+      <div style="flex:1;min-width:0"><div style="font-weight:800;font-size:15px">{{name}} 엄마·아빠에게 알려 주세요</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:3px;line-height:1.5">단톡방에 한 번 보내 주시면, 이웃도 급식·소아과·어린이집 빈자리를 쉽게 찾아요</div></div>
+      <button onclick="store('edu.shareHide','${now}');render()" aria-label="닫기" style="border:0;background:none;font-size:18px;color:var(--muted);cursor:pointer;padding:0 2px">×</button></div>
+    <button class="btn btn-3d" style="width:100%;height:46px;margin-top:12px;font-size:14px" onclick="shareApp('홈카드')">💬 카톡·문자로 알려주기</button></div></section>`;
 }
 // 홈 화면 안내 카드 (누르면 바로 안내 창)
 function homeInstall() {
