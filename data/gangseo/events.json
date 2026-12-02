@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-02 12:09:08",
+ "updated_at": "2026-12-03 02:01:26",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -100,24 +100,24 @@
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261117181544642021"
   },
   {
-   "id": "RS261122131152866562",
-   "title": "[서울식물원/목요일/유아단체/12월]어린이정원학교: 자연을 만나는 그림책 여행",
-   "lib": "서울식물원>어린이정원학교",
-   "target": "유아",
-   "place": "서울식물원>어린이정원학교",
-   "start": "2026-12-01",
-   "end": "2026-12-17",
+   "id": "RS261117173306997127",
+   "title": "[서울식물원/겨울축제/일요일/12월] 헤세의 정원극장: 책과 영화가 전하는 따뜻한 온기",
+   "lib": "서울식물원 식물문화센터 2층 보타닉홀",
+   "target": "제한없음",
+   "place": "서울식물원 식물문화센터 2층 보타닉홀",
+   "start": "2026-11-23",
+   "end": "2026-12-13",
    "period": "",
-   "applyStart": "2026-11-25",
-   "applyEnd": "2026-12-13",
+   "applyStart": "2026-11-23",
+   "applyEnd": "2026-12-12",
    "apply": "",
    "count": "",
    "status": "접수중",
    "btn": "",
-   "free": false,
+   "free": true,
    "src": "yeyak",
-   "kind": "교육체험",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261122131152866562"
+   "kind": "문화행사",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261117173306997127"
   },
   {
    "id": "RXML-GS230801",
@@ -240,6 +240,26 @@
    "link": "https://umppa.seoul.go.kr/icare/user/kidsCafeResve/BD_selectKidsCafeResveCal.do?q_fcltyId=GS260401"
   },
   {
+   "id": "RS261120091410006048",
+   "title": "[서울식물원/일요일/가족/12월] 식물문화센터: 가족과 함께하는 식물원 산책",
+   "lib": "서울식물원>숲문화학교",
+   "target": "유아(6세 이상 유아동반 가족), 초등학생(초등학생동반 가족)",
+   "place": "서울식물원>숲문화학교",
+   "start": "2026-11-17",
+   "end": "2026-12-31",
+   "period": "",
+   "applyStart": "2026-11-24",
+   "applyEnd": "2026-12-25",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": false,
+   "src": "yeyak",
+   "kind": "교육체험",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261120091410006048"
+  },
+  {
    "id": "RS261118092842971448",
    "title": "[서울퓨처랩] 12월 | 야간 프로그램(18시30분&19시30분)",
    "lib": "서울퓨처랩 체험관",
@@ -360,6 +380,26 @@
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261127093816812617"
   },
   {
+   "id": "RS261111102156024368",
+   "title": "[서울퓨처랩] 12월 | 배틀봇 워리어스",
+   "lib": "서울퓨처랩 체험관",
+   "target": "성인(성인), 청소년(중,고등학생), 초등학생(2019년생~2014년생)",
+   "place": "서울퓨처랩 체험관",
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "period": "",
+   "applyStart": "2026-11-20",
+   "applyEnd": "2026-12-31",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": true,
+   "src": "yeyak",
+   "kind": "교육체험",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261111102156024368"
+  },
+  {
    "id": "RS261111102644501903",
    "title": "[서울퓨처랩] 12월 | 미래 시티 플래너",
    "lib": "서울퓨처랩 체험관",
@@ -440,26 +480,6 @@
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261111104046743832"
   },
   {
-   "id": "RS261111104251358780",
-   "title": "[서울퓨처랩] 12월 | 미래 옷 연구소",
-   "lib": "서울퓨처랩 체험관",
-   "target": "성인(성인), 청소년(중,고등학생), 초등학생(2019년생~2014년생)",
-   "place": "서울퓨처랩 체험관",
-   "start": "2026-12-01",
-   "end": "2026-12-31",
-   "period": "",
-   "applyStart": "2026-11-20",
-   "applyEnd": "2026-12-31",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": true,
-   "src": "yeyak",
-   "kind": "교육체험",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261111104251358780"
-  },
-  {
    "id": "RS261111101717178896",
    "title": "[서울퓨처랩] 12월 | 서울 드론 레이스",
    "lib": "서울퓨처랩 체험관",
@@ -480,8 +500,8 @@
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261111101717178896"
   },
   {
-   "id": "RS261111102156024368",
-   "title": "[서울퓨처랩] 12월 | 배틀봇 워리어스",
+   "id": "RS261111104251358780",
+   "title": "[서울퓨처랩] 12월 | 미래 옷 연구소",
    "lib": "서울퓨처랩 체험관",
    "target": "성인(성인), 청소년(중,고등학생), 초등학생(2019년생~2014년생)",
    "place": "서울퓨처랩 체험관",
@@ -497,7 +517,7 @@
    "free": true,
    "src": "yeyak",
    "kind": "교육체험",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261111102156024368"
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261111104251358780"
   },
   {
    "id": "RS261111104610113526",
@@ -622,24 +642,24 @@
  ],
  "adult": [
   {
-   "id": "RS261127093125812387",
-   "title": "[강서습지]어른이를 위한 꼼지락 공방 -복조리 만들기 -",
-   "lib": "강서한강공원>강서습지생태공원>강서습지생태공원안내센터",
-   "target": "성인",
-   "place": "강서한강공원>강서습지생태공원>강서습지생태공원안내센터",
-   "start": "2026-11-27",
-   "end": "2026-12-31",
+   "id": "RS261121100921548952",
+   "title": "[서울식물원/겨울축제/일요일/12월] 릴레이강연, 정원 인문학 살롱: 진실을 말하는 정원 - 제인 오스틴",
+   "lib": "서울식물원 식물문화센터 2층 보타닉홀",
+   "target": "제한없음(초등학생 이상 누구나)",
+   "place": "서울식물원 식물문화센터 2층 보타닉홀",
+   "start": "2026-11-23",
+   "end": "2026-12-06",
    "period": "",
-   "applyStart": "2026-11-27",
-   "applyEnd": "2026-12-31",
+   "applyStart": "2026-12-01",
+   "applyEnd": "2026-12-05",
    "apply": "",
    "count": "",
    "status": "접수중",
    "btn": "",
-   "free": true,
+   "free": false,
    "src": "yeyak",
-   "kind": "자연/과학",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261127093125812387"
+   "kind": "문화행사",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261121100921548952"
   },
   {
    "id": "RS261121094931925943",
@@ -660,26 +680,6 @@
    "src": "yeyak",
    "kind": "문화행사",
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261121094931925943"
-  },
-  {
-   "id": "RS261121101911712128",
-   "title": "[서울식물원/겨울축제/토요일/12월] 릴레이강연, 정원 인문학 살롱: 토지에 피어난 꽃, 박경리의 정원 - 박경리",
-   "lib": "서울식물원 식물문화센터 2층 보타닉홀",
-   "target": "제한없음(초등학생 이상 누구나)",
-   "place": "서울식물원 식물문화센터 2층 보타닉홀",
-   "start": "2026-11-23",
-   "end": "2026-12-12",
-   "period": "",
-   "applyStart": "2026-12-01",
-   "applyEnd": "2026-12-11",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": false,
-   "src": "yeyak",
-   "kind": "문화행사",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261121101911712128"
   },
   {
    "id": "S40e8ffad9e",
@@ -735,6 +735,26 @@
    "src": "yeyak",
    "kind": "청년정보",
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261120115540731279"
+  },
+  {
+   "id": "RS261202100543025752",
+   "title": "[서울청년센터 강서] 12월 테마상담: 1:1 진로전문가 연계",
+   "lib": "서울청년센터 강서",
+   "target": "청년",
+   "place": "서울청년센터 강서",
+   "start": "2026-12-02",
+   "end": "2026-12-17",
+   "period": "",
+   "applyStart": "2026-12-02",
+   "applyEnd": "2026-12-10",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": true,
+   "src": "yeyak",
+   "kind": "청년정보",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261202100543025752"
   },
   {
    "id": "RS260223124613897595",
@@ -837,6 +857,26 @@
    "link": "https://kctg.or.kr/tour/touristSiteView.do?tourist_cd=TOURIST_ID00011135"
   },
   {
+   "id": "RS261117181132350872",
+   "title": "[서울식물원/겨울축제/금요일/일요일/중학생 이상/12월] 액막이 양 키링 만들기",
+   "lib": "서울식물원 식물문화센터 2층 보타닉홀",
+   "target": "중학생(중학생 이상)",
+   "place": "서울식물원 식물문화센터 2층 보타닉홀",
+   "start": "2026-12-06",
+   "end": "2026-12-11",
+   "period": "",
+   "applyStart": "2026-11-23",
+   "applyEnd": "2026-12-10",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": false,
+   "src": "yeyak",
+   "kind": "교육체험",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261117181132350872"
+  },
+  {
    "id": "RXML-3495",
    "title": "2026년 시립강서거점형키움센터 초등 양육자 간담회(정원 10명/대기 5명)",
    "lib": "거점 6호 우리동네키움센터 (봄빛놀이터)",
@@ -857,26 +897,6 @@
    "link": "https://umppa.seoul.go.kr/icare/user/chilProgrm/orgideaExprnCtzn/BD_selectOrgideaExprnCtzn.do?q_progrmCl=1000&q_placeCode=600&q_progrmSn=3495"
   },
   {
-   "id": "RS261117174722914176",
-   "title": "[서울식물원/겨울축제/목요일/성인/12월] 전통 멋, 뒤꽂이 만들기",
-   "lib": "서울식물원 식물문화센터 2층 보타닉홀",
-   "target": "성인(성인)",
-   "place": "서울식물원 식물문화센터 2층 보타닉홀",
-   "start": "2026-12-10",
-   "end": "2026-12-10",
-   "period": "",
-   "applyStart": "2026-11-23",
-   "applyEnd": "2026-12-09",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": false,
-   "src": "yeyak",
-   "kind": "교육체험",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261117174722914176"
-  },
-  {
    "id": "S1526a2ed15",
    "title": "연말 콘서트 [제니스 크리스마스]",
    "start": "2026-12-26",
@@ -890,26 +910,6 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160306&menuNo=200008",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=82e85949a4e24c15bfc9647f7712c63c&thumb=Y"
-  },
-  {
-   "id": "RXML-3438",
-   "title": "[대시민/양육자] 오늘 뭐해먹지? : 12월 2일 5기 (정원 12명 / 대기 6명)",
-   "lib": "거점 6호 우리동네키움센터 (상상마루터)",
-   "target": "성인",
-   "place": "거점 6호 우리동네키움센터 (상상마루터)",
-   "start": "2026-12-02",
-   "end": "2026-12-02",
-   "period": "",
-   "applyStart": "2026-10-26",
-   "applyEnd": "2026-10-30",
-   "apply": "",
-   "count": "",
-   "status": "접수전",
-   "btn": "",
-   "free": true,
-   "src": "yeyak",
-   "kind": "교육체험",
-   "link": "https://umppa.seoul.go.kr/icare/user/chilProgrm/orgideaExprnCtzn/BD_selectOrgideaExprnCtzn.do?q_progrmCl=1000&q_placeCode=600&q_progrmSn=3438"
   },
   {
    "id": "RXML-3399",
