@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-02 12:16:29",
+ "updated_at": "2026-12-03 02:09:42",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -179,19 +179,6 @@
    "link": "https://search.naver.com/search.naver?query=%EB%AC%B8%ED%99%94%EA%B0%80%20%ED%9D%90%EB%A5%B4%EB%8A%94%20%EC%84%9C%EC%9A%B8%EA%B4%91%EC%9E%A5"
   },
   {
-   "id": "C0aafdd7bfb",
-   "title": "사물놀이 진쇠 창단 35주년 기념공연: 사물놀이 진쇠",
-   "start": "2026-12-02",
-   "end": "2026-12-02",
-   "place": "서울남산국악당 크라운해태홀",
-   "time": "20261202 ~ 20261202",
-   "grade": "",
-   "price": "",
-   "free": false,
-   "src": "culture",
-   "link": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=78985"
-  },
-  {
    "id": "T292961",
    "title": "서울 왕궁수문장 교대의식",
    "start": "2026-01-01",
@@ -312,6 +299,21 @@
    "link": "https://search.naver.com/search.naver?query=%EC%B6%A4%EC%B6%A45%EF%BC%9ATogether"
   },
   {
+   "id": "S846da7ed1b",
+   "title": "[남산골한옥마을] 2026 남산골 야간 방탈출 [1999 야간 순찰 일지: 사라진 선비의 노래] (~12/13 연장)",
+   "start": "2026-12-13",
+   "end": "2026-12-13",
+   "place": "남산골한옥마을 일대",
+   "time": "화-일 16:00~21:00 (월요일 휴관)",
+   "grade": "전 연령 (중학생 이하 보호자 동반 권장)",
+   "price": "",
+   "free": true,
+   "kind": "교육/체험",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160420&menuNo=200011",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=868f42b0fa684d73923643ab3d6f7d9f&thumb=Y"
+  },
+  {
    "id": "S70fe1e7412",
    "title": "[서울시청] 서울광장 스케이트장",
    "start": "2026-12-18",
@@ -344,26 +346,6 @@
  ],
  "lib": [
   {
-   "id": "RXML-JG250701",
-   "title": "서울형 키즈카페 중구 장충점(노리몽땅)",
-   "lib": "서울특별시 중구 장충단로6길 57-6  (장충동1가)",
-   "target": "유아",
-   "place": "서울특별시 중구 장충단로6길 57-6  (장충동1가)",
-   "start": "2026-12-02",
-   "end": "2026-12-14",
-   "period": "",
-   "applyStart": "2026-12-02",
-   "applyEnd": "2026-12-14",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": false,
-   "src": "yeyak",
-   "kind": "서울형키즈카페",
-   "link": "https://umppa.seoul.go.kr/icare/user/kidsCafeResve/BD_selectKidsCafeResveCal.do?q_fcltyId=JG250701"
-  },
-  {
    "id": "RXML-JG240301",
    "title": "서울형 키즈카페 중구 중림동점(노리몽땅)",
    "lib": "서울특별시 중구 서소문로6길 16 본관 1층 (중림동)",
@@ -382,6 +364,26 @@
    "src": "yeyak",
    "kind": "서울형키즈카페",
    "link": "https://umppa.seoul.go.kr/icare/user/kidsCafeResve/BD_selectKidsCafeResveCal.do?q_fcltyId=JG240301"
+  },
+  {
+   "id": "RXML-JG250701",
+   "title": "서울형 키즈카페 중구 장충점(노리몽땅)",
+   "lib": "서울특별시 중구 장충단로6길 57-6  (장충동1가)",
+   "target": "유아",
+   "place": "서울특별시 중구 장충단로6길 57-6  (장충동1가)",
+   "start": "2026-12-02",
+   "end": "2026-12-14",
+   "period": "",
+   "applyStart": "2026-12-02",
+   "applyEnd": "2026-12-14",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": false,
+   "src": "yeyak",
+   "kind": "서울형키즈카페",
+   "link": "https://umppa.seoul.go.kr/icare/user/kidsCafeResve/BD_selectKidsCafeResveCal.do?q_fcltyId=JG250701"
   },
   {
    "id": "RXML-JG250301",
@@ -551,6 +553,21 @@
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=5c1bc81279c747ffaf6193135a57c7c6&thumb=Y"
   },
   {
+   "id": "Sbe8f1732a5",
+   "title": "[서울디자인재단] 2026 내일을 여는 디자인전: DDP NEXT DESIGN",
+   "start": "2026-12-01",
+   "end": "2026-12-05",
+   "place": "동대문디자인플라자(DDP)  아트홀 1·2관, 이간수문 전시장",
+   "time": "화-금 10:00~20:00 / 토 10:00~18:00 ※ 관람 종료 30분 전 입장 마감",
+   "grade": "누구나",
+   "price": "",
+   "free": true,
+   "kind": "전시/미술",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160373&menuNo=200009",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=427eb7ade11248df959bbcd5cecae727&thumb=Y"
+  },
+  {
    "id": "Sc600734bce",
    "title": "[서울디자인재단] 현대카드 컬처프로젝트 31 웨인 티보 전 [The Order of Things]",
    "start": "2026-09-19",
@@ -624,21 +641,6 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160313&menuNo=200013",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=17bb0a3afc1040fd9d6b3a831812d1f1&thumb=Y"
-  },
-  {
-   "id": "Sd031e7382f",
-   "title": "권순창 2026 초대전",
-   "start": "2026-11-16",
-   "end": "2026-12-02",
-   "place": "갤러리제이원 서울 1,2F",
-   "time": "월-금 12:00~19:00, 토 11:00~17:00 (일)휴무",
-   "grade": "전체관람",
-   "price": "",
-   "free": true,
-   "kind": "전시/미술",
-   "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160193&menuNo=200009",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=3cdc953f9139465e8d21bee213dacf5c&thumb=Y"
   },
   {
    "id": "S3155b9cc0a",
@@ -721,6 +723,26 @@
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=d001adf7c4674adeb9ea36fe0e901c58&thumb=Y"
   },
   {
+   "id": "RS261120090809504161",
+   "title": "(토)다함께 숲향차",
+   "lib": "남산 한남유아숲체험원",
+   "target": "성인(성인만 가능)",
+   "place": "남산 한남유아숲체험원",
+   "start": "2026-12-05",
+   "end": "2026-12-19",
+   "period": "",
+   "applyStart": "2026-11-20",
+   "applyEnd": "2026-12-17",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": true,
+   "src": "yeyak",
+   "kind": "공원탐방",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261120090809504161"
+  },
+  {
    "id": "Sc872e1fc34",
    "title": "[서울남산국악당] 국가무형유산 승전무 [통영 가무악 남산에서 춤추다]",
    "start": "2026-12-05",
@@ -749,6 +771,21 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160332&menuNo=200008",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=6ada109abdd542779a824b8cd1d796d2&thumb=Y"
+  },
+  {
+   "id": "S2117630730",
+   "title": "[서울디자인재단] 서울라이트 DDP 2026 겨울",
+   "start": "2026-12-17",
+   "end": "2026-12-31",
+   "place": "동대문디자인플라자(DDP) 전면부 및 일대",
+   "time": "18:00~22:00 / 금·토 12.24.(목)은 23시까지 연장운영",
+   "grade": "누구나",
+   "price": "",
+   "free": true,
+   "kind": "전시/미술",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160365&menuNo=200009",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=e81caf15ae7e426bace5ce63bbd2a59a&thumb=Y"
   },
   {
    "id": "S4775ef6e4c",
