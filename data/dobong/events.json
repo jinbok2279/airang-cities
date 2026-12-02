@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-02 12:10:27",
+ "updated_at": "2026-12-03 02:04:14",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -250,24 +250,24 @@
    "link": "https://umppa.seoul.go.kr/icare/user/kidsCafeResve/BD_selectKidsCafeResveCal.do?q_fcltyId=DB260801"
   },
   {
-   "id": "RS261118174230321375",
-   "title": "(도봉구) 발바닥공원 힐링센터 힐링체험(성인)",
-   "lib": "발바닥공원 힐링센터",
-   "target": "성인(19세이상(유아동반X))",
-   "place": "발바닥공원 힐링센터",
-   "start": "2026-12-02",
+   "id": "RS261119165555093165",
+   "title": "[도봉구] 12월 무수골 녹색복지센터[산림치유센터] 아기자기 무수골(6~13세 가족)",
+   "lib": "무수골 녹색복지센터(산림치유센터)",
+   "target": "가족(만나이 기준, 4~11세 가족)",
+   "place": "무수골 녹색복지센터(산림치유센터)",
+   "start": "2026-12-01",
    "end": "2026-12-31",
    "period": "",
    "applyStart": "2026-11-20",
-   "applyEnd": "2026-12-24",
+   "applyEnd": "2026-12-30",
    "apply": "",
    "count": "",
    "status": "접수중",
    "btn": "",
-   "free": true,
+   "free": false,
    "src": "yeyak",
    "kind": "산림여가",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261118174230321375"
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261119165555093165"
   },
   {
    "id": "RS261119141638360566",
@@ -330,6 +330,26 @@
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261121170430684098"
   },
   {
+   "id": "RS261101195837425146",
+   "title": "[12월] [전시연계] [RAIM] [서울로봇인공지능과학관]",
+   "lib": "서울로봇인공지능과학관",
+   "target": "제한없음(8세미만 보호자 포함 최소 2명 예약)",
+   "place": "서울로봇인공지능과학관",
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "period": "",
+   "applyStart": "2026-11-10",
+   "applyEnd": "2026-12-31",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": true,
+   "src": "yeyak",
+   "kind": "전시/관람",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261101195837425146"
+  },
+  {
    "id": "RS261101200937661657",
    "title": "[12월] [상설 전시관람] [RAIM] [서울로봇인공지능과학관]",
    "lib": "서울로봇인공지능과학관",
@@ -350,24 +370,24 @@
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261101200937661657"
   },
   {
-   "id": "RS261101195837425146",
-   "title": "[12월] [전시연계] [RAIM] [서울로봇인공지능과학관]",
+   "id": "RS261128144527039501",
+   "title": "[방학특강/ 초4-6] 라임 윈터스쿨 : 크래프트반",
    "lib": "서울로봇인공지능과학관",
-   "target": "제한없음(8세미만 보호자 포함 최소 2명 예약)",
+   "target": "청소년(초등학생)",
    "place": "서울로봇인공지능과학관",
-   "start": "2026-12-01",
-   "end": "2026-12-31",
+   "start": "2026-11-28",
+   "end": "2027-01-22",
    "period": "",
-   "applyStart": "2026-11-10",
-   "applyEnd": "2026-12-31",
+   "applyStart": "2026-12-01",
+   "applyEnd": "2027-01-18",
    "apply": "",
    "count": "",
    "status": "접수중",
    "btn": "",
-   "free": true,
+   "free": false,
    "src": "yeyak",
-   "kind": "전시/관람",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261101195837425146"
+   "kind": "자연/과학",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261128144527039501"
   },
   {
    "id": "RS260923091705058847",
@@ -430,6 +450,26 @@
    "src": "yeyak",
    "kind": "자연/과학",
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261128155611574187"
+  },
+  {
+   "id": "RS261121165158573364",
+   "title": "[초안산가드닝센터][주말][토요일]정원살롱: 차와 나누는 정원수다",
+   "lib": "초안산가드닝센터 본관",
+   "target": "제한없음",
+   "place": "초안산가드닝센터 본관",
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "period": "",
+   "applyStart": "2026-11-25",
+   "applyEnd": "2026-12-31",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": true,
+   "src": "yeyak",
+   "kind": "교육체험",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261121165158573364"
   },
   {
    "id": "RXML-DB231001",
