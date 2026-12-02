@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-02 12:04:49",
+ "updated_at": "2026-12-03 02:00:56",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -34,46 +34,6 @@
   }
  ],
  "lib": [
-  {
-   "id": "RS261119105907827865",
-   "title": "(토)바람이 분다. 숲으로 가라",
-   "lib": "북서울꿈의숲",
-   "target": "가족(6세이상 보호자 동반가족)",
-   "place": "북서울꿈의숲",
-   "start": "2026-12-01",
-   "end": "2026-12-05",
-   "period": "",
-   "applyStart": "2026-11-20",
-   "applyEnd": "2026-12-02",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": true,
-   "src": "yeyak",
-   "kind": "공원탐방",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261119105907827865"
-  },
-  {
-   "id": "RS261119131345356250",
-   "title": "You’ve got an invitation from your forest(다문화,외국인 대상)",
-   "lib": "북서울꿈의숲",
-   "target": "가족(다문화, 외국인만(부모동반))",
-   "place": "북서울꿈의숲",
-   "start": "2026-12-01",
-   "end": "2026-12-05",
-   "period": "",
-   "applyStart": "2026-11-20",
-   "applyEnd": "2026-12-02",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": true,
-   "src": "yeyak",
-   "kind": "공원탐방",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261119131345356250"
-  },
   {
    "id": "RS261020135345111865",
    "title": "(주말)들숲날숲, 우리 가족의 꿈숲",
@@ -217,6 +177,26 @@
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S251211152049329500"
   },
   {
+   "id": "RS261202172208369894",
+   "title": "[서울청년센터 강북] 12월 티톡: 크리스마스 리스 만들기 참여자 모집",
+   "lib": "강북청년창업마루",
+   "target": "청년",
+   "place": "강북청년창업마루",
+   "start": "2026-12-01",
+   "end": "2026-12-18",
+   "period": "",
+   "applyStart": "2026-12-01",
+   "applyEnd": "2026-12-13",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": true,
+   "src": "yeyak",
+   "kind": "청년정보",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261202172208369894"
+  },
+  {
    "id": "RS250605185735074262",
    "title": "강북구 스마트팜 센터 반려식물 클리닉",
    "lib": "강북구 스마트팜 센터",
@@ -235,6 +215,26 @@
    "src": "yeyak",
    "kind": "도시농업",
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S250605185735074262"
+  },
+  {
+   "id": "RS261119175049862474",
+   "title": "북서울꿈의숲정원문화힐링센터_달빛 가드닝 (토)",
+   "lib": "북서울꿈의숲",
+   "target": "성인",
+   "place": "북서울꿈의숲",
+   "start": "2026-12-01",
+   "end": "2026-12-19",
+   "period": "",
+   "applyStart": "2026-11-20",
+   "applyEnd": "2026-12-19",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": false,
+   "src": "yeyak",
+   "kind": "교육체험",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261119175049862474"
   }
  ]
 }
