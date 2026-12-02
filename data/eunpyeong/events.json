@@ -1,7 +1,23 @@
 {
- "updated_at": "2026-12-02 12:14:32",
+ "updated_at": "2026-12-03 02:11:04",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
- "city": [],
+ "city": [
+  {
+   "id": "Sb450e05cb1",
+   "title": "문예북흥 No.75 - 인생은 악보대로 연주되지 않는다! 재즈 가수 임미성의 『삶, 틀려도 좋을 자유』, 삶을 스캔하고, 자유를 스캣하라!",
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "place": "이호철북콘서트홀",
+   "time": "14:00~16:00",
+   "grade": "누구나",
+   "price": "5,000원",
+   "free": false,
+   "kind": "교육/체험",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160345&menuNo=200011",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=032348c0e75c42ec988c99081b315c30&thumb=Y"
+  }
+ ],
  "lib": [
   {
    "id": "RXML-EP250301",
@@ -219,6 +235,21 @@
    "src": "yeyak",
    "kind": "도시농업",
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260923134546425679"
+  },
+  {
+   "id": "S942236f5aa",
+   "title": "[구산동도서관마을] 12월의 선율: 은평심포니 오케스트라와 함께하는 송년 음악회",
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "place": "구산동도서관마을 3층 힐링캠프",
+   "time": "14:00~15:00",
+   "grade": "누구나",
+   "price": "",
+   "free": true,
+   "kind": "클래식",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160339&menuNo=200008",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=2e3afb86df904c1186fd13a4e7563cc5&thumb=Y"
   }
  ]
 }
