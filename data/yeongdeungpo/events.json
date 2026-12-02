@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-02 12:14:42",
+ "updated_at": "2026-12-03 02:07:38",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -31,6 +31,21 @@
    "src": "kopis",
    "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF300900",
    "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF300900_260914_164631.gif"
+  },
+  {
+   "id": "S89af3ed1d5",
+   "title": "[미래한강본부] 2026 한강페스티벌-겨울 [Hangang River Festival-Winter]",
+   "start": "2026-12-19",
+   "end": "2026-12-27",
+   "place": "한강 수상과 4개 한강공원 일대 (여의도, 반포, 뚝섬, 망원한강공원)",
+   "time": "프로그램별 상이",
+   "grade": "누구나",
+   "price": "",
+   "free": true,
+   "kind": "축제-기타",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160014&menuNo=200010",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=6bc584f1ebf24e798fbe27d71d2bf8a8&thumb=Y"
   },
   {
    "id": "KPF305478",
@@ -248,26 +263,6 @@
    "src": "yeyak",
    "kind": "공원탐방",
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261124103105869272"
-  },
-  {
-   "id": "RS261124133340692867",
-   "title": "생태숲이 처방해준 오늘의 향기",
-   "lib": "여의샛강생태체험관(여의도샛강생태공원 방문자센터)",
-   "target": "제한없음(누구나(만 5세이상 , 유아는 보호자 동반 필수))",
-   "place": "여의샛강생태체험관(여의도샛강생태공원 방문자센터)",
-   "start": "2026-12-01",
-   "end": "2026-12-31",
-   "period": "",
-   "applyStart": "2026-11-24",
-   "applyEnd": "2026-12-31",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": true,
-   "src": "yeyak",
-   "kind": "공원탐방",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261124133340692867"
   }
  ],
  "adult": [
@@ -290,26 +285,6 @@
    "src": "yeyak",
    "kind": "청년정보",
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261125210515076500"
-  },
-  {
-   "id": "RS261112161343119940",
-   "title": "샛강생태세미나(도심속 생태계)",
-   "lib": "여의샛강생태체험관(여의도샛강생태공원 방문자센터)",
-   "target": "성인( 생태 정원 환경에 관심있는 시민,전문가,성인)",
-   "place": "여의샛강생태체험관(여의도샛강생태공원 방문자센터)",
-   "start": "2026-11-12",
-   "end": "2026-12-16",
-   "period": "",
-   "applyStart": "2026-11-12",
-   "applyEnd": "2026-12-16",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": true,
-   "src": "yeyak",
-   "kind": "자연/과학",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261112161343119940"
   },
   {
    "id": "RS260703101445276324",
