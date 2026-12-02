@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-02 12:05:20",
+ "updated_at": "2026-12-03 01:56:14",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -33,6 +33,21 @@
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=1b832f5e7e5942ec966a083fb6f0513d&thumb=Y"
   },
   {
+   "id": "Sf107c980ab",
+   "title": "[마포구립서강도서관] 12월/어린이메이킹 [해봄아 노올자! 해봄맘껏Time]",
+   "start": "2026-12-03",
+   "end": "2026-12-31",
+   "place": "마포구립서강도서관 4층 어린이자료실 내 해봄",
+   "time": "매주 목·금·토요일 15:00~17:00",
+   "grade": "마포구립도서관 정회원, 해봄이로 등록한 초등학생",
+   "price": "",
+   "free": true,
+   "kind": "교육/체험",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160292&menuNo=200011",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=0721ef0cd5bc4e58a227e061a5993e1f&thumb=Y"
+  },
+  {
    "id": "S984dc9f71e",
    "title": "[마포구립서강도서관] 4분기/어린이갤러리 [단어수집가]",
    "start": "2026-10-01",
@@ -61,21 +76,6 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=158568&menuNo=200010",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=9cea0757d5c74a81a43ecbbcb5c29b33&thumb=Y"
-  },
-  {
-   "id": "Sf107c980ab",
-   "title": "[마포구립서강도서관] 12월/어린이메이킹 [해봄아 노올자! 해봄맘껏Time]",
-   "start": "2026-12-03",
-   "end": "2026-12-31",
-   "place": "마포구립서강도서관 4층 어린이자료실 내 해봄",
-   "time": "매주 목·금·토요일 15:00~17:00",
-   "grade": "마포구립도서관 정회원, 해봄이로 등록한 초등학생",
-   "price": "",
-   "free": true,
-   "kind": "교육/체험",
-   "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160292&menuNo=200011",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=0721ef0cd5bc4e58a227e061a5993e1f&thumb=Y"
   },
   {
    "id": "T4108260",
@@ -197,26 +197,6 @@
   }
  ],
  "lib": [
-  {
-   "id": "RS261030174108117190",
-   "title": "[마포 스마트팜 체험관] 어린이가족 초록빛 미래농장 교육 &amp;middot; 체험 프로그램",
-   "lib": "마포 스마트팜 체험관",
-   "target": "가족, 어린이, 초등학생",
-   "place": "마포 스마트팜 체험관",
-   "start": "2026-10-30",
-   "end": "2026-12-04",
-   "period": "",
-   "applyStart": "2026-10-30",
-   "applyEnd": "2026-12-02",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": true,
-   "src": "yeyak",
-   "kind": "농장체험",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261030174108117190"
-  },
   {
    "id": "RXML-3487",
    "title": "[어린이] 아동 신체 놀이 활동 <모두의 운동장>-놀이요가",
@@ -356,6 +336,26 @@
    "src": "yeyak",
    "kind": "서울형키즈카페",
    "link": "https://umppa.seoul.go.kr/icare/user/kidsCafeResve/BD_selectKidsCafeResveCal.do?q_fcltyId=MP260706"
+  },
+  {
+   "id": "RS261124130028390107",
+   "title": "[월드컵공원]  우리가족 생화 크리스마스리스 만들기 (12월)",
+   "lib": "노을에코교실(구, 노을여가센터)",
+   "target": "가족(초등학생)",
+   "place": "노을에코교실(구, 노을여가센터)",
+   "start": "2026-11-25",
+   "end": "2026-12-25",
+   "period": "",
+   "applyStart": "2026-11-25",
+   "applyEnd": "2026-12-24",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": false,
+   "src": "yeyak",
+   "kind": "자연/과학",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261124130028390107"
   },
   {
    "id": "RS261123105835411100",
@@ -715,26 +715,6 @@
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=f0983e8cc8024af8bb7b9d953d7e0803&thumb=Y"
   },
   {
-   "id": "RS261201163020228731",
-   "title": "[서울청년센터 마포]  NCS 필기시험 대비 특강",
-   "lib": "서울청년센터 마포 ",
-   "target": "청년",
-   "place": "서울청년센터 마포 ",
-   "start": "2026-12-01",
-   "end": "2026-12-08",
-   "period": "",
-   "applyStart": "2026-12-01",
-   "applyEnd": "2026-12-06",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": true,
-   "src": "yeyak",
-   "kind": "기타",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261201163020228731"
-  },
-  {
    "id": "RS261124093150069119",
    "title": "[월드컵공원] 꽁지 불빛 반딧불이 해설(12월)",
    "lib": "서울특별시 산악문화체험센터>반딧불이생태관",
@@ -753,6 +733,26 @@
    "src": "yeyak",
    "kind": "자연/과학",
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261124093150069119"
+  },
+  {
+   "id": "RS261202102740078165",
+   "title": "서비스안정화검증",
+   "lib": "서울청년센터 마포 ",
+   "target": "청년",
+   "place": "서울청년센터 마포 ",
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "period": "",
+   "applyStart": "2026-12-01",
+   "applyEnd": "2026-12-09",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": true,
+   "src": "yeyak",
+   "kind": "기타",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261202102740078165"
   },
   {
    "id": "S7e6d6faeea",
