@@ -144,7 +144,12 @@ jobs:
       - name: 수집
         run: |
           mkdir -p output && cp data/${{ matrix.d }}/*.json output/ 2>/dev/null || true   # 실패한 수집기는 이전 파일 유지
-          mkdir -p logs; for s in collect academies kinder meals libs books events jobs sports deals; do
+          mkdir -p logs; : > logs/daily-${{ matrix.d }}.txt   # 실행마다 새 기록 (예전 오류가 남아 아침 점검을 헷갈리게 하지 않게)
+          # 도서관 정보나루는 하루 호출 한도가 있어 적당히: 도서관 목록은 매주 월요일, 인기 도서는 월·목 (파일이 없으면 바로)
+          DOW=$(TZ=Asia/Seoul date +%u); LIST="collect academies kinder meals"
+          { [ "$DOW" = "1" ] || [ ! -f output/libs.json ]; } && LIST="$LIST libs"
+          { [ "$DOW" = "1" ] || [ "$DOW" = "4" ] || [ ! -f output/books.json ]; } && LIST="$LIST books"
+          for s in $LIST events jobs sports deals; do
             echo "::group::$s"; f=$(python3 -c "import city;print(city.SCRIPTS.get('$s','$s'))"); timeout 1500 python -u $f.py 2>&1 | tee -a logs/daily-${{ matrix.d }}.txt || echo "::warning::${{ matrix.city }} $s 실패 (이전 파일 유지)"; echo "::endgroup::"
           done
           if [ "$(date +%d)" = "01" ] || [ ! -f output/elite.json ]; then python -u elite.py || true; fi   # 매달 1일 + 아직 없는 도시는 바로
