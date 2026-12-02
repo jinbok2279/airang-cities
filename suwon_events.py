@@ -391,7 +391,7 @@ def tour_festivals(today):
     out, items = [], []
     for page in range(1, 6):
         url = (f"{TOUR_API}?serviceKey={key}&MobileOS=ETC&MobileApp=AirangSuwon&_type=json&arrange=A"
-               f"&eventStartDate={(today - timedelta(days=90)).strftime('%Y%m%d')}&areaCode=31&numOfRows=100&pageNo={page}")
+               f"&eventStartDate={(today - timedelta(days=90)).strftime('%Y%m%d')}&lDongRegnCd=41&numOfRows=100&pageNo={page}")
         try:
             data = json.loads(get(url, tries=2, timeout=40))
         except Exception as e:
