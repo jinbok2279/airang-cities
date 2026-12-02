@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-02 12:05:35",
+ "updated_at": "2026-12-03 01:57:52",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -64,26 +64,6 @@
   }
  ],
  "lib": [
-  {
-   "id": "RS261126144850900225",
-   "title": "12/5(토) 서울어린이대공원 자연생태 체험교실_12띠 유래 알아보기- 보호자 동반, 오전 오후 각1회 운영",
-   "lib": "서울어린이대공원 녹색교실",
-   "target": "어린이(5~7세)",
-   "place": "서울어린이대공원 녹색교실",
-   "start": "2026-11-27",
-   "end": "2026-12-05",
-   "period": "",
-   "applyStart": "2026-11-27",
-   "applyEnd": "2026-12-04",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": false,
-   "src": "yeyak",
-   "kind": "공예/취미",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261126144850900225"
-  },
   {
    "id": "RXML-GJ230202",
    "title": "서울형 키즈카페 광진구 중곡3동점(꾸미팡팡 놀이터)",
@@ -287,26 +267,6 @@
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261006150514811238"
   },
   {
-   "id": "RS261006115601528136",
-   "title": "[12월 온라인] 2026 대시민 정비사업 아카데미(12/3)",
-   "lib": "온라인",
-   "target": "제한없음(서울시민 누구나)",
-   "place": "온라인",
-   "start": "2026-10-06",
-   "end": "2026-12-03",
-   "period": "",
-   "applyStart": "2026-10-06",
-   "applyEnd": "2026-12-02",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": true,
-   "src": "yeyak",
-   "kind": "기타",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261006115601528136"
-  },
-  {
    "id": "RS261006122838747024",
    "title": "[12월 온라인] 2026 대시민 정비사업 아카데미(12/7)",
    "lib": "온라인",
@@ -385,6 +345,21 @@
    "src": "yeyak",
    "kind": "전시/관람",
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261030154344714808"
+  },
+  {
+   "id": "S8fe82817d3",
+   "title": "국민대학교 회화전공 전시 《되-됨》",
+   "start": "2026-12-11",
+   "end": "2026-12-17",
+   "place": "한강플플 (서울 광진구 강변북로 2202 뚝섬 자벌레 1층 자양역 연결통로 & 원형단)",
+   "time": "화-목 10:00~19:00 금-토 10:00~22:00 일 10:00~20:00 (월요일 정기휴무)",
+   "grade": "누구나",
+   "price": "",
+   "free": true,
+   "kind": "전시/미술",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160394&menuNo=200009",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=25152e1b81474d329798b1cf71c8cc82&thumb=Y"
   }
  ]
 }
