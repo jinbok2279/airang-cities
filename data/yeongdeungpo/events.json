@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-03 02:07:38",
+ "updated_at": "2026-12-04 06:21:45",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -48,6 +48,21 @@
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=6bc584f1ebf24e798fbe27d71d2bf8a8&thumb=Y"
   },
   {
+   "id": "T2828431",
+   "title": "한강페스티벌",
+   "start": "2026-12-19",
+   "end": "2026-12-27",
+   "place": "서울시 영등포구 여의도동 8",
+   "time": "",
+   "grade": "",
+   "price": "",
+   "free": false,
+   "kind": "축제",
+   "src": "tour",
+   "img": "https://tong.visitkorea.or.kr/cms/resource/96/4183996_image2_1.jpg",
+   "link": "https://search.naver.com/search.naver?query=%ED%95%9C%EA%B0%95%ED%8E%98%EC%8A%A4%ED%8B%B0%EB%B2%8C"
+  },
+  {
    "id": "KPF305478",
    "title": "베베핀, 두근두근 새친구 [서울 영등포]",
    "start": "2026-12-24",
@@ -61,6 +76,21 @@
    "src": "kopis",
    "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF305478",
    "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF305478_261104_145342.gif"
+  },
+  {
+   "id": "KPF308058",
+   "title": "마술학교 [서울 영등포]",
+   "start": "2027-01-09",
+   "end": "2027-01-10",
+   "place": "영등포아트홀",
+   "time": "",
+   "grade": "아동공연",
+   "price": "",
+   "free": false,
+   "kind": "서커스/마술",
+   "src": "kopis",
+   "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF308058",
+   "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308058_261203_100300.gif"
   }
  ],
  "lib": [
@@ -90,10 +120,10 @@
    "lib": "서울특별시 영등포구 시흥대로 625 상가 2층 (대림동, 영등포자이르네)",
    "target": "유아",
    "place": "서울특별시 영등포구 시흥대로 625 상가 2층 (대림동, 영등포자이르네)",
-   "start": "2026-12-02",
+   "start": "2026-12-03",
    "end": "2026-12-14",
    "period": "",
-   "applyStart": "2026-12-02",
+   "applyStart": "2026-12-03",
    "applyEnd": "2026-12-14",
    "apply": "",
    "count": "",
@@ -110,10 +140,10 @@
    "lib": "서울특별시 영등포구 신길로40길 5 육아종합지원센터 3층 (신길동)",
    "target": "유아",
    "place": "서울특별시 영등포구 신길로40길 5 육아종합지원센터 3층 (신길동)",
-   "start": "2026-12-02",
+   "start": "2026-12-03",
    "end": "2026-12-14",
    "period": "",
-   "applyStart": "2026-12-02",
+   "applyStart": "2026-12-03",
    "applyEnd": "2026-12-14",
    "apply": "",
    "count": "",
@@ -130,10 +160,10 @@
    "lib": "서울특별시 영등포구 국제금융로 39 지하1층 (여의도동, 브라이튼 여의도)",
    "target": "유아",
    "place": "서울특별시 영등포구 국제금융로 39 지하1층 (여의도동, 브라이튼 여의도)",
-   "start": "2026-12-02",
+   "start": "2026-12-03",
    "end": "2026-12-14",
    "period": "",
-   "applyStart": "2026-12-02",
+   "applyStart": "2026-12-03",
    "applyEnd": "2026-12-14",
    "apply": "",
    "count": "",
@@ -226,7 +256,7 @@
   },
   {
    "id": "RS261127094256947273",
-   "title": "[양화한강공원] 한강공원의 새(양화)",
+   "title": "[강서습지] 한강공원의 새(양화한강공원)",
    "lib": "양화한강공원",
    "target": "가족(초등이상 포함 가족)",
    "place": "양화한강공원",
@@ -345,26 +375,6 @@
    "src": "yeyak",
    "kind": "기타",
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260626104437983225"
-  },
-  {
-   "id": "RS261125163630699986",
-   "title": "서울청년센터영등포 <나를 넘어, 환경 속으로 빠져들기> 플로깅 러닝 참여자 모집",
-   "lib": "서울청년센터 영등포",
-   "target": "청년",
-   "place": "서울청년센터 영등포",
-   "start": "2026-12-06",
-   "end": "2026-12-06",
-   "period": "",
-   "applyStart": "2026-11-25",
-   "applyEnd": "2026-12-02",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": true,
-   "src": "yeyak",
-   "kind": "교육체험",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261125163630699986"
   },
   {
    "id": "S8185b0c038",
