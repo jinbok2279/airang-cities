@@ -159,9 +159,24 @@
     {
       "name": "인천광역시교육청주안도서관",
       "gu": "",
-      "status": "none",
+      "status": "open",
       "message": "",
-      "rooms": [],
+      "rooms": [
+        {
+          "name": "1열람실",
+          "total": 140,
+          "used": 0,
+          "left": 140,
+          "wait": 0
+        },
+        {
+          "name": "2열람실",
+          "total": 130,
+          "used": 0,
+          "left": 130,
+          "wait": 0
+        }
+      ],
       "link": "",
       "home": "https://lib.ice.go.kr/juan",
       "code": "123005",
@@ -226,5 +241,5 @@
       "lng": "126.6765574"
     }
   ],
-  "seats_at": "2026-12-03 02:25:14"
+  "seats_at": "2026-12-03 10:53:51"
 }
