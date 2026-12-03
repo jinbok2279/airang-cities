@@ -1,9 +1,9 @@
 {
   "region": "계룡시",
-  "updated_at": "2026-12-03 02:32:19",
+  "updated_at": "2026-12-04 06:42:09",
   "period": {
-    "from": "20261203",
-    "to": "20270201"
+    "from": "20261204",
+    "to": "20270202"
   },
   "school_count": 11,
   "public_holidays": [
@@ -634,14 +634,6 @@
       "holiday": true
     },
     {
-      "school": "계룡중학교",
-      "level": "중학교",
-      "gu": "",
-      "date": "2027-01-09",
-      "name": "겨울방학",
-      "holiday": true
-    },
-    {
       "school": "금암초등학교",
       "level": "초등학교",
       "gu": "",
@@ -708,14 +700,6 @@
     {
       "school": "계룡대실초등학교",
       "level": "초등학교",
-      "gu": "",
-      "date": "2027-01-10",
-      "name": "겨울방학",
-      "holiday": true
-    },
-    {
-      "school": "계룡중학교",
-      "level": "중학교",
       "gu": "",
       "date": "2027-01-10",
       "name": "겨울방학",
@@ -872,6 +856,14 @@
       "date": "2027-01-12",
       "name": "겨울방학",
       "holiday": true
+    },
+    {
+      "school": "계룡중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-12",
+      "name": "졸업식",
+      "holiday": false
     },
     {
       "school": "금암초등학교",
@@ -2696,6 +2688,86 @@
       "date": "2027-02-01",
       "name": "겨울방학개학식",
       "holiday": false
+    },
+    {
+      "school": "계룡고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-02",
+      "name": "2학기 겨울방학 개학식",
+      "holiday": false
+    },
+    {
+      "school": "계룡대실초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-02",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "계룡중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-02",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "금암초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-02",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "두마초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-02",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "신도초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-02",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "엄사중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-02",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "엄사초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-02",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "용남고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-02",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "용남중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-02",
+      "name": "겨울방학",
+      "holiday": true
     }
   ],
   "schools": [
@@ -2829,6 +2901,11 @@
         },
         {
           "date": "2027-02-01",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-02",
           "name": "겨울방학",
           "holiday": true
         }
@@ -3011,6 +3088,11 @@
           "date": "2027-02-01",
           "name": "겨울방학",
           "holiday": true
+        },
+        {
+          "date": "2027-02-02",
+          "name": "겨울방학",
+          "holiday": true
         }
       ]
     },
@@ -3149,6 +3231,11 @@
         },
         {
           "date": "2027-02-01",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-02",
           "name": "겨울방학",
           "holiday": true
         }
@@ -3296,6 +3383,11 @@
           "date": "2027-02-01",
           "name": "겨울방학",
           "holiday": true
+        },
+        {
+          "date": "2027-02-02",
+          "name": "겨울방학",
+          "holiday": true
         }
       ]
     },
@@ -3434,6 +3526,11 @@
         },
         {
           "date": "2027-02-01",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-02",
           "name": "겨울방학",
           "holiday": true
         }
@@ -3663,18 +3760,13 @@
           "holiday": false
         },
         {
-          "date": "2027-01-09",
-          "name": "겨울방학",
-          "holiday": true
-        },
-        {
-          "date": "2027-01-10",
-          "name": "겨울방학",
-          "holiday": true
+          "date": "2027-01-12",
+          "name": "종업식",
+          "holiday": false
         },
         {
           "date": "2027-01-12",
-          "name": "종업식",
+          "name": "졸업식",
           "holiday": false
         },
         {
@@ -3774,6 +3866,11 @@
         },
         {
           "date": "2027-02-01",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-02",
           "name": "겨울방학",
           "holiday": true
         }
@@ -3926,6 +4023,11 @@
           "date": "2027-02-01",
           "name": "겨울방학",
           "holiday": true
+        },
+        {
+          "date": "2027-02-02",
+          "name": "겨울방학",
+          "holiday": true
         }
       ]
     },
@@ -3937,11 +4039,6 @@
       "gu": "",
       "dong": "신도안면",
       "events": [
-        {
-          "date": "2026-12-03",
-          "name": "자기개발주간",
-          "holiday": false
-        },
         {
           "date": "2026-12-04",
           "name": "용남제",
@@ -4196,6 +4293,11 @@
           "date": "2027-02-01",
           "name": "겨울방학",
           "holiday": true
+        },
+        {
+          "date": "2027-02-02",
+          "name": "겨울방학",
+          "holiday": true
         }
       ]
     },
@@ -4401,6 +4503,11 @@
           "date": "2027-02-01",
           "name": "겨울방학",
           "holiday": true
+        },
+        {
+          "date": "2027-02-02",
+          "name": "2학기 겨울방학 개학식",
+          "holiday": false
         }
       ]
     },
@@ -4599,6 +4706,11 @@
         },
         {
           "date": "2027-02-01",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-02",
           "name": "겨울방학",
           "holiday": true
         }
