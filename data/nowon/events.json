@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-04 05:58:11",
+ "updated_at": "2026-12-05 11:51:57",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -46,21 +46,6 @@
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=147f27a87e86495ea0c95b94be1e0544&thumb=Y"
   },
   {
-   "id": "Sad55277f19",
-   "title": "[서울시립과학관] 2026 과학테마교실",
-   "start": "2026-04-01",
-   "end": "2026-12-04",
-   "place": "서울시립과학관 1~4교육실",
-   "time": "수-금 10:00~11:40 / 14:00~15:40",
-   "grade": "중~고등학교 단체(10~20명)",
-   "price": "강좌 당 25만원",
-   "free": false,
-   "kind": "교육/체험",
-   "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=156523&menuNo=200011",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=4d91689512aa49c9b4ab277008c81d9d&thumb=Y"
-  },
-  {
    "id": "Sa9e2a5f223",
    "title": "[서울시립과학관] 2026 이공계 특화 진로 탐색",
    "start": "2026-04-01",
@@ -76,21 +61,6 @@
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=9407318681064f028d407ee59a8d1f09&thumb=Y"
   },
   {
-   "id": "S487ddd1164",
-   "title": "[서울시립과학관] 특별기획전 [겉은 바삭하게, 속은 과학으로]",
-   "start": "2026-11-27",
-   "end": "2027-05-30",
-   "place": "서울시립과학관 X전시실",
-   "time": "9:30~17:30 (월요일 휴관)",
-   "grade": "누구나",
-   "price": "",
-   "free": true,
-   "kind": "전시/미술",
-   "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160303&menuNo=200009",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=d1172baddc714f16b29b7e7fc2fd7620&thumb=Y"
-  },
-  {
    "id": "Sbcdb956065",
    "title": "[서울시립과학관] MarsQuake! 미스터리 실험실",
    "start": "2026-12-05",
@@ -104,6 +74,21 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160225&menuNo=200011",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=eab79200a1714d1aba14979f0da6c15c&thumb=Y"
+  },
+  {
+   "id": "S487ddd1164",
+   "title": "[서울시립과학관] 특별기획전 [겉은 바삭하게, 속은 과학으로]",
+   "start": "2026-11-27",
+   "end": "2027-05-30",
+   "place": "서울시립과학관 X전시실",
+   "time": "9:30~17:30 (월요일 휴관)",
+   "grade": "누구나",
+   "price": "",
+   "free": true,
+   "kind": "전시/미술",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160303&menuNo=200009",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=d1172baddc714f16b29b7e7fc2fd7620&thumb=Y"
   },
   {
    "id": "KPF306563",
@@ -138,6 +123,26 @@
  ],
  "lib": [
   {
+   "id": "RXML-sscedu46",
+   "title": "[갈다x서울시립과학관] 서울시립과학관을 구해라",
+   "lib": "서울시립과학관 로비",
+   "target": "제한없음",
+   "place": "서울시립과학관 로비",
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "period": "",
+   "applyStart": "2026-12-04",
+   "applyEnd": "2026-12-11",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": false,
+   "src": "yeyak",
+   "kind": "문화행사",
+   "link": "https://galdar.kr/%EA%B0%88%EB%8B%A4-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8/view/6371660"
+  },
+  {
    "id": "RS260423100150413637",
    "title": "2026년 성인을 위한 은근히 밀도있는 과학교실 '은밀한 사이언스'",
    "lib": "서울시립과학관",
@@ -163,10 +168,10 @@
    "lib": "서울특별시 노원구 동일로203길 73 중평공원 내 (하계동)",
    "target": "유아",
    "place": "서울특별시 노원구 동일로203길 73 중평공원 내 (하계동)",
-   "start": "2026-12-03",
+   "start": "2026-12-05",
    "end": "2026-12-14",
    "period": "",
-   "applyStart": "2026-12-03",
+   "applyStart": "2026-12-05",
    "applyEnd": "2026-12-14",
    "apply": "",
    "count": "",
@@ -183,10 +188,10 @@
    "lib": "서울특별시 노원구 상계로9나길 25 빛가온교회 드림센터 1층 (상계동)",
    "target": "유아",
    "place": "서울특별시 노원구 상계로9나길 25 빛가온교회 드림센터 1층 (상계동)",
-   "start": "2026-12-03",
+   "start": "2026-12-05",
    "end": "2026-12-14",
    "period": "",
-   "applyStart": "2026-12-03",
+   "applyStart": "2026-12-05",
    "applyEnd": "2026-12-14",
    "apply": "",
    "count": "",
@@ -378,6 +383,26 @@
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S250725083530695182"
   },
   {
+   "id": "RXML-3499",
+   "title": "[가족] 2026년 연말 가족문화체험 행사 '애니멀 판타지'",
+   "lib": "거점 1호 우리동네키움센터 (지하 1층 노리방)",
+   "target": "가족",
+   "place": "거점 1호 우리동네키움센터 (지하 1층 노리방)",
+   "start": "2026-12-19",
+   "end": "2026-12-19",
+   "period": "",
+   "applyStart": "2026-12-04",
+   "applyEnd": "2026-12-18",
+   "apply": "",
+   "count": "",
+   "status": "접수전",
+   "btn": "",
+   "free": true,
+   "src": "yeyak",
+   "kind": "전시/관람",
+   "link": "https://umppa.seoul.go.kr/icare/user/chilProgrm/orgideaExprnCtzn/BD_selectOrgideaExprnCtzn.do?q_progrmCl=1000&q_placeCode=100&q_progrmSn=3499"
+  },
+  {
    "id": "RS260523165538212417",
    "title": "[노원정원지원센터] - (상시/방문) 1월 반려식물클리닉",
    "lib": "노원정원지원센터",
@@ -480,6 +505,26 @@
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261024103358770720"
   },
   {
+   "id": "RS261204162936277102",
+   "title": "[12/10(목) 11:00] 어른들을 위한 수학공방",
+   "lib": "노원수학문화관",
+   "target": "성인",
+   "place": "노원수학문화관",
+   "start": "2026-12-04",
+   "end": "2026-12-10",
+   "period": "",
+   "applyStart": "2026-12-04",
+   "applyEnd": "2026-12-08",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": true,
+   "src": "yeyak",
+   "kind": "자연/과학",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261204162936277102"
+  },
+  {
    "id": "RS261130103557661809",
    "title": "[서울청년센터노원] 12월 어서와 청동이 <우리 지금 만나 일(1)단 만나 -크리스마스 베이킹 편> 참여자 모집",
    "lib": "서울청년센터 노원",
@@ -520,6 +565,26 @@
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261130132830877566"
   },
   {
+   "id": "RS261105153845444326",
+   "title": "과학교양 진로북토크: 과학 공학과 애니메이션을 연결하다",
+   "lib": "서울시립과학관",
+   "target": "제한없음(이공계 진학을 꿈꾸는 청소년 및 과학을 좋아하는 누구나)",
+   "place": "서울시립과학관",
+   "start": "2026-11-08",
+   "end": "2026-12-20",
+   "period": "",
+   "applyStart": "2026-11-08",
+   "applyEnd": "2026-12-19",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": true,
+   "src": "yeyak",
+   "kind": "자연/과학",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261105153845444326"
+  },
+  {
    "id": "RS260114180626282983",
    "title": "북부종합사회복지관 소나무학교 신입생 모집",
    "lib": "북부종합사회복지관",
@@ -558,6 +623,26 @@
    "src": "yeyak",
    "kind": "교육체험",
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260508192502185748"
+  },
+  {
+   "id": "RXML-3498",
+   "title": "[양육자] 2026년 하반기 양육자 간담회 & 지구도, 나도 건강한 클래스",
+   "lib": "거점 1호 우리동네키움센터 (3층 모임방)",
+   "target": "성인",
+   "place": "거점 1호 우리동네키움센터 (3층 모임방)",
+   "start": "2026-12-16",
+   "end": "2026-12-16",
+   "period": "",
+   "applyStart": "2026-12-03",
+   "applyEnd": "2026-12-15",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": true,
+   "src": "yeyak",
+   "kind": "교육체험",
+   "link": "https://umppa.seoul.go.kr/icare/user/chilProgrm/orgideaExprnCtzn/BD_selectOrgideaExprnCtzn.do?q_progrmCl=1000&q_placeCode=100&q_progrmSn=3498"
   },
   {
    "id": "S5ca5bd8061",
