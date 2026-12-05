@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-04 05:53:25",
+ "updated_at": "2026-12-05 11:48:56",
  "source": "용인시청 문화달력 · 용인시도서관 문화행사",
  "city": [
   {
@@ -93,6 +93,20 @@
    "free": true,
    "src": "city",
    "link": "https://www.yongin.go.kr/partInfo/cultureArt/BD_selectCultureArt.do?q_showIdx=16999"
+  },
+  {
+   "id": "C58bf2ce461",
+   "title": "[용인] 2026 크리스마스 뮤지컬 <메리크리스마스 산타할아버지>",
+   "start": "2026-12-05",
+   "end": "2026-12-06",
+   "place": "용인시문화예술회관 처인홀",
+   "time": "20261205 ~ 20261206",
+   "grade": "",
+   "price": "",
+   "free": false,
+   "src": "culture",
+   "link": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=79231",
+   "img": "http://www.culture.go.kr/upload/rdf/26/11/rdf_2026110721271770304.gif"
   },
   {
    "id": "17026",
@@ -291,25 +305,6 @@
   }
  ],
  "lib": [
-  {
-   "id": "L138021",
-   "title": "[포곡_독서문화] 비누 속 호랭 사장님",
-   "lib": "포곡도서관",
-   "target": "초등 (초등 1-3학년 12명)",
-   "place": "포곡도서관 B1층 시청각실",
-   "start": "2026-12-12",
-   "end": "2026-12-12",
-   "period": "2026.12.12(토) 14:00 ~ 16:00 1회",
-   "applyStart": "2026-11-23",
-   "applyEnd": "2026-12-08",
-   "apply": "2026.11.23(월) 10:00 ~ 2026.12.08(화) 18:00",
-   "count": "11/12",
-   "status": "접수중",
-   "btn": "신청하기",
-   "free": true,
-   "src": "lib",
-   "link": "https://lib.yongin.go.kr/yongin/menu/10264/program/30027/lectureDetail.do?lectureIdx=138021"
-  },
   {
    "id": "L137402",
    "title": "성복도서관 12월 재능기부 프로그램 「영화와 함께하는 영어놀이터」- (토) 15:00 (초1-2학년)",
