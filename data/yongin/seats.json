@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06 15:50:43",
+  "updated_at": "2026-12-07 01:15:04",
   "source": "용인시도서관 좌석현황",
   "source_url": "https://lib.yongin.go.kr/yongin/seatStatusList.do",
   "libraries": [
@@ -13,27 +13,27 @@
         {
           "name": "열람실",
           "total": 140,
-          "used": 73,
-          "left": 67,
+          "used": 0,
+          "left": 140,
           "wait": 0
         }
       ]
     },
     {
+      "name": "구성도서관",
+      "gu": "기흥구",
+      "link": "https://lib.yongin.go.kr/seatmate_gs/seatmate.php",
+      "status": "closed",
+      "message": "휴관일입니다.",
+      "rooms": []
+    },
+    {
       "name": "기흥도서관",
       "gu": "기흥구",
       "link": "https://lib.yongin.go.kr/seatmate_gh/seatmate.php",
-      "status": "open",
-      "message": "",
-      "rooms": [
-        {
-          "name": "일반열람실",
-          "total": 148,
-          "used": 71,
-          "left": 75,
-          "wait": 0
-        }
-      ]
+      "status": "closed",
+      "message": "휴관일입니다.",
+      "rooms": []
     },
     {
       "name": "동백도서관",
@@ -45,15 +45,15 @@
         {
           "name": "열람실(일반)",
           "total": 156,
-          "used": 91,
-          "left": 65,
+          "used": 0,
+          "left": 156,
           "wait": 0
         },
         {
           "name": "열람실(청소년)",
           "total": 102,
-          "used": 75,
-          "left": 27,
+          "used": 0,
+          "left": 102,
           "wait": 0
         }
       ]
@@ -68,8 +68,8 @@
         {
           "name": "보라도서관 열람실",
           "total": 134,
-          "used": 75,
-          "left": 59,
+          "used": 0,
+          "left": 134,
           "wait": 0
         }
       ]
@@ -78,24 +78,9 @@
       "name": "서농도서관",
       "gu": "기흥구",
       "link": "https://lib.yongin.go.kr/sn/",
-      "status": "open",
-      "message": "",
-      "rooms": [
-        {
-          "name": "열람실",
-          "total": 80,
-          "used": 79,
-          "left": 1,
-          "wait": 0
-        },
-        {
-          "name": "노트북실",
-          "total": 32,
-          "used": 31,
-          "left": 1,
-          "wait": 0
-        }
-      ]
+      "status": "closed",
+      "message": "휴관일입니다.",
+      "rooms": []
     },
     {
       "name": "흥덕도서관",
@@ -107,15 +92,15 @@
         {
           "name": "열람실",
           "total": 180,
-          "used": 61,
-          "left": 119,
+          "used": 0,
+          "left": 180,
           "wait": 0
         },
         {
           "name": "노트북실",
           "total": 56,
-          "used": 32,
-          "left": 23,
+          "used": 0,
+          "left": 55,
           "wait": 0
         }
       ]
@@ -124,24 +109,9 @@
       "name": "상현도서관",
       "gu": "수지구",
       "link": "https://lib.yongin.go.kr/seatmate_sh/seatmate.php",
-      "status": "open",
-      "message": "",
-      "rooms": [
-        {
-          "name": "열람실",
-          "total": 180,
-          "used": 121,
-          "left": 59,
-          "wait": 0
-        },
-        {
-          "name": "노트북실",
-          "total": 30,
-          "used": 30,
-          "left": 0,
-          "wait": 0
-        }
-      ]
+      "status": "closed",
+      "message": "휴관일입니다.",
+      "rooms": []
     },
     {
       "name": "수지도서관",
@@ -153,11 +123,19 @@
         {
           "name": "디지털존 노트북석",
           "total": 69,
-          "used": 36,
-          "left": 33,
+          "used": 0,
+          "left": 69,
           "wait": 0
         }
       ]
+    },
+    {
+      "name": "죽전도서관",
+      "gu": "수지구",
+      "link": "https://lib.yongin.go.kr/seatmate_jj/seatmate.php",
+      "status": "closed",
+      "message": "휴관일입니다.",
+      "rooms": []
     }
   ]
 }
