@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-05 12:12:19",
+ "updated_at": "2026-12-06 11:31:53",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -31,21 +31,6 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160146&menuNo=200011",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=a31e7658d4524478a7af619e917d2ac5&thumb=Y"
-  },
-  {
-   "id": "Sa9882bf548",
-   "title": "[광화문광장] 2026 빛모락 스토리투어",
-   "start": "2026-11-20",
-   "end": "2026-12-05",
-   "place": "광화문 라운지",
-   "time": "상세 시간내용 참조",
-   "grade": "누구나",
-   "price": "",
-   "free": true,
-   "kind": "교육/체험",
-   "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160256&menuNo=200011",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=879de08516ab454e8a79afb5e0a2e544&thumb=Y"
   },
   {
    "id": "Sf3418bb1f6",
@@ -631,35 +616,15 @@
  ],
  "lib": [
   {
-   "id": "RS260913113451623739",
-   "title": "2026년 종로구 숲해설 : (일) 경복궁, 숲의 역사로 가다!",
-   "lib": "경복궁 홍례문 내 영제교 앞",
-   "target": "가족(자녀 : 초등학교 3학년 이상), 성인",
-   "place": "경복궁 홍례문 내 영제교 앞",
-   "start": "2026-09-06",
-   "end": "2026-12-13",
-   "period": "",
-   "applyStart": "2026-09-14",
-   "applyEnd": "2026-12-11",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": true,
-   "src": "yeyak",
-   "kind": "산림여가",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260913113451623739"
-  },
-  {
    "id": "RXML-JN220501",
    "title": "서울형 키즈카페 종로구 혜화동점(종로 혜명 아이들 상상놀이터)",
    "lib": "서울특별시 종로구 성균관로 91 올림픽기념국민생활관 2층 (혜화동)",
    "target": "어린이,유아",
    "place": "서울특별시 종로구 성균관로 91 올림픽기념국민생활관 2층 (혜화동)",
-   "start": "2026-12-05",
+   "start": "2026-12-06",
    "end": "2026-12-14",
    "period": "",
-   "applyStart": "2026-12-05",
+   "applyStart": "2026-12-06",
    "applyEnd": "2026-12-14",
    "apply": "",
    "count": "",
@@ -676,10 +641,10 @@
    "lib": "서울특별시 종로구 동망산길 62  (숭인동)",
    "target": "유아",
    "place": "서울특별시 종로구 동망산길 62  (숭인동)",
-   "start": "2026-12-05",
+   "start": "2026-12-06",
    "end": "2026-12-14",
    "period": "",
-   "applyStart": "2026-12-05",
+   "applyStart": "2026-12-06",
    "applyEnd": "2026-12-14",
    "apply": "",
    "count": "",
@@ -1616,6 +1581,26 @@
    "src": "yeyak",
    "kind": "전시/관람",
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261130140350271122"
+  },
+  {
+   "id": "RS261205164647925951",
+   "title": "[서울한옥홍보관] 서울한옥답사",
+   "lib": "서울한옥홍보관",
+   "target": "제한없음",
+   "place": "서울한옥홍보관",
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "period": "",
+   "applyStart": "2026-12-07",
+   "applyEnd": "2026-12-12",
+   "apply": "",
+   "count": "",
+   "status": "접수전",
+   "btn": "",
+   "free": true,
+   "src": "yeyak",
+   "kind": "문화행사",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261205164647925951"
   }
  ]
 }
