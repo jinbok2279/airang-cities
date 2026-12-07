@@ -2835,8 +2835,8 @@ function siteUrl() { return location.origin + location.pathname; }
 // ───── 카카오톡 공유 (홈 맨 위 '공유' 버튼만) ─────
 // 카카오디벨로퍼스 '아이랑' 앱(1610933)의 JavaScript 키 — 웹페이지에 넣도록 만든 공개용 키. 쓸 수 있는 주소는 카카오 쪽에 등록한 곳뿐.
 const KAKAO_KEY = "18b3de46899e421d719283cda3b4bf73";
-// 등록된 주소에서만 켬. 비즈 앱 전환 뒤 https://*.songgollab.co.kr 를 등록하면 KAKAO_ALL = true 로 바꾸면 93곳 모두 켜짐.
-const KAKAO_ALL = false;
+// 등록된 주소에서만 켬 (2026-12-07 비즈 앱 전환, JavaScript SDK 도메인·제품 링크에 https://*.songgollab.co.kr 등록 완료)
+const KAKAO_ALL = true;
 const kakaoHost = () => KAKAO_ALL ? /(^|\.)songgollab\.co\.kr$|^preview\.airang-all\.pages\.dev$/.test(location.hostname) : /^preview\.airang-all\.pages\.dev$/.test(location.hostname);
 let kakaoP = null;
 function kakaoLoad() {
