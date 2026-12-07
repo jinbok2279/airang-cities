@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-06 11:06:16",
+ "updated_at": "2026-12-07 11:08:14",
  "source": "용인시청 문화달력 · 용인시도서관 문화행사",
  "city": [
   {
@@ -41,33 +41,6 @@
    "src": "culture",
    "link": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=78775",
    "img": "http://www.culture.go.kr/upload/rdf/26/11/rdf_2026110621194983322.gif"
-  },
-  {
-   "id": "16981",
-   "title": "용인시민과 함께하는 묵빛여행",
-   "start": "2026-12-01",
-   "end": "2026-12-06",
-   "place": "문화예술원 대전시실",
-   "time": "10:00-17:00 *12.01(화) 14:00부터 관람가능 *12.01(화) 15:00 오픈식 *12.06(일) 14:00까지 관람가능",
-   "grade": "전체관람등급",
-   "price": "무료입장",
-   "free": true,
-   "src": "city",
-   "link": "https://www.yongin.go.kr/partInfo/cultureArt/BD_selectCultureArt.do?q_showIdx=16981"
-  },
-  {
-   "id": "C58bf2ce461",
-   "title": "[용인] 2026 크리스마스 뮤지컬 <메리크리스마스 산타할아버지>",
-   "start": "2026-12-05",
-   "end": "2026-12-06",
-   "place": "용인시문화예술회관 처인홀",
-   "time": "20261205 ~ 20261206",
-   "grade": "",
-   "price": "",
-   "free": false,
-   "src": "culture",
-   "link": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=79231",
-   "img": "http://www.culture.go.kr/upload/rdf/26/11/rdf_2026110721271770304.gif"
   },
   {
    "id": "17026",
@@ -200,6 +173,20 @@
    "link": "https://www.yongin.go.kr/partInfo/cultureArt/BD_selectCultureArt.do?q_showIdx=16943"
   },
   {
+   "id": "C8c601083cf",
+   "title": "뮤지컬 <바둑이와 세리>",
+   "start": "2026-12-19",
+   "end": "2026-12-19",
+   "place": "용인문화예술원 마루홀",
+   "time": "20261219 ~ 20261219",
+   "grade": "",
+   "price": "",
+   "free": false,
+   "src": "culture",
+   "link": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=77388",
+   "img": "http://www.culture.go.kr/upload/ucms/myRlyPerfInfo/2026/202610/13dba8ad94764dc3bcd20af6da08529e.jpg"
+  },
+  {
    "id": "16991",
    "title": "창작뮤지컬 < 바둑이와 세리>",
    "start": "2026-12-19",
@@ -266,25 +253,6 @@
   }
  ],
  "lib": [
-  {
-   "id": "L137402",
-   "title": "성복도서관 12월 재능기부 프로그램 「영화와 함께하는 영어놀이터」- (토) 15:00 (초1-2학년)",
-   "lib": "성복도서관",
-   "target": "초등 (초등 1-2학년(2018년~2019년생) )",
-   "place": "성복도서관 지하1층 다목적실",
-   "start": "2026-12-19",
-   "end": "2026-12-19",
-   "period": "2026.12.19(토) 15:00 ~ 16:30 1회",
-   "applyStart": "2026-12-07",
-   "applyEnd": "2026-12-16",
-   "apply": "2026.12.07(월) 10:00 ~ 2026.12.16(수) 15:00",
-   "count": "0/12",
-   "status": "접수전",
-   "btn": "",
-   "free": true,
-   "src": "lib",
-   "link": "https://lib.yongin.go.kr/yongin/menu/10264/program/30027/lectureDetail.do?lectureIdx=137402"
-  },
   {
    "id": "L138101",
    "title": "성복도서관 재능기부 프로그램 「세계시민 어린이 진로 캠프」 - 12/27(일) 14:00 (초1-3학년)",
