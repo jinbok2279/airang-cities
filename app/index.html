@@ -2853,7 +2853,7 @@ function kakaoLoad() {
 }
 const kakaoOk = () => !!(window.Kakao && Kakao.isInitialized && Kakao.isInitialized() && Kakao.Share);
 // 누르는 순간 바로 열려야 해서(팝업 막힘 방지) 화면을 연 뒤 미리 불러 둠
-if (kakaoHost()) (window.requestIdleCallback || setTimeout)(() => kakaoLoad(), 1500);
+if (kakaoHost()) setTimeout(() => kakaoLoad(), 1500);
 function shareTopBtn() {
   const k = kakaoHost();
   const ic = k ? `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 3.2C6.6 3.2 2.2 6.6 2.2 10.9c0 2.7 1.8 5.1 4.5 6.5l-1 3.6c-.1.3.3.6.6.4l4.3-2.8c.5.1.9.1 1.4.1 5.4 0 9.8-3.4 9.8-7.8S17.4 3.2 12 3.2z"/></svg>`
