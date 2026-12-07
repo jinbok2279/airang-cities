@@ -213,6 +213,10 @@ def main():
 
     bd, bt = latest_base(now)
     latest = forecast(nx, ny, bd, bt)
+    if not latest:   # 가끔 한 구만 NO_DATA가 옴 (2026-12-07 관악) → 잠깐 쉬었다 한 번 더, 그래도 없으면 바로 앞 발표
+        time.sleep(3); latest = forecast(nx, ny, bd, bt)
+    if not latest:
+        bd, bt = latest_base(now - timedelta(hours=3)); latest = forecast(nx, ny, bd, bt)
     print(f"  단기예보 {bd} {bt}: {len(latest)}건")
     early = []
     if not (bd == today and bt == "0200") and now.hour >= 2:
