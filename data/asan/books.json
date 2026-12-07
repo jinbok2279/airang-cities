@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03 02:28:31",
+  "updated_at": "2026-12-07 12:09:42",
   "source": "도서관 정보나루 (국립중앙도서관)",
   "lists": [
     {
@@ -8,17 +8,6 @@
       "desc": "아산시 공공도서관 · 초등(8~13세) 대출 · 최근 1달",
       "books": [
         {
-          "title": "흔한남매의 흔한 호기심 :일상에서 만나는 과학 상식",
-          "author": "원작: 흔한남매, 유난희",
-          "publisher": "미래엔",
-          "cover": "https://image.aladin.co.kr/product/27892/11/cover/k652734308_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6088288",
-          "isbn": "9791164138982",
-          "loans": 8,
-          "rank": 1,
-          "series": 1
-        },
-        {
           "title": "흔한남매",
           "author": "원작: 흔한남매, 유난희",
           "publisher": "미래엔",
@@ -26,18 +15,40 @@
           "link": "https://data4library.kr/bookV?seq=6945239",
           "isbn": "9791168418844",
           "loans": 8,
-          "rank": 2,
-          "series": 6
+          "rank": 1,
+          "series": 8
         },
         {
-          "title": "24분 편의점 :과학동화",
-          "author": "김희남 글, 이유진 그림",
-          "publisher": "이퍼블릭",
-          "cover": "https://shopping-phinf.pstatic.net/main_6048765/60487653566.20260617145459.jpg",
-          "link": "https://data4library.kr/bookV?seq=7284411",
-          "isbn": "9791175158726",
+          "title": "설민석의 한국사 대모험",
+          "author": "설민석,정현희",
+          "publisher": "Dankkum i(단꿈아이)",
+          "cover": "https://image.aladin.co.kr/product/37075/83/cover200/k522030857_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7144139",
+          "isbn": "9791194616030",
           "loans": 8,
+          "rank": 2,
+          "series": 2
+        },
+        {
+          "title": "놓지 마 과학!",
+          "author": "글·신태훈,나승훈",
+          "publisher": "위즈덤하우스",
+          "cover": "https://image.aladin.co.kr/product/28334/81/cover/k832835905_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6339071",
+          "isbn": "9791168120266",
+          "loans": 7,
           "rank": 3,
+          "series": 2
+        },
+        {
+          "title": "(흔한 남매) 세계사 탐험대",
+          "author": "원작: 흔한남매,팀키즈",
+          "publisher": "김영사",
+          "cover": "https://image.aladin.co.kr/product/37013/40/cover200/k792030320_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7139788",
+          "isbn": "9791173322907",
+          "loans": 7,
+          "rank": 4,
           "series": 1
         },
         {
@@ -48,7 +59,18 @@
           "link": "https://data4library.kr/bookV?seq=7052897",
           "isbn": "9791173473869",
           "loans": 7,
-          "rank": 4,
+          "rank": 5,
+          "series": 1
+        },
+        {
+          "title": "24분 편의점 :과학동화",
+          "author": "김희남 글, 이유진 그림",
+          "publisher": "이퍼블릭",
+          "cover": "https://shopping-phinf.pstatic.net/main_6048765/60487653566.20260617145459.jpg",
+          "link": "https://data4library.kr/bookV?seq=7284411",
+          "isbn": "9791175158726",
+          "loans": 7,
+          "rank": 6,
           "series": 1
         },
         {
@@ -59,7 +81,7 @@
           "link": "https://data4library.kr/bookV?seq=6347281",
           "isbn": "9791191194357",
           "loans": 7,
-          "rank": 5,
+          "rank": 7,
           "series": 1
         },
         {
@@ -70,40 +92,40 @@
           "link": "https://data4library.kr/bookV?seq=6340478",
           "isbn": "9791191194388",
           "loans": 7,
-          "rank": 6,
-          "series": 1
-        },
-        {
-          "title": "설민석의 한국사 대모험",
-          "author": "설민석,정현희",
-          "publisher": "Dankkum i(단꿈아이)",
-          "cover": "https://shopping-phinf.pstatic.net/main_4987792/49877922652.20240820202651.jpg",
-          "link": "https://data4library.kr/bookV?seq=6937911",
-          "isbn": "9791193031681",
-          "loans": 7,
-          "rank": 7,
-          "series": 2
-        },
-        {
-          "title": "호랑이를 부탁해 :설상록 장편동화",
-          "author": "글쓴이: 설상록, 그린이: 메",
-          "publisher": "비룡소",
-          "cover": "https://image.aladin.co.kr/product/35799/35/cover200/8949122081_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7013442",
-          "isbn": "9788949122083",
-          "loans": 6,
           "rank": 8,
           "series": 1
         },
         {
-          "title": "행운음원 :#소원을 들어주는 음악",
-          "author": "차삼동 글, 김지인 그림",
-          "publisher": "비룡소",
-          "cover": "https://image.aladin.co.kr/product/37014/4/cover200/8949136023_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7139785",
-          "isbn": "9788949136028",
-          "loans": 6,
+          "title": "(설민석의) 그리스 로마 신화 대모험",
+          "author": "설민석,스튜디오 담",
+          "publisher": "Dankkum i(단꿈아이)",
+          "cover": "https://image.aladin.co.kr/product/38957/22/cover200/k832137310_2.jpg",
+          "link": "https://data4library.kr/bookV?seq=7247863",
+          "isbn": "9791194616566",
+          "loans": 7,
           "rank": 9,
+          "series": 1
+        },
+        {
+          "title": "내일은 발명왕 :본격 대결 과학발명 만화",
+          "author": "곰돌이 co., 홍종현",
+          "publisher": "Mirae N 아이세움",
+          "cover": "https://bookthumb-phinf.pstatic.net/cover/071/396/07139648.jpg?type=m1&udate=20130205",
+          "link": "https://data4library.kr/bookV?seq=2373770",
+          "isbn": "9788937883323",
+          "loans": 6,
+          "rank": 10,
+          "series": 1
+        },
+        {
+          "title": "마법천자문 :손오공의 한자 대탐험",
+          "author": "시리얼,홍거북",
+          "publisher": "북이십일",
+          "cover": "https://image.aladin.co.kr/product/17846/2/cover/8950977036_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=5359849",
+          "isbn": "9788950977030",
+          "loans": 6,
+          "rank": 11,
           "series": 1
         },
         {
@@ -114,116 +136,94 @@
           "link": "https://data4library.kr/bookV?seq=3699193",
           "isbn": "9788954650212",
           "loans": 6,
-          "rank": 10,
-          "series": 1
-        },
-        {
-          "title": "(흔한남매) 별난 방탈출 :탈출 미션 스토리북",
-          "author": "흔한남매 원작, 차차 그림",
-          "publisher": "미래엔",
-          "cover": "https://image.aladin.co.kr/product/27760/63/cover/k442734867_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6076995",
-          "isbn": "9791164138715",
-          "loans": 6,
-          "rank": 11,
-          "series": 1
-        },
-        {
-          "title": "쿠키런 킹덤 6 : 영웅의 관문 상편 - 오리지널 레벨업 코믹북",
-          "author": "김강현 (지은이), 김기수 (그림)",
-          "publisher": "서울문화사",
-          "cover": "https://image.aladin.co.kr/product/29293/25/cover/k322837408_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6447996",
-          "isbn": "9791164389131",
-          "loans": 6,
           "rank": 12,
           "series": 1
         },
         {
-          "title": "(비마이펫) 멍냥연구소 :온 세상 반려가족 필수 반려동물 교양만화",
-          "author": "원작: 비마이펫, 박지영",
-          "publisher": "서울문화사",
-          "cover": "https://shopping-phinf.pstatic.net/main_5250131/52501311335.20250115064633.jpg",
-          "link": "https://data4library.kr/bookV?seq=7002451",
-          "isbn": "9791169233958",
+          "title": "생일엔 마라탕",
+          "author": "류미정, 손수정",
+          "publisher": "밝은미래",
+          "cover": "https://image.aladin.co.kr/product/38353/14/cover200/8965467764_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7203711",
+          "isbn": "9788965467762",
           "loans": 6,
           "rank": 13,
           "series": 1
         },
         {
-          "title": "흔한남매 과학 탐험대",
-          "author": "원작: 흔한남매, 임혜영",
-          "publisher": "김영사",
-          "cover": "https://image.aladin.co.kr/product/35418/49/cover200/k522035522_2.jpg",
-          "link": "https://data4library.kr/bookV?seq=6990638",
-          "isbn": "9791173320101",
+          "title": "멜로우 TV :마음 레벨 업! 인성 코믹북",
+          "author": "원작: 멜로우 TV, 차차",
+          "publisher": "학산문화사",
+          "cover": "https://image.aladin.co.kr/product/35371/86/cover200/k422035509_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6986833",
+          "isbn": "9791141153762",
           "loans": 6,
           "rank": 14,
           "series": 1
         },
         {
-          "title": "김영하의 세계문학 원정대",
-          "author": "기획 및 해설: 김영하, 정보 김지혜",
-          "publisher": "김영사",
-          "cover": "https://image.aladin.co.kr/product/36844/67/cover200/k632030206_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7099758",
-          "isbn": "9791173322600",
+          "title": "해든 분식",
+          "author": "동지아 글, 윤정주 그림",
+          "publisher": "문학동네",
+          "cover": "https://image.aladin.co.kr/product/34942/93/cover200/k562934467_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6958972",
+          "isbn": "9791141607791",
           "loans": 6,
           "rank": 15,
           "series": 1
         },
         {
-          "title": "(장동선의) 미래 과학 프로젝트 :AI 시대를 살아갈 어린이를 위한 과학 동화",
-          "author": "노지영, 정보송석리",
-          "publisher": "아울북(북이십일 아울북)",
-          "cover": "https://image.aladin.co.kr/product/39127/99/cover200/k062137453_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7255140",
-          "isbn": "9791173576287",
+          "title": "흔한남매의 흔한 호기심 :일상에서 만나는 과학 상식",
+          "author": "원작: 흔한남매, 유난희",
+          "publisher": "미래엔",
+          "cover": "https://image.aladin.co.kr/product/27892/11/cover/k652734308_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6088288",
+          "isbn": "9791164138982",
           "loans": 6,
           "rank": 16,
           "series": 1
         },
         {
-          "title": "마법천자문 :손오공의 한자 대탐험",
-          "author": "스튜디오시리얼,정수영",
-          "publisher": "아울북",
-          "cover": "https://image.aladin.co.kr/product/38835/21/cover200/k822137382_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7235295",
-          "isbn": "9791173578410",
+          "title": "신기한 맛 도깨비 식당",
+          "author": "김용세,센개 그림",
+          "publisher": "꿈터",
+          "cover": "https://image.aladin.co.kr/product/29806/83/cover/k802838113_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6519676",
+          "isbn": "9791167390646",
           "loans": 6,
           "rank": 17,
           "series": 1
         },
         {
-          "title": "설민석의 삼국지 대모험",
-          "author": "원작: 나관중, 만화: 스튜디오 담",
-          "publisher": "Dankkum i(단꿈아이)",
-          "cover": "https://image.aladin.co.kr/product/28588/60/cover/k112835643_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6372510",
-          "isbn": "9791191496130",
+          "title": "슈뻘맨의 숨은 과학 찾기 :엉뚱 도전 속에 숨은 과학 상식",
+          "author": "슈뻘맨 원작, 류수형 그림",
+          "publisher": "미래엔",
+          "cover": "https://image.aladin.co.kr/product/34121/18/cover200/k102931996_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6890521",
+          "isbn": "9791168418462",
           "loans": 6,
           "rank": 18,
           "series": 1
         },
         {
-          "title": "(설민석의) 그리스 로마 신화 대모험",
-          "author": "설민석,스튜디오 담",
-          "publisher": "Dankkum i(단꿈아이)",
-          "cover": "https://image.aladin.co.kr/product/32025/6/cover/k442834781_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6726839",
-          "isbn": "9791193031209",
+          "title": "태쁘의 퇴마부",
+          "author": "김혜련, 원작: 태쁘",
+          "publisher": "겜툰",
+          "cover": "https://image.aladin.co.kr/product/29211/45/cover/k382837386_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6439005",
+          "isbn": "9791168440197",
           "loans": 6,
           "rank": 19,
-          "series": 2
+          "series": 1
         },
         {
-          "title": "내일은 발명왕 :본격 대결 과학발명 만화",
-          "author": "곰돌이 co., 홍종현",
-          "publisher": "Mirae N 아이세움",
-          "cover": "https://bookthumb-phinf.pstatic.net/cover/072/221/07222185.jpg?type=m1&udate=20130610",
-          "link": "https://data4library.kr/bookV?seq=2373771",
-          "isbn": "9788937884931",
-          "loans": 5,
+          "title": "슈뻘맨의 숨은 국어 찾기 :슈뻘맨과 함께 국어 완전 정복!",
+          "author": "슈뻘맨 원작, 류수형 그림",
+          "publisher": "미래엔",
+          "cover": "https://image.aladin.co.kr/product/35227/77/cover200/k672934634_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6975090",
+          "isbn": "9791173114168",
+          "loans": 6,
           "rank": 20,
           "series": 1
         }
@@ -246,6 +246,17 @@
           "series": 1
         },
         {
+          "title": "꿀잠 선물 가게 :박초은 장편소설",
+          "author": "박초은, 그린이: 모차",
+          "publisher": "토닥스토리",
+          "cover": "https://image.aladin.co.kr/product/35233/78/cover200/8936434683_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6975835",
+          "isbn": "9788936434687",
+          "loans": 3,
+          "rank": 2,
+          "series": 1
+        },
+        {
           "title": "인형의 집",
           "author": "헨리크 입센, 안미란",
           "publisher": "민음사",
@@ -253,18 +264,18 @@
           "link": "https://data4library.kr/bookV?seq=2442688",
           "isbn": "9788937462481",
           "loans": 3,
-          "rank": 2,
+          "rank": 3,
           "series": 1
         },
         {
-          "title": "대중의 장식 :바이마르 에세이들",
-          "author": "지그프리트 크라카우어, 이창남",
-          "publisher": "새물결",
-          "cover": "https://image.aladin.co.kr/product/38770/49/cover200/8955594534_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7231340",
-          "isbn": "9788955594539",
+          "title": "난장이가 쏘아올린 작은 공:조세희 소설집",
+          "author": "조세희",
+          "publisher": "이성과 힘",
+          "cover": "https://bookthumb-phinf.pstatic.net/cover/001/067/00106772.jpg?type=m1&udate=20130115",
+          "link": "https://data4library.kr/bookV?seq=1583350",
+          "isbn": "9788995151204",
           "loans": 3,
-          "rank": 3,
+          "rank": 4,
           "series": 1
         },
         {
@@ -275,7 +286,7 @@
           "link": "https://data4library.kr/bookV?seq=7271851",
           "isbn": "9791124174357",
           "loans": 3,
-          "rank": 4,
+          "rank": 5,
           "series": 1
         },
         {
@@ -286,27 +297,16 @@
           "link": "https://data4library.kr/bookV?seq=7290406",
           "isbn": "9791130677576",
           "loans": 3,
-          "rank": 5,
-          "series": 1
-        },
-        {
-          "title": "일본 책방 도감",
-          "author": "마사키 데쓰야 지음, 백운숙 옮김",
-          "publisher": "윌북",
-          "cover": "https://shopping-phinf.pstatic.net/main_6045614/60456147932.20260615201908.jpg",
-          "link": "https://data4library.kr/bookV?seq=7283541",
-          "isbn": "9791155818992",
-          "loans": 3,
           "rank": 6,
           "series": 1
         },
         {
-          "title": "고서의 은밀한 매력 :편집의 시각으로 옛책을 보다",
-          "author": "이재정 지음",
-          "publisher": "푸른역사",
-          "cover": "https://image.aladin.co.kr/product/38560/1/cover200/k312135953_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7217508",
-          "isbn": "9791156123200",
+          "title": "데뷔 못 하면 죽는 병 걸림",
+          "author": "백덕수",
+          "publisher": "케이더블유북스",
+          "cover": "https://image.aladin.co.kr/product/32469/61/cover/k232935306_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6771423",
+          "isbn": "9791140477579",
           "loans": 3,
           "rank": 7,
           "series": 1
@@ -334,12 +334,12 @@
           "series": 1
         },
         {
-          "title": "동네책방 지속 탐구 :출판평론가 한미화의 동네책방 어제오늘 관찰기+내일의 안녕 염원기",
-          "author": "한미화 지음",
-          "publisher": "혜화1117",
-          "cover": "https://image.aladin.co.kr/product/39144/83/cover200/k482138762_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7256460",
-          "isbn": "9791191133417",
+          "title": "의미 있는 일상 ='후회 없는 삶'을 위한 여섯 가지 조언 /A meaningful daily life",
+          "author": "윤슬, 삽화: 서민지",
+          "publisher": "담다",
+          "cover": "https://image.aladin.co.kr/product/18627/93/cover/k312635167_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=5378947",
+          "isbn": "9791189784010",
           "loans": 3,
           "rank": 10,
           "series": 1
@@ -356,17 +356,6 @@
           "series": 1
         },
         {
-          "title": "두 번의 계엄령 사이에서 :김명인 회성록",
-          "author": "김명인 지음",
-          "publisher": "돌베개",
-          "cover": "https://image.aladin.co.kr/product/36656/8/cover200/k762030081_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7086533",
-          "isbn": "9791194442288",
-          "loans": 3,
-          "rank": 12,
-          "series": 1
-        },
-        {
           "title": "Narwhal's School of Awesomeness",
           "author": "벤 클랜턴 지음",
           "publisher": "",
@@ -374,7 +363,7 @@
           "link": "https://data4library.kr/bookV?seq=6575061",
           "isbn": "9780008567880",
           "loans": 2,
-          "rank": 13,
+          "rank": 12,
           "series": 1
         },
         {
@@ -385,7 +374,7 @@
           "link": "https://data4library.kr/bookV?seq=6892195",
           "isbn": "9780008714246",
           "loans": 2,
-          "rank": 14,
+          "rank": 13,
           "series": 1
         },
         {
@@ -396,7 +385,7 @@
           "link": "https://data4library.kr/bookV?seq=6569422",
           "isbn": "9780755500185",
           "loans": 2,
-          "rank": 15,
+          "rank": 14,
           "series": 1
         },
         {
@@ -406,6 +395,17 @@
           "cover": "",
           "link": "https://data4library.kr/bookV?seq=6745855",
           "isbn": "9780755500208",
+          "loans": 2,
+          "rank": 15,
+          "series": 1
+        },
+        {
+          "title": "관계에도 연습이 필요합니다 :타인으로부터 나를 지키는 단호하고 건강한 관계의 기술",
+          "author": "박상미 지음",
+          "publisher": "웅진씽크빅",
+          "cover": "https://image.aladin.co.kr/product/25047/7/cover/8901244535_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=5747841",
+          "isbn": "9788901244532",
           "loans": 2,
           "rank": 16,
           "series": 1
@@ -422,23 +422,23 @@
           "series": 1
         },
         {
-          "title": "지식 탐정단 헌터구리스",
-          "author": "김성화,허지영",
-          "publisher": "웅진씽크빅",
-          "cover": "https://image.aladin.co.kr/product/34002/11/cover200/8901280507_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6880422",
-          "isbn": "9788901280509",
-          "loans": 2,
-          "rank": 18,
-          "series": 1
-        },
-        {
           "title": "달에서 아침을 =Breakfast on the moon",
           "author": "이수연 지음",
           "publisher": "웅진씽크빅",
           "cover": "https://image.aladin.co.kr/product/39078/34/cover200/890129964x_1.jpg",
           "link": "https://data4library.kr/bookV?seq=7253949",
           "isbn": "9788901299648",
+          "loans": 2,
+          "rank": 18,
+          "series": 1
+        },
+        {
+          "title": "수상한 사람들",
+          "author": "히가시노 게이고, 윤성원",
+          "publisher": "RHK(알에이치코리아)",
+          "cover": "https://image.aladin.co.kr/product/28198/13/cover/8925579308_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6325860",
+          "isbn": "9788925579306",
           "loans": 2,
           "rank": 19,
           "series": 1
@@ -468,7 +468,7 @@
           "cover": "https://image.aladin.co.kr/product/34618/90/cover200/k522933982_1.jpg",
           "link": "https://data4library.kr/bookV?seq=6945239",
           "isbn": "9791168418844",
-          "loans": 28,
+          "loans": 30,
           "rank": 1,
           "series": 10
         },
@@ -479,19 +479,8 @@
           "cover": "https://image.aladin.co.kr/product/27045/43/cover/8925588730_1.jpg",
           "link": "https://data4library.kr/bookV?seq=5969086",
           "isbn": "9788925588735",
-          "loans": 21,
+          "loans": 25,
           "rank": 2,
-          "series": 1
-        },
-        {
-          "title": "광란자",
-          "author": "J.M. 바스콘셀로스 지음, 김효진 그림",
-          "publisher": "동녘",
-          "cover": "https://bookthumb-phinf.pstatic.net/cover/001/220/00122015.jpg?type=m1&udate=20130629",
-          "link": "https://data4library.kr/bookV?seq=266514",
-          "isbn": "9788972974475",
-          "loans": 21,
-          "rank": 3,
           "series": 1
         },
         {
@@ -501,8 +490,41 @@
           "cover": "https://image.aladin.co.kr/product/26942/84/cover/k582730818_1.jpg",
           "link": "https://data4library.kr/bookV?seq=5962217",
           "isbn": "9791161571188",
-          "loans": 21,
+          "loans": 25,
+          "rank": 3,
+          "series": 1
+        },
+        {
+          "title": "혼모노 :성해나 소설집",
+          "author": "성해나",
+          "publisher": "창비",
+          "cover": "https://image.aladin.co.kr/product/36101/66/cover200/893643974x_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7035395",
+          "isbn": "9788936439743",
+          "loans": 23,
           "rank": 4,
+          "series": 1
+        },
+        {
+          "title": "해든 분식",
+          "author": "동지아 글, 윤정주 그림",
+          "publisher": "문학동네",
+          "cover": "https://image.aladin.co.kr/product/34942/93/cover200/k562934467_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6958972",
+          "isbn": "9791141607791",
+          "loans": 21,
+          "rank": 5,
+          "series": 1
+        },
+        {
+          "title": "(흔한남매) 별난 방탈출 :탈출 미션 스토리북",
+          "author": "흔한남매 원작, 차차 그림",
+          "publisher": "미래엔",
+          "cover": "https://image.aladin.co.kr/product/26959/80/cover/k182730410_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=5962802",
+          "isbn": "9791164137879",
+          "loans": 21,
+          "rank": 6,
           "series": 1
         },
         {
@@ -513,8 +535,8 @@
           "link": "https://data4library.kr/bookV?seq=5970627",
           "isbn": "9788934989257",
           "loans": 20,
-          "rank": 5,
-          "series": 1
+          "rank": 7,
+          "series": 2
         },
         {
           "title": "소년이 온다 :한강 장편소설",
@@ -524,18 +546,7 @@
           "link": "https://data4library.kr/bookV?seq=2037399",
           "isbn": "9788936434120",
           "loans": 20,
-          "rank": 6,
-          "series": 1
-        },
-        {
-          "title": "혼모노 :성해나 소설집",
-          "author": "성해나",
-          "publisher": "창비",
-          "cover": "https://image.aladin.co.kr/product/36101/66/cover200/893643974x_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7035395",
-          "isbn": "9788936439743",
-          "loans": 20,
-          "rank": 7,
+          "rank": 8,
           "series": 1
         },
         {
@@ -545,8 +556,30 @@
           "cover": "https://image.aladin.co.kr/product/36566/52/cover200/k462039240_1.jpg",
           "link": "https://data4library.kr/bookV?seq=7073819",
           "isbn": "9791141602376",
+          "loans": 20,
+          "rank": 9,
+          "series": 1
+        },
+        {
+          "title": "고양이 해결사 깜냥",
+          "author": "홍민정 동화, 김재희 그림",
+          "publisher": "창비",
+          "cover": "https://image.aladin.co.kr/product/23651/80/cover/8936447696_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=5642562",
+          "isbn": "9788936447694",
           "loans": 19,
-          "rank": 8,
+          "rank": 10,
+          "series": 1
+        },
+        {
+          "title": "멜로우 TV :마음 레벨 업! 인성 코믹북",
+          "author": "원작: 멜로우 TV, 차차",
+          "publisher": "학산문화사",
+          "cover": "https://image.aladin.co.kr/product/35371/86/cover200/k422035509_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6986833",
+          "isbn": "9791141153762",
+          "loans": 19,
+          "rank": 11,
           "series": 1
         },
         {
@@ -557,127 +590,94 @@
           "link": "https://data4library.kr/bookV?seq=7149374",
           "isbn": "9791141602451",
           "loans": 19,
-          "rank": 9,
+          "rank": 12,
           "series": 1
         },
         {
           "title": "(흔한남매) 수수께끼 어드벤처 :수수께끼로 배우는 교과 지식",
           "author": "원작: 흔한남매, 도니패밀리",
           "publisher": "미래엔",
-          "cover": "https://image.aladin.co.kr/product/33188/45/cover/k742937532_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6814802",
-          "isbn": "9791168417656",
+          "cover": "https://image.aladin.co.kr/product/31966/80/cover/k562834162_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6718946",
+          "isbn": "9791168415591",
           "loans": 19,
-          "rank": 10,
-          "series": 1
-        },
-        {
-          "title": "순례 주택 :유은실 소설",
-          "author": "유은실",
-          "publisher": "비룡소",
-          "cover": "https://image.aladin.co.kr/product/26674/56/cover/8949123495_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=5941926",
-          "isbn": "9788949123493",
-          "loans": 18,
-          "rank": 11,
-          "series": 1
-        },
-        {
-          "title": "멜로우 TV :마음 레벨 업! 인성 코믹북",
-          "author": "원작: 멜로우 TV, 차차",
-          "publisher": "학산문화사",
-          "cover": "https://image.aladin.co.kr/product/35371/86/cover200/k422035509_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6986833",
-          "isbn": "9791141153762",
-          "loans": 18,
-          "rank": 12,
-          "series": 1
-        },
-        {
-          "title": "해든 분식",
-          "author": "동지아 글, 윤정주 그림",
-          "publisher": "문학동네",
-          "cover": "https://image.aladin.co.kr/product/34942/93/cover200/k562934467_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6958972",
-          "isbn": "9791141607791",
-          "loans": 18,
           "rank": 13,
           "series": 1
         },
         {
-          "title": "(흔한남매) 별난 방탈출 :탈출 미션 스토리북",
-          "author": "흔한남매 원작, 차차 그림",
+          "title": "슈뻘맨의 숨은 과학 찾기 :엉뚱 도전 속에 숨은 과학 상식",
+          "author": "슈뻘맨 원작, 류수형 그림",
           "publisher": "미래엔",
-          "cover": "https://image.aladin.co.kr/product/26959/80/cover/k182730410_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=5962802",
-          "isbn": "9791164137879",
-          "loans": 18,
+          "cover": "https://image.aladin.co.kr/product/33334/30/cover/k722938698_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6825216",
+          "isbn": "9791168417786",
+          "loans": 19,
           "rank": 14,
-          "series": 1
+          "series": 2
+        },
+        {
+          "title": "설민석의 한국사 대모험",
+          "author": "설민석,정현희",
+          "publisher": "Dankkum i(단꿈아이)",
+          "cover": "https://image.aladin.co.kr/product/37075/83/cover200/k522030857_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7144139",
+          "isbn": "9791194616030",
+          "loans": 19,
+          "rank": 15,
+          "series": 2
         },
         {
           "title": "흔한남매의 흔한 호기심 :일상에서 만나는 과학 상식",
           "author": "원작: 흔한남매, 유난희",
           "publisher": "미래엔",
-          "cover": "https://image.aladin.co.kr/product/27892/11/cover/k652734308_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6088288",
-          "isbn": "9791164138982",
+          "cover": "https://image.aladin.co.kr/product/30224/42/cover/k502839203_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6568400",
+          "isbn": "9791168413931",
           "loans": 18,
-          "rank": 15,
+          "rank": 16,
           "series": 3
         },
         {
-          "title": "마법천자문 :손오공의 한자 대탐험",
-          "author": "스튜디오시리얼,정수영",
-          "publisher": "아울북",
-          "cover": "https://image.aladin.co.kr/product/34923/67/cover200/k622933459_2.jpg",
-          "link": "https://data4library.kr/bookV?seq=6959953",
-          "isbn": "9791171178186",
-          "loans": 18,
-          "rank": 16,
-          "series": 1
-        },
-        {
-          "title": "빵충 사육 준수 사항",
-          "author": "김혜영 (지은이)",
-          "publisher": "안전가옥",
-          "cover": "https://image.aladin.co.kr/product/39872/66/cover200/k242130313_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7301611",
-          "isbn": "9791194891178",
+          "title": "타키포오 코믹 어드벤처",
+          "author": "원작: 캐릭온TV, 김규태",
+          "publisher": "대원씨아이",
+          "cover": "https://image.aladin.co.kr/product/33180/72/cover/k632937334_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6814346",
+          "isbn": "9791171249466",
           "loans": 17,
           "rank": 17,
           "series": 1
         },
         {
-          "title": "아코디언 :천명관 장편소설",
-          "author": "천명관",
-          "publisher": "창비",
-          "cover": "https://shopping-phinf.pstatic.net/main_6041993/60419931459.20260612143521.jpg",
-          "link": "https://data4library.kr/bookV?seq=7282009",
-          "isbn": "9788936439965",
-          "loans": 16,
+          "title": "타키 포오의 코믹 어드벤처 6 - 캐릭온TV 오리지널 코믹스",
+          "author": "캐릭온TV (원작), 안도감 (글), 김규태 (그림)",
+          "publisher": "대원키즈",
+          "cover": "https://image.aladin.co.kr/product/34499/61/cover200/k452932751_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6934300",
+          "isbn": "9791171249480",
+          "loans": 17,
           "rank": 18,
           "series": 1
         },
         {
-          "title": "고양이 해결사 깜냥",
-          "author": "홍민정 동화, 김재희 그림",
-          "publisher": "창비",
-          "cover": "https://image.aladin.co.kr/product/24790/61/cover/8936447866_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=5784086",
-          "isbn": "9788936447861",
-          "loans": 16,
+          "title": "비밀요원 레너드",
+          "author": "박설연, 김덕영",
+          "publisher": "아울북(북이십일 아울북)",
+          "cover": "https://image.aladin.co.kr/product/38495/56/cover200/k772135318_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7210933",
+          "isbn": "9791173577239",
+          "loans": 17,
           "rank": 19,
           "series": 1
         },
         {
-          "title": "에그박사 :Egg&bugs",
-          "author": "원작: 에그박사, 홍종현",
-          "publisher": "미래엔",
-          "cover": "https://image.aladin.co.kr/product/31930/10/cover/k412833952_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6716547",
-          "isbn": "9791168415539",
-          "loans": 16,
+          "title": "백앤아 :교양이 층층 쌓이는 점프 맵",
+          "author": "원작: 백앤아, 돌만",
+          "publisher": "샌드박스네트워크",
+          "cover": "https://image.aladin.co.kr/product/32315/56/cover/k142834154_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6750790",
+          "isbn": "9791192504261",
+          "loans": 17,
           "rank": 20,
           "series": 1
         }
