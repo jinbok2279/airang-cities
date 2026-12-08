@@ -10,6 +10,7 @@
 """
 
 import hashlib
+import html
 import json
 import os
 import re
@@ -705,6 +706,11 @@ def main():
             city.append(e)
     if not lib and old.get("lib"):
         lib = [e for e in old["lib"] if (e.get("end") or "9") >= today.isoformat()]
+    # 출처가 &lt; 같은 글자를 그대로 보내는 경우(고양 도서관)가 있어 사람이 읽는 글자로 바꿈 (2026-12-08)
+    for e in city + lib:
+        for k in ("title", "place"):
+            if isinstance(e.get(k), str) and "&" in e[k]:
+                e[k] = html.unescape(html.unescape(e[k]))
     city.sort(key=lambda e: (max(e["start"], today.isoformat()), e["title"]))
     lib.sort(key=lambda e: (e["status"] != "접수중", e.get("applyEnd") or "9", e["start"]))
     os.makedirs("output", exist_ok=True)

@@ -2024,6 +2024,9 @@ function viewElite() {
 // ---------- 이용 안내 · 개인정보 ----------
 // ---------- 업데이트 소식 (날짜별) ----------
 const NEWS = [
+  { d: "2026-12-08", v: "1.0.76", t: "일요일 병원·공휴일 병원 따로 보기", items: [
+    "📅 동네병원·약국에서 <b>일요일</b>과 <b>공휴일</b>을 따로 골라 볼 수 있어요. 일요일엔 일요일에 여는 곳만 나와요.",
+    "🏫 용인 수지구 어린이집이 기흥구로 잘못 보이던 것을 고쳤어요."] },
   { d: "2026-12-07", v: "1.0.75", t: "카톡으로 바로 공유 · 카톡 채널", items: [
     "💛 홈 맨 위 노란 <b>공유</b> 버튼을 누르면 우리 도시 사진이 들어간 카드로 카톡에 바로 보낼 수 있어요.",
     "📢 카톡 채널 <b>아이랑</b>이 생겼어요. 친구 추가하면 새 기능·방학 급식 안내를 카톡으로 받아요 (전체 → 정보)."] },
@@ -2042,7 +2045,7 @@ const NEWS = [
     "📱 아래 메뉴에 <b>유치원</b> 버튼이 생겨서 한 번에 들어갈 수 있어요."] },
   { d: "2026-11-03", v: "1.0.65", t: "지금 문 연 소아과 · 경기도 31곳 모두", items: [
     "🩺 홈에 <b>지금 문 연 소아과</b>가 생겼어요. 누르면 지금 진료 중인 소아청소년과만 바로 골라 보여 줘요.",
-    "🌙 <b>동네병원</b>에서 <b>지금 진료 중 · 밤 8시 이후 · 일요일·공휴일</b>로 골라 볼 수 있어요.",
+    "🌙 <b>동네병원</b>에서 <b>지금 진료 중 · 밤 8시 이후 · 일요일 · 공휴일</b>로 골라 볼 수 있어요.",
     "🏙️ <b>과천·동두천·여주·양평·가평·연천</b>이 열려 경기도 31개 시·군을 모두 볼 수 있어요."] },
   { d: "2026-11-03", v: "1.0.64", t: "충남 천안·아산이 열렸어요", items: [
     "🏙️ <b>다른 도시 둘러보기</b>에 <b>충남</b> 버튼이 생겼어요. 아이랑은 이제 경기·서울·인천·충남 57곳에서 볼 수 있어요."] },
@@ -2177,7 +2180,7 @@ const NEWS = [
 ];
 function newsDate(d) { const [y, m, dd] = d.split("-").map(Number); return `${m}월 ${dd}일`; }
 // 새 버전으로 바뀐 걸 홈 맨 위에 한 번 알려 줌 (닫거나 소식을 보면 사라짐)
-const APP_VER = "1.0.75";
+const APP_VER = "1.0.76";
 let UPDATED_FROM = null;
 const IS_NEW_PHONE = !store("edu.appVer");   // 이 휴대폰에서 처음 열었는지 (예전에 쓴 적 있으면 앱 버전이 남아 있음)
 (function () { const last = store("edu.appVer"); if (last && last !== APP_VER) UPDATED_FROM = last; if (!last) store("edu.appVer", APP_VER); })();
@@ -2681,13 +2684,13 @@ function viewHosp(keepFocus) {
   }
   if (hsTab === "clinic" || hsTab === "hosp") {   // 의원·병원: 지금 진료 / 밤 8시 이후 / 일요일·공휴일
     const late = t => t && t.length >= 8 && (+t.slice(4) >= 2000 || +t.slice(4) < +t.slice(0, 4));
-    const OF = { "🟢 지금 진료 중": x => (hsToday(x) || {}).open, "🌙 밤 8시 이후": x => x.h && x.h.slice(0, 5).some(late), "📅 일요일·공휴일": x => x.h && (x.h[6] || x.h[7]) };
+    const OF = { "🟢 지금 진료 중": x => (hsToday(x) || {}).open, "🌙 밤 8시 이후": x => x.h && x.h.slice(0, 5).some(late), "📅 일요일": x => x.h && !!x.h[6], "🎌 공휴일": x => x.h && !!x.h[7] };   // 일요일·공휴일을 한 칸으로 묶으면 공휴일에만 여는 곳이 일요일에 섞여 나옴 (2026-12-08)
     if (!OF[hsOf]) hsOf = "전체";
     depts += `<div style="display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;margin-top:4px">${["전체", ...Object.keys(OF)].map(v => chip("of", v, hsOf === v, v === "전체" ? "진료 시간 전체" : v)).join("")}</div>`;
     if (hsOf !== "전체") list = list.filter(OF[hsOf]);
   }
   if (hsTab === "pharm") {   // 약국: 지금 영업 / 일요일·공휴일 / 밤 9시 이후 (h = [월~일, 공휴일] "09002100")
-    const PF = { "지금 영업": x => (hsToday(x) || {}).open, "일요일·공휴일": x => x.h && (x.h[6] || x.h[7]),
+    const PF = { "지금 영업": x => (hsToday(x) || {}).open, "일요일": x => x.h && !!x.h[6], "공휴일": x => x.h && !!x.h[7],
       "밤 9시 이후": x => x.h && x.h.slice(0, 5).some(t => t.length >= 8 && (+t.slice(4) >= 2100 || +t.slice(4) < +t.slice(0, 4))) };
     if (!PF[hsPf]) hsPf = "전체";
     depts = `<div style="display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;margin-top:10px">${["전체", ...Object.keys(PF)].map(v => chip("pf", v, hsPf === v)).join("")}</div>`;

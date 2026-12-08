@@ -106,6 +106,11 @@ def main():
             elif whole:
                 g0 = gu_of(addr)
                 g = g0 if g0 in C["gus"] else next((x for x in GUS if x and x in d["sigunname"]), "")
+            else:
+                # 주소에 적힌 구가 있으면 그게 맞음 — 용인 기흥구 코드로 수지구 어린이집 167곳이 같이 내려옴 (2026-12-08 확인)
+                g0 = gu_of(addr)
+                if g0 in C["gus"]:
+                    g = g0
             dong = dong_of(addr) or guess(g, addr)
             out[d["stcode"]] = {
                 "id": d["stcode"], "n": d["crname"], "type": d["crtypename"], "gu": g, "dong": dong,
