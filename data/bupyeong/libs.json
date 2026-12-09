@@ -142,38 +142,9 @@
     {
       "name": "인천광역시교육청신트리도서관",
       "gu": "",
-      "status": "open",
+      "status": "none",
       "message": "",
-      "rooms": [
-        {
-          "name": "1열람실",
-          "total": 103,
-          "used": 4,
-          "left": 99,
-          "wait": 0
-        },
-        {
-          "name": "2열람실",
-          "total": 80,
-          "used": 1,
-          "left": 79,
-          "wait": 0
-        },
-        {
-          "name": "3열람실",
-          "total": 137,
-          "used": 3,
-          "left": 134,
-          "wait": 0
-        },
-        {
-          "name": "4열람실",
-          "total": 120,
-          "used": 7,
-          "left": 113,
-          "wait": 0
-        }
-      ],
+      "rooms": [],
       "link": "",
       "home": "https://lib.ice.go.kr/shintree/",
       "code": "123003",
@@ -187,5 +158,5 @@
       "seat_link": "http://seat8.ice.go.kr/EZ5500/SEAT/RoomStatus.aspx"
     }
   ],
-  "seats_at": "2026-12-09 07:16:25"
+  "seats_at": "2026-12-09 09:06:21"
 }
