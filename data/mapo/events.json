@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-10 18:33:07",
+ "updated_at": "2026-12-11 06:37:56",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -48,21 +48,6 @@
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=4812e8fcf8f64cbe8765b4d2fe8ebf3c&thumb=Y"
   },
   {
-   "id": "Se90488f6ee",
-   "title": "[마포문화재단] 제11회 마포 M 클래식 축제",
-   "start": "2026-06-04",
-   "end": "2026-12-23",
-   "place": "마포아트센터 아트홀맥, 플레이맥",
-   "time": "프로그램별 상이",
-   "grade": "8세이상 관람가능",
-   "price": "프로그램별 상이",
-   "free": false,
-   "kind": "축제-문화/예술",
-   "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=158568&menuNo=200010",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=9cea0757d5c74a81a43ecbbcb5c29b33&thumb=Y"
-  },
-  {
    "id": "S601a3b5cd6",
    "title": "[마포구립서강도서관] 서강도서관 자원활동가(서강도서관프렌즈) 책병원 오픈",
    "start": "2026-12-11",
@@ -91,6 +76,21 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160400&menuNo=200008",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=0050b95478494b54ae56936fcdf495fe&thumb=Y"
+  },
+  {
+   "id": "Se90488f6ee",
+   "title": "[마포문화재단] 제11회 마포 M 클래식 축제",
+   "start": "2026-06-04",
+   "end": "2026-12-23",
+   "place": "마포아트센터 아트홀맥, 플레이맥",
+   "time": "프로그램별 상이",
+   "grade": "8세이상 관람가능",
+   "price": "프로그램별 상이",
+   "free": false,
+   "kind": "축제-문화/예술",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=158568&menuNo=200010",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=9cea0757d5c74a81a43ecbbcb5c29b33&thumb=Y"
   },
   {
    "id": "S16493f7a25",
@@ -248,7 +248,7 @@
    "place": "인사이터홈 R2(서울 마포구 동교로 196, 4층)",
    "time": "19:00~20:30",
    "grade": "누구나",
-   "price": "49000원",
+   "price": "49,000원(1인)",
    "free": false,
    "kind": "교육/체험",
    "src": "seoul",
@@ -830,6 +830,21 @@
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=f0983e8cc8024af8bb7b9d953d7e0803&thumb=Y"
   },
   {
+   "id": "Sc5e7c9aabc",
+   "title": "[마포구립서강도서관] 연말 바자회 (서강도서관 자원활동가 주관)",
+   "start": "2026-12-11",
+   "end": "2026-12-11",
+   "place": "마포구립서강도서관 5층 로비",
+   "time": "16:00~소진시",
+   "grade": "누구나",
+   "price": "",
+   "free": true,
+   "kind": "기타",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160347&menuNo=200013",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=40dfaa691d3348219f1b0ea42fe25ae3&thumb=Y"
+  },
+  {
    "id": "RS261124093150069119",
    "title": "[월드컵공원] 꽁지 불빛 반딧불이 해설(12월)",
    "lib": "서울특별시 산악문화체험센터>반딧불이생태관",
@@ -848,6 +863,21 @@
    "src": "yeyak",
    "kind": "자연/과학",
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261124093150069119"
+  },
+  {
+   "id": "Saa7b0d339e",
+   "title": "공간지원 전시 [생존자의 방] survivors’ room",
+   "start": "2026-12-11",
+   "end": "2026-12-19",
+   "place": "이한열기념관 3층 기획전시실",
+   "time": "10:00~17:00 (휴무일 없음)",
+   "grade": "누구나",
+   "price": "",
+   "free": true,
+   "kind": "전시/미술",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160384&menuNo=200009",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=f77d75c95386413ead45a8e2ec961cf9&thumb=Y"
   },
   {
    "id": "RS261130101012871186",
@@ -883,36 +913,6 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160428&menuNo=200009",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=c2e5222245fc4bd59aa95569b6c67efd&thumb=Y"
-  },
-  {
-   "id": "Sc5e7c9aabc",
-   "title": "[마포구립서강도서관] 연말 바자회 (서강도서관 자원활동가 주관)",
-   "start": "2026-12-11",
-   "end": "2026-12-11",
-   "place": "마포구립서강도서관 5층 로비",
-   "time": "16:00~소진시",
-   "grade": "누구나",
-   "price": "",
-   "free": true,
-   "kind": "기타",
-   "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160347&menuNo=200013",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=40dfaa691d3348219f1b0ea42fe25ae3&thumb=Y"
-  },
-  {
-   "id": "Saa7b0d339e",
-   "title": "공간지원 전시 [생존자의 방] survivors’ room",
-   "start": "2026-12-11",
-   "end": "2026-12-19",
-   "place": "이한열기념관 3층 기획전시실",
-   "time": "10:00~17:00 (휴무일 없음)",
-   "grade": "누구나",
-   "price": "",
-   "free": true,
-   "kind": "전시/미술",
-   "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160384&menuNo=200009",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=f77d75c95386413ead45a8e2ec961cf9&thumb=Y"
   },
   {
    "id": "S6f41c71f8e",
