@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-09 14:31:17",
+ "updated_at": "2026-12-10 18:34:43",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -35,15 +35,35 @@
  ],
  "lib": [
   {
+   "id": "RS260719180047539168",
+   "title": "북서울꿈의숲정원문화힐링센터_(토)어린이 정원학교",
+   "lib": "북서울꿈의숲",
+   "target": "제한없음",
+   "place": "북서울꿈의숲",
+   "start": "2026-12-01",
+   "end": "2026-12-19",
+   "period": "",
+   "applyStart": "2026-11-20",
+   "applyEnd": "2026-12-19",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": false,
+   "src": "yeyak",
+   "kind": "교육체험",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260719180047539168"
+  },
+  {
    "id": "RXML-GB230601",
    "title": "서울형 키즈카페 강북구 번3동점(강북구 'PLAY ON')",
    "lib": "서울특별시 강북구 오현로 208 번동주공아파트 309동, 1층 (주민복지관 1, 어린이실내놀이터)",
    "target": "유아",
    "place": "서울특별시 강북구 오현로 208 번동주공아파트 309동, 1층 (주민복지관 1, 어린이실내놀이터)",
-   "start": "2026-12-09",
+   "start": "2026-12-10",
    "end": "2026-12-21",
    "period": "",
-   "applyStart": "2026-12-09",
+   "applyStart": "2026-12-10",
    "applyEnd": "2026-12-21",
    "apply": "",
    "count": "",
@@ -60,10 +80,10 @@
    "lib": "서울특별시 강북구 삼양로 220 반도중앙교회 교육관 1층 (미아동)",
    "target": "유아",
    "place": "서울특별시 강북구 삼양로 220 반도중앙교회 교육관 1층 (미아동)",
-   "start": "2026-12-09",
+   "start": "2026-12-10",
    "end": "2026-12-21",
    "period": "",
-   "applyStart": "2026-12-09",
+   "applyStart": "2026-12-10",
    "applyEnd": "2026-12-21",
    "apply": "",
    "count": "",
@@ -230,6 +250,26 @@
    "src": "yeyak",
    "kind": "도시농업",
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S250605185735074262"
+  },
+  {
+   "id": "RS261119171857746748",
+   "title": "북서울꿈의숲정원문화힐링센터_홈가드닝 (토)",
+   "lib": "북서울꿈의숲",
+   "target": "성인",
+   "place": "북서울꿈의숲",
+   "start": "2026-12-01",
+   "end": "2026-12-19",
+   "period": "",
+   "applyStart": "2026-11-20",
+   "applyEnd": "2026-12-19",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": false,
+   "src": "yeyak",
+   "kind": "교육체험",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261119171857746748"
   }
  ]
 }
