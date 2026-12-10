@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-09 14:26:44",
+ "updated_at": "2026-12-10 18:29:50",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -44,6 +44,19 @@
    "free": false,
    "src": "culture",
    "link": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=79295"
+  },
+  {
+   "id": "C75e97fd188",
+   "title": "[대전] 유니버설발레단, 호두까기인형",
+   "start": "2026-12-11",
+   "end": "2026-12-12",
+   "place": "대전예술의전당 아트홀",
+   "time": "20261211 ~ 20261212",
+   "grade": "",
+   "price": "",
+   "free": false,
+   "src": "culture",
+   "link": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=79484"
   },
   {
    "id": "S7258793a0a",
@@ -132,6 +145,21 @@
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=ce49df97de6046638e869d291fc34168&thumb=Y"
   },
   {
+   "id": "S8db5297160",
+   "title": "[서울시립교향악단] 2026 서울시향 얍 판 츠베덴의 베토벤 환희의 송가 ①②",
+   "start": "2026-12-17",
+   "end": "2026-12-18",
+   "place": "예술의전당 콘서트홀",
+   "time": "19:30~20:50",
+   "grade": "초등학생 이상",
+   "price": "R 150,000원 S 120,000원 A 80,000원 B 40,000",
+   "free": false,
+   "kind": "클래식",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160421&menuNo=200008",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=2aec81f1a2d54198a578dc93325b86e0&thumb=Y"
+  },
+  {
    "id": "KPF308325",
    "title": "서리풀악동문화공연, 산타와 루돌프 (12월)",
    "start": "2026-12-18",
@@ -190,6 +218,19 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160099&menuNo=200008",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=2b86984386c6445cb144e13f1b5e8532&thumb=Y"
+  },
+  {
+   "id": "C7ea9045138",
+   "title": "2026 아이레 앙상블 정기연주회",
+   "start": "2026-12-26",
+   "end": "2026-12-26",
+   "place": "예술의전당 [서울] IBK기업은행챔버홀",
+   "time": "20261226 ~ 20261226",
+   "grade": "",
+   "price": "",
+   "free": false,
+   "src": "culture",
+   "link": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=78129"
   },
   {
    "id": "Ca172b92d24",
@@ -272,10 +313,10 @@
    "lib": "서울특별시 서초구 사임당로 115 헤센파크힐 L층",
    "target": "유아",
    "place": "서울특별시 서초구 사임당로 115 헤센파크힐 L층",
-   "start": "2026-12-09",
+   "start": "2026-12-10",
    "end": "2026-12-21",
    "period": "",
-   "applyStart": "2026-12-09",
+   "applyStart": "2026-12-10",
    "applyEnd": "2026-12-21",
    "apply": "",
    "count": "",
@@ -292,10 +333,10 @@
    "lib": "서울특별시 서초구 양재천로 125-10 양재공영주차빌딩 2층 (양재동)",
    "target": "유아",
    "place": "서울특별시 서초구 양재천로 125-10 양재공영주차빌딩 2층 (양재동)",
-   "start": "2026-12-09",
+   "start": "2026-12-10",
    "end": "2026-12-21",
    "period": "",
-   "applyStart": "2026-12-09",
+   "applyStart": "2026-12-10",
    "applyEnd": "2026-12-21",
    "apply": "",
    "count": "",
@@ -312,10 +353,10 @@
    "lib": "서울특별시 서초구 방배천로24길 8 방주교회 1층 (방배동)",
    "target": "유아",
    "place": "서울특별시 서초구 방배천로24길 8 방주교회 1층 (방배동)",
-   "start": "2026-12-09",
+   "start": "2026-12-10",
    "end": "2026-12-21",
    "period": "",
-   "applyStart": "2026-12-09",
+   "applyStart": "2026-12-10",
    "applyEnd": "2026-12-21",
    "apply": "",
    "count": "",
@@ -332,10 +373,10 @@
    "lib": "서울특별시 서초구 양재대로2길 110 우면열린문화센터 1층 (우면동)",
    "target": "유아",
    "place": "서울특별시 서초구 양재대로2길 110 우면열린문화센터 1층 (우면동)",
-   "start": "2026-12-09",
+   "start": "2026-12-10",
    "end": "2026-12-21",
    "period": "",
-   "applyStart": "2026-12-09",
+   "applyStart": "2026-12-10",
    "applyEnd": "2026-12-21",
    "apply": "",
    "count": "",
@@ -352,10 +393,10 @@
    "lib": "서울특별시 서초구 서초대로 50  (방배동, 디에이치방배) 커뮤니티시설 1층",
    "target": "유아",
    "place": "서울특별시 서초구 서초대로 50  (방배동, 디에이치방배) 커뮤니티시설 1층",
-   "start": "2026-12-09",
+   "start": "2026-12-10",
    "end": "2026-12-21",
    "period": "",
-   "applyStart": "2026-12-09",
+   "applyStart": "2026-12-10",
    "applyEnd": "2026-12-21",
    "apply": "",
    "count": "",
@@ -388,6 +429,21 @@
   }
  ],
  "adult": [
+  {
+   "id": "S5dcd614ef7",
+   "title": "[그루브재즈데이] November in Jazz - 그루버김&재즈업밴드",
+   "start": "2026-12-10",
+   "end": "2026-12-10",
+   "place": "재즈클럽그루브",
+   "time": "20:00~22:00",
+   "grade": "누구나",
+   "price": "15,000원",
+   "free": false,
+   "kind": "콘서트",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160418&menuNo=200008",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=8edacf85c97741d395790754ea5e3c92&thumb=Y"
+  },
   {
    "id": "RS250103153915708411",
    "title": "광역반려식물병원(26년 11월~12월)",
@@ -429,19 +485,19 @@
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S240614090652487117"
   },
   {
-   "id": "S5dcd614ef7",
-   "title": "[그루브재즈데이] November in Jazz - 그루버김&재즈업밴드",
-   "start": "2026-12-10",
-   "end": "2026-12-10",
-   "place": "재즈클럽그루브",
-   "time": "20:00~22:00",
+   "id": "Sd1ae1544b4",
+   "title": "[크리스마스 재즈콘서트] Christmas Jazz in Groove",
+   "start": "2026-12-23",
+   "end": "2026-12-23",
+   "place": "재즈클럽 그루브",
+   "time": "20:00~22:00(인터미션 10분 포함)",
    "grade": "누구나",
    "price": "15,000원",
    "free": false,
    "kind": "콘서트",
    "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160418&menuNo=200008",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=8edacf85c97741d395790754ea5e3c92&thumb=Y"
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160479&menuNo=200008",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=3ec645db68db487caee2e21cb8dd14a8&thumb=Y"
   }
  ]
 }
