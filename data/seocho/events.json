@@ -1,50 +1,7 @@
 {
- "updated_at": "2026-12-10 18:29:50",
+ "updated_at": "2026-12-11 06:34:51",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
-  {
-   "id": "S6acd24efed",
-   "title": "2026 이민하 피리 독주회",
-   "start": "2026-12-10",
-   "end": "2026-12-10",
-   "place": "국립국악원 풍류사랑방",
-   "time": "19:30",
-   "grade": "초등학생이상 입장가능",
-   "price": "",
-   "free": true,
-   "kind": "국악",
-   "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160287&menuNo=200008",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=645b4f4ab8f94a448250f1a5981f0ad7&thumb=Y"
-  },
-  {
-   "id": "S9ccf7190e6",
-   "title": "[서초문화재단] 2026 서리풀 송년음악회 [Eve of New Beginning]",
-   "start": "2026-12-10",
-   "end": "2026-12-10",
-   "place": "반포심산아트홀",
-   "time": "목 19:30",
-   "grade": "초등학생이상 관람가능",
-   "price": "R석 : 2만원 S석 : 1만5천원",
-   "free": false,
-   "kind": "클래식",
-   "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160335&menuNo=200008",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=6f8580df9d5144d783fc2259abf2a3e9&thumb=Y"
-  },
-  {
-   "id": "Cf1fd42aa3a",
-   "title": "전남광주통합특별시립발레단 제144회 정기공연: 호두까기 인형",
-   "start": "2026-12-10",
-   "end": "2026-12-12",
-   "place": "광주예술의전당",
-   "time": "20261210 ~ 20261212",
-   "grade": "",
-   "price": "",
-   "free": false,
-   "src": "culture",
-   "link": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=79295"
-  },
   {
    "id": "C75e97fd188",
    "title": "[대전] 유니버설발레단, 호두까기인형",
@@ -87,6 +44,19 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160205&menuNo=200008",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=1e97d4723b484315963617425217c307&thumb=Y"
+  },
+  {
+   "id": "Cf1fd42aa3a",
+   "title": "전남광주통합특별시립발레단 제144회 정기공연: 호두까기 인형",
+   "start": "2026-12-10",
+   "end": "2026-12-12",
+   "place": "광주예술의전당",
+   "time": "20261210 ~ 20261212",
+   "grade": "",
+   "price": "",
+   "free": false,
+   "src": "culture",
+   "link": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=79295"
   },
   {
    "id": "S3137b99206",
@@ -247,26 +217,6 @@
   }
  ],
  "lib": [
-  {
-   "id": "RS261123092429076331",
-   "title": "(매헌시민의숲)(토,오전)사계절 숲 속 놀이터/12월",
-   "lib": "매헌시민의숲 관리사무소 앞",
-   "target": "가족(6세이상 어린이와 보호자)",
-   "place": "매헌시민의숲 관리사무소 앞",
-   "start": "2026-11-23",
-   "end": "2026-12-12",
-   "period": "",
-   "applyStart": "2026-11-25",
-   "applyEnd": "2026-12-11",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": false,
-   "src": "yeyak",
-   "kind": "자연/과학",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261123092429076331"
-  },
   {
    "id": "RS261123130846634529",
    "title": "(매헌시민의숲)(목금,10시)조물조물 만들기 숲유치원(단체)/12월",
@@ -429,41 +379,6 @@
   }
  ],
  "adult": [
-  {
-   "id": "S5dcd614ef7",
-   "title": "[그루브재즈데이] November in Jazz - 그루버김&재즈업밴드",
-   "start": "2026-12-10",
-   "end": "2026-12-10",
-   "place": "재즈클럽그루브",
-   "time": "20:00~22:00",
-   "grade": "누구나",
-   "price": "15,000원",
-   "free": false,
-   "kind": "콘서트",
-   "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160418&menuNo=200008",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=8edacf85c97741d395790754ea5e3c92&thumb=Y"
-  },
-  {
-   "id": "RS250103153915708411",
-   "title": "광역반려식물병원(26년 11월~12월)",
-   "lib": "서울시 농업기술센터",
-   "target": "제한없음(서울시민 누구나)",
-   "place": "서울시 농업기술센터",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "period": "",
-   "applyStart": "2026-01-01",
-   "applyEnd": "2026-12-31",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": true,
-   "src": "yeyak",
-   "kind": "도시농업",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S250103153915708411"
-  },
   {
    "id": "RS240614090652487117",
    "title": "이야기가 있는 양재천 다리",
