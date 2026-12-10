@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-10 18:34:36",
+ "updated_at": "2026-12-11 06:39:12",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -205,13 +205,13 @@
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261123110137974224"
   },
   {
-   "id": "RS260123134318852685",
-   "title": "(서울숲)카드로 배우는 정원속 나무친구들/12월",
-   "lib": "서울숲 커뮤니티센터 1층",
-   "target": "가족(7세이상 어린이와 보호자)",
-   "place": "서울숲 커뮤니티센터 1층",
-   "start": "2026-11-23",
-   "end": "2026-12-19",
+   "id": "RS261123110756317542",
+   "title": "[서울숲]  공원생물탐사대 (12월) -일",
+   "lib": "서울숲>서울숲 커뮤니티센터",
+   "target": "가족(7세 이상 어린이와 보호자)",
+   "place": "서울숲>서울숲 커뮤니티센터",
+   "start": "2026-11-25",
+   "end": "2026-12-20",
    "period": "",
    "applyStart": "2026-11-25",
    "applyEnd": "2026-12-18",
@@ -222,7 +222,27 @@
    "free": false,
    "src": "yeyak",
    "kind": "자연/과학",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260123134318852685"
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261123110756317542"
+  },
+  {
+   "id": "RS261123111441483389",
+   "title": "[서울숲]신기한생물교실 (12월)-일",
+   "lib": "서울숲>서울숲 커뮤니티센터",
+   "target": "어린이(8세 이상 어린이)",
+   "place": "서울숲>서울숲 커뮤니티센터",
+   "start": "2026-11-25",
+   "end": "2026-12-20",
+   "period": "",
+   "applyStart": "2026-11-25",
+   "applyEnd": "2026-12-18",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": false,
+   "src": "yeyak",
+   "kind": "자연/과학",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261123111441483389"
   },
   {
    "id": "RS251224131709674675",
@@ -367,6 +387,26 @@
  ],
  "adult": [
   {
+   "id": "RS261118152535942411",
+   "title": "(서울숲)(토) 신기한 곤충나라 (2026서울숲 곤충아카데미③)",
+   "lib": "서울숲>서울숲 곤충식물원",
+   "target": "어린이(초등학생 이상)",
+   "place": "서울숲>서울숲 곤충식물원",
+   "start": "2026-11-20",
+   "end": "2026-12-26",
+   "period": "",
+   "applyStart": "2026-11-20",
+   "applyEnd": "2026-12-25",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": false,
+   "src": "yeyak",
+   "kind": "자연/과학",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261118152535942411"
+  },
+  {
    "id": "S0f91aea63b",
    "title": "[서울디자인재단] 2025 [Now for Zero-Waste Vol.2 : 새로제로] 展",
    "start": "2026-01-02",
@@ -406,7 +446,7 @@
    "end": "2026-12-11",
    "period": "",
    "applyStart": "2026-11-25",
-   "applyEnd": "2026-12-10",
+   "applyEnd": "2026-12-11",
    "apply": "",
    "count": "",
    "status": "접수중",
