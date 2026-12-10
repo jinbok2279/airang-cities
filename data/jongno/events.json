@@ -1,7 +1,22 @@
 {
- "updated_at": "2026-12-10 18:46:56",
+ "updated_at": "2026-12-11 06:46:57",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
+  {
+   "id": "S62adbc1865",
+   "title": "2026 광화문마켓",
+   "start": "2026-12-11",
+   "end": "2027-01-10",
+   "place": "광화문광장 및 세종로공원 일대",
+   "time": "(일-목) 17:30~22:00 / (금-토) 17:30~22:30",
+   "grade": "누구나",
+   "price": "",
+   "free": true,
+   "kind": "기타",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=159960&menuNo=200013",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=fdd925d98803495182c21ce9d89660b0&thumb=Y"
+  },
   {
    "id": "T2720203",
    "title": "2026 서울거리공연 구석구석라이브",
@@ -16,6 +31,21 @@
    "src": "tour",
    "img": "https://tong.visitkorea.or.kr/cms/resource/74/4060474_image2_1.png",
    "link": "https://search.naver.com/search.naver?query=2026%20%EC%84%9C%EC%9A%B8%EA%B1%B0%EB%A6%AC%EA%B3%B5%EC%97%B0%20%EA%B5%AC%EC%84%9D%EA%B5%AC%EC%84%9D%EB%9D%BC%EC%9D%B4%EB%B8%8C"
+  },
+  {
+   "id": "Se0a24f1449",
+   "title": "2026 서울빛초롱축제",
+   "start": "2026-12-11",
+   "end": "2027-01-31",
+   "place": "청계천 일대(청계광장 ~ 삼일교) ",
+   "time": "18:00 ~ 23:00",
+   "grade": "누구나",
+   "price": "",
+   "free": true,
+   "kind": "기타",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=159958&menuNo=200013",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=969d2eb3c5ff4e65b4e0ef7b65df18ca&thumb=Y"
   },
   {
    "id": "S4306e6272b",
@@ -106,6 +136,21 @@
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=6d9ed4c6c80d4f92b67f169b499a1ce3&thumb=Y"
   },
   {
+   "id": "S97d672b9a1",
+   "title": "[서울시] 2026 서울라이트 광화문 [윤슬 : 시간의 수면]",
+   "start": "2026-12-11",
+   "end": "2027-01-10",
+   "place": "광화문광장 북측",
+   "time": "18:00~23:00",
+   "grade": "누구나",
+   "price": "",
+   "free": true,
+   "kind": "축제-문화/예술",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160015&menuNo=200010",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=ff8ed449e5764306b7d01409ebbd6aaf&thumb=Y"
+  },
+  {
    "id": "S05b5bf967b",
    "title": "[서울역사박물관] 2026년 [느낌있는 박물관] 중·고등학교 특수학급 기관 모집",
    "start": "2026-04-01",
@@ -149,21 +194,6 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=156746&menuNo=200011",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=94d1c28647de4daf8f612b8fe830a020&thumb=Y"
-  },
-  {
-   "id": "S4c6e70c3ce",
-   "title": "[세종문화회관] 26 세종시즌 [송년 음악회]",
-   "start": "2026-12-10",
-   "end": "2026-12-10",
-   "place": "세종대극장",
-   "time": "19:30",
-   "grade": "7세 이상 관람 가능 (2019년 포함 이전 출생자)",
-   "price": "R석 50,000원 S석 40,000원 A석 30,000원",
-   "free": false,
-   "kind": "국악",
-   "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160472&menuNo=200008",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=a0828fe957824c969b7afb2bb4a3aeab&thumb=Y"
   },
   {
    "id": "S491ca7520b",
@@ -211,6 +241,21 @@
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=bbbb8bdc08be4674818c864340efa4c8&thumb=Y"
   },
   {
+   "id": "T3035607",
+   "title": "광화문 마켓",
+   "start": "2026-12-11",
+   "end": "2027-01-10",
+   "place": "종로구 세종대로 지하172 (세종로)",
+   "time": "",
+   "grade": "",
+   "price": "",
+   "free": false,
+   "kind": "축제",
+   "src": "tour",
+   "img": "https://tong.visitkorea.or.kr/cms/resource/78/4153378_image2_1.png",
+   "link": "https://search.naver.com/search.naver?query=%EA%B4%91%ED%99%94%EB%AC%B8%20%EB%A7%88%EC%BC%93"
+  },
+  {
    "id": "T4060434",
    "title": "국악공연 진연",
    "start": "2026-01-01",
@@ -239,6 +284,21 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160278&menuNo=200009",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=2d0cdaa6a5ca408b9862f4578cbdb9ad&thumb=Y"
+  },
+  {
+   "id": "S4a5a4674a9",
+   "title": "김빛나 작곡·아쟁발표회 Meta-message Ⅲ [시간이력지도 TIME GRAPH]",
+   "start": "2026-12-11",
+   "end": "2026-12-11",
+   "place": "서울돈화문국악당",
+   "time": "19:30",
+   "grade": "초등학생이상 입장가능",
+   "price": "전석 20,000원 (학생 50%, 예술인패스 30% 할인)",
+   "free": false,
+   "kind": "국악",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160388&menuNo=200008",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=abc8b8b50c194c53825af3312c13efa4&thumb=Y"
   },
   {
    "id": "T2809535",
@@ -316,6 +376,21 @@
    "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF304831_261029_133704.gif"
   },
   {
+   "id": "T3073454",
+   "title": "서울라이트 광화문",
+   "start": "2026-12-11",
+   "end": "2027-01-10",
+   "place": "종로구 세종로 1-68",
+   "time": "",
+   "grade": "",
+   "price": "",
+   "free": false,
+   "kind": "축제",
+   "src": "tour",
+   "img": "https://tong.visitkorea.or.kr/cms/resource/53/4187853_image2_1.png",
+   "link": "https://search.naver.com/search.naver?query=%EC%84%9C%EC%9A%B8%EB%9D%BC%EC%9D%B4%ED%8A%B8%20%EA%B4%91%ED%99%94%EB%AC%B8"
+  },
+  {
    "id": "Sce400f0c8b",
    "title": "연극 [카즈오カズオ]",
    "start": "2026-12-03",
@@ -359,96 +434,6 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160136&menuNo=200009",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=e4fbedd5bb294f9bbea4c81641890286&thumb=Y"
-  },
-  {
-   "id": "S62adbc1865",
-   "title": "2026 광화문마켓",
-   "start": "2026-12-11",
-   "end": "2027-01-10",
-   "place": "광화문광장 및 세종로공원 일대",
-   "time": "(일-목) 17:30~22:00 / (금-토) 17:30~22:30",
-   "grade": "누구나",
-   "price": "",
-   "free": true,
-   "kind": "기타",
-   "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=159960&menuNo=200013",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=fdd925d98803495182c21ce9d89660b0&thumb=Y"
-  },
-  {
-   "id": "Se0a24f1449",
-   "title": "2026 서울빛초롱축제",
-   "start": "2026-12-11",
-   "end": "2027-01-31",
-   "place": "청계천 일대(청계광장 ~ 삼일교) ",
-   "time": "18:00 ~ 23:00",
-   "grade": "누구나",
-   "price": "",
-   "free": true,
-   "kind": "기타",
-   "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=159958&menuNo=200013",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=969d2eb3c5ff4e65b4e0ef7b65df18ca&thumb=Y"
-  },
-  {
-   "id": "S97d672b9a1",
-   "title": "[서울시] 2026 서울라이트 광화문 [윤슬 : 시간의 수면]",
-   "start": "2026-12-11",
-   "end": "2027-01-10",
-   "place": "광화문광장 북측",
-   "time": "18:00~23:00",
-   "grade": "누구나",
-   "price": "",
-   "free": true,
-   "kind": "축제-문화/예술",
-   "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160015&menuNo=200010",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=ff8ed449e5764306b7d01409ebbd6aaf&thumb=Y"
-  },
-  {
-   "id": "T3035607",
-   "title": "광화문 마켓",
-   "start": "2026-12-11",
-   "end": "2027-01-10",
-   "place": "종로구 세종대로 지하172 (세종로)",
-   "time": "",
-   "grade": "",
-   "price": "",
-   "free": false,
-   "kind": "축제",
-   "src": "tour",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/78/4153378_image2_1.png",
-   "link": "https://search.naver.com/search.naver?query=%EA%B4%91%ED%99%94%EB%AC%B8%20%EB%A7%88%EC%BC%93"
-  },
-  {
-   "id": "S4a5a4674a9",
-   "title": "김빛나 작곡·아쟁발표회 Meta-message Ⅲ [시간이력지도 TIME GRAPH]",
-   "start": "2026-12-11",
-   "end": "2026-12-11",
-   "place": "서울돈화문국악당",
-   "time": "19:30",
-   "grade": "초등학생이상 입장가능",
-   "price": "전석 20,000원 (학생 50%, 예술인패스 30% 할인)",
-   "free": false,
-   "kind": "국악",
-   "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160388&menuNo=200008",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=abc8b8b50c194c53825af3312c13efa4&thumb=Y"
-  },
-  {
-   "id": "T3073454",
-   "title": "서울라이트 광화문",
-   "start": "2026-12-11",
-   "end": "2027-01-10",
-   "place": "종로구 세종로 1-68",
-   "time": "",
-   "grade": "",
-   "price": "",
-   "free": false,
-   "kind": "축제",
-   "src": "tour",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/53/4187853_image2_1.png",
-   "link": "https://search.naver.com/search.naver?query=%EC%84%9C%EC%9A%B8%EB%9D%BC%EC%9D%B4%ED%8A%B8%20%EA%B4%91%ED%99%94%EB%AC%B8"
   },
   {
    "id": "Sa7bc5c8592",
@@ -569,6 +554,21 @@
    "src": "kopis",
    "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF308193",
    "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308193_261204_125025.gif"
+  },
+  {
+   "id": "S2ee451b882",
+   "title": "재능 혜화 마티네 with 뮤라포맨 (MURA 4MEN) 겨울, 4개의 STORY",
+   "start": "2026-12-17",
+   "end": "2026-12-17",
+   "place": "JCC 재능문화센터 콘서트홀",
+   "time": "11:00",
+   "grade": "만 7세 이상 관람 가능",
+   "price": "전석 30,000원(JCC회원 10% 할인)",
+   "free": false,
+   "kind": "클래식",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160485&menuNo=200008",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=a613f912c5634450bed57642af54fd93&thumb=Y"
   },
   {
    "id": "Sd12a105f65",
@@ -1105,6 +1105,21 @@
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=c2b1b7f717144ee7a5d287790d38e386&thumb=Y"
   },
   {
+   "id": "Sebfd8438c4",
+   "title": "[서울생활문화센터 체부] 2026 생활문화전시회 조각보 展 [스테인드 패브릭]",
+   "start": "2026-12-03",
+   "end": "2027-01-11",
+   "place": "윈도우 갤러리",
+   "time": "화-금 10:00~22:00 / 토-일 10:00~18:30",
+   "grade": "시민 누구나",
+   "price": "",
+   "free": true,
+   "kind": "전시/미술",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160502&menuNo=200009",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=5e5652c85f7e452fb4e7f989a508d7c2&thumb=Y"
+  },
+  {
    "id": "S8c70fa9688",
    "title": "[서울역사박물관] 2026년 딜쿠샤 개관 5주년 기념 작은전시 [딜쿠샤 앳 홈]",
    "start": "2026-12-01",
@@ -1550,6 +1565,21 @@
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=68b736462eca4e3e9d18e225584b04d0&thumb=Y"
   },
   {
+   "id": "S348cf95bba",
+   "title": "[서울생활문화센터 체부] 크리스마스 모닝 레이브 [AM SERVICE]",
+   "start": "2026-12-25",
+   "end": "2026-12-25",
+   "place": "서울생활문화센터 체부 체부홀",
+   "time": "9:00~13:00",
+   "grade": "누구나",
+   "price": "",
+   "free": true,
+   "kind": "콘서트",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160503&menuNo=200008",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=bf2ac7dfc5224fe5bf2ad1a6b5027f8f&thumb=Y"
+  },
+  {
    "id": "S11999b509d",
    "title": "연극 [안녕, 피터팬]",
    "start": "2026-12-25",
@@ -1578,26 +1608,6 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160281&menuNo=200011",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=63916726906c488cbe08ad40791e8ba8&thumb=Y"
-  },
-  {
-   "id": "RS261206142836482886",
-   "title": "[서울한옥홍보관] 서울한옥답사",
-   "lib": "서울한옥홍보관",
-   "target": "제한없음",
-   "place": "서울한옥홍보관",
-   "start": "2026-12-19",
-   "end": "2026-12-19",
-   "period": "",
-   "applyStart": "2026-12-14",
-   "applyEnd": "2026-12-19",
-   "apply": "",
-   "count": "",
-   "status": "접수전",
-   "btn": "",
-   "free": true,
-   "src": "yeyak",
-   "kind": "문화행사",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261206142836482886"
   }
  ]
 }
