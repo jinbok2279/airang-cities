@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-10 18:44:21",
+ "updated_at": "2026-12-11 06:46:22",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -16,21 +16,6 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160299&menuNo=200011",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=8efe0f5ee90e4c6c9eae00b505b6cc5d&thumb=Y"
-  },
-  {
-   "id": "S4c6117ed9c",
-   "title": "이수 미뇽 미년 개인전 《가없는 가족》",
-   "start": "2026-11-27",
-   "end": "2026-12-10",
-   "place": "OMG (서울시 용산구 대사관로12길 8)",
-   "time": "13:00 ~ 18:00 (월 휴관)",
-   "grade": "누구나",
-   "price": "",
-   "free": true,
-   "kind": "전시/미술",
-   "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160409&menuNo=200009",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=ef69ede8210c4555bf32cf3b6d0a2e8b&thumb=Y"
   },
   {
    "id": "KPF301113",
@@ -78,6 +63,19 @@
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=c1eec31fac6646c6921d9e46af11265d&thumb=Y"
   },
   {
+   "id": "C2024a8ef14",
+   "title": "넘버블록스",
+   "start": "2027-01-08",
+   "end": "2027-03-01",
+   "place": "국립중앙박물관 극장 용",
+   "time": "20270108 ~ 20270301",
+   "grade": "",
+   "price": "",
+   "free": false,
+   "src": "culture",
+   "link": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=79403"
+  },
+  {
    "id": "KPF305630",
    "title": "넘버블록스 시즌2: 자이언트 랜드를 찾아서 [서울]",
    "start": "2027-01-08",
@@ -94,26 +92,6 @@
   }
  ],
  "lib": [
-  {
-   "id": "RS261120093514081268",
-   "title": "(토)호시탐탐 남산탐험_숲속 친구들의 겨울 비밀",
-   "lib": "한남공원이용지원센터",
-   "target": "초등학생(초등 저학년 동반가족)",
-   "place": "한남공원이용지원센터",
-   "start": "2026-12-05",
-   "end": "2026-12-19",
-   "period": "",
-   "applyStart": "2026-11-20",
-   "applyEnd": "2026-12-17",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": true,
-   "src": "yeyak",
-   "kind": "공원탐방",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261120093514081268"
-  },
   {
    "id": "RXML-YS241201",
    "title": "서울형 키즈카페 용산구 후암동점(후암 초록숲 키즈카페)",
@@ -232,21 +210,6 @@
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=edccc8857cfe4ac1886089adadae554e&thumb=Y"
   },
   {
-   "id": "S557d32e171",
-   "title": "2026 제45회 대한민국작곡상 연주회",
-   "start": "2026-12-10",
-   "end": "2026-12-10",
-   "place": "일신홀",
-   "time": "19:00",
-   "grade": "누구나",
-   "price": "전석 20,000원 (협회 회원 50% 할인)",
-   "free": false,
-   "kind": "클래식",
-   "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160182&menuNo=200008",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=b5097cef0bc04de680fdef8a0aa841fb&thumb=Y"
-  },
-  {
    "id": "S1b697368f5",
    "title": "[서울문화재단] 2026 신당창작아케이드 [어쩌다 마주친 공예 in 노들섬]",
    "start": "2026-03-27",
@@ -275,26 +238,6 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=159358&menuNo=200009",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=52e233b5ee53432ba09471c9763c93ef&thumb=Y"
-  },
-  {
-   "id": "RS261120101425534733",
-   "title": "계절특별) 한국숲정원 빛의산책",
-   "lib": "한국숲정원",
-   "target": "성인(성인만 가능)",
-   "place": "한국숲정원",
-   "start": "2026-11-27",
-   "end": "2026-12-19",
-   "period": "",
-   "applyStart": "2026-11-20",
-   "applyEnd": "2026-12-17",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": true,
-   "src": "yeyak",
-   "kind": "공원탐방",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261120101425534733"
   },
   {
    "id": "S7467fd9207",
