@@ -33,8 +33,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: |
-          mkdir -p logs; : > logs/weather.txt
+      - timeout-minutes: 28   # 도시 반복이 길어져도 받은 만큼은 아래에서 저장되게 (2026-12-10)
+        run: |
+          mkdir -p logs; : > logs/weather.txt; rm -rf /tmp/airang-air
           # 도시 목록은 city.py 에서 (도시를 열면 자동으로 포함)
           PAIRS=$(python3 -c "import os;os.environ['CITY']='성남';import city;print(' '.join(n+':'+city.CITIES[n]['domain'] for n in city.CITIES))")
           for pair in $PAIRS; do
@@ -43,7 +44,8 @@ jobs:
           done
         env:
           WEATHER_KEY: ${{ secrets.WEATHER_KEY }}
-      - run: |
+      - if: always()
+        run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data logs; git diff --cached --quiet && exit 0
           git commit -m "날씨 업데이트"

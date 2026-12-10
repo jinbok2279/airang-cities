@@ -54,9 +54,29 @@ def get_json(url, params, tries=3):
                 last = raw[:200].replace(KEY, "***")
         except Exception as e:
             last = str(e).replace(KEY, "***")
+            if "429" in last:   # 하루 호출 한도 초과 — 다시 해도 안 됨. 기다리지 말고 바로 넘어감 (2026-12-10: 도시마다 40초씩 기다리다 35분 제한에 걸려 날씨가 통째로 저장 안 됨)
+                break
         time.sleep(3 * (i + 1))
     print("  응답 오류:", last)
     return None
+
+
+CACHE = os.environ.get("AIR_CACHE", "/tmp/airang-air")
+
+
+def cached(name, fetch):
+    """에어코리아 응답을 실행 하나 동안 도시끼리 나눠 씀. 실패(한도 초과 등)도 기억해서 다음 도시는 바로 건너뜀"""
+    os.makedirs(CACHE, exist_ok=True)
+    p = os.path.join(CACHE, name + ".json")
+    if os.path.exists(p):
+        try:
+            return json.load(open(p, encoding="utf-8"))
+        except ValueError:
+            return None
+    js = fetch()
+    with open(p, "w", encoding="utf-8") as f:
+        json.dump(js, f, ensure_ascii=False)
+    return js
 
 
 def items(js):
@@ -155,7 +175,7 @@ def air_forecast(today, region):
     """오늘 미세먼지 예보 (권역별 등급). 'PM10' / 'PM25' 각각"""
     out = {}
     for code, k in (("PM10", "pm10"), ("PM25", "pm25")):
-        js = get_json(AIR_FC, {"returnType": "json", "numOfRows": 100, "pageNo": 1, "searchDate": today, "InformCode": code})
+        js = cached(f"airfc-{today}-{code}", lambda: get_json(AIR_FC, {"returnType": "json", "numOfRows": 100, "pageNo": 1, "searchDate": today, "InformCode": code}))
         for it in items(js) if js else []:
             if it.get("informData") != today:
                 continue
@@ -171,7 +191,7 @@ def air_forecast(today, region):
 
 def air_now(stations):
     """실시간 측정값 평균으로 등급 (예보가 없을 때)"""
-    js = get_json(AIR_NOW, {"returnType": "json", "numOfRows": 200, "pageNo": 1, "sidoName": AIR_SIDO, "ver": "1.3"})
+    js = cached(f"airnow-{datetime.now(KST).strftime('%Y%m%d%H')}-{AIR_SIDO}", lambda: get_json(AIR_NOW, {"returnType": "json", "numOfRows": 200, "pageNo": 1, "sidoName": AIR_SIDO, "ver": "1.3"}))
     p10, p25 = [], []
     for it in items(js) if js else []:
         if it.get("stationName") not in stations:
