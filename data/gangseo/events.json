@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-10 18:37:05",
+ "updated_at": "2026-12-11 06:42:22",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -64,26 +64,6 @@
   }
  ],
  "lib": [
-  {
-   "id": "RS261203163655267451",
-   "title": "[서울식물원 온실 야간개장] 12월 무료영화 상영 /사랑은 낙엽을 타고",
-   "lib": "서울식물원 식물문화센터 2층 보타닉홀",
-   "target": "제한없음(만 12세 이상)",
-   "place": "서울식물원 식물문화센터 2층 보타닉홀",
-   "start": "2026-12-03",
-   "end": "2026-12-12",
-   "period": "",
-   "applyStart": "2026-12-03",
-   "applyEnd": "2026-12-11",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": true,
-   "src": "yeyak",
-   "kind": "문화행사",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261203163655267451"
-  },
   {
    "id": "RS261117173306997127",
    "title": "[서울식물원/겨울축제/일요일/12월] 헤세의 정원극장: 책과 영화가 전하는 따뜻한 온기",
@@ -225,16 +205,16 @@
    "link": "https://umppa.seoul.go.kr/icare/user/kidsCafeResve/BD_selectKidsCafeResveCal.do?q_fcltyId=GS260401"
   },
   {
-   "id": "RS261120090046913362",
-   "title": "[서울식물원/생태탐방/토요일/12월] 식물문화센터: 서울식물원의 새",
-   "lib": "서울식물원 식물문화센터",
-   "target": "제한없음(초등학생 이상 누구나)",
-   "place": "서울식물원 식물문화센터",
+   "id": "RS261120091410006048",
+   "title": "[서울식물원/일요일/가족/12월] 식물문화센터: 가족과 함께하는 식물원 산책",
+   "lib": "서울식물원>숲문화학교",
+   "target": "유아(6세 이상 유아동반 가족), 초등학생(초등학생동반 가족)",
+   "place": "서울식물원>숲문화학교",
    "start": "2026-11-17",
    "end": "2026-12-31",
    "period": "",
    "applyStart": "2026-11-24",
-   "applyEnd": "2026-12-24",
+   "applyEnd": "2026-12-25",
    "apply": "",
    "count": "",
    "status": "접수중",
@@ -242,7 +222,7 @@
    "free": false,
    "src": "yeyak",
    "kind": "교육체험",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261120090046913362"
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261120091410006048"
   },
   {
    "id": "RS261118092842971448",
@@ -563,29 +543,49 @@
    "src": "yeyak",
    "kind": "교육체험",
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261126094243140215"
-  },
-  {
-   "id": "RS261201095850339042",
-   "title": "2026 물재생 즐겨찾기",
-   "lib": "서울물재생체험관",
-   "target": "가족(어린이 동반 가족)",
-   "place": "서울물재생체험관",
-   "start": "2026-12-12",
-   "end": "2026-12-13",
-   "period": "",
-   "applyStart": "2026-12-10",
-   "applyEnd": "2026-12-11",
-   "apply": "",
-   "count": "",
-   "status": "접수전",
-   "btn": "",
-   "free": true,
-   "src": "yeyak",
-   "kind": "문화행사",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261201095850339042"
   }
  ],
  "adult": [
+  {
+   "id": "RS261121102230550523",
+   "title": "[서울식물원/겨울축제/일요일/12월] 릴레이강연, 정원 인문학 살롱: 에밀리 디킨슨과 박완서의 정원, 봄에의 믿음",
+   "lib": "서울식물원 식물문화센터 2층 보타닉홀",
+   "target": "제한없음(초등학생 이상 누구나)",
+   "place": "서울식물원 식물문화센터 2층 보타닉홀",
+   "start": "2026-11-23",
+   "end": "2026-12-13",
+   "period": "",
+   "applyStart": "2026-12-01",
+   "applyEnd": "2026-12-12",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": false,
+   "src": "yeyak",
+   "kind": "문화행사",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261121102230550523"
+  },
+  {
+   "id": "RS261121101427598835",
+   "title": "[서울식물원/겨울축제/토요일/12월] 릴레이강연, 정원 인문학 살롱: 헤세의 정원과 작품세계 - 헤르만 헤세",
+   "lib": "서울식물원 식물문화센터 2층 보타닉홀",
+   "target": "제한없음(초등학생 이상 누구나)",
+   "place": "서울식물원 식물문화센터 2층 보타닉홀",
+   "start": "2026-11-23",
+   "end": "2026-12-12",
+   "period": "",
+   "applyStart": "2026-12-01",
+   "applyEnd": "2026-12-11",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": false,
+   "src": "yeyak",
+   "kind": "문화행사",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261121101427598835"
+  },
   {
    "id": "S40e8ffad9e",
    "title": "[서울식물원] 2026 서울식물원 기획전시 《다정한 균형: 서로를 비추는》",
