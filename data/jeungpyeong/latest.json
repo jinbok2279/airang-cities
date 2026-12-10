@@ -1,9 +1,9 @@
 {
   "region": "증평군",
-  "updated_at": "2026-12-10 19:13:55",
+  "updated_at": "2026-12-11 07:11:47",
   "period": {
-    "from": "20261210",
-    "to": "20270208"
+    "from": "20261211",
+    "to": "20270209"
   },
   "school_count": 10,
   "public_holidays": [
@@ -30,6 +30,10 @@
     {
       "date": "2027-02-08",
       "name": "설날연휴"
+    },
+    {
+      "date": "2027-02-09",
+      "name": "대체공휴일"
     }
   ],
   "highlights": [
@@ -2424,6 +2428,78 @@
       "date": "2027-02-08",
       "name": "겨울방학",
       "holiday": true
+    },
+    {
+      "school": "삼보초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-09",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "증평공업고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-09",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "증평여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-09",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "증평중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-09",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "증평초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-09",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "충북비즈니스고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-09",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "형석고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-09",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "형석고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-09",
+      "name": "졸업",
+      "holiday": true
+    },
+    {
+      "school": "형석중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-09",
+      "name": "겨울방학",
+      "holiday": true
     }
   ],
   "schools": [
@@ -2644,6 +2720,11 @@
           "date": "2027-02-08",
           "name": "겨울방학",
           "holiday": true
+        },
+        {
+          "date": "2027-02-09",
+          "name": "겨울방학",
+          "holiday": true
         }
       ]
     },
@@ -2814,6 +2895,11 @@
           "date": "2027-02-08",
           "name": "겨울방학",
           "holiday": true
+        },
+        {
+          "date": "2027-02-09",
+          "name": "겨울방학",
+          "holiday": true
         }
       ]
     },
@@ -2825,11 +2911,6 @@
       "gu": "",
       "dong": "증평읍",
       "events": [
-        {
-          "date": "2026-12-10",
-          "name": "장뜰제",
-          "holiday": false
-        },
         {
           "date": "2026-12-11",
           "name": "장뜰제",
@@ -3054,6 +3135,11 @@
           "date": "2027-02-08",
           "name": "겨울방학",
           "holiday": true
+        },
+        {
+          "date": "2027-02-09",
+          "name": "겨울방학",
+          "holiday": true
         }
       ]
     },
@@ -3227,6 +3313,11 @@
         },
         {
           "date": "2027-02-08",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-09",
           "name": "겨울방학",
           "holiday": true
         }
@@ -3424,6 +3515,11 @@
           "date": "2027-02-08",
           "name": "겨울방학",
           "holiday": true
+        },
+        {
+          "date": "2027-02-09",
+          "name": "겨울방학",
+          "holiday": true
         }
       ]
     },
@@ -3552,6 +3648,11 @@
         },
         {
           "date": "2027-02-08",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-09",
           "name": "겨울방학",
           "holiday": true
         }
@@ -3727,6 +3828,11 @@
         },
         {
           "date": "2027-02-08",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-09",
           "name": "겨울방학",
           "holiday": true
         }
@@ -4072,6 +4178,16 @@
         },
         {
           "date": "2027-02-08",
+          "name": "졸업",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-09",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-09",
           "name": "졸업",
           "holiday": true
         }
