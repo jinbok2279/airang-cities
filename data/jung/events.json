@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-10 18:47:12",
+ "updated_at": "2026-12-11 06:48:17",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -31,6 +31,21 @@
    "src": "tour",
    "img": "https://tong.visitkorea.or.kr/cms/resource/99/4001599_image2_1.jpg",
    "link": "https://search.naver.com/search.naver?query=2026%20%EC%88%AD%EB%A1%80%EB%AC%B8%20%ED%8C%8C%EC%88%98%EC%9D%98%EC%8B%9D"
+  },
+  {
+   "id": "T2515174",
+   "title": "2026 전국민 AI 페스티벌",
+   "start": "2026-12-11",
+   "end": "2026-12-13",
+   "place": "중구 을지로 281 (을지로7가)",
+   "time": "",
+   "grade": "",
+   "price": "",
+   "free": false,
+   "kind": "축제",
+   "src": "tour",
+   "img": "https://tong.visitkorea.or.kr/cms/resource/18/4165118_image2_1.jpg",
+   "link": "https://search.naver.com/search.naver?query=2026%20%EC%A0%84%EA%B5%AD%EB%AF%BC%20AI%20%ED%8E%98%EC%8A%A4%ED%8B%B0%EB%B2%8C"
   },
   {
    "id": "T4101384",
@@ -224,36 +239,6 @@
    "link": "https://search.naver.com/search.naver?query=%EC%84%9C%EC%9A%B8%20%EC%99%95%EA%B6%81%EC%88%98%EB%AC%B8%EC%9E%A5%20%EA%B5%90%EB%8C%80%EC%9D%98%EC%8B%9D"
   },
   {
-   "id": "T3481597",
-   "title": "페인터즈",
-   "start": "2022-11-01",
-   "end": "2026-12-31",
-   "place": "중구 정동길 3 (정동)",
-   "time": "",
-   "grade": "",
-   "price": "",
-   "free": false,
-   "kind": "축제",
-   "src": "tour",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/01/4060301_image2_1.png",
-   "link": "https://search.naver.com/search.naver?query=%ED%8E%98%EC%9D%B8%ED%84%B0%EC%A6%88"
-  },
-  {
-   "id": "T2515174",
-   "title": "2026 전국민 AI 페스티벌",
-   "start": "2026-12-11",
-   "end": "2026-12-13",
-   "place": "중구 을지로 281 (을지로7가)",
-   "time": "",
-   "grade": "",
-   "price": "",
-   "free": false,
-   "kind": "축제",
-   "src": "tour",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/18/4165118_image2_1.jpg",
-   "link": "https://search.naver.com/search.naver?query=2026%20%EC%A0%84%EA%B5%AD%EB%AF%BC%20AI%20%ED%8E%98%EC%8A%A4%ED%8B%B0%EB%B2%8C"
-  },
-  {
    "id": "T1095732",
    "title": "서울빛초롱축제",
    "start": "2026-12-11",
@@ -299,6 +284,21 @@
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=7071492a7ea842c4bd65c170f1409994&thumb=Y"
   },
   {
+   "id": "T3481597",
+   "title": "페인터즈",
+   "start": "2022-11-01",
+   "end": "2026-12-31",
+   "place": "중구 정동길 3 (정동)",
+   "time": "",
+   "grade": "",
+   "price": "",
+   "free": false,
+   "kind": "축제",
+   "src": "tour",
+   "img": "https://tong.visitkorea.or.kr/cms/resource/01/4060301_image2_1.png",
+   "link": "https://search.naver.com/search.naver?query=%ED%8E%98%EC%9D%B8%ED%84%B0%EC%A6%88"
+  },
+  {
    "id": "Sdea267c047",
    "title": "2026 국토발전전시관 겨울행사 ROOM7 : 건축가의 방",
    "start": "2026-12-12",
@@ -342,6 +342,21 @@
    "src": "tour",
    "img": "https://tong.visitkorea.or.kr/cms/resource/16/4185716_image2_1.png",
    "link": "https://search.naver.com/search.naver?query=%EC%84%9C%EC%9A%B8%EB%9D%BC%EC%9D%B4%ED%8A%B8%20DDP%20%EA%B2%A8%EC%9A%B8"
+  },
+  {
+   "id": "S4d2b6ce159",
+   "title": "DDP 상생마켓: 크리스마스마켓",
+   "start": "2026-12-18",
+   "end": "2026-12-20",
+   "place": "DDP 마켓",
+   "time": "12:00~20:00",
+   "grade": "누구나",
+   "price": "",
+   "free": true,
+   "kind": "기타",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160500&menuNo=200013",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=25f7245364af4bfab811cd15d8c67c18&thumb=Y"
   },
   {
    "id": "S70fe1e7412",
@@ -451,46 +466,6 @@
  ],
  "lib": [
   {
-   "id": "RS261119172849929434",
-   "title": "(일)남산에서 만나는 위인들",
-   "lib": "호현당",
-   "target": "초등학생(초등 고학년이상 가족)",
-   "place": "호현당",
-   "start": "2026-12-06",
-   "end": "2026-12-20",
-   "period": "",
-   "applyStart": "2026-11-20",
-   "applyEnd": "2026-12-17",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": true,
-   "src": "yeyak",
-   "kind": "공원탐방",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261119172849929434"
-  },
-  {
-   "id": "RS261021093100934128",
-   "title": "[서소문성지 역사박물관] (주말) 《소나무, 경계없는 울림》 전시 연계 프로그램 조각조각 앞치마 만들기",
-   "lib": "서소문성지역사박물관",
-   "target": "초등학생(1~3학년 )",
-   "place": "서소문성지역사박물관",
-   "start": "2026-11-15",
-   "end": "2026-12-20",
-   "period": "",
-   "applyStart": "2026-10-21",
-   "applyEnd": "2026-12-20",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": true,
-   "src": "yeyak",
-   "kind": "교육체험",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261021093100934128"
-  },
-  {
    "id": "RXML-JG240301",
    "title": "서울형 키즈카페 중구 중림동점(노리몽땅)",
    "lib": "서울특별시 중구 서소문로6길 16 본관 1층 (중림동)",
@@ -593,26 +568,6 @@
  ],
  "adult": [
   {
-   "id": "RS261120090809504161",
-   "title": "(토)다함께 숲향차",
-   "lib": "남산 한남유아숲체험원",
-   "target": "성인(성인만 가능)",
-   "place": "남산 한남유아숲체험원",
-   "start": "2026-12-05",
-   "end": "2026-12-19",
-   "period": "",
-   "applyStart": "2026-11-20",
-   "applyEnd": "2026-12-17",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": true,
-   "src": "yeyak",
-   "kind": "공원탐방",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261120090809504161"
-  },
-  {
    "id": "S97efb6d0e9",
    "title": "2026 서울로미디어캔버스 네 번째 전시",
    "start": "2026-12-01",
@@ -626,6 +581,21 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160441&menuNo=200009",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=a9493d95f0ac49e2ae14b3f4bb71c9ef&thumb=Y"
+  },
+  {
+   "id": "Sa3ceedc14e",
+   "title": "DDP 버스킹 12월 공연 일정 안내",
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "place": "DDP 어울림광장, 팔거리",
+   "time": "12:00, 14:00, 16:00",
+   "grade": "누구나",
+   "price": "",
+   "free": true,
+   "kind": "콘서트",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160501&menuNo=200008",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=1951aa422dd74f678df9f033dcb71ca1&thumb=Y"
   },
   {
    "id": "S85f94b32da",
@@ -891,26 +861,6 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160312&menuNo=200008",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=436a083f154f467595e7b8a69d92b9c2&thumb=Y"
-  },
-  {
-   "id": "RS261207173617502619",
-   "title": "(화, 수) 서울 정원문화힐링센터(가드닝라운지, 서울정원문화힐링센터)_퇴근 후 성탄정원",
-   "lib": "서울 정원문화힐링센터",
-   "target": "성인",
-   "place": "서울 정원문화힐링센터",
-   "start": "2026-12-07",
-   "end": "2026-12-23",
-   "period": "",
-   "applyStart": "2026-12-10",
-   "applyEnd": "2026-12-23",
-   "apply": "",
-   "count": "",
-   "status": "접수전",
-   "btn": "",
-   "free": false,
-   "src": "yeyak",
-   "kind": "교육체험",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261207173617502619"
   }
  ]
 }
