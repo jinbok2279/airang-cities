@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11 20:06:42",
+ "updated_at": "2026-12-12 06:37:25",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -111,26 +111,6 @@
    "src": "yeyak",
    "kind": "공원탐방",
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261120085938221422"
-  },
-  {
-   "id": "RS260703162108153727",
-   "title": "2026 강동구 자원순환센터 시설 견학 프로그램 (화,목 운영)",
-   "lib": "강동구 자원순환센터",
-   "target": "고등학생(인솔자 동반 필요), 성인, 중학생(인솔자 동반 필요), 청소년",
-   "place": "강동구 자원순환센터",
-   "start": "2026-07-01",
-   "end": "2026-12-31",
-   "period": "",
-   "applyStart": "2026-07-01",
-   "applyEnd": "2026-12-20",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": true,
-   "src": "yeyak",
-   "kind": "교육체험",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260703162108153727"
   },
   {
    "id": "RXML-GD230201",
@@ -371,6 +351,26 @@
    "src": "yeyak",
    "kind": "공원탐방",
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261120163552713805"
+  },
+  {
+   "id": "RS260703162108153727",
+   "title": "2027 강동구 자원순환센터 시설 견학 프로그램 (화,목 운영)",
+   "lib": "강동구 자원순환센터",
+   "target": "고등학생(인솔자 동반 필요), 성인, 중학생(인솔자 동반 필요), 청소년",
+   "place": "강동구 자원순환센터",
+   "start": "2026-07-01",
+   "end": "2027-12-31",
+   "period": "",
+   "applyStart": "2026-07-01",
+   "applyEnd": "2027-12-20",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": true,
+   "src": "yeyak",
+   "kind": "교육체험",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260703162108153727"
   }
  ],
  "adult": [
@@ -381,10 +381,10 @@
    "target": "제한없음(강동구민 및 서울시민)",
    "place": "파믹스가든",
    "start": "2026-11-19",
-   "end": "2026-12-18",
+   "end": "2026-12-31",
    "period": "",
    "applyStart": "2026-11-19",
-   "applyEnd": "2026-12-16",
+   "applyEnd": "2026-12-29",
    "apply": "",
    "count": "",
    "status": "접수중",
@@ -408,26 +408,6 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=158855&menuNo=200011",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=c61897dfbf884f82a2ca4f68325d12f5&thumb=Y"
-  },
-  {
-   "id": "RS261122133450970828",
-   "title": "모여라, 탐조단!",
-   "lib": "암사생태공원",
-   "target": "제한없음",
-   "place": "암사생태공원",
-   "start": "2026-12-05",
-   "end": "2026-12-19",
-   "period": "",
-   "applyStart": "2026-11-22",
-   "applyEnd": "2026-12-19",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": true,
-   "src": "yeyak",
-   "kind": "공원탐방",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261122133450970828"
   },
   {
    "id": "RS261122171127456454",
@@ -518,26 +498,6 @@
    "src": "yeyak",
    "kind": "공원탐방",
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261120101827298080"
-  },
-  {
-   "id": "RS261123140911397386",
-   "title": "해넘이 '솟대'",
-   "lib": "암사생태공원",
-   "target": "제한없음",
-   "place": "암사생태공원",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "period": "",
-   "applyStart": "2026-11-23",
-   "applyEnd": "2026-12-31",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": true,
-   "src": "yeyak",
-   "kind": "공원탐방",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261123140911397386"
   }
  ]
 }
