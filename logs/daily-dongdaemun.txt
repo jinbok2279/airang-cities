@@ -60,24 +60,16 @@
   예: 그림유치원 사립(사인)  답십리동 정원 176 현원 166 차량 {'yn': 'Y', 'cnt': 3}
   예: 동안유치원 사립(사인)  이문동 정원 160 현원 127 차량 {'yn': 'Y', 'cnt': 2}
 학교 47곳 중 47곳 확인 (실패 0), 식단 있는 학교 45곳
-  서울시 문화행사 동대문구 아이·가족 0건, 엄마·아빠 2건
-  KOPIS 동대문 아동공연 0건
-  KOPIS 경기 전체 아동공연 86건
-  KOPIS 동대문 아동공연 0건
-  관광공사 동대문 축제·행사 0건
-  다시 시도 1/2: HTTP Error 429: Too Many Requests
-  다시 시도 2/2: HTTP Error 429: Too Many Requests
-  문화포털 건너뜀: 접속 실패: https://api.kcisa.kr/openapi/CNV_060/request
-  문화포털 동대문 가족 행사 0건
-  서울시 공공서비스예약 동대문구 아이·가족 7건 (키즈카페 5곳), 엄마·아빠 4건
-공연·축제 0건, 체험·교육 7건 저장
-  [교육] 접수중 [동대문구] 목공체험 프로그램 - 로보트 수납함[12월 (토)가족체험] | 성인, 어린이, 청소년 2026-12-18
-  [교육] 접수중 서울형키즈카페 동대문구 제기동점 | 유아 2026-12-21
-  [교육] 접수중 서울형 키즈카페 동대문구 답십리1동점 | 유아 2026-12-21
-  [교육] 접수중 서울형키즈카페 동대문구 장안1동점 | 유아 2026-12-21
-  [교육] 접수중 서울형 키즈카페 동대문구 회기동점 | 유아 2026-12-21
-  [교육] 접수중 서울형 키즈카페 동대문구 새샘공원점 | 유아 2026-12-21
-  [교육] 접수중 ★어린이 동물사랑 교육 {서울시립동물복지지원센터 동대문} | 어린이(6~7세), 초등학생(8~13세) 2026-12-31
+  서울 culturalEventInfo 다시 시도 1/3: URLError timed out
+  서울 culturalEventInfo 다시 시도 2/3: URLError timed out
+  서울 culturalEventInfo 다시 시도 3/3: URLError timed out
+  서울 culturalEventInfo 다시 시도 1/3: URLError timed out
+  서울 culturalEventInfo 다시 시도 2/3: URLError timed out
+  서울 culturalEventInfo 다시 시도 3/3: URLError timed out
+  서울 culturalEventInfo 다시 시도 1/3: URLError timed out
+  서울 culturalEventInfo 다시 시도 2/3: URLError timed out
+  서울 culturalEventInfo 다시 시도 3/3: URLError timed out
+  서울 culturalEventInfo 다시 시도 1/3: URLError timed out
 경기도가 아니라 채용 정보는 건너뜀
 동대문 : 운동교실 준비 중
   동네 가게 할인 0건
