@@ -65,10 +65,37 @@ self.addEventListener("fetch", (e) => {
   }
 });
 
-// 앱 알림 (웹 푸시) — 아이랑 알림 서버가 보낸 소식을 보여 주고, 누르면 앱을 연다 (2026-12-11)
+// 앱 알림 (웹 푸시) — 알림 서버는 '빈 신호'만 보냄. 신호가 오면 내용을 받아 띄우고, 점심이면 이 휴대폰에 저장된 아이 학교로 급식을 찾음 (2026-12-11)
+const PUSH = "https://airang-push.jinbok2279-lee.workers.dev";
+const DATA_RAW = "https://raw.githubusercontent.com/jinbok2279/airang-cities/main/data/{{key}}/";
+function localKids() {
+  return new Promise((ok) => { try { const r = indexedDB.open("airang", 1); r.onupgradeneeded = () => r.result.createObjectStore("kv");
+    r.onsuccess = () => { try { const q = r.result.transaction("kv").objectStore("kv").get("kids"); q.onsuccess = () => ok(q.result || []); q.onerror = () => ok([]); } catch (e) { ok([]); } }; r.onerror = () => ok([]); } catch (e) { ok([]); } });
+}
+async function mealText(m) {
+  const kids = await localKids(); if (!kids.length) return m;
+  const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+  const j = await (await fetch(DATA_RAW + "meals.json", { cache: "no-cache" })).json();
+  const seen = new Set(), lines = [];
+  for (const k of kids) {
+    if (seen.has(k.code)) continue; seen.add(k.code);
+    const row = ((j.schools || {})[k.code] || []).find((x) => x[0] === today && x[1] === "중식") || ((j.schools || {})[k.code] || []).find((x) => x[0] === today);
+    if (!row) continue;
+    const who = kids.filter((x) => x.code === k.code).map((x) => x.n).join("·");
+    lines.push((kids.length > 1 ? who + ": " : "") + row[2].map((d) => d[0].replace(/\([^)]*\)/g, "")).slice(0, 6).join(", "));
+  }
+  if (!lines.length) return m;
+  const one = kids.filter((k, i, a) => a.findIndex((x) => x.code === k.code) === i).length === 1;
+  return { ...m, t: "🍚 " + (one ? kids[0].n + " 오늘 점심" : "오늘 점심 메뉴"), b: lines.join("\n") };
+}
 self.addEventListener("push", (e) => {
-  let d = {}; try { d = e.data ? e.data.json() : {}; } catch (x) {}
-  e.waitUntil(self.registration.showNotification(d.t || "아이랑 {{name}}", { body: d.b || "새 소식이 있어요", icon: "icon-192.png", badge: "icon-192.png", tag: "airang", data: { u: d.u || "" } }));
+  e.waitUntil((async () => {
+    let m = {};
+    try { m = e.data ? e.data.json() : {}; } catch (x) {}
+    if (!m.t) { try { m = await (await fetch(PUSH + "/now?c={{key}}", { cache: "no-store" })).json(); } catch (x) {} }
+    if (m.k === "meal") { try { m = await mealText(m); } catch (x) {} }
+    await self.registration.showNotification(m.t || "아이랑 {{name}}", { body: m.b || "새 소식이 있어요", icon: "icon-192.png", badge: "icon-192.png", tag: "airang-" + (m.k || "news"), data: { u: m.u || "" } });
+  })());
 });
 self.addEventListener("notificationclick", (e) => {
   e.notification.close();
