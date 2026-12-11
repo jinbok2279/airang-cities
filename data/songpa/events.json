@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11 20:07:27",
+ "updated_at": "2026-12-12 06:37:47",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -31,6 +31,36 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160158&menuNo=200009",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=cbd1a1ca16dc44509901f837bfd5d6af&thumb=Y"
+  },
+  {
+   "id": "Sd682c20caa",
+   "title": "[한성백제박물관] 〈외로움 없는 서울〉 프로젝트",
+   "start": "2026-11-10",
+   "end": "2026-12-22",
+   "place": "한성백제박물관 교육실, 야외마당",
+   "time": "14:00~15:00",
+   "grade": "일반인",
+   "price": "",
+   "free": true,
+   "kind": "교육/체험",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160515&menuNo=200011",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=e2acc377ad3046b2bc4b23c43ae0df60&thumb=Y"
+  },
+  {
+   "id": "S1a5013ccea",
+   "title": "[한성백제박물관] 특별전 연계 청소년 자율체험 활동지 [펼쳐라! 삼국의 기록]",
+   "start": "2026-12-04",
+   "end": "2027-02-21",
+   "place": "안내데스크, 기획전시실, 중층 필사공간",
+   "time": "9:00~18:00",
+   "grade": "초등학생~고등학생(초등학생 고학년 이상 권장)",
+   "price": "",
+   "free": true,
+   "kind": "교육/체험",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160516&menuNo=200011",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=3882fce6b79c429ca063d9fb3788208b&thumb=Y"
   },
   {
    "id": "KPF298148",
@@ -124,26 +154,6 @@
   }
  ],
  "lib": [
-  {
-   "id": "RS260702135202835721",
-   "title": "[서울백제어린이박물관] 영유아 가족 대상 동화교육 <도란도란~ 이야기 시간여행>",
-   "lib": "서울백제어린이박물관",
-   "target": "어린이(영유아 동반 가족)",
-   "place": "서울백제어린이박물관",
-   "start": "2026-07-03",
-   "end": "2026-12-11",
-   "period": "",
-   "applyStart": "2026-07-02",
-   "applyEnd": "2026-12-11",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": true,
-   "src": "yeyak",
-   "kind": "교육체험",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260702135202835721"
-  },
   {
    "id": "RS260804140349138601",
    "title": "[송파책박물관] 초등3, 4학년 학급단체 교육 <잘 아는 송파, 자라는 우리 2>",
@@ -426,7 +436,7 @@
   },
   {
    "id": "RS261119111139925139",
-   "title": "서울형 키즈카페 한성백제박물관점 12월 운영 안내",
+   "title": "[서울백제어린이박물관] 서울형 키즈카페 한성백제박물관점 12월 운영 안내",
    "lib": "서울백제어린이박물관",
    "target": "유아(영아(36개월 미만) 동반 가족)",
    "place": "서울백제어린이박물관",
@@ -627,6 +637,26 @@
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261103132936088449"
   },
   {
+   "id": "RS261103140542023182",
+   "title": "[12월 석촌호수 아뜰리에 교육 프로그램] 한국무용",
+   "lib": "석촌호수 아뜰리에",
+   "target": "성인, 청소년",
+   "place": "석촌호수 아뜰리에",
+   "start": "2026-12-02",
+   "end": "2026-12-30",
+   "period": "",
+   "applyStart": "2026-11-20",
+   "applyEnd": "2026-12-30",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": true,
+   "src": "yeyak",
+   "kind": "교육체험",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261103140542023182"
+  },
+  {
    "id": "RS261107165226869645",
    "title": "[12월 송파 청년아티스트센터 프로그램] 오픈스튜디오 통합 안내 (무료)",
    "lib": "송파 청년아티스트센터",
@@ -645,6 +675,26 @@
    "src": "yeyak",
    "kind": "교육체험",
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261107165226869645"
+  },
+  {
+   "id": "RS261107163701302269",
+   "title": "[12월 송파 청년아티스트센터 프로그램] 크리스마스 카드 만들고 소중한 사람에게 편지 쓰기! (초등학생/무료)",
+   "lib": "송파 청년아티스트센터",
+   "target": "초등학생",
+   "place": "송파 청년아티스트센터",
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "period": "",
+   "applyStart": "2026-11-24",
+   "applyEnd": "2026-12-12",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": true,
+   "src": "yeyak",
+   "kind": "교육체험",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261107163701302269"
   },
   {
    "id": "RS261208133827350573",
@@ -700,6 +750,46 @@
    "src": "yeyak",
    "kind": "공예/취미",
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261115102750586463"
+  },
+  {
+   "id": "RS261119153720373956",
+   "title": "문화실험공간 호수 [월간 호수랩 12월] 양진수 소리꾼과 우리 소리, 아리랑",
+   "lib": "문화실험공간 호수",
+   "target": "성인",
+   "place": "문화실험공간 호수",
+   "start": "2026-11-20",
+   "end": "2026-12-31",
+   "period": "",
+   "applyStart": "2026-11-20",
+   "applyEnd": "2026-12-18",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": true,
+   "src": "yeyak",
+   "kind": "공예/취미",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261119153720373956"
+  },
+  {
+   "id": "RS261116110821290542",
+   "title": "문화실험공간 호수 [월간 호수랩 12월] 요우망고 작가처럼 한국화 그리기",
+   "lib": "문화실험공간 호수",
+   "target": "성인",
+   "place": "문화실험공간 호수",
+   "start": "2026-11-20",
+   "end": "2026-12-31",
+   "period": "",
+   "applyStart": "2026-11-20",
+   "applyEnd": "2026-12-27",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": false,
+   "src": "yeyak",
+   "kind": "미술제작",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261116110821290542"
   },
   {
    "id": "RS261119132042155161",
