@@ -1544,6 +1544,7 @@ function viewAca(id) {
     </div>
     <section class="section"><div class="sec-head"><h2>수강료</h2><span style="font-size:12px;color:var(--muted)">1인 월 기준 (교육청 신고)</span></div>
       ${a.f && a.f.length ? `<div class="lift card-pad">${a.f.slice(0, 20).map(([k, v]) => row(esc(k), `<b>${won(v)}</b>`)).join("")}</div>` : `<div class="lift empty">공개된 수강료 정보가 없어요.</div>`}</section>
+    ${acaDetailInsight(a)}
     <a class="btn btn-soft" style="width:100%;height:48px;margin-top:18px;font-size:14px" href="${map}" target="_blank" rel="noopener">네이버 지도에서 보기 ↗</a>
 {{#if yongin}}
 {{#else}}
@@ -1608,6 +1609,70 @@ function acaText(a) { return a.n + " " + (a.c || []).join(" ") + " " + a.r; }
 let acaF = null, acaShow = 40;
 function acaFilter() { if (!acaF) { const rg = region(); acaF = { gu: rg.gu || "", dong: rg.dong || "", cat: "전체", q: "" }; } return acaF; }
 function median(arr) { if (!arr.length) return 0; const s = [...arr].sort((x, y) => x - y); const m = s.length >> 1; return s.length % 2 ? s[m] : Math.round((s[m - 1] + s[m]) / 2); }
+// ---------- 학원 분석 (교육청 등록 정보로 계산, 2026-12-12) ----------
+const ACA_SUBJ = ["수학", "영어", "국어·논술", "과학", "코딩", "예체능"];
+function acaCat(a) { for (const [c, fn] of ACA_CATS) if (fn && c !== "종합·보습" && c !== "독서실" && fn(a)) return c; return /보습|종합|입시/.test(a.r) ? "종합·보습" : a.r === "독서실" ? "독서실" : "기타"; }
+function acaFeeOf(a, lv) { const v = (a.f || []).filter(x => !lv || feeLevel(x[0]) === lv).map(x => x[1]).filter(x => x >= 30000 && x <= 3000000); return v.length ? median(v) : 0; }
+const acaBar = (label, n, max, sub, onclick) => `<${onclick ? `button onclick="${onclick}"` : "div"} style="display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;font:inherit;padding:5px 0;text-align:left;${onclick ? "cursor:pointer" : ""}"><span style="width:62px;flex:0 0 auto;font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(label)}</span><span style="flex:1;height:10px;border-radius:5px;background:#EEF0F5;overflow:hidden"><span style="display:block;height:100%;width:${Math.max(3, Math.round(n / max * 100))}%;border-radius:5px;background:var(--city)"></span></span><span style="width:${sub ? 74 : 40}px;flex:0 0 auto;text-align:right;font-size:12px;color:var(--muted)">${n.toLocaleString()}${sub || ""}</span></${onclick ? "button" : "div"}>`;
+function acaInsight(inArea, f) {   // 목록 위 '한눈에 보기'
+  if (inArea.length < 5) return "";
+  const cats = ACA_SUBJ.map(c => [c, inArea.filter(a => acaCat(a) === c).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]);
+  const cmax = Math.max(1, ...cats.map(x => x[1]));
+  const tot = inArea.length;
+  let dongs = "";
+  if (!f.dong) {
+    const cnt = {}; inArea.forEach(a => { if (a.dong) cnt[a.dong] = (cnt[a.dong] || 0) + 1; });
+    const top = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 5), dmax = Math.max(1, ...top.map(x => x[1]));
+    if (top.length >= 3) dongs = `<div style="font-size:13.5px;font-weight:800;margin:16px 0 4px">학원이 많은 동네 <span style="font-size:11.5px;color:var(--muted);font-weight:600">누르면 그 동네만</span></div>` +
+      top.map(([d, n]) => { const g = (inArea.find(a => a.dong === d) || {}).gu || ""; return acaBar(d, n, dmax, "곳", `acaPickDong('${jsq(g)}','${jsq(d)}')`); }).join("");
+  }
+  const LV = ["초등", "중등", "고등"], rowsT = ACA_SUBJ.slice(0, 5).map(c => { const fn = (ACA_CATS.find(x => x[0] === c) || [])[1], l = inArea.filter(a => fn(a) && a.f && a.f.length);
+    const cells = LV.map(lv => { const v = l.map(a => acaFeeOf(a, lv)).filter(Boolean); return v.length >= 3 ? `<b>${won(median(v)).replace("만원", "만")}</b><span style="display:block;font-size:10.5px;color:var(--muted);font-weight:500">${v.length}곳</span>` : `<span style="color:#C3C8D2">-</span>`; });
+    return cells.some(x => x.includes("<b>")) ? `<tr><td style="padding:7px 0;font-weight:700;font-size:12.5px">${c}</td>${cells.map(x => `<td style="text-align:center;font-size:13px;padding:7px 0">${x}</td>`).join("")}</tr>` : ""; }).join("");
+  const nFee = inArea.filter(a => a.f && a.f.length).length;
+  const small = inArea.filter(a => a.t === "교습소").length;
+  return `<div class="lift" style="padding:16px 18px;margin-top:12px">
+    <div style="display:flex;align-items:baseline;gap:6px"><b style="font-size:15.5px">한눈에 보기</b><span style="font-size:11.5px;color:var(--muted)">${esc(f.dong || f.gu || "{{f.sgg}}")} · 학원 ${(tot - small).toLocaleString()} · 교습소 ${small.toLocaleString()}</span></div>
+    <div style="font-size:13.5px;font-weight:800;margin:12px 0 4px">어떤 학원이 많을까</div>${cats.map(([c, n]) => acaBar(c, n, cmax, ` · ${Math.round(n / tot * 100)}%`, `pickAcaCat('${c}')`)).join("")}
+    ${dongs}
+    ${rowsT ? `<div style="font-size:13.5px;font-weight:800;margin:16px 0 2px">과목별 월 수강료 <span style="font-size:11.5px;color:var(--muted);font-weight:600">중간값</span></div>
+      <table style="width:100%;border-collapse:collapse"><tr style="font-size:11.5px;color:var(--muted)"><td></td><td style="text-align:center">초등</td><td style="text-align:center">중등</td><td style="text-align:center">고등</td></tr>${rowsT}</table>
+      <div style="font-size:11px;color:var(--muted);margin-top:6px;line-height:1.5">교육청에 수강료를 공개한 ${nFee.toLocaleString()}곳(전체의 ${Math.round(nFee / tot * 100)}%) 기준이에요. 3곳 미만이면 '-'로 둬요.</div>` : ""}
+  </div>`;
+}
+function acaPickDong(g, d) { const f = acaFilter(); f.gu = g; f.dong = d; acaShow = 40; trackEvent("학원-분석-동네"); render(); window.scrollTo(0, 0); }
+function acaDetailInsight(a) {   // 상세: 수강료 위치 · 규모 · 같은 동네 비슷한 학원
+  const cat = acaCat(a), fn = (ACA_CATS.find(x => x[0] === cat) || [])[1] || (x => acaCat(x) === cat);
+  const same = ACAS.academies.filter(x => x.id !== a.id && fn(x));
+  const inDong = same.filter(x => x.dong && x.dong === a.dong), inGu = same.filter(x => x.gu === a.gu);
+  let feeHtml = "", cmpLv = "";
+  const lvs = ["초등", "중등", "고등", ""].filter(lv => acaFeeOf(a, lv));
+  if (lvs.length) {
+    const lv = cmpLv = lvs[0], mine = acaFeeOf(a, lv);
+    const pool = [[inDong, a.dong], [inGu, a.gu], [same, "{{f.sgg}}"]].map(([l, nm]) => [l.map(x => acaFeeOf(x, lv)).filter(Boolean), nm]).find(([v]) => v.length >= 5);
+    if (pool) {
+      const [v, nm] = pool, med = median(v), pct = Math.round((mine - med) / med * 100), sorted = [...v].sort((x, y) => x - y);
+      const pos = Math.round(sorted.filter(x => x < mine).length / sorted.length * 100);
+      const word = Math.abs(pct) < 5 ? "비슷해요" : pct > 0 ? `${pct}% 높아요` : `${-pct}% 낮아요`;
+      feeHtml = `<div style="font-size:13.5px;font-weight:800">월 수강료${lv ? " (" + lv + ")" : ""}</div>
+        <div style="font-size:14px;margin-top:6px;line-height:1.55">이 학원 <b>${won(mine)}</b> · ${esc(nm)} ${esc(cat)} 학원 중간값 <b>${won(med)}</b>보다 <b style="color:${Math.abs(pct) < 5 ? "var(--ink,#1B2233)" : pct > 0 ? "#C2321F" : "#127A52"}">${word}</b></div>
+        <div style="position:relative;height:10px;border-radius:5px;background:linear-gradient(90deg,#E6F6EF,#EEF0F5,#FFF1EE);margin:12px 0 4px"><span style="position:absolute;left:calc(${Math.min(97, Math.max(3, pos))}% - 7px);top:-3px;width:14px;height:14px;border-radius:50%;background:var(--city);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.25)"></span></div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted)"><span>싼 편 ${won(sorted[0])}</span><span>${v.length}곳 비교</span><span>비싼 편 ${won(sorted[sorted.length - 1])}</span></div>`;
+    }
+  }
+  let capHtml = "";
+  const caps = (inGu.length >= 8 ? inGu : same).map(x => x.cap).filter(Boolean);
+  if (a.cap && caps.length >= 8) {
+    const big = Math.round(caps.filter(x => x < a.cap).length / caps.length * 100);
+    capHtml = `<div style="font-size:13.5px;font-weight:800;margin-top:${feeHtml ? 18 : 0}px">규모</div><div style="font-size:14px;margin-top:6px;line-height:1.55">정원 <b>${a.cap}명</b> · ${esc(inGu.length >= 8 ? a.gu : "{{f.sgg}}")} ${esc(cat)} 학원 중 <b>${big >= 70 ? "큰 편" : big <= 30 ? "작은 편" : "중간 정도"}</b>이에요 <span style="color:var(--muted);font-size:12px">(정원 중간값 ${median(caps)}명)</span></div>`;
+  }
+  const near = [...inDong].sort((x, y) => (acaFeeOf(y, cmpLv) ? 1 : 0) - (acaFeeOf(x, cmpLv) ? 1 : 0)).slice(0, 5);
+  const nearHtml = near.length ? `<div style="font-size:13.5px;font-weight:800;margin-top:${feeHtml || capHtml ? 18 : 0}px">${esc(a.dong)}의 다른 ${esc(cat)} 학원 <span style="font-size:11.5px;color:var(--muted);font-weight:600">${inDong.length}곳${cmpLv ? " · " + cmpLv + " 수강료" : ""}</span></div>
+    ${near.map(x => { const fee = acaFeeOf(x, cmpLv); return `<button onclick="go('aca/${jsq(x.id)}')" style="display:flex;align-items:center;gap:8px;width:100%;border:0;border-bottom:1px solid #F0F1F5;background:none;font:inherit;padding:10px 0;text-align:left;cursor:pointer"><span style="flex:1;min-width:0;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(x.n)}</span>${fee ? `<b style="font-size:13px;color:var(--city-ink)">${won(fee)}</b>` : `<span style="font-size:12px;color:#B0B6C2">수강료 비공개</span>`}<span style="color:var(--muted)">›</span></button>`; }).join("")}` : "";
+  if (!feeHtml && !capHtml && !nearHtml) return "";
+  return `<section class="section"><div class="sec-head"><h2>이 학원 분석</h2><span style="font-size:12px;color:var(--muted)">${esc(cat)} 학원끼리 비교</span></div><div class="lift card-pad">${feeHtml}${capHtml}${nearHtml}</div>
+    <div style="font-size:11px;color:var(--muted);margin:6px 2px 0;line-height:1.5">교육청에 신고된 정원·수강료로 계산했어요. 수강료를 공개하지 않은 학원은 비교에서 빠져요.</div></section>`;
+}
 function viewAcaList() {
   const head = `<h1 style="font-size:27px;font-weight:800">학원·수강료</h1>`;
   if (!ACAS) { $view.innerHTML = head + `<div class="lift empty" style="margin-top:16px">학원 목록을 불러오는 중이에요…</div>`; loadAcas().then(() => { if (location.hash === "#acas") render(); }).catch(() => { $view.innerHTML = head + `<div class="lift empty" style="margin-top:16px">학원 목록을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.</div>`; }); return; }
@@ -1643,6 +1708,7 @@ function viewAcaList() {
     <div class="lift" style="padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px">
       <div><div style="font-size:13px;color:var(--muted)">${esc(area)}</div><div style="font-size:24px;font-weight:800">${list.length.toLocaleString()}<span style="font-size:14px;color:var(--muted);font-weight:600">곳</span></div></div>
       <div style="text-align:right"><div style="font-size:12px;color:var(--muted)">월 수강료 중간값</div><div style="font-size:20px;font-weight:800;color:var(--indigo)">${feeVals.length ? won(median(feeVals)) : "-"}</div><div style="font-size:11px;color:var(--muted)">공개 ${feeCount}곳 기준</div></div></div>
+    ${f.cat === "전체" && !q ? acaInsight(inArea, f) : ""}
     <button class="lift" onclick="trackEvent('학원-수강료비교');go('premium')" style="width:100%;border:0;cursor:pointer;margin-top:10px;padding:12px 16px;display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#FFF6E0,#FFE7EE)">${e3d("📊", 30)}<span style="flex:1;text-align:left;min-width:0"><b style="display:block;font-size:14.5px">우리 동네 수강료 비교하기</b><span style="font-size:12px;color:var(--muted)">동네·과목별 중간값 · 가격대 분포</span></span><span style="color:var(--muted)">›</span></button>
     <div class="lift list" style="margin-top:14px">${rows || `<div class="empty">조건에 맞는 학원이 없어요.</div>`}</div>
     ${list.length > acaShow ? `<button class="btn btn-soft" style="width:100%;height:46px;margin-top:12px" onclick="acaMore()">더 보기 (${(list.length - acaShow).toLocaleString()}곳 더)</button>` : ""}
