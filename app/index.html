@@ -629,7 +629,7 @@ function viewHome() {
       <div style="min-width:0;flex:1;line-height:1.15"><div style="font-size:18px;font-weight:800;letter-spacing:-.3px;white-space:nowrap">아이랑 <span style="color:var(--city-ink)">{{name}}</span></div><div style="font-size:10.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">by 송골랩</div></div>
       ${chTopBtn()}${shareTopBtn()}
       ${(() => { const rg = regionLabel().replace("{{f.sgg}} 전체", "{{name}}").replace("{{name}} ", ""); return `<button class="chip glass hb-rg" style="flex:0 0 auto;font-size:12px;padding:0 12px;height:34px" onclick="go('region')"><span class="hb-pin">${icon.pin}</span> <span class="${rg === "{{name}}" ? "hb-city" : ""}">${esc(rg)} · </span>${levelLabel()} ▾</button>`; })()}</div>
-    ${addrNote}${homeUpdated()}${hero}${homeAsk()}${homeOpenKids()}${homeToday(ks)}${ks.length ? homeMeals(homeKid === "all" ? ks : ks.filter(k => k.id === homeKid)) : ""}${mine}${notice}${homeEvents()}${homeLibrary()}${homeBooks()}${homeAd()}${footer()}`;
+    ${addrNote}${homeUpdated()}${hero}${homeAsk()}${homeOpenKids()}${homePush()}${homeToday(ks)}${ks.length ? homeMeals(homeKid === "all" ? ks : ks.filter(k => k.id === homeKid)) : ""}${mine}${notice}${homeEvents()}${homeLibrary()}${homeBooks()}${homeAd()}${footer()}`;
 }
 
 // ---------- 광고 칸 (홈 맨 아래, "광고" 표시) ----------
@@ -968,6 +968,7 @@ function viewMy() {
         <div class="row" onclick="adminTap()" style="cursor:default;user-select:none"><span>버전</span><span class="val">${APP_VER} (시범 운영)</span></div>
         <div class="row" onclick="go('news')" style="cursor:pointer"><span>업데이트 소식${newsUnseen() ? ' <span style="display:inline-block;margin-left:4px;padding:1px 6px;border-radius:8px;background:var(--coral, #E5533D);color:#fff;font-size:10px;font-weight:800;vertical-align:2px">NEW</span>' : ""}</span><span class="val" style="color:var(--indigo);font-weight:700">${esc(newsDate(NEWS[0].d))} ›</span></div>
         <div class="row"><span>개발자 이메일</span><a class="val" href="mailto:songgollab@gmail.com" style="color:var(--indigo);font-weight:700;text-decoration:none">songgollab@gmail.com</a></div>
+        ${myPushRow()}
         <div class="row" onclick="addChannel('전체')" style="cursor:pointer"><span>카톡 채널 · 아이랑</span><span class="val" style="color:var(--indigo);font-weight:700">${store("edu.chAt") ? "추가했어요 ✓" : "친구 추가 ›"}</span></div>
         <div class="row"><span>인스타그램 · 송골랩</span><a class="val" href="https://www.instagram.com/songgollab/" target="_blank" rel="noopener" style="color:var(--indigo);font-weight:700;text-decoration:none">@songgollab ›</a></div>
         <div class="row"><span>홈페이지 · 송골랩</span><a class="val" href="https://songgollab.co.kr/" target="_blank" rel="noopener" style="color:var(--indigo);font-weight:700;text-decoration:none">songgollab.co.kr ›</a></div>
@@ -2043,8 +2044,9 @@ function viewElite() {
 // ---------- 이용 안내 · 개인정보 ----------
 // ---------- 업데이트 소식 (날짜별) ----------
 const NEWS = [
-  { d: "2026-12-11", v: "1.0.78", t: "홈에서 물어보세요", items: [
+  { d: "2026-12-11", v: "1.0.78", t: "홈에서 물어보기 · 소식 알림", items: [
     "🔎 홈 위쪽 <b>물어보기 칸</b>에 <b>지금 문 연 소아과 · 일요일 약국 · 이번 주말 행사</b>처럼 쓰면 맞는 화면으로 바로 데려가요.",
+    "🔔 <b>소식 알림</b>을 켜면 주말 무료 행사·새 기능을 가끔 알려 드려요. 홈 카드나 <b>전체 → 소식 알림</b>에서 켜고 끌 수 있어요.",
     "🤖 아이랑이 못 알아들은 질문은 <b>내 휴대폰의 ChatGPT·제미나이</b>에 우리 동네 정보와 함께 넘겨서 물어볼 수 있어요. 질문은 아이랑에 저장되지 않아요."] },
   { d: "2026-12-08", v: "1.0.76", t: "일요일 병원·공휴일 병원 따로 보기", items: [
     "📅 동네병원·약국에서 <b>일요일</b>과 <b>공휴일</b>을 따로 골라 볼 수 있어요. 일요일엔 일요일에 여는 곳만 나와요.",
@@ -2252,9 +2254,10 @@ function viewAbout() {
     ${sec("이 서비스는", `{{name}}에 사는 학부모에게 꼭 필요한 정보를 한곳에서 볼 수 있으면 좋겠다는 생각으로, 송골랩이 직접 만든 <b>학부모 통합 정보 서비스</b>예요.<br>학교 일정, 도서관, 학원, 유치원, 아이와 갈 행사, 일자리 정보를 공공 자료에서 모아 보여 드려요.`)}
 {{/if}}
     ${sec("무료로 운영해요", li(["모든 기능을 <b>무료</b>로 제공해요. 회원가입이나 결제가 없어요.", "{{f.sgg}}청, 교육청 등 <b>공공기관이 운영하는 서비스가 아니에요.</b> 개인이 공공 자료를 모아 보여 드리는 서비스예요."]))}
-    ${sec("개인정보를 받지 않아요", `이름, 전화번호, 이메일, 주소처럼 <b>개인을 알아볼 수 있는 정보는 받지도, 저장하지도 않아요.</b> 회원가입도 없어요.`)}
+    ${sec("개인정보를 받지 않아요", `이름, 전화번호, 이메일, 주소처럼 <b>개인을 알아볼 수 있는 정보는 받지도, 저장하지도 않아요.</b> 회원가입도 없어요. 알림을 켠 경우에만 휴대폰의 알림 주소를 저장하고, 끄면 바로 지워요.`)}
     ${sec("어떤 정보를 어디에, 무엇에 쓰나요", [
-      ["아이 별명 · 학교 · 학년 · 학원(수업 요일·시간), 관심 지역", "<b>사용하시는 분 본인의 휴대폰(또는 컴퓨터)</b> 브라우저 안. 다른 기기나 다른 브라우저에서는 보이지 않아요.", "홈 화면에 우리 아이 학교 일정, 학원, 고입 시기를 보여 주는 데만 써요. 서버로 보내지 않아서 <b>개발자도 볼 수 없어요.</b>", "직접 지우거나 앱·브라우저 데이터를 지울 때까지"]
+      ["아이 별명 · 학교 · 학년 · 학원(수업 요일·시간), 관심 지역", "<b>사용하시는 분 본인의 휴대폰(또는 컴퓨터)</b> 브라우저 안. 다른 기기나 다른 브라우저에서는 보이지 않아요.", "홈 화면에 우리 아이 학교 일정, 학원, 고입 시기를 보여 주는 데만 써요. 서버로 보내지 않아서 <b>개발자도 볼 수 없어요.</b>", "직접 지우거나 앱·브라우저 데이터를 지울 때까지"],
+      ["앱 알림 주소 (알림을 켠 경우에만)", "송골랩 알림 서버(Cloudflare)", "휴대폰 브라우저가 만들어 주는 <b>알림 주소</b>와 보는 도시만 저장해서, 동네 소식·주말 행사 알림을 보내는 데만 써요. 이름·전화번호·위치가 없어서 <b>누구인지 알 수 없어요.</b>", "알림을 끄면 바로 삭제"]
     ].map(([what, where, why, keep]) => `<div style="padding:10px 0;border-bottom:1px solid var(--line)"><div style="font-weight:800;margin-bottom:6px">${what}</div>
       <div style="display:grid;grid-template-columns:64px 1fr;gap:4px 10px;font-size:13px"><span style="color:var(--muted)">저장 위치</span><span>${where}</span><span style="color:var(--muted)">쓰는 곳</span><span>${why}</span><span style="color:var(--muted)">보관</span><span>${keep}</span></div></div>`).join("")
       + `<div style="padding-top:10px;font-size:13px">${li(["광고에 쓰지 않아요.", "앱 안의 링크(학교 홈페이지, 공고 원문 등)를 누르면 그 사이트의 개인정보 정책이 적용돼요."])}</div>`)}
@@ -2747,6 +2750,59 @@ function homeAsk() {
       <button class="btn btn-3d" style="height:44px;padding:0 14px;font-size:14px;flex:0 0 auto">찾기</button></form>
     <div style="display:flex;gap:6px;overflow-x:auto;padding:8px 2px 2px">${ex}<button class="chip" style="flex:0 0 auto;height:30px;padding:0 11px;border:0;border-radius:15px;background:#F4F2FF;color:#5B4FD6;font:inherit;font-size:12px;font-weight:700;cursor:pointer" onclick="askMiss=(document.getElementById('askq').value||'').trim()||'이번 주말 아이랑 어디 가면 좋을까?';document.getElementById('askMiss').innerHTML=askMissHtml()">🤖 AI에게 물어보기</button></div>
     <div id="askMiss">${askMissHtml()}</div></section>`;
+}
+// ---------- 앱 알림 (웹 푸시) — 켠 사람에게만 가끔 소식·주말 행사 알림 (2026-12-11) ----------
+// 서버(airang-push)에는 브라우저가 주는 알림 주소 + 보는 도시만 저장. 끄면 바로 지움. 이름·번호·위치 없음.
+const PUSH = "https://airang-push.jinbok2279-lee.workers.dev";
+function pushCan() { return "serviceWorker" in navigator && "PushManager" in window && "Notification" in window; }
+function pushState() {   // on | off | denied | ios (홈 화면 추가 필요) | inapp | no
+  const d = devInfo();
+  if (d.inApp) return "inapp";
+  if (d.ios && !d.standalone) return "ios";
+  if (!pushCan()) return "no";
+  if (Notification.permission === "denied") return "denied";
+  return store("edu.push") === "1" && Notification.permission === "granted" ? "on" : "off";
+}
+const b64ToU8 = s => { s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; return Uint8Array.from(atob(s), c => c.charCodeAt(0)); };
+async function pushOn(where) {
+  const st = pushState();
+  if (st === "ios") { toast("아이폰은 먼저 홈 화면에 추가해야 알림을 받을 수 있어요"); go("my"); setTimeout(() => { const g = document.getElementById("install-guide"); if (g) g.scrollIntoView({ behavior: "smooth" }); }, 300); return; }
+  if (st === "inapp") { toast("카톡·당근 안에서는 알림을 켤 수 없어요. 크롬이나 사파리로 열어 주세요"); return; }
+  if (st === "no") { toast("이 브라우저는 알림을 지원하지 않아요"); return; }
+  if (st === "denied") { toast("알림이 막혀 있어요. 브라우저 설정 → 사이트 설정에서 알림을 허용해 주세요"); return; }
+  try {
+    const perm = await Notification.requestPermission();
+    if (perm !== "granted") { toast("알림을 허용하지 않으셨어요"); return; }
+    const reg = await navigator.serviceWorker.ready;
+    const key = (await (await fetch(PUSH + "/key")).json()).key;
+    const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToU8(key) });
+    const r = await fetch(PUSH + "/sub", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ c: "{{key}}", s: sub.toJSON() }) });
+    if (!r.ok) throw new Error(r.status);
+    store("edu.push", "1"); trackEvent("알림-켜기"); if (where) trackEvent("알림-켜기-" + where);
+    toast("알림을 켰어요. 소식이 있을 때 가끔 알려 드릴게요");
+  } catch (e) { toast("알림을 켜지 못했어요. 잠시 뒤 다시 눌러 주세요"); }
+  render();
+}
+async function pushOff() {
+  try {
+    const reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription();
+    if (sub) { fetch(PUSH + "/unsub", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ e: sub.endpoint }) }).catch(() => {}); await sub.unsubscribe(); }
+  } catch (e) {}
+  store("edu.push", "0"); trackEvent("알림-끄기"); toast("알림을 껐어요. 저장된 알림 주소도 지웠어요"); render();
+}
+function homePush() {   // 홈 카드: 아직 안 켰고, 닫지 않았고, 켤 수 있는 곳에서만
+  const st = pushState();
+  if (st === "on" || st === "inapp" || st === "no" || st === "denied" || store("edu.pushHide") === "1") return "";
+  return `<div class="lift" style="display:flex;align-items:center;gap:12px;margin:12px 0 0;padding:12px 14px;border-radius:16px">${e3d("🔔", 34)}
+    <div style="flex:1;min-width:0"><b style="display:block;font-size:14.5px">우리 동네 소식 알림 받기</b><span style="font-size:12px;color:var(--muted)">주말 무료 행사·새 기능을 가끔만 알려 드려요${st === "ios" ? " · 홈 화면에 추가 후 켤 수 있어요" : ""}</span></div>
+    <button class="btn btn-3d" style="height:38px;padding:0 14px;font-size:13px;flex:0 0 auto" onclick="pushOn('홈')">켜기</button>
+    <button onclick="store('edu.pushHide','1');render()" aria-label="닫기" style="border:0;background:none;font-size:18px;color:var(--muted);cursor:pointer;padding:0 2px">×</button></div>`;
+}
+function myPushRow() {
+  const st = pushState();
+  const val = st === "on" ? "켜짐 ✓ · 끄기" : st === "denied" ? "브라우저에서 막힘" : st === "inapp" ? "크롬·사파리에서 켜기" : st === "ios" ? "홈 화면 추가 후 켜기" : st === "no" ? "지원 안 됨" : "켜기 ›";
+  const act = st === "on" ? "pushOff()" : st === "off" || st === "ios" || st === "inapp" || st === "denied" ? "pushOn('전체')" : "";
+  return `<div class="row" ${act ? `onclick="${act}" style="cursor:pointer"` : ""}><span>🔔 소식 알림</span><span class="val" style="color:var(--indigo);font-weight:700">${val}</span></div>`;
 }
 function homeOpenKids() {   // 홈: 지금 문 연 소아과 바로가기 (밤·주말엔 문구를 바꿔요)
   const n = new Date(), h = n.getHours(), wk = n.getDay() === 0 || n.getDay() === 6;

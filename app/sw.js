@@ -64,3 +64,19 @@ self.addEventListener("fetch", (e) => {
     );
   }
 });
+
+// 앱 알림 (웹 푸시) — 아이랑 알림 서버가 보낸 소식을 보여 주고, 누르면 앱을 연다 (2026-12-11)
+self.addEventListener("push", (e) => {
+  let d = {}; try { d = e.data ? e.data.json() : {}; } catch (x) {}
+  e.waitUntil(self.registration.showNotification(d.t || "아이랑 {{name}}", { body: d.b || "새 소식이 있어요", icon: "icon-192.png", badge: "icon-192.png", tag: "airang", data: { u: d.u || "" } }));
+});
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  const u = new URL((e.notification.data || {}).u || "./", self.registration.scope);
+  if (u.origin === self.location.origin) u.searchParams.set("from", "알림");
+  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((ws) => {
+    const w = ws.find((x) => x.url.startsWith(self.registration.scope));
+    if (w) return w.focus().then(() => w.navigate(u.href)).catch(() => self.clients.openWindow(u.href));
+    return self.clients.openWindow(u.href);
+  }));
+});
