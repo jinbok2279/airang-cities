@@ -1,22 +1,7 @@
 {
- "updated_at": "2026-12-11 20:15:24",
+ "updated_at": "2026-12-12 06:45:42",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
-  {
-   "id": "S1845b07b3a",
-   "title": "[아모레퍼시픽재단] 2026 장원(粧源) 특강",
-   "start": "2026-11-27",
-   "end": "2026-12-11",
-   "place": "아모레퍼시픽 본사 2층 아모레홀",
-   "time": "[1회차] 11.27. 17:00~19:00, [2회차] 12.11. 17:00~19:00",
-   "grade": "누구나",
-   "price": "",
-   "free": true,
-   "kind": "교육/체험",
-   "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160299&menuNo=200011",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=8efe0f5ee90e4c6c9eae00b505b6cc5d&thumb=Y"
-  },
   {
    "id": "KPF301113",
    "title": "조선 마법사관 진준",
@@ -92,6 +77,46 @@
   }
  ],
  "lib": [
+  {
+   "id": "RS261120093514081268",
+   "title": "(토)호시탐탐 남산탐험_숲속 친구들의 겨울 비밀",
+   "lib": "한남공원이용지원센터",
+   "target": "초등학생(초등 저학년 동반가족)",
+   "place": "한남공원이용지원센터",
+   "start": "2026-12-05",
+   "end": "2026-12-19",
+   "period": "",
+   "applyStart": "2026-11-20",
+   "applyEnd": "2026-12-17",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": true,
+   "src": "yeyak",
+   "kind": "공원탐방",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261120093514081268"
+  },
+  {
+   "id": "RS261106113301822114",
+   "title": "찾아라! 용산공원 - 보드게임(4~6학년 대상)",
+   "lib": "용산도시기억전시관",
+   "target": "초등학생(4~6학년)",
+   "place": "용산도시기억전시관",
+   "start": "2026-11-21",
+   "end": "2026-12-26",
+   "period": "",
+   "applyStart": "2026-11-06",
+   "applyEnd": "2026-12-21",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": true,
+   "src": "yeyak",
+   "kind": "교육체험",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261106113301822114"
+  },
   {
    "id": "RXML-YS241201",
    "title": "서울형 키즈카페 용산구 후암동점(후암 초록숲 키즈카페)",
@@ -238,21 +263,6 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=159358&menuNo=200009",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=52e233b5ee53432ba09471c9763c93ef&thumb=Y"
-  },
-  {
-   "id": "S7467fd9207",
-   "title": "아직 굳게 밟히기에는 땅의 흙이 흩날린다",
-   "start": "2026-11-21",
-   "end": "2026-12-11",
-   "place": "한익환서울아트박물관 1층",
-   "time": "10:00~18:00, 매주 일, 월 휴무",
-   "grade": "누구나",
-   "price": "",
-   "free": true,
-   "kind": "전시/미술",
-   "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160289&menuNo=200009",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=1388df91c3034c35bc7d7f0dd3694d4d&thumb=Y"
   }
  ]
 }
