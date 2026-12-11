@@ -196,12 +196,21 @@
 학교 174곳 중 174곳 확인 (실패 0), 식단 있는 학교 171곳
   KOPIS 고양 아동공연 9건
   KOPIS 고양 아동공연 8건
-  관광공사 고양 축제·행사 2건
+  다시 시도 1/2: <urlopen error timed out>
+  다시 시도 2/2: <urlopen error timed out>
+  관광공사 실패: 접속 실패: https://apis.data.go.kr/B551011/KorService2/searchFestival2
+  관광공사 고양 축제·행사 0건
   다시 시도 1/2: HTTP Error 429: Too Many Requests
   다시 시도 2/2: HTTP Error 429: Too Many Requests
   문화포털 건너뜀: 접속 실패: https://api.kcisa.kr/openapi/CNV_060/request
   문화포털 고양 가족 행사 1건
-  고양시도서관센터 아이 프로그램 8건
+  다시 시도 1/2: <urlopen error timed out>
+  다시 시도 2/2: <urlopen error timed out>
+  도서관 목록 실패: 접속 실패: https://www.goyanglib.or.kr/center/menu/10045/program/30013/lectureList.do
+  다시 시도 1/2: <urlopen error timed out>
+  다시 시도 2/2: <urlopen error timed out>
+  도서관 목록 실패: 접속 실패: https://www.goyanglib.or.kr/center/menu/10045/program/30013/lectureList.do
+  고양시도서관센터 아이 프로그램 0건
 공연·축제 11건, 체험·교육 8건 저장
   [행사] 2026-12-11 산타의 선물 [고양] | 현대백화점 문화홀 [킨텍스] | 아동공연 
   [행사] 2026-12-12 코믹월드 WINTER 2026 | 고양시 일산서구 킨텍스로 217-60 (대화동) |  
@@ -222,7 +231,11 @@
   교육청 기간제·사립교원: 0건
   교육청 시간강사·방과후: 0건
   교육청 교육공무직: 0건
-  어린이집 구인: 0건
+  다시 시도 1/3: <urlopen error timed out>
+  다시 시도 2/3: <urlopen error timed out>
+  다시 시도 3/3: <urlopen error timed out>
+  어린이집 목록 실패: 접속 실패: https://gyeonggi.childcare.go.kr/ccef/job/JobOfferSlPL.jsp
+어린이집 구인 실패: 접속 실패: https://gyeonggi.childcare.go.kr/ccef/job/JobOfferSlPL.jsp
 학교·유치원 21건, 어린이집 0건 저장
   [학교] 기간제·사립교원 도래울초등학교병설유치원 2027학년도 도래울초등학교병설유치원 특성화강사 채용공고 2026-12-11
   [학교] 교육공무직 명현학교 명현학교 교육공무직원(통학실무사 대체자) 채용 공고 2026-12-11
@@ -230,13 +243,31 @@
   [학교] 시간강사·방과후 저동고등학교 2026 저동고등학교 역사과 시간강사 채용공고 2026-12-11
   [학교] 기간제·사립교원 모당초등학교병설유치원 2027학년도 모당초등학교 병설유치원 특성화 강사 모집 2026-12-16
 고양 : 운동교실 준비 중
+  검색 실패 web '고양페이 인센티브': <urlopen error timed out>
+  검색 실패 web '고양페이 인센티브': <urlopen error timed out>
+  검색 실패 blog '고양페이 인센티브': <urlopen error timed out>
+  검색 실패 blog '고양페이 인센티브': <urlopen error timed out>
   동네 가게 할인 0건
+  검색 실패 web '현대백화점 킨텍스점 행사': <urlopen error timed out>
+  검색 실패 web '현대백화점 킨텍스점 행사': <urlopen error timed out>
+  검색 실패 blog '현대백화점 킨텍스점 행사': <urlopen error timed out>
+  검색 실패 blog '현대백화점 킨텍스점 행사': <urlopen error timed out>
+  검색 실패 blog '현대백화점 킨텍스점 키즈 체험': <urlopen error timed out>
+  검색 실패 blog '현대백화점 킨텍스점 키즈 체험': <urlopen error timed out>
   현대백화점 킨텍스점: 0건 중 0건
-  롯데백화점 일산점: 1건 중 1건
-  스타필드 고양: 4건 중 3건
-저장: 고양 할인 4건 (지역화폐 0, 백화점 4)
-  [백화점] 2026-12-09 전국 문화센터 정리｜백화점·롯데마트·이마트·구청까지 우리 아이 첫 문화센터 찾기
-  [백화점] 2026-12-09 파주 운정 스타필드 빌리지 아이랑 가볼만한곳｜주차, 놀거리, 5시간 나들이 코스
-  [백화점] 2026-12-09 고양 스타필드마켓 일산점 아이랑 실내 가볼만한곳 주차 유아휴게실 키즈그라운드
-  [백화점] 2026-12-09 카페드아쿠아 하남 스타필드 수족관 닥터피쉬 체험, 실내 아이랑 가볼만한곳
+  검색 실패 web '롯데백화점 일산점 행사': <urlopen error timed out>
+  검색 실패 web '롯데백화점 일산점 행사': <urlopen error timed out>
+  검색 실패 blog '롯데백화점 일산점 행사': <urlopen error timed out>
+  검색 실패 blog '롯데백화점 일산점 행사': <urlopen error timed out>
+  검색 실패 blog '롯데백화점 일산점 키즈 체험': <urlopen error timed out>
+  검색 실패 blog '롯데백화점 일산점 키즈 체험': <urlopen error timed out>
+  롯데백화점 일산점: 0건 중 0건
+  검색 실패 web '스타필드 고양 행사': <urlopen error timed out>
+  검색 실패 web '스타필드 고양 행사': <urlopen error timed out>
+  검색 실패 blog '스타필드 고양 행사': <urlopen error timed out>
+  검색 실패 blog '스타필드 고양 행사': <urlopen error timed out>
+  검색 실패 blog '스타필드 고양 키즈 체험': <urlopen error timed out>
+  검색 실패 blog '스타필드 고양 키즈 체험': <urlopen error timed out>
+  스타필드 고양: 0건 중 0건
+저장: 고양 할인 0건 (지역화폐 0, 백화점 0)
 goyang: 좌석 연결 없음 (건너뜀)
