@@ -1,7 +1,33 @@
 {
- "updated_at": "2026-12-11 20:06:17",
+ "updated_at": "2026-12-12 06:36:41",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
+  {
+   "id": "C8bee722d83",
+   "title": "[서울 광진] 2026 송년발레, 호두까기 인형",
+   "start": "2026-12-11",
+   "end": "2026-12-13",
+   "place": "나루아트센터 대공연장",
+   "time": "20261211 ~ 20261213",
+   "grade": "",
+   "price": "",
+   "free": false,
+   "src": "culture",
+   "link": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=79576"
+  },
+  {
+   "id": "Cf00abcc999",
+   "title": "[서울 광진] 매직드로잉가족극 두들팝",
+   "start": "2026-12-11",
+   "end": "2027-01-31",
+   "place": "상상나라극장",
+   "time": "20261211 ~ 20270131",
+   "grade": "",
+   "price": "",
+   "free": false,
+   "src": "culture",
+   "link": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=79609"
+  },
   {
    "id": "Sb24a7a1db0",
    "title": "[서울상상나라] 그림책 작업실: 사소하고 특별한",
@@ -18,21 +44,6 @@
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=d7fb4b799ec945e8a2f7009bc7da234b&thumb=Y"
   },
   {
-   "id": "KPF303587",
-   "title": "호두까기 인형: 더 비기닝",
-   "start": "2026-12-04",
-   "end": "2026-12-26",
-   "place": "티켓링크 1975 씨어터(구.능동 어린이회관)",
-   "time": "",
-   "grade": "아동공연",
-   "price": "",
-   "free": false,
-   "kind": "뮤지컬",
-   "src": "kopis",
-   "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF303587",
-   "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF303587_261130_112531.gif"
-  },
-  {
    "id": "KPF302780",
    "title": "소맥거핀: 찰칵! 세계여행 [서울]",
    "start": "2026-12-12",
@@ -46,6 +57,21 @@
    "src": "kopis",
    "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF302780",
    "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF302780_261008_104752.png"
+  },
+  {
+   "id": "KPF303587",
+   "title": "호두까기 인형: 더 비기닝",
+   "start": "2026-12-04",
+   "end": "2026-12-26",
+   "place": "티켓링크 1975 씨어터(구.능동 어린이회관)",
+   "time": "",
+   "grade": "아동공연",
+   "price": "",
+   "free": false,
+   "kind": "뮤지컬",
+   "src": "kopis",
+   "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF303587",
+   "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF303587_261130_112531.gif"
   },
   {
    "id": "KPF302211",
@@ -94,26 +120,6 @@
   }
  ],
  "lib": [
-  {
-   "id": "RS261202103650534650",
-   "title": "12/12(토) 서울어린이대공원 자연생태 체험교실_솟대에 대하여 알아보기- 보호자 동반, 오전 오후 각1회 운영",
-   "lib": "서울어린이대공원 녹색교실",
-   "target": "어린이(5~9세)",
-   "place": "서울어린이대공원 녹색교실",
-   "start": "2026-12-04",
-   "end": "2026-12-12",
-   "period": "",
-   "applyStart": "2026-12-04",
-   "applyEnd": "2026-12-11",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": false,
-   "src": "yeyak",
-   "kind": "공예/취미",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261202103650534650"
-  },
   {
    "id": "RS260304103855083667",
    "title": "2026구의문화유산 견학(구의아리수정수센터)",
@@ -213,86 +219,6 @@
    "src": "yeyak",
    "kind": "전시/관람",
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S240603093238072625"
-  },
-  {
-   "id": "RS261130150406421882",
-   "title": "12/19(토)~20(일) 서울어린이대공원 크리스마스 소품 클래스(트리 화분 / 글라스 아트 도어벨)",
-   "lib": "서울어린이대공원 후문",
-   "target": "어린이",
-   "place": "서울어린이대공원 후문",
-   "start": "2026-11-30",
-   "end": "2026-12-21",
-   "period": "",
-   "applyStart": "2026-12-11",
-   "applyEnd": "2026-12-18",
-   "apply": "",
-   "count": "",
-   "status": "접수전",
-   "btn": "",
-   "free": false,
-   "src": "yeyak",
-   "kind": "공예/취미",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261130150406421882"
-  },
-  {
-   "id": "RS261202104119640907",
-   "title": "12/19(토) 서울어린이대공원 자연생태 체험교실_솔방울 리스만들기- 보호자 동반, 오전 오후 각1회 운영",
-   "lib": "서울어린이대공원 녹색교실",
-   "target": "어린이(6~9세)",
-   "place": "서울어린이대공원 녹색교실",
-   "start": "2026-12-11",
-   "end": "2026-12-19",
-   "period": "",
-   "applyStart": "2026-12-11",
-   "applyEnd": "2026-12-18",
-   "apply": "",
-   "count": "",
-   "status": "접수전",
-   "btn": "",
-   "free": false,
-   "src": "yeyak",
-   "kind": "공예/취미",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261202104119640907"
-  },
-  {
-   "id": "RS261202110617926713",
-   "title": "12/20(일) 서울어린이대공원 자연생태 체험교실_꼭꼭 숨어라 숲속 곤충의 겨울나기- 보호자 동반, 오전1회 운영",
-   "lib": "서울어린이대공원 녹색교실",
-   "target": "어린이(5~9세)",
-   "place": "서울어린이대공원 녹색교실",
-   "start": "2026-12-11",
-   "end": "2026-12-20",
-   "period": "",
-   "applyStart": "2026-12-11",
-   "applyEnd": "2026-12-18",
-   "apply": "",
-   "count": "",
-   "status": "접수전",
-   "btn": "",
-   "free": false,
-   "src": "yeyak",
-   "kind": "공예/취미",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261202110617926713"
-  },
-  {
-   "id": "RS261202111032711190",
-   "title": "12/20(일) 서울어린이대공원 자연생태 체험교실_숲속 친구들의 겨울나기- 보호자 동반, 오후1회 운영",
-   "lib": "서울어린이대공원 녹색교실",
-   "target": "어린이(5~9세)",
-   "place": "서울어린이대공원 녹색교실",
-   "start": "2026-12-11",
-   "end": "2026-12-20",
-   "period": "",
-   "applyStart": "2026-12-11",
-   "applyEnd": "2026-12-18",
-   "apply": "",
-   "count": "",
-   "status": "접수전",
-   "btn": "",
-   "free": false,
-   "src": "yeyak",
-   "kind": "공예/취미",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261202111032711190"
   }
  ],
  "adult": [
@@ -357,6 +283,21 @@
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261006150514811238"
   },
   {
+   "id": "S1516c309eb",
+   "title": "[중곡도서관] 로비음악회 '크리스마스 이야기' - 플루티스트 유지연, 피아니스트 노지영",
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "place": "중곡도서관 2층 로비",
+   "time": "14:00~14:40",
+   "grade": "도서관 회원 누구나 (인터넷 사전 신청)",
+   "price": "",
+   "free": true,
+   "kind": "콘서트",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160446&menuNo=200008",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=264c366fd6da48bca5f872b3db75fe76&thumb=Y"
+  },
+  {
    "id": "RS261030154344714808",
    "title": "구의문화유산해설투어",
    "lib": "구의아리수문화재>광나룻길 수변공원(센터 출입문 위치)",
@@ -390,21 +331,6 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160394&menuNo=200009",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=25152e1b81474d329798b1cf71c8cc82&thumb=Y"
-  },
-  {
-   "id": "S1516c309eb",
-   "title": "[중곡도서관] 로비음악회 '크리스마스 이야기' - 플루티스트 유지연, 피아니스트 노지영",
-   "start": "2026-12-12",
-   "end": "2026-12-12",
-   "place": "중곡도서관 2층 로비",
-   "time": "14:00~14:40",
-   "grade": "도서관 회원 누구나 (인터넷 사전 신청)",
-   "price": "",
-   "free": true,
-   "kind": "콘서트",
-   "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160446&menuNo=200008",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=264c366fd6da48bca5f872b3db75fe76&thumb=Y"
   }
  ]
 }
