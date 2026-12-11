@@ -1,7 +1,22 @@
 {
- "updated_at": "2026-12-11 20:14:36",
+ "updated_at": "2026-12-12 06:44:58",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
+  {
+   "id": "KPF300900",
+   "title": "로보카폴리: 브룸스타운의 에너지를 지켜라! [서울 영등포]",
+   "start": "2026-12-12",
+   "end": "2026-12-13",
+   "place": "영등포아트홀",
+   "time": "",
+   "grade": "아동공연",
+   "price": "",
+   "free": false,
+   "kind": "뮤지컬",
+   "src": "kopis",
+   "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF300900",
+   "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF300900_260914_164631.gif"
+  },
   {
    "id": "KPF304105",
    "title": "아기상어 쿵짝쿵짝 뮤지컬 [서울 영등포]",
@@ -29,21 +44,6 @@
    "free": false,
    "src": "culture",
    "link": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=79206"
-  },
-  {
-   "id": "KPF300900",
-   "title": "로보카폴리: 브룸스타운의 에너지를 지켜라! [서울 영등포]",
-   "start": "2026-12-12",
-   "end": "2026-12-13",
-   "place": "영등포아트홀",
-   "time": "",
-   "grade": "아동공연",
-   "price": "",
-   "free": false,
-   "kind": "뮤지컬",
-   "src": "kopis",
-   "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF300900",
-   "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF300900_260914_164631.gif"
   },
   {
    "id": "Sc3871c52c2",
@@ -153,26 +153,6 @@
  ],
  "lib": [
   {
-   "id": "RS261124123241399728",
-   "title": "반가워,샛강의 겨울 친구들",
-   "lib": "여의샛강생태체험관(여의도샛강생태공원 방문자센터)",
-   "target": "제한없음(누구나(아동은 보호자 동반 필수 7세이상))",
-   "place": "여의샛강생태체험관(여의도샛강생태공원 방문자센터)",
-   "start": "2026-12-01",
-   "end": "2026-12-13",
-   "period": "",
-   "applyStart": "2026-11-24",
-   "applyEnd": "2026-12-13",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": true,
-   "src": "yeyak",
-   "kind": "공원탐방",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261124123241399728"
-  },
-  {
    "id": "RXML-YF231001",
    "title": "서울형 키즈카페 영등포구 대림2동점",
    "lib": "서울특별시 영등포구 시흥대로 625 상가 2층 (대림동, 영등포자이르네)",
@@ -253,6 +233,26 @@
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261124124121456719"
   },
   {
+   "id": "RS261124121421814869",
+   "title": "여의샛강생태공원 깃털 탐사대",
+   "lib": "여의샛강생태체험관(여의도샛강생태공원 방문자센터)",
+   "target": "제한없음(7세 이상 누구나(아동은 보호자 동반 필수))",
+   "place": "여의샛강생태체험관(여의도샛강생태공원 방문자센터)",
+   "start": "2026-12-01",
+   "end": "2026-12-26",
+   "period": "",
+   "applyStart": "2026-11-24",
+   "applyEnd": "2026-12-26",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": true,
+   "src": "yeyak",
+   "kind": "공원탐방",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261124121421814869"
+  },
+  {
    "id": "RS181203132442183927",
    "title": "밤섬생태체험관 한강겨울철새학교",
    "lib": "밤섬생태체험관",
@@ -331,29 +331,29 @@
    "src": "yeyak",
    "kind": "공원탐방",
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261124103105869272"
-  },
-  {
-   "id": "RS261209153824159053",
-   "title": "(주말)2026 한강페스티벌 - 한강바람축제 소망 연 만들기",
-   "lib": "여의도한강공원 한강버스 선착장 옆",
-   "target": "제한없음(만 12세 이하 보호자 동반 필수)",
-   "place": "여의도한강공원 한강버스 선착장 옆",
-   "start": "2026-12-26",
-   "end": "2026-12-27",
-   "period": "",
-   "applyStart": "2026-12-11",
-   "applyEnd": "2026-12-22",
-   "apply": "",
-   "count": "",
-   "status": "접수전",
-   "btn": "",
-   "free": true,
-   "src": "yeyak",
-   "kind": "문화행사",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261209153824159053"
   }
  ],
  "adult": [
+  {
+   "id": "RS261211150918758164",
+   "title": "12월 23일 영등포티톡 &amp;#39;메리딸기 케이크 만들기&amp;#39;",
+   "lib": "서울청년센터 영등포",
+   "target": "청년",
+   "place": "서울청년센터 영등포",
+   "start": "2026-12-11",
+   "end": "2026-12-24",
+   "period": "",
+   "applyStart": "2026-12-11",
+   "applyEnd": "2026-12-21",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": true,
+   "src": "yeyak",
+   "kind": "청년정보",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261211150918758164"
+  },
   {
    "id": "RS261209150020089979",
    "title": "[2026 연말 맞이 문화프로그램] 미니트리 제작 원데이클래스",
