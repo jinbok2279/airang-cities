@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11 19:50:55",
+ "updated_at": "2026-12-12 06:20:31",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -137,6 +137,21 @@
  ],
  "adult": [
   {
+   "id": "S1b50031f61",
+   "title": "12.12 : NOEL",
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "place": "세실아트홀",
+   "time": "15:30",
+   "grade": "누구나",
+   "price": "전석 2만원",
+   "free": false,
+   "kind": "클래식",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160350&menuNo=200008",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=b3a4567e88bf41158455f606db4d9f58&thumb=Y"
+  },
+  {
    "id": "S2f2e661342",
    "title": "2026 가을 기획전 [아름다운 기증, 소중한 모음Ⅴ]",
    "start": "2026-09-17",
@@ -180,6 +195,21 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160357&menuNo=200009",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=f4c1557469a34c35a8b66ffb7fc950a4&thumb=Y"
+  },
+  {
+   "id": "S1f194992dc",
+   "title": "[서울시립교향악단] 2026 서울시향 미라클(美樂Classic) 서울 : 별빛 아래, 우리의 크리스마스",
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "place": "별마당 도서관",
+   "time": "20:00",
+   "grade": "누구나",
+   "price": "",
+   "free": true,
+   "kind": "클래식",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160361&menuNo=200008",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=abe7c5ef3edb43649f775fe326f1f3a7&thumb=Y"
   },
   {
    "id": "Sc46ea62026",
@@ -230,36 +260,6 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160204&menuNo=200009",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=bda1b58d1cc44da79ac843a4c10741be&thumb=Y"
-  },
-  {
-   "id": "S1b50031f61",
-   "title": "12.12 : NOEL",
-   "start": "2026-12-12",
-   "end": "2026-12-12",
-   "place": "세실아트홀",
-   "time": "15:30",
-   "grade": "누구나",
-   "price": "전석 2만원",
-   "free": false,
-   "kind": "클래식",
-   "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160350&menuNo=200008",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=b3a4567e88bf41158455f606db4d9f58&thumb=Y"
-  },
-  {
-   "id": "S1f194992dc",
-   "title": "[서울시립교향악단] 2026 서울시향 미라클(美樂Classic) 서울 : 별빛 아래, 우리의 크리스마스",
-   "start": "2026-12-12",
-   "end": "2026-12-12",
-   "place": "별마당 도서관",
-   "time": "20:00",
-   "grade": "누구나",
-   "price": "",
-   "free": true,
-   "kind": "클래식",
-   "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160361&menuNo=200008",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=abe7c5ef3edb43649f775fe326f1f3a7&thumb=Y"
   },
   {
    "id": "S7a8165d5af",
