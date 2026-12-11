@@ -2828,18 +2828,35 @@ function homeOpenKids() {   // 홈: 지금 문 연 소아과 바로가기 (밤·
   return `<button class="lift" onclick="hsOpenKids()" style="display:flex;align-items:center;gap:12px;width:100%;margin:12px 0 0;padding:12px 14px;border:0;border-radius:16px;background:var(--card,#fff);text-align:left;cursor:pointer;font:inherit;color:inherit">${e3d("🩺", 34)}<span style="flex:1;min-width:0"><b style="display:block;font-size:14.5px">지금 문 연 소아과</b><span style="font-size:12px;color:var(--muted)">${sub}</span></span><span style="font-size:18px;color:var(--muted)">›</span></button>`;
 }
 function hsOpenKids() { hsTab = "clinic"; hsDept = "소아청소년과"; hsOf = "🟢 지금 진료 중"; hsGu = "전체"; hsQ = ""; hsMore = 40; trackEvent("병원-지금소아과"); if (location.hash === "#hosp") viewHosp(); else go("hosp"); }
+// 조건 선택창 (아래에서 올라옴) — 동네병원 메뉴 정리 (2026-12-12)
+let HS_SHEETS = {};
+function hsSheet(k) {
+  const sh = HS_SHEETS[k]; if (!sh) return;
+  const cur = { dept: hsDept, of: hsOf, pf: hsPf, gu: hsGu }[k];
+  const el = document.createElement("div");
+  el.style.cssText = "position:fixed;inset:0;z-index:80;background:rgba(15,20,35,.35);display:flex;align-items:flex-end;justify-content:center";
+  el.innerHTML = `<div style="width:100%;max-width:520px;background:#fff;border-radius:22px 22px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));max-height:70vh;overflow:auto">
+    <div style="width:40px;height:4px;border-radius:2px;background:#DDE0E7;margin:0 auto 12px"></div>
+    <div style="font-size:17px;font-weight:800;margin-bottom:12px">${esc(sh.title)}</div>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px">${["전체", ...sh.vals].map(v => `<button data-v="${esc(v)}" style="height:46px;border-radius:12px;font:inherit;font-size:14px;font-weight:${v === cur ? 800 : 600};cursor:pointer;border:1px solid ${v === cur ? "transparent" : "#E6E8EF"};background:${v === cur ? "var(--city-soft)" : "#fff"};color:${v === cur ? "var(--city-ink)" : "#1B2233"}">${esc(v === "전체" ? "전체 보기" : v)}</button>`).join("")}</div></div>`;
+  el.onclick = e => { const b = e.target.closest("button[data-v]"); if (b) { el.remove(); hsSet(k, b.dataset.v); } else if (e.target === el) el.remove(); };
+  document.body.appendChild(el);
+}
 function viewHosp(keepFocus) {
   const city = (HOSP && HOSP.city) || document.title.replace("아이랑 ", "");
-  const sos = `<a href="tel:119" onclick="trackEvent('병원-119')" style="display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#FF6B5A,#E0402E);color:#fff;text-decoration:none;font-weight:800;font-size:14px;box-shadow:0 6px 16px rgba(224,64,46,.28)">${ico3d("🚑", 34, 28)}<span style="flex:1">위급하면 바로 119에 전화하세요</span><span style="background:rgba(255,255,255,.22);padding:6px 12px;border-radius:10px">📞 119</span></a>`;
+  const sosBig = `<a href="tel:119" onclick="trackEvent('병원-119')" style="display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#FF6B5A,#E0402E);color:#fff;text-decoration:none;font-weight:800;font-size:14px;box-shadow:0 6px 16px rgba(224,64,46,.28)">${ico3d("🚑", 34, 28)}<span style="flex:1">위급하면 바로 119에 전화하세요</span><span style="background:rgba(255,255,255,.22);padding:6px 12px;border-radius:10px">📞 119</span></a>`;
+  const sos = hsTab === "er" ? sosBig : `<a href="tel:119" onclick="trackEvent('병원-119')" style="display:flex;align-items:center;gap:8px;margin-top:12px;padding:9px 12px;border-radius:12px;background:#FFF1EE;color:#C2321F;text-decoration:none;font-weight:700;font-size:13px">🚑 위급하면 바로 119<span style="margin-left:auto;font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:9px;background:#fff;color:#C2321F">📞 전화</span></a>`;
   const head = `<button class="back glass" onclick="history.back()" aria-label="뒤로">${icon.back}</button>
     <div style="display:flex;align-items:center;gap:10px;margin-top:14px"><h1 style="font-size:25px;font-weight:800;flex:1">동네 병원</h1><button class="btn btn-soft" style="height:36px;font-size:13px;padding:0 12px;color:var(--indigo)" onclick="shareThis('{{name}} 지금 문 연 병원 · 아이랑', '[아이랑 {{name}}] 밤·주말에 문 연 소아과·약국·응급실 한 번에 찾기', 'hosp', '병원')">💬 알려주기</button></div>
     <p style="font-size:13px;color:var(--muted);margin-top:4px">${esc(city)}의 의원·병원·약국·응급실을 모았어요. 일주일마다 새로 받아 와요.</p>${sos}`;
   if (!HOSP) { loadHosp(); $view.innerHTML = head + `<div class="lift empty" style="margin-top:16px">병원 정보를 불러오는 중이에요…</div>`; return; }
   const all = { clinic: HOSP.clinics || [], hosp: HOSP.hospitals || [], pharm: HOSP.pharm || [], er: HOSP.er || [] };
   if (!all.clinic.length && !all.hosp.length && !all.pharm.length && !all.er.length) { $view.innerHTML = head + `<div class="lift empty" style="margin-top:16px">병원 정보를 준비하고 있어요. 곧 볼 수 있어요.</div>`; return; }
-  const seg = [["clinic", "의원", "🩺"], ["hosp", "병원", "🏥"], ["pharm", "약국", "💊"], ["er", "응급실", "🚑"]].filter(([k]) => k !== "pharm" || all.pharm.length).map(([k, l, e]) =>
-    `<button class="btn ${hsTab === k ? "btn-3d" : "btn-soft"}" style="flex:1;min-width:0;height:44px;font-size:13px;padding:0 4px;gap:3px;white-space:nowrap" onclick="hsSet('tab','${k}')">${e3d(e, 18)} ${l} <span style="opacity:.7;font-size:12px;margin-left:2px">${all[k].length}</span></button>`).join("");
-  const chip = (k, v, on, label) => `<button class="btn ${on ? "btn-3d" : "btn-soft"}" style="height:34px;font-size:12.5px;padding:0 12px;flex:0 0 auto" onclick="hsSet('${k}','${v}')">${esc(label || v)}</button>`;
+  const seg = `<div style="display:flex;gap:4px;padding:4px;border-radius:14px;background:#ECEEF3">` + [["clinic", "의원", "🩺"], ["hosp", "병원", "🏥"], ["pharm", "약국", "💊"], ["er", "응급실", "🚑"]].filter(([k]) => k !== "pharm" || all.pharm.length).map(([k, l, e]) => { const on = hsTab === k;
+    return `<button onclick="hsSet('tab','${k}')" style="flex:1;min-width:0;height:40px;border:0;border-radius:11px;font:inherit;font-size:13.5px;font-weight:${on ? 800 : 600};cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;background:${on ? "#fff" : "transparent"};color:${on ? "var(--ink,#1B2233)" : "#6B7385"};box-shadow:${on ? "0 1px 4px rgba(20,30,60,.12)" : "none"}"><span style="display:inline-flex;margin-right:2px">${e3d(e, 16)}</span>${l}<span style="font-size:11px;font-weight:600;color:#9AA1B0">${all[k].length}</span></button>`; }).join("") + `</div>`;
+  const sheets = {};   // 선택창에 넣을 값들
+  const pick = (k, title, cur, vals, label) => { sheets[k] = { title, vals }; const on = cur !== "전체";
+    return `<button onclick="${on ? `hsSet('${k}','전체')` : `hsSheet('${k}')`}" style="flex:0 0 auto;height:34px;padding:0 ${on ? 10 : 12}px;border-radius:17px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:4px;white-space:nowrap;border:1px solid ${on ? "transparent" : "#E1E4EC"};background:${on ? "var(--city-soft)" : "#fff"};color:${on ? "var(--city-ink)" : "#3A4256"}">${esc(on ? cur : label)}<span style="font-size:${on ? 14 : 10}px;opacity:.7">${on ? "✕" : "▼"}</span></button>`; };
   let list = all[hsTab];
   const gus = ["전체", ...[...new Set(list.map(x => x.g).filter(Boolean))].sort()];
   if (!gus.includes(hsGu)) hsGu = "전체";
@@ -2847,36 +2864,40 @@ function viewHosp(keepFocus) {
   if (hsTab === "clinic") {
     const ds = ["전체", ...(HOSP.depts || []).filter(d => list.some(x => (x.d || []).includes(d)))];
     if (!ds.includes(hsDept)) hsDept = "전체";
-    depts = `<div style="display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;margin-top:10px">${ds.map(d => chip("dept", d, hsDept === d)).join("")}</div>`;
+    depts = pick("dept", "진료과", hsDept, ds.slice(1), "진료과");
     if (hsDept !== "전체") list = list.filter(x => (x.d || []).includes(hsDept) && (hsDept === "치과") === x.k.startsWith("치과")); if (hsDept !== "전체") { const re = new RegExp(HS_HINT[hsDept] || hsDept); list.sort((a, b) => (re.test(a.n) ? 0 : 1) - (re.test(b.n) ? 0 : 1)); }  // 이름에 그 과가 있는 의원 먼저
   }
   if (hsTab === "clinic" || hsTab === "hosp") {   // 의원·병원: 지금 진료 / 밤 8시 이후 / 일요일·공휴일
     const late = t => t && t.length >= 8 && (+t.slice(4) >= 2000 || +t.slice(4) < +t.slice(0, 4));
     const OF = { "🟢 지금 진료 중": x => (hsToday(x) || {}).open, "🌙 밤 8시 이후": x => x.h && x.h.slice(0, 5).some(late), "📅 일요일": x => x.h && !!x.h[6], "🎌 공휴일": x => x.h && !!x.h[7] };   // 일요일·공휴일을 한 칸으로 묶으면 공휴일에만 여는 곳이 일요일에 섞여 나옴 (2026-12-08)
     if (!OF[hsOf]) hsOf = "전체";
-    depts += `<div style="display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;margin-top:4px">${["전체", ...Object.keys(OF)].map(v => chip("of", v, hsOf === v, v === "전체" ? "진료 시간 전체" : v)).join("")}</div>`;
+    depts += pick("of", "진료 시간", hsOf === "🟢 지금 진료 중" ? "전체" : hsOf, Object.keys(OF).slice(1), "진료 시간");   // '지금 진료 중'은 결과 줄 스위치로
     if (hsOf !== "전체") list = list.filter(OF[hsOf]);
   }
   if (hsTab === "pharm") {   // 약국: 지금 영업 / 일요일·공휴일 / 밤 9시 이후 (h = [월~일, 공휴일] "09002100")
     const PF = { "지금 영업": x => (hsToday(x) || {}).open, "일요일": x => x.h && !!x.h[6], "공휴일": x => x.h && !!x.h[7],
       "밤 9시 이후": x => x.h && x.h.slice(0, 5).some(t => t.length >= 8 && (+t.slice(4) >= 2100 || +t.slice(4) < +t.slice(0, 4))) };
     if (!PF[hsPf]) hsPf = "전체";
-    depts = `<div style="display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;margin-top:10px">${["전체", ...Object.keys(PF)].map(v => chip("pf", v, hsPf === v)).join("")}</div>`;
+    depts = pick("pf", "영업 시간", hsPf === "지금 영업" ? "전체" : hsPf, Object.keys(PF).slice(1), "영업 시간");
     if (hsPf !== "전체") list = list.filter(PF[hsPf]);
   }
   if (hsGu !== "전체") list = list.filter(x => x.g === hsGu);
   const q = hsQ.trim();
   if (q) list = list.filter(x => (x.n + " " + x.a + " " + (x.d || []).join(" ")).includes(q));
   if (hsNear) list = [...list].sort((a, b) => (hsKm(a) ?? 1e9) - (hsKm(b) ?? 1e9));
-  const filters = `${depts}<div style="display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;margin-top:4px">${gus.map(g => chip("gu", g, hsGu === g)).join("")}
-      <button class="btn ${hsNear ? "btn-3d" : "btn-soft"}" style="height:34px;font-size:12.5px;padding:0 12px;flex:0 0 auto" onclick="hsLocate()">📍 가까운 순</button></div>
-    ${hsTab !== "er" ? `<label class="search lift" style="margin-top:6px">${icon.search}<input id="hq" placeholder="병원 이름·동네로 찾기" value="${esc(hsQ)}" aria-label="병원 이름 검색"></label>` : ""}`;
+  const near = `<button onclick="hsLocate()" style="flex:0 0 auto;height:34px;padding:0 12px;border-radius:17px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;border:1px solid ${hsNear ? "transparent" : "#E1E4EC"};background:${hsNear ? "var(--city-soft)" : "#fff"};color:${hsNear ? "var(--city-ink)" : "#3A4256"}">📍 가까운 순${hsNear ? " ✕" : ""}</button>`;
+  const search = hsTab !== "er" ? `<label class="search" style="margin-top:10px;background:#fff;border:1px solid #E6E8EF;box-shadow:none">${icon.search}<input id="hq" placeholder="병원 이름·동네로 찾기" value="${esc(hsQ)}" aria-label="병원 이름 검색"></label>` : "";
+  const filters = search + `<div style="display:flex;gap:6px;overflow-x:auto;padding:10px 2px 2px;scrollbar-width:none">${depts}${gus.length > 2 ? pick("gu", "지역", hsGu, gus.slice(1), "지역") : ""}${near}</div>`;
+  const nowKey = hsTab === "pharm" ? ["pf", "지금 영업", hsPf] : hsTab === "er" ? null : ["of", "🟢 지금 진료 중", hsOf];
+  const nowOn = nowKey && nowKey[2] === nowKey[1];
+  const nowSw = nowKey ? `<button onclick="hsSet('${nowKey[0]}','${nowOn ? "전체" : nowKey[1]}')" style="margin-left:auto;display:flex;align-items:center;gap:7px;border:0;background:none;font:inherit;font-size:12.5px;font-weight:700;color:${nowOn ? "var(--city-ink)" : "#6B7385"};cursor:pointer;padding:0">${hsTab === "pharm" ? "지금 여는 곳만" : "지금 진료 중만"}<span style="position:relative;width:38px;height:22px;border-radius:11px;background:${nowOn ? "var(--city)" : "#D5D9E2"};transition:.2s"><span style="position:absolute;top:2px;left:${nowOn ? 18 : 2}px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:.2s"></span></span></button>` : "";
+  HS_SHEETS = sheets;
   const erNote = hsTab === "er" ? `<div style="margin:10px 0;padding:10px 12px;border-radius:12px;background:#FFF1EE;color:#9A2E1F;font-size:12.5px;line-height:1.6">응급실 빈 병상은 수시로 바뀌어요. 가기 전에 <b>응급실에 전화</b>하거나 <a href="https://www.e-gen.or.kr/" target="_blank" rel="noopener" onclick="trackEvent('병원-응급의료포털')" style="color:#C42B1C;font-weight:800">응급의료포털(실시간 병상) ›</a>에서 확인하세요. 아이가 밤·휴일에 아플 때 문 여는 <b>달빛어린이병원</b>도 응급의료포털에서 찾을 수 있어요.</div>` : "";
   const shown = list.slice(0, hsMore);
   const more = list.length > hsMore ? `<button class="btn btn-soft" style="width:100%;height:46px;font-size:14px" onclick="hsSet('more')">더 보기 (${list.length - hsMore}곳 더)</button>` : "";
   const nearNote = hsNear ? `<div style="font-size:11.5px;color:var(--muted);margin:2px 0 8px">내 위치는 이 휴대폰 안에서 거리 계산에만 쓰고, 어디에도 보내지 않아요.</div>` : "";
-  $view.innerHTML = head + `<div style="display:flex;gap:8px;margin-top:16px">${seg}</div>` + filters + erNote +
-    `<div style="font-size:12.5px;color:var(--muted);margin:12px 2px 8px">${list.length}곳${hsNear ? " · 가까운 순" : ""}</div>` + nearNote +
+  $view.innerHTML = head + `<div style="margin-top:14px">${seg}</div>` + filters + erNote +
+    `<div style="display:flex;align-items:center;font-size:12.5px;color:var(--muted);margin:14px 2px 10px"><b style="color:var(--ink,#1B2233);font-size:13.5px">${list.length}곳</b>${hsNear ? "&nbsp;· 가까운 순" : ""}${nowSw}</div>` + nearNote +
     (shown.map(x => hsRow(x, hsTab === "er")).join("") || `<div class="lift empty">조건에 맞는 곳이 없어요.</div>`) + more +
     `<div class="foot">⚠️ 진료 과목·진료 시간·휴진일은 바뀔 수 있어요. <b>가기 전에 꼭 병원에 전화로 확인해 주세요.</b><br>위급한 상황이면 바로 119에 전화하세요.<br>
       출처: 국립중앙의료원 전국 병·의원 찾기·약국 정보 서비스 (공공데이터포털)${HOSP.updated ? `<br>${esc(HOSP.updated)} 기준` : ""}<br>
