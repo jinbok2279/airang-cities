@@ -630,7 +630,7 @@ function viewHome() {
       <div style="min-width:0;flex:1;line-height:1.15"><div style="font-size:18px;font-weight:800;letter-spacing:-.3px;white-space:nowrap">아이랑 <span style="color:var(--city-ink)">{{name}}</span></div><div style="font-size:10.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">by 송골랩</div></div>
       ${chTopBtn()}${shareTopBtn()}
       ${(() => { const rg = regionLabel().replace("{{f.sgg}} 전체", "{{name}}").replace("{{name}} ", ""); return `<button class="chip glass hb-rg" style="flex:0 0 auto;font-size:12px;padding:0 12px;height:34px" onclick="go('region')"><span class="hb-pin">${icon.pin}</span> <span class="${rg === "{{name}}" ? "hb-city" : ""}">${esc(rg)} · </span>${levelLabel()} ▾</button>`; })()}</div>
-    ${addrNote}${homeUpdated()}${hero}${homeAsk()}${homeOpenKids()}${homePush()}${homeToday(ks)}${ks.length ? homeMeals(homeKid === "all" ? ks : ks.filter(k => k.id === homeKid)) : ""}${mine}${notice}${homeEvents()}${homeLibrary()}${homeBooks()}${homeAd()}${footer()}`;
+    ${addrNote}${homeUpdated()}${hero}${homeAsk()}${homeVac()}${homeOpenKids()}${homePush()}${homeToday(ks)}${ks.length ? homeMeals(homeKid === "all" ? ks : ks.filter(k => k.id === homeKid)) : ""}${mine}${notice}${homeEvents()}${homeLibrary()}${homeBooks()}${homeAd()}${footer()}`;
 }
 
 // ---------- 광고 칸 (홈 맨 아래, "광고" 표시) ----------
@@ -1367,6 +1367,55 @@ function homeEvents() {
 }
 function pickEvTab(t) { evTab = t; render(); }
 let EV_NEW = new Set(), evVisit = false;
+// ---------- 방학 프로그램 모음 (2026-12-12) ----------
+// 지금 모으는 도서관·기관 프로그램과 행사 중에서 방학 기간에 열리는 아이 대상만 골라 모음. 없는 곳은 찾아볼 곳을 안내.
+function vacWindow() {   // 겨울: 12/20~2/28, 여름: 7/15~8/31 (그 앞 3주부터 보여 줌)
+  const n = new Date(), y = n.getFullYear(), m = n.getMonth() + 1, d = n.getDate();
+  if (m === 12 || m <= 2) { const y0 = m === 12 ? y : y - 1; return { name: "겨울방학", ico: "❄️", from: `${y0}-12-20`, to: `${y0 + 1}-02-28`, show: m !== 12 || d >= 1 }; }
+  if (m === 7 || m === 8 || (m === 6 && d >= 20)) return { name: "여름방학", ico: "☀️", from: `${y}-07-15`, to: `${y}-08-31`, show: true };
+  return null;
+}
+const VAC_KW = /방학|겨울|여름|윈터|썸머|winter|summer|캠프|camp|특강|계절/i, VAC_KID = /초등|유아|어린이|아동|가족|키즈|청소년|중등|학생|\d세|아이|부모/;
+function vacPrograms() {
+  const w = vacWindow(); if (!w || !EVENTS) return { lib: [], city: [] };
+  const inW = e => (e.end || e.start) >= w.from && e.start <= w.to;
+  const near = new Date(Date.parse(w.from) - 3 * 864e5).toISOString().slice(0, 10);   // 방학 직전부터 시작하는 것만 (가을부터 쭉 하던 상시 프로그램 빼기)
+  const lib = libEvents().filter(e => inW(e) && (VAC_KW.test(e.title) || (e.start >= near && VAC_KID.test(e.title + " " + (e.target || "")))));
+  const city = cityEvents().filter(e => inW(e) && VAC_KW.test(e.title));
+  return { lib, city };
+}
+function homeVac() {
+  const w = vacWindow(); if (!w || !w.show || !EVENTS) return "";
+  const p = vacPrograms(), n = p.lib.length + p.city.length;
+  return `<button class="lift" onclick="trackEvent('방학-홈');go('vacation')" style="width:100%;border:0;cursor:pointer;margin-top:12px;padding:13px 16px;display:flex;align-items:center;gap:12px;text-align:left;background:linear-gradient(135deg,#EAF4FF,#F3EEFF)">${e3d(w.ico, 32)}
+    <span style="flex:1;min-width:0"><b style="display:block;font-size:15px">${w.name} 뭐 하지?</b><span style="font-size:12px;color:var(--muted)">${n ? `우리 동네 ${w.name} 프로그램 ${n}개 · 돌봄 찾기` : "방학 프로그램·돌봄 찾는 곳 모음"}</span></span><span style="color:var(--muted)">›</span></button>`;
+}
+function viewVacation() {
+  const back = `<button class="back glass" onclick="history.back()" aria-label="뒤로">${icon.back}</button>`;
+  const w = vacWindow() || { name: "방학", ico: "🎒", from: "", to: "" };
+  const head = `${back}<h1 style="font-size:25px;font-weight:800;margin-top:14px">${w.ico} {{name}} ${w.name}</h1>
+    <p style="font-size:13px;color:var(--muted);margin-top:4px">방학 동안 아이가 갈 수 있는 프로그램과 돌봄을 모았어요.</p>`;
+  if (!EVENTS) { $view.innerHTML = head + `<div class="lift empty" style="margin-top:16px">불러오는 중이에요…</div>`; return; }
+  const p = vacPrograms(), open = p.lib.filter(e => e.status === "접수중"), soon = p.lib.filter(e => e.status !== "접수중");
+  const sec = (t, sub, html) => html ? `<section class="section"><div class="sec-head"><h2>${t}</h2>${sub ? `<span style="font-size:12px;color:var(--muted)">${sub}</span>` : ""}</div>${html}</section>` : "";
+  const q = s => "https://search.naver.com/search.naver?query=" + encodeURIComponent(s);
+  const find = (ico, t, sub, query) => `<a class="row" href="${q(query)}" target="_blank" rel="noopener" onclick="trackEvent('방학-찾기')" style="text-decoration:none;color:inherit"><span>${ico} ${t}<br><span style="font-size:11.5px;color:var(--muted)">${sub}</span></span><span class="val">찾기 ↗</span></a>`;
+  const none = !p.lib.length && !p.city.length;
+  $view.innerHTML = head +
+    (none ? `<div class="lift" style="padding:16px 18px;margin-top:16px;font-size:13.5px;line-height:1.6">아직 아이랑이 모은 ${w.name} 프로그램이 없어요. 도서관·기관이 올리는 대로 매일 새로 채워요. 그동안 아래 <b>찾아볼 곳</b>을 눌러 보세요.</div>` : "")
+    + sec("지금 신청할 수 있어요", `${open.length}개`, open.length ? `<div class="lift card-pad">${open.map(libRow).join("")}</div>` : "")
+    + sec("곧 접수 시작", `${soon.length}개`, soon.length ? `<div class="lift card-pad">${soon.map(libRow).join("")}</div>` : "")
+    + sec(`${w.name} 공연·체험`, `${p.city.length}개`, p.city.length ? `<div class="lift card-pad">${p.city.map(cityRow).join("")}</div>` : "")
+    + sec("방학 돌봄 찾아보기", "", `<div class="lift card-pad">
+        ${find("🏫", "늘봄학교 · 방학 돌봄교실", "다니는 학교에 방학 중 운영 여부를 물어보세요", "{{f.sgg}} 늘봄학교 방학")}
+        ${find("🏠", "다함께돌봄센터", "초등학생 방학 중 종일 돌봄 (동네마다 있어요)", "{{f.sgg}} 다함께돌봄센터")}
+        ${find("🤝", "지역아동센터", "방학 중 급식·학습·돌봄", "{{f.sgg}} 지역아동센터")}</div>`)
+    + sec("프로그램 더 찾아보기", "", `<div class="lift card-pad">
+        ${find("🏕️", "청소년수련관 방학 캠프", "초등 고학년~중학생 캠프·체험", "{{f.sgg}} 청소년수련관 " + w.name + " 프로그램")}
+        ${find("📚", "평생학습관·문화센터 방학 특강", "만들기·과학·코딩 특강", "{{f.sgg}} " + w.name + " 특강 어린이")}
+        ${find("🏛️", "박물관·과학관 방학 교실", "가까운 박물관·과학관 체험", "{{f.sgg}} 박물관 " + w.name + " 교실")}</div>`)
+    + `<div class="foot">아이랑이 매일 모으는 도서관·기관 프로그램과 행사 중에서 ${w.from ? `${md(w.from)}~${md(w.to)}` : "방학"}에 열리는 아이 대상 프로그램만 골랐어요.<br>'찾기'는 네이버 검색으로 연결돼요. 신청 전에 운영 기관에 꼭 확인해 주세요.</div>`;
+}
 function viewEvents() {
   if (!evVisit && EVENTS) {   // 들어올 때 한 번: 새 행사 표시해 두고, 본 것으로 기록
     let seen = null; try { seen = JSON.parse(store(KEY_SEEN_EV) || "null"); } catch (e) {}
@@ -2815,6 +2864,7 @@ function askParse(q) {
   if (dept || /병원|의원|진료|아파|아픈/.test(s)) return { kind: "병원", run: () => {
     hsTab = "clinic"; hsDept = dept && dept !== "한의원" ? dept : "전체"; hsQ = dept === "한의원" ? "한의원" : "";
     hsOf = sun ? "📅 일요일" : hol ? "🎌 공휴일" : night ? "🌙 밤 8시 이후" : now ? "🟢 지금 진료 중" : "전체"; hsGu = gu; hsMore = 40; askNav("hosp", viewHosp); } };
+  if (/방학|캠프|돌봄/.test(s)) return { kind: "방학", run: () => go("vacation") };
   if (/도서관|열람실|빈자리|좌석|자리/.test(s)) return { kind: "도서관", run: () => go("library") };
   if (/책|그림책|추천\s*도서/.test(s)) return { kind: "책", run: () => go("books") };
   if (/행사|축제|공연|전시|체험|놀\s*곳|갈\s*곳|갈만|나들이|주말|놀이|프로그램|강좌|교육/.test(s)) return { kind: "행사", run: () => { evTab = /체험|프로그램|강좌|교육|도서관/.test(s) ? "lib" : "city"; askNav("events", viewEvents); } };
@@ -3108,6 +3158,7 @@ function render() {
   else if (r === "premium") viewPremium();
   else if (r.startsWith("aca/")) viewAca(r.slice(4));
   else if (r === "acas") viewAcaList();
+  else if (r === "vacation") viewVacation();
   else if (r === "kinders") viewKinders();
   else if (r.startsWith("kinder/")) viewKinder(decodeURIComponent(r.slice(7)));
   else if (r === "cares") viewCares();
