@@ -30,6 +30,7 @@
 수강료 공개: 4 곳
   필드: addr, ag3fpcnt, ag4fpcnt, ag5fpcnt, clcnt3, clcnt4, clcnt5, edate, establish, faxno, hpaddr, key, kindercode, kindername, ldgrname, lngtcdnt, lttdcdnt, mixclcnt, mixfpcnt, mixppcnt, odate, officeedu, opertime, pbnttmng, ppcnt3, ppcnt4, ppcnt5, prmstfcnt, rppnname, rpst_yn, shclcnt, shppcnt, spcnfpcnt, subofficeedu, telno
 (43720): 유치원 15곳, 통학차량 15, 방과후 15
+원비: 새로 15곳 · 그대로 0곳 · 실패 0곳 (전체 15곳)
 유치원 15곳 저장 · 설립유형 {'공립(병설)': 14, '사립(법인)': 1}
   예: 관기초등학교병설유치원 공립(병설)  마로면 정원 17 현원 1 차량 {'yn': 'Y', 'cnt': 1}
   예: 내북초등학교병설유치원 공립(병설)  내북면 정원 17 현원 3 차량 {'yn': 'Y', 'cnt': 2}
@@ -39,7 +40,9 @@
   KOPIS 경기 전체 아동공연 27건
   KOPIS 보은 아동공연 0건
   관광공사 보은 축제·행사 0건
-  다시 시도 1/1: HTTP Error 429: Too Many Requests
+  다시 시도 1/2: HTTP Error 429: Too Many Requests
+  다시 시도 1/2: HTTP Error 429: Too Many Requests
+  다시 시도 2/2: HTTP Error 429: Too Many Requests
   문화포털 건너뜀: 접속 실패: https://api.kcisa.kr/openapi/CNV_060/request
   문화포털 보은 가족 행사 0건
 공연·축제 0건, 체험·교육 0건 저장
