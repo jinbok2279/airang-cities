@@ -34,13 +34,14 @@
 수강료 공개: 12 곳
   필드: addr, ag3fpcnt, ag4fpcnt, ag5fpcnt, clcnt3, clcnt4, clcnt5, edate, establish, faxno, hpaddr, key, kindercode, kindername, ldgrname, lngtcdnt, lttdcdnt, mixclcnt, mixfpcnt, mixppcnt, odate, officeedu, opertime, pbnttmng, ppcnt3, ppcnt4, ppcnt5, prmstfcnt, rppnname, rpst_yn, shclcnt, shppcnt, spcnfpcnt, subofficeedu, telno
 (41820): 유치원 13곳, 통학차량 13, 방과후 13
+원비: 새로 13곳 · 그대로 0곳 · 실패 0곳 (전체 13곳)
 유치원 13곳 저장 · 설립유형 {'공립(병설)': 11, '공립(단설)': 1, '사립(사인)': 1}
   예: 가평마장초등학교병설유치원 공립(병설)  가평읍 정원 20 현원 3 차량 {'yn': 'N', 'cnt': 0}
   예: 가평유치원 공립(단설)  가평읍 정원 110 현원 97 차량 {'yn': 'Y', 'cnt': 1}
   예: 대성초등학교병설유치원 공립(병설)  청평면 정원 18 현원 5 차량 {'yn': 'Y', 'cnt': 1}
 학교 26곳 중 26곳 확인 (실패 0), 식단 있는 학교 20곳
   KOPIS 가평 아동공연 0건
-  KOPIS 경기 전체 아동공연 138건
+  KOPIS 경기 전체 아동공연 139건
   KOPIS 가평 아동공연 0건
   관광공사 가평 축제·행사 0건
   다시 시도 1/1: HTTP Error 429: Too Many Requests
