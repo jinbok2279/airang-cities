@@ -50,6 +50,7 @@
 수강료 공개: 11 곳
   필드: addr, ag3fpcnt, ag4fpcnt, ag5fpcnt, clcnt3, clcnt4, clcnt5, edate, establish, faxno, hpaddr, key, kindercode, kindername, ldgrname, lngtcdnt, lttdcdnt, mixclcnt, mixfpcnt, mixppcnt, odate, officeedu, opertime, pbnttmng, ppcnt3, ppcnt4, ppcnt5, prmstfcnt, rppnname, rpst_yn, shclcnt, shppcnt, spcnfpcnt, subofficeedu, telno
 (44810): 유치원 25곳, 통학차량 25, 방과후 25
+원비: 새로 25곳 · 그대로 0곳 · 실패 0곳 (전체 25곳)
 유치원 25곳 저장 · 설립유형 {'공립(병설)': 21, '사립(법인)': 2, '공립(단설)': 2}
   예: 고덕초등학교병설유치원 공립(병설)  봉산면 정원 18 현원 7 차량 {'yn': 'Y', 'cnt': 1}
   예: 구만초등학교병설유치원 공립(병설)  고덕면 정원 14 현원 2 차량 {'yn': 'Y', 'cnt': 2}
@@ -59,6 +60,7 @@
   KOPIS 경기 전체 아동공연 14건
   KOPIS 예산 아동공연 0건
   관광공사 예산 축제·행사 0건
+  다시 시도 1/2: HTTP Error 429: Too Many Requests
   다시 시도 1/2: HTTP Error 429: Too Many Requests
   다시 시도 2/2: HTTP Error 429: Too Many Requests
   문화포털 건너뜀: 접속 실패: https://api.kcisa.kr/openapi/CNV_060/request
