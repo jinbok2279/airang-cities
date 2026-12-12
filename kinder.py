@@ -103,6 +103,78 @@ def dong_finder():
     return find
 
 
+# ---------- 원비 (유치원알리미 '비용·회계' 화면 — Open API에 없어서 공개 화면에서 읽음. robots.txt 전체 허용) ----------
+# 유치원마다 1번, 1초 간격. 공시가 바뀔 때(1년 2번)만 다시 읽고, 그 사이에는 이전 값을 그대로 씀.
+# 표의 숫자만 읽음 (작성자·확인자 이름 같은 개인 정보는 저장하지 않음)
+COST_URL = "https://e-childschoolinfo.moe.go.kr/kinderMt/kinderEducateAndCost.do"
+COST_MAX = int(os.environ.get("KINDER_COST_MAX", "300"))   # 한 번 실행에 새로 읽는 최대 수 (나머지는 다음 날)
+
+
+def _n(t):
+    t = re.sub(r"<[^>]+>", "", t).replace(",", "").strip()
+    return int(t) if t.isdigit() else None
+
+
+def fetch_cost(kid_id):
+    body = urllib.parse.urlencode({"ittId": kid_id}).encode()
+    req = urllib.request.Request(COST_URL, data=body, headers={"User-Agent": "Mozilla/5.0 (airang-kinder-cost; songgollab@gmail.com)",
+                                                                 "Content-Type": "application/x-www-form-urlencoded"})
+    with urllib.request.urlopen(req, timeout=40) as res:
+        h = res.read().decode("utf-8", "replace")
+    tables = re.findall(r"<table.*?</table>", h, re.S)
+    if len(tables) < 3 or "교육과정" not in tables[0]:
+        return None
+
+    def total(tb):   # 합계(월) 줄: 만3·4·5세 (운영 안 하면 None)
+        m = re.search(r"합계\(월\).*?</tr>", tb, re.S)
+        if not m:
+            return [None, None, None]
+        tds = re.findall(r"<td[^>]*>(.*?)</td>", m.group(0), re.S)[:3]
+        return [_n(x) for x in tds] + [None] * (3 - len(tds))
+
+    sp, sn = [0, 0, 0], [0, 0, 0]   # 특성화 활동비 월 합계 · 프로그램 수 (연령별)
+    for i, age in enumerate(("만 3세", "만 4세", "만 5세")):
+        m = re.search(r"<th[^>]*>\s*" + age + r"\s*</th>(.*?)(?=<th[^>]*>\s*만 \d세|</tbody>)", tables[2], re.S)
+        if not m or "해당사항" in m.group(1):
+            continue
+        tot = re.search(r'<td[^>]*background[^>]*>([\d,\s]+)</td>', m.group(1))
+        cnt = re.search(r"<td rowspan=\"\d+\">\s*(\d+)\s*</td>|^\s*<td[^>]*>\s*(\d+)\s*</td>", m.group(1))
+        sp[i] = _n(tot.group(1)) if tot else 0
+        sn[i] = int(next(g for g in cnt.groups() if g)) if cnt else 0
+    return {"e": total(tables[0]), "a": total(tables[1]), "s": sp, "sn": sn}
+
+
+def add_costs(lst):
+    prev = {}
+    try:
+        with open("output/kinder.json", encoding="utf-8") as f:
+            prev = {k["id"]: k for k in json.load(f).get("kinders", []) if k.get("cost")}
+    except Exception:
+        pass
+    new = kept = fail = 0
+    for k in lst:
+        p = prev.get(k["id"])
+        if p and p.get("costTerm") == k["term"]:
+            k["cost"], k["costTerm"] = p["cost"], p["costTerm"]; kept += 1; continue
+        if new + fail >= COST_MAX:
+            if p:
+                k["cost"], k["costTerm"] = p["cost"], p.get("costTerm"); kept += 1
+            continue
+        try:
+            c = fetch_cost(k["id"])
+            if c:
+                k["cost"], k["costTerm"] = c, k["term"]; new += 1
+            else:
+                fail += 1
+        except Exception as e:
+            fail += 1
+            print("  원비 못 읽음:", k["n"], e)
+            if p:
+                k["cost"], k["costTerm"] = p["cost"], p.get("costTerm")
+        time.sleep(1)
+    print(f"원비: 새로 {new}곳 · 그대로 {kept}곳 · 실패 {fail}곳 (전체 {len(lst)}곳)")
+
+
 def main():
     if not KEY:
         raise SystemExit("KINDER_KEY가 없습니다. 저장소 Secrets에 KINDER_KEY를 넣어 주세요.")
@@ -157,6 +229,10 @@ def main():
     if not out:
         raise SystemExit("유치원 정보를 하나도 가져오지 못했습니다 (시군구 코드를 확인하세요)")
     lst = sorted(out.values(), key=lambda x: (x["gu"], x["n"]))
+    try:
+        add_costs(lst)
+    except Exception as e:   # 원비를 못 읽어도 나머지 유치원 정보는 저장
+        print("원비 읽기 건너뜀:", e)
     os.makedirs("output", exist_ok=True)
     result = {"updated_at": datetime.now(KST).strftime("%Y-%m-%d %H:%M:%S"),
               "source": "유치원 알리미 (교육부·한국교육학술정보원) 공시정보", "count": len(lst), "kinders": lst}
