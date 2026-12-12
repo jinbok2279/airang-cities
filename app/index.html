@@ -1375,12 +1375,13 @@ function vacWindow() {   // 겨울: 12/20~2/28, 여름: 7/15~8/31 (그 앞 3주�
   if (m === 7 || m === 8 || (m === 6 && d >= 20)) return { name: "여름방학", ico: "☀️", from: `${y}-07-15`, to: `${y}-08-31`, show: true };
   return null;
 }
-const VAC_KW = /방학|겨울|여름|윈터|썸머|winter|summer|캠프|camp|특강|계절/i, VAC_KID = /초등|유아|어린이|아동|가족|키즈|청소년|중등|학생|\d세|아이|부모/;
+const VAC_KW = /방학|겨울|여름|윈터|썸머|winter|summer|캠프|camp|특강|계절/i, VAC_KID = /초등|유아|어린이|아동|가족|키즈|청소년|중등|학생|[1-9]세|아이|부모/, VAC_ADULT = /성인|어른|시니어|어르신|노인|직장인/;
+const vacKid = e => { const t = e.title + " " + (e.target || ""); return !(VAC_ADULT.test(e.target || "") && !/어린이|아동|초등|유아|가족|청소년|학생/.test(e.target || "")); };
 function vacPrograms() {
   const w = vacWindow(); if (!w || !EVENTS) return { lib: [], city: [] };
   const inW = e => (e.end || e.start) >= w.from && e.start <= w.to;
   const near = new Date(Date.parse(w.from) - 3 * 864e5).toISOString().slice(0, 10);   // 방학 직전부터 시작하는 것만 (가을부터 쭉 하던 상시 프로그램 빼기)
-  const lib = libEvents().filter(e => inW(e) && (VAC_KW.test(e.title) || (e.start >= near && VAC_KID.test(e.title + " " + (e.target || "")))));
+  const lib = libEvents().filter(e => inW(e) && vacKid(e) && (VAC_KW.test(e.title) || (e.start >= near && VAC_KID.test(e.title + " " + (e.target || "")))));
   const city = cityEvents().filter(e => inW(e) && VAC_KW.test(e.title));
   return { lib, city };
 }
