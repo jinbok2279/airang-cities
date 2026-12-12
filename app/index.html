@@ -1759,7 +1759,7 @@ function kinCostCard(scope, f) {
   return `<div class="lift" style="padding:16px 18px;margin-top:12px">
     <div style="display:flex;align-items:baseline;gap:6px"><b style="font-size:15.5px">한 달 원비</b><span style="font-size:11.5px;color:var(--muted)">${esc(f.dong || f.gu || "{{f.sgg}}")} · ${AGES.find(a => a[0] === age)[1]} · 중간값</span></div>
     <div style="display:flex;gap:8px;margin-top:10px">${cell(pub, "국공립", "#EAF7F2")}${cell(pri, "사립", "#F4F2FF")}</div>
-    <div style="font-size:11px;color:var(--muted);margin-top:8px;line-height:1.5">정부 지원금을 빼고 학부모가 내는 돈(교육과정 + 특성화 활동비)이에요. 방과후비는 빠져 있어요. 나이 칩을 누르면 그 나이 기준으로 바뀌어요.</div></div>`;
+    <div style="font-size:11px;color:var(--muted);margin-top:8px;line-height:1.5">정부 지원금을 빼고 학부모가 내는 돈(교육과정 + 특성화 활동비)이에요. 방과후비는 빠져 있어요. 나이 칩을 누르면 그 나이 기준으로 바뀌어요.<br>출처: 유치원알리미 유치원별 비용·회계 공시 (수집 방법은 맨 아래)</div></div>`;
 }
 function kinCostDetail(k) {
   const c = k.cost; if (!c) return "";
@@ -1782,7 +1782,7 @@ function kinCostDetail(k) {
   }
   return `<section class="section"><div class="sec-head"><h2>한 달 원비</h2><span style="font-size:12px;color:var(--muted)">학부모 부담 · 월</span></div>
     <div class="lift" style="padding:10px 16px 16px"><table style="width:100%;border-collapse:collapse;font-size:13.5px;text-align:center"><thead><tr style="color:var(--muted);font-size:11.5px"><th style="padding:8px 0;text-align:center;font-weight:600">나이</th><th style="font-weight:600">교육과정</th><th style="font-weight:600">특성화 활동</th><th style="font-weight:600">방과후</th></tr></thead><tbody>${rows}</tbody></table>${cmp}</div>
-    <div style="font-size:11px;color:var(--muted);margin:6px 2px 0;line-height:1.5">유치원알리미에 공시된 학부모 부담금이에요(정부 지원금 제외). 0원은 운영하지만 부담금이 없다는 뜻이에요. 실제 금액은 유치원에 꼭 확인해 주세요.</div></section>`;
+    <div style="font-size:11px;color:var(--muted);margin:6px 2px 0;line-height:1.5">유치원알리미의 이 유치원 '비용·회계' 공시에 나온 학부모 부담금이에요(정부 지원금 제외). 0원은 운영하지만 부담금이 없다는 뜻이에요. 실제 금액은 유치원에 꼭 확인해 주세요.</div></section>`;
 }
 function viewKinders() {
   const head = `<h1 style="font-size:27px;font-weight:800">유치원·어린이집</h1>
@@ -1825,7 +1825,7 @@ function viewKinders() {
     <div class="lift list" style="margin-top:14px">${rows || `<div class="empty">조건에 맞는 유치원이 없어요.</div>`}</div>
     ${list.length > kinShow ? `<button class="btn btn-soft" style="width:100%;height:46px;margin-top:12px" onclick="kinMore()">더 보기 (${list.length - kinShow}곳 더)</button>` : ""}
     <a class="btn btn-soft" style="width:100%;height:46px;margin-top:16px;font-size:14px" href="https://www.go-firstschool.go.kr" target="_blank" rel="noopener">유치원 입학 신청 · 처음학교로 ↗</a>
-    <div class="foot">데이터 · ${esc(KINDER.source || "유치원 알리미")} · ${esc(kTerm((KINDER.kinders[0] || {}).term))}<br>빈자리 = 정원 − 현원 (공시 시점 기준이라 지금과 다를 수 있어요)${f.age ? "<br>나이를 고르면 혼합반(만3~5세 함께) 자리도 같이 세요." : ""}</div>`;
+    <div class="foot">데이터 · ${esc(KINDER.source || "유치원 알리미")} · ${esc(kTerm((KINDER.kinders[0] || {}).term))}<br>빈자리 = 정원 − 현원 (공시 시점 기준이라 지금과 다를 수 있어요)${f.age ? "<br>나이를 고르면 혼합반(만3~5세 함께) 자리도 같이 세요." : ""}${KINDER.kinders.some(k => k.cost) ? `<br>원비 · 유치원알리미(e-childschoolinfo.moe.go.kr)의 유치원별 <b>비용·회계</b> 공시 화면에서 학부모 부담금 표의 금액만 읽어 왔어요. 사이트가 자동 수집을 허용하고, 한 곳씩 천천히 읽어요. 공시가 바뀔 때(1년 2번)만 다시 읽어요.` : ""}</div>`;
   const qi = document.getElementById("kinq");
   qi.addEventListener("input", e => { f.q = e.target.value; kinShow = 40; clearTimeout(qi._t); qi._t = setTimeout(() => { const pos = qi.selectionStart; render(); const n = document.getElementById("kinq"); n.focus(); try { n.setSelectionRange(pos, pos); } catch (er) {} }, 350); });
   const ds = document.getElementById("kindong");
@@ -1870,7 +1870,7 @@ function viewKinder(id) {
     </div>
     <a class="btn btn-3d" style="width:100%;height:50px;margin-top:10px;font-size:14px" href="https://www.go-firstschool.go.kr" target="_blank" rel="noopener">입학 신청 · 처음학교로 ↗</a>
     ${shareBtn("이 유치원 정보 보내기", `shareKinder('${jsq(k.id)}')`)}
-    <div class="foot">데이터 · 유치원 알리미 ${esc(kTerm(k.term))}<br>원비(교육비)는 유치원 알리미에서 확인해 주세요.</div>`;
+    <div class="foot">데이터 · 유치원 알리미 ${esc(kTerm(k.term))}<br>${k.cost ? `원비 · 유치원알리미(e-childschoolinfo.moe.go.kr)의 유치원별 <b>비용·회계</b> 공시 화면에서 학부모 부담금 표의 금액만 읽어 왔어요. 사이트가 자동 수집을 허용하고, 한 곳씩 천천히 읽어요. 공시가 바뀔 때(1년 2번)만 다시 읽어요. (${esc(kTerm(k.costTerm))} 기준)` : "원비는 아직 준비 중이에요. 유치원 알리미에서 확인해 주세요."}</div>`;
 }
 
 
@@ -2157,6 +2157,10 @@ function viewElite() {
 // ---------- 이용 안내 · 개인정보 ----------
 // ---------- 업데이트 소식 (날짜별) ----------
 const NEWS = [
+  { d: "2026-12-12", v: "1.0.80", t: "유치원 한 달 원비", items: [
+    "💰 <b>유치원 원비</b>를 볼 수 있어요. 목록에서 우리 동네 <b>국공립·사립 한 달 원비 중간값</b>과 유치원마다 월 원비가 보여요.",
+    "🔎 유치원을 누르면 나이별 <b>교육과정·특성화 활동·방과후</b> 비용과, 같은 동네 같은 유형 유치원과 비교한 결과가 나와요.",
+    "📄 원비는 유치원알리미의 유치원별 '비용·회계' 공시에서 금액만 읽어 왔어요. 정부 지원금을 뺀 학부모 부담금이고, 실제 금액은 유치원에 꼭 확인해 주세요."] },
   { d: "2026-12-12", v: "1.0.79", t: "동네병원 메뉴 정리 · 학원 분석", items: [
     "🏥 <b>동네병원</b> 화면을 깔끔하게 바꿨어요. 검색창을 위로 올리고, 진료과·진료 시간·지역은 한 줄에서 골라요. <b>지금 진료 중만</b> 보기는 스위치 하나로 켜요.",
     "📊 <b>학원</b> 화면에 <b>한눈에 보기</b>가 생겼어요. 우리 동네에 어떤 학원이 많은지, 학원이 많은 동네, 과목·학교급별 월 수강료를 보여 드려요.",
@@ -2321,7 +2325,7 @@ const NEWS = [
 ];
 function newsDate(d) { const [y, m, dd] = d.split("-").map(Number); return `${m}월 ${dd}일`; }
 // 새 버전으로 바뀐 걸 홈 맨 위에 한 번 알려 줌 (닫거나 소식을 보면 사라짐)
-const APP_VER = "1.0.79";
+const APP_VER = "1.0.80";
 let UPDATED_FROM = null;
 const IS_NEW_PHONE = !store("edu.appVer");   // 이 휴대폰에서 처음 열었는지 (예전에 쓴 적 있으면 앱 버전이 남아 있음)
 (function () { const last = store("edu.appVer"); if (last && last !== APP_VER) UPDATED_FROM = last; if (!last) store("edu.appVer", APP_VER); })();
