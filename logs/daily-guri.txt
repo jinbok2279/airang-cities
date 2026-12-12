@@ -39,6 +39,7 @@
 수강료 공개: 131 곳
   필드: addr, ag3fpcnt, ag4fpcnt, ag5fpcnt, clcnt3, clcnt4, clcnt5, edate, establish, faxno, hpaddr, key, kindercode, kindername, ldgrname, lngtcdnt, lttdcdnt, mixclcnt, mixfpcnt, mixppcnt, odate, officeedu, opertime, pbnttmng, ppcnt3, ppcnt4, ppcnt5, prmstfcnt, rppnname, rpst_yn, shclcnt, shppcnt, spcnfpcnt, subofficeedu, telno
 (41310): 유치원 26곳, 통학차량 26, 방과후 26
+원비: 새로 26곳 · 그대로 0곳 · 실패 0곳 (전체 26곳)
 유치원 26곳 저장 · 설립유형 {'공립(단설)': 2, '공립(병설)': 13, '사립(사인)': 10, '사립(법인)': 1}
   예: 갈매유치원 공립(단설)  갈매동 정원 226 현원 200 차량 {'yn': 'Y', 'cnt': 1}
   예: 갈매초등학교병설유치원 공립(병설)  갈매동 정원 42 현원 20 차량 {'yn': 'N', 'cnt': 0}
@@ -47,8 +48,7 @@
   KOPIS 구리 아동공연 4건
   KOPIS 구리 아동공연 4건
   관광공사 구리 축제·행사 0건
-  다시 시도 1/2: HTTP Error 429: Too Many Requests
-  다시 시도 2/2: HTTP Error 429: Too Many Requests
+  다시 시도 1/1: HTTP Error 429: Too Many Requests
   문화포털 건너뜀: 접속 실패: https://api.kcisa.kr/openapi/CNV_060/request
   문화포털 구리 가족 행사 0건
 공연·축제 4건, 체험·교육 0건 저장
