@@ -209,6 +209,7 @@
 흥덕구(43113): 유치원 39곳, 통학차량 39, 방과후 39
   필드: addr, ag3fpcnt, ag4fpcnt, ag5fpcnt, clcnt3, clcnt4, clcnt5, edate, establish, faxno, hpaddr, key, kindercode, kindername, ldgrname, lngtcdnt, lttdcdnt, mixclcnt, mixfpcnt, mixppcnt, odate, officeedu, opertime, pbnttmng, ppcnt3, ppcnt4, ppcnt5, prmstfcnt, rppnname, rpst_yn, shclcnt, shppcnt, spcnfpcnt, subofficeedu, telno
 청원구(43114): 유치원 27곳, 통학차량 27, 방과후 27
+원비: 새로 127곳 · 그대로 0곳 · 실패 0곳 (전체 127곳)
 유치원 127곳 저장 · 설립유형 {'공립(병설)': 76, '사립(사인)': 34, '공립(단설)': 14, '사립(법인)': 2, '국립': 1}
   예: 가덕초등학교병설유치원 공립(병설) 상당구 방서동 정원 17 현원 1 차량 {'yn': 'Y', 'cnt': 2}
   예: 교동초등학교병설유치원 공립(병설) 상당구 용암동 정원 17 현원 8 차량 {'yn': 'N', 'cnt': 0}
@@ -217,7 +218,9 @@
   KOPIS 청주 아동공연 16건
   KOPIS 청주 아동공연 14건
   관광공사 청주 축제·행사 0건
-  다시 시도 1/1: HTTP Error 429: Too Many Requests
+  다시 시도 1/2: HTTP Error 429: Too Many Requests
+  다시 시도 1/2: HTTP Error 429: Too Many Requests
+  다시 시도 2/2: HTTP Error 429: Too Many Requests
   문화포털 건너뜀: 접속 실패: https://api.kcisa.kr/openapi/CNV_060/request
   문화포털 청주 가족 행사 0건
 공연·축제 14건, 체험·교육 0건 저장
