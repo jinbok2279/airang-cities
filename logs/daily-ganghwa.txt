@@ -45,6 +45,7 @@
 수강료 공개: 24 곳
   필드: addr, ag3fpcnt, ag4fpcnt, ag5fpcnt, clcnt3, clcnt4, clcnt5, edate, establish, faxno, hpaddr, key, kindercode, kindername, ldgrname, lngtcdnt, lttdcdnt, mixclcnt, mixfpcnt, mixppcnt, odate, officeedu, opertime, pbnttmng, ppcnt3, ppcnt4, ppcnt5, prmstfcnt, rppnname, rpst_yn, shclcnt, shppcnt, spcnfpcnt, subofficeedu, telno
 (28710): 유치원 18곳, 통학차량 18, 방과후 18
+원비: 새로 18곳 · 그대로 0곳 · 실패 0곳 (전체 18곳)
 유치원 18곳 저장 · 설립유형 {'공립(병설)': 14, '사립(법인)': 3, '공립(단설)': 1}
   예: 갑룡초등학교병설유치원 공립(병설)  강화읍 정원 50 현원 37 차량 {'yn': 'Y', 'cnt': 1}
   예: 강화유치원 사립(법인)  강화읍 정원 80 현원 31 차량 {'yn': 'Y', 'cnt': 1}
@@ -54,10 +55,13 @@
   KOPIS 경기 전체 아동공연 28건
   KOPIS 강화 아동공연 0건
   관광공사 강화 축제·행사 0건
-  다시 시도 1/1: HTTP Error 429: Too Many Requests
+  다시 시도 1/2: HTTP Error 429: Too Many Requests
+  다시 시도 1/2: HTTP Error 429: Too Many Requests
+  다시 시도 2/2: HTTP Error 429: Too Many Requests
   문화포털 건너뜀: 접속 실패: https://api.kcisa.kr/openapi/CNV_060/request
-  문화포털 강화 가족 행사 0건
-공연·축제 0건, 체험·교육 0건 저장
+  문화포털 강화 가족 행사 1건
+공연·축제 1건, 체험·교육 0건 저장
+  [행사] 2026-12-08 옛날 옛적, 동물 이야기 | 강화자연사박물관 |  
 경기도가 아니라 채용 정보는 건너뜀
 강화 : 운동교실 준비 중
 모르는 도시: 강화
