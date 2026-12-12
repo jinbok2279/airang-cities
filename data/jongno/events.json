@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-12 06:46:09",
+ "updated_at": "2026-12-12 20:45:32",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -406,6 +406,19 @@
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=671b02959ea34b3fbc13b87f6ef94cf3&thumb=Y"
   },
   {
+   "id": "C67ccc5af58",
+   "title": "크리스마스 캐럴",
+   "start": "2026-12-02",
+   "end": "2026-12-27",
+   "place": "세종문화회관 세종M씨어터",
+   "time": "20261202 ~ 20261227",
+   "grade": "",
+   "price": "",
+   "free": false,
+   "src": "culture",
+   "link": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=76651"
+  },
+  {
    "id": "T4082595",
    "title": "팔색찬란",
    "start": "2026-06-04",
@@ -584,6 +597,19 @@
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=f230af724d1746d581d0270a52f4d7ab&thumb=Y"
   },
   {
+   "id": "C94dcaf0b79",
+   "title": "[꿈의숲아트센터] 2026 꿈의숲 시즌콘서트 : Winter Blossom_신인류",
+   "start": "2026-12-19",
+   "end": "2026-12-19",
+   "place": "꿈의숲아트센터 퍼포먼스홀",
+   "time": "20261219 ~ 20261219",
+   "grade": "",
+   "price": "",
+   "free": false,
+   "src": "culture",
+   "link": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=78455"
+  },
+  {
    "id": "S301b0cf197",
    "title": "[세종문화회관] 제18기 시민연극교실",
    "start": "2026-12-19",
@@ -685,7 +711,7 @@
    "end": "2026-12-20",
    "period": "",
    "applyStart": "2026-12-08",
-   "applyEnd": "2026-12-11",
+   "applyEnd": "2026-12-15",
    "apply": "",
    "count": "",
    "status": "접수중",
@@ -721,10 +747,10 @@
    "lib": "서울특별시 종로구 성균관로 91 올림픽기념국민생활관 2층 (혜화동)",
    "target": "어린이,유아",
    "place": "서울특별시 종로구 성균관로 91 올림픽기념국민생활관 2층 (혜화동)",
-   "start": "2026-12-11",
+   "start": "2026-12-12",
    "end": "2026-12-21",
    "period": "",
-   "applyStart": "2026-12-11",
+   "applyStart": "2026-12-12",
    "applyEnd": "2026-12-21",
    "apply": "",
    "count": "",
@@ -741,10 +767,10 @@
    "lib": "서울특별시 종로구 동망산길 62  (숭인동)",
    "target": "유아",
    "place": "서울특별시 종로구 동망산길 62  (숭인동)",
-   "start": "2026-12-11",
+   "start": "2026-12-12",
    "end": "2026-12-21",
    "period": "",
-   "applyStart": "2026-12-11",
+   "applyStart": "2026-12-12",
    "applyEnd": "2026-12-21",
    "apply": "",
    "count": "",
@@ -754,26 +780,6 @@
    "src": "yeyak",
    "kind": "서울형키즈카페",
    "link": "https://umppa.seoul.go.kr/icare/user/kidsCafeResve/BD_selectKidsCafeResveCal.do?q_fcltyId=JN260701"
-  },
-  {
-   "id": "RS261127134111179230",
-   "title": "[한양도성박물관] 2027년 겨울방학-각자성석을 찾아라",
-   "lib": "한양도성박물관",
-   "target": "어린이((예비)초4~6학년)",
-   "place": "한양도성박물관",
-   "start": "2026-12-02",
-   "end": "2027-02-03",
-   "period": "",
-   "applyStart": "2026-12-07",
-   "applyEnd": "2026-12-23",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": true,
-   "src": "yeyak",
-   "kind": "역사",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261127134111179230"
   },
   {
    "id": "RS260320170624732091",
@@ -834,6 +840,26 @@
    "src": "yeyak",
    "kind": "교육체험",
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S251205110536031129"
+  },
+  {
+   "id": "RS260219093820148679",
+   "title": "북촌문화센터 특별해설(토) '한옥의 아침 : 생활 이야기'",
+   "lib": "북촌문화센터",
+   "target": "성인(13세 이상), 청소년(13세 이상)",
+   "place": "북촌문화센터",
+   "start": "2026-03-08",
+   "end": "2026-12-31",
+   "period": "",
+   "applyStart": "2026-02-22",
+   "applyEnd": "2026-12-31",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": true,
+   "src": "yeyak",
+   "kind": "교육체험",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260219093820148679"
   },
   {
    "id": "RS260317105241980358",
@@ -1201,26 +1227,6 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160422&menuNo=200011",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=872c8002d294443cae00afbcc4b80b93&thumb=Y"
-  },
-  {
-   "id": "RS261130140350271122",
-   "title": "「탑골공원 및 원각사지 십층석탑」공개관람 (종로구민)",
-   "lib": "탑골공원",
-   "target": "제한없음",
-   "place": "탑골공원",
-   "start": "2026-12-04",
-   "end": "2027-01-09",
-   "period": "",
-   "applyStart": "2026-12-07",
-   "applyEnd": "2027-01-07",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": true,
-   "src": "yeyak",
-   "kind": "전시/관람",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261130140350271122"
   },
   {
    "id": "RS260506122510832177",
@@ -1601,6 +1607,21 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160348&menuNo=200008",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=ed5b05f91a044208884f4ac2585d3452&thumb=Y"
+  },
+  {
+   "id": "S7fc7eb3d0f",
+   "title": "[도암 키즈 아카데미] 2027 DOAM WINTER KIDS ART CAMP: 겨울을 바라보는 세 가지 시선",
+   "start": "2027-01-09",
+   "end": "2027-01-23",
+   "place": "도암갤러리내 아카데미실",
+   "time": "10:30~12:00 (총 3회, 단회차 신청가능, 90분 수업)",
+   "grade": "초등학교 1~6학년(초등학교 입학 예정자 제외)",
+   "price": "회당 35,000원",
+   "free": false,
+   "kind": "교육/체험",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160281&menuNo=200011",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=63916726906c488cbe08ad40791e8ba8&thumb=Y"
   }
  ]
 }
