@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10 18:27:36",
+  "updated_at": "2026-12-14 06:44:45",
   "source": "도서관 정보나루 (국립중앙도서관)",
   "lists": [
     {
@@ -8,26 +8,26 @@
       "desc": "하남시 공공도서관 · 초등(8~13세) 대출 · 최근 1달",
       "books": [
         {
+          "title": "(흔한남매) 수수께끼 어드벤처 :수수께끼로 배우는 교과 지식",
+          "author": "원작: 흔한남매, 도니패밀리",
+          "publisher": "미래엔",
+          "cover": "https://image.aladin.co.kr/product/30112/78/cover/k402839980_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6558774",
+          "isbn": "9791168413078",
+          "loans": 11,
+          "rank": 1,
+          "series": 2
+        },
+        {
           "title": "흔한남매",
           "author": "원작: 흔한남매, 유난희",
           "publisher": "미래엔",
           "cover": "https://image.aladin.co.kr/product/23568/96/cover/k992638123_1.jpg",
           "link": "https://data4library.kr/bookV?seq=5635121",
           "isbn": "9791164134847",
-          "loans": 10,
-          "rank": 1,
-          "series": 7
-        },
-        {
-          "title": "고양이 해결사 깜냥",
-          "author": "홍민정 동화, 김재희 그림",
-          "publisher": "창비",
-          "cover": "https://image.aladin.co.kr/product/32756/52/cover/8936448528_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6780194",
-          "isbn": "9788936448523",
           "loans": 9,
           "rank": 2,
-          "series": 2
+          "series": 7
         },
         {
           "title": "의사 어벤저스 :어린이 의학 동화",
@@ -38,18 +38,29 @@
           "isbn": "9791168090798",
           "loans": 9,
           "rank": 3,
+          "series": 1
+        },
+        {
+          "title": "푸른 사자 와니니 :이현 장편동화",
+          "author": "이현, 그린이: 오윤화",
+          "publisher": "창비",
+          "cover": "https://image.aladin.co.kr/product/25967/84/cover/893644316x_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=3317453",
+          "isbn": "9788936443160",
+          "loans": 8,
+          "rank": 4,
           "series": 2
         },
         {
-          "title": "(흔한남매) 수수께끼 어드벤처 :수수께끼로 배우는 교과 지식",
-          "author": "원작: 흔한남매, 도니패밀리",
-          "publisher": "미래엔",
-          "cover": "https://image.aladin.co.kr/product/30112/78/cover/k402839980_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6558774",
-          "isbn": "9791168413078",
-          "loans": 9,
-          "rank": 4,
-          "series": 3
+          "title": "고양이 해결사 깜냥",
+          "author": "홍민정 동화, 김재희 그림",
+          "publisher": "창비",
+          "cover": "https://image.aladin.co.kr/product/32756/52/cover/8936448528_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6780194",
+          "isbn": "9788936448523",
+          "loans": 8,
+          "rank": 5,
+          "series": 2
         },
         {
           "title": "천재 의사 시건방 :슈퍼 초능력 판타지",
@@ -59,8 +70,30 @@
           "link": "https://data4library.kr/bookV?seq=6974343",
           "isbn": "9791160342352",
           "loans": 8,
-          "rank": 5,
+          "rank": 6,
           "series": 3
+        },
+        {
+          "title": "흔한남매 이상한 나라의 고전 읽기",
+          "author": "최재훈 글, 정주연 그림",
+          "publisher": "미래엔",
+          "cover": "https://image.aladin.co.kr/product/32387/47/cover/k882935883_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6756170",
+          "isbn": "9791168416314",
+          "loans": 8,
+          "rank": 7,
+          "series": 5
+        },
+        {
+          "title": "트러블 여행사",
+          "author": "히로시마 레이코 글, 김정화 옮김",
+          "publisher": "길벗스쿨",
+          "cover": "https://image.aladin.co.kr/product/27240/47/cover/k002732592_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=5988995",
+          "isbn": "9791164063680",
+          "loans": 7,
+          "rank": 8,
+          "series": 1
         },
         {
           "title": "고민을 들어줘 닥터 별냥",
@@ -69,20 +102,31 @@
           "cover": "https://shopping-phinf.pstatic.net/main_4087030/40870302618.20230628184914.jpg",
           "link": "https://data4library.kr/bookV?seq=6733595",
           "isbn": "9791167390943",
-          "loans": 8,
-          "rank": 6,
+          "loans": 7,
+          "rank": 9,
           "series": 1
         },
         {
-          "title": "흔한남매 이상한 나라의 고전 읽기",
-          "author": "최재훈 글, 정주연 그림",
+          "title": "에그박사 :Egg&bugs",
+          "author": "원작: 에그박사, 홍종현",
           "publisher": "미래엔",
-          "cover": "https://image.aladin.co.kr/product/30340/91/cover/k052839448_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6576357",
-          "isbn": "9791168413955",
-          "loans": 8,
-          "rank": 7,
-          "series": 3
+          "cover": "https://image.aladin.co.kr/product/28974/55/cover/k902836928_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6415971",
+          "isbn": "9791168411029",
+          "loans": 7,
+          "rank": 10,
+          "series": 1
+        },
+        {
+          "title": "(처음 읽는) 그리스 로마 신화 =First Greek mythology",
+          "author": "최설희, 한현동",
+          "publisher": "미래엔",
+          "cover": "https://image.aladin.co.kr/product/30175/47/cover/k822839790_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6563280",
+          "isbn": "9791168412712",
+          "loans": 7,
+          "rank": 11,
+          "series": 2
         },
         {
           "title": "(설민석의) 우리 고전 대모험",
@@ -91,97 +135,20 @@
           "cover": "https://image.aladin.co.kr/img/noimg_b.gif",
           "link": "https://data4library.kr/bookV?seq=6933833",
           "isbn": "9791193031438",
-          "loans": 8,
-          "rank": 8,
-          "series": 3
-        },
-        {
-          "title": "푸른 사자 와니니 :이현 장편동화",
-          "author": "이현, 그린이: 오윤화",
-          "publisher": "창비",
-          "cover": "https://image.aladin.co.kr/product/25967/84/cover/893644316x_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=3317453",
-          "isbn": "9788936443160",
-          "loans": 7,
-          "rank": 9,
-          "series": 1
-        },
-        {
-          "title": "후덜덜 식당",
-          "author": "강효미, 유영근",
-          "publisher": "지학사",
-          "cover": "https://image.aladin.co.kr/product/34349/24/cover200/k362932999_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6918737",
-          "isbn": "9791162041697",
-          "loans": 7,
-          "rank": 10,
-          "series": 1
-        },
-        {
-          "title": "변호사 어벤저스 :어린이 법학 동화",
-          "author": "고희정, 최미란",
-          "publisher": "가나문화콘텐츠",
-          "cover": "https://image.aladin.co.kr/product/36886/54/cover200/k162030719_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7102990",
-          "isbn": "9791168091290",
-          "loans": 7,
-          "rank": 11,
-          "series": 1
-        },
-        {
-          "title": "놓지 마 과학!",
-          "author": "글·신태훈,나승훈",
-          "publisher": "위즈덤하우스",
-          "cover": "https://image.aladin.co.kr/product/29305/35/cover/k992837600_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6449054",
-          "isbn": "9791168122369",
           "loans": 7,
           "rank": 12,
-          "series": 1
-        },
-        {
-          "title": "비스킷",
-          "author": "김선미",
-          "publisher": "위즈덤하우스",
-          "cover": "https://image.aladin.co.kr/product/32443/92/cover/k002935195_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6759494",
-          "isbn": "9791168127630",
-          "loans": 7,
-          "rank": 13,
-          "series": 1
-        },
-        {
-          "title": "흔한남매의 흔한 호기심 :일상에서 만나는 과학 상식",
-          "author": "원작: 흔한남매, 유난희",
-          "publisher": "미래엔",
-          "cover": "https://image.aladin.co.kr/product/36019/61/cover200/k872037826_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7026796",
-          "isbn": "9791173471780",
-          "loans": 7,
-          "rank": 14,
-          "series": 1
-        },
-        {
-          "title": "(처음 읽는) 그리스 로마 신화 =First Greek mythology",
-          "author": "최설희, 한현동",
-          "publisher": "미래엔",
-          "cover": "https://image.aladin.co.kr/product/36581/65/cover200/k912039453_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7075132",
-          "isbn": "9791173476594",
-          "loans": 7,
-          "rank": 15,
           "series": 2
         },
         {
           "title": "설민석의 한국사 대모험",
           "author": "설민석,정현희",
           "publisher": "Dankkum i(단꿈아이)",
-          "cover": "https://image.aladin.co.kr/product/33492/51/cover/k272938355_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6836291",
-          "isbn": "9791193031452",
+          "cover": "https://shopping-phinf.pstatic.net/main_4987792/49877922652.20240820202651.jpg",
+          "link": "https://data4library.kr/bookV?seq=6937911",
+          "isbn": "9791193031681",
           "loans": 7,
-          "rank": 16,
-          "series": 3
+          "rank": 13,
+          "series": 2
         },
         {
           "title": "마이 가디언",
@@ -191,18 +158,18 @@
           "link": "https://data4library.kr/bookV?seq=6981527",
           "isbn": "9791193914519",
           "loans": 7,
-          "rank": 17,
+          "rank": 14,
           "series": 1
         },
         {
           "title": "채사장의 지대넓얕 :지적 대화를 위한 넓고 얕은 지식",
           "author": "채사장,정용환",
           "publisher": "Dolphin Books(돌핀북)",
-          "cover": "https://image.aladin.co.kr/product/29958/47/cover/k132838145_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6542153",
-          "isbn": "9791197578441",
+          "cover": "https://image.aladin.co.kr/product/27944/7/cover/k332734114_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6291224",
+          "isbn": "9791197578410",
           "loans": 7,
-          "rank": 18,
+          "rank": 15,
           "series": 1
         },
         {
@@ -213,7 +180,7 @@
           "link": "https://data4library.kr/bookV?seq=7093150",
           "isbn": "9791198948762",
           "loans": 7,
-          "rank": 19,
+          "rank": 16,
           "series": 1
         },
         {
@@ -223,6 +190,39 @@
           "cover": "https://bookthumb-phinf.pstatic.net/cover/005/583/00558306.jpg?type=m1&udate=20130831",
           "link": "https://data4library.kr/bookV?seq=1224368",
           "isbn": "9780679890010",
+          "loans": 6,
+          "rank": 17,
+          "series": 1
+        },
+        {
+          "title": "흔한남매 과학 탐험대 3 : 인체",
+          "author": "흔한남매 (원작), 이재국, 이현진, 서지은 (글), 김덕영 (그림), 정현철, 김희목, 권경아, 최진수, 박준건 (기획)",
+          "publisher": "주니어김영사",
+          "cover": "https://image.aladin.co.kr/product/28386/25/cover/8934983434_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6345379",
+          "isbn": "9788934983439",
+          "loans": 6,
+          "rank": 18,
+          "series": 1
+        },
+        {
+          "title": "Go go 카카오프렌즈 :세계 역사 문화 체험 학습만화",
+          "author": "김미영, 정보최은하",
+          "publisher": "아울북(북이십일 아울북)",
+          "cover": "https://image.aladin.co.kr/product/15220/17/cover/8950976110_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=3788041",
+          "isbn": "9788950976118",
+          "loans": 6,
+          "rank": 19,
+          "series": 1
+        },
+        {
+          "title": "어린 왕자",
+          "author": "생텍쥐페리 지음, 김숙 그림",
+          "publisher": "가나출판사",
+          "cover": "https://image.aladin.co.kr/product/44/18/cover/8957361952_1.gif",
+          "link": "https://data4library.kr/bookV?seq=2416207",
+          "isbn": "9788957361955",
           "loans": 6,
           "rank": 20,
           "series": 1
@@ -241,7 +241,7 @@
           "cover": "https://image.aladin.co.kr/product/27877/5/cover/8954682154_1.jpg",
           "link": "https://data4library.kr/bookV?seq=6086446",
           "isbn": "9788954682152",
-          "loans": 4,
+          "loans": 6,
           "rank": 1,
           "series": 1
         },
@@ -257,28 +257,6 @@
           "series": 1
         },
         {
-          "title": "아버지의 해방일지 :정지아 장편소설",
-          "author": "정지아",
-          "publisher": "창비",
-          "cover": "https://image.aladin.co.kr/product/30048/51/cover/8936438832_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6551957",
-          "isbn": "9788936438838",
-          "loans": 3,
-          "rank": 3,
-          "series": 1
-        },
-        {
-          "title": "참을 수 없는 존재의 가벼움",
-          "author": "밀란 쿤데라, 이재룡",
-          "publisher": "민음사",
-          "cover": "https://image.aladin.co.kr/product/15251/16/cover/8937437562_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=3788932",
-          "isbn": "9788937437564",
-          "loans": 3,
-          "rank": 4,
-          "series": 1
-        },
-        {
           "title": "젊은 베르테르의 슬픔",
           "author": "요한 볼프강 폰 괴테 지음, 박찬기 옮김",
           "publisher": "민음사",
@@ -286,7 +264,7 @@
           "link": "https://data4library.kr/bookV?seq=2390470",
           "isbn": "9788937460258",
           "loans": 3,
-          "rank": 5,
+          "rank": 3,
           "series": 1
         },
         {
@@ -297,18 +275,7 @@
           "link": "https://data4library.kr/bookV?seq=2763903",
           "isbn": "9788937834790",
           "loans": 3,
-          "rank": 6,
-          "series": 1
-        },
-        {
-          "title": "고요한 우연 :김수빈 장편소설",
-          "author": "글쓴이: 김수빈",
-          "publisher": "문학동네",
-          "cover": "https://image.aladin.co.kr/product/31113/80/cover/s002831046_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6642859",
-          "isbn": "9788954691154",
-          "loans": 3,
-          "rank": 7,
+          "rank": 4,
           "series": 1
         },
         {
@@ -319,7 +286,7 @@
           "link": "https://data4library.kr/bookV?seq=3151708",
           "isbn": "9788956609959",
           "loans": 3,
-          "rank": 8,
+          "rank": 5,
           "series": 1
         },
         {
@@ -330,7 +297,18 @@
           "link": "https://data4library.kr/bookV?seq=1902173",
           "isbn": "9788972756194",
           "loans": 3,
-          "rank": 9,
+          "rank": 6,
+          "series": 1
+        },
+        {
+          "title": "주홍색 연구",
+          "author": "아서 코난 도일, 백영미",
+          "publisher": "황금가지",
+          "cover": "https://bookthumb-phinf.pstatic.net/cover/000/641/00064153.jpg?type=m1&udate=20130129",
+          "link": "https://data4library.kr/bookV?seq=2373653",
+          "isbn": "9788982734014",
+          "loans": 3,
+          "rank": 7,
           "series": 1
         },
         {
@@ -341,7 +319,7 @@
           "link": "https://data4library.kr/bookV?seq=5962217",
           "isbn": "9791161571188",
           "loans": 3,
-          "rank": 10,
+          "rank": 8,
           "series": 1
         },
         {
@@ -351,6 +329,28 @@
           "cover": "https://image.aladin.co.kr/product/15685/11/cover/k602533130_1.jpg",
           "link": "https://data4library.kr/bookV?seq=3836578",
           "isbn": "9791162335901",
+          "loans": 3,
+          "rank": 9,
+          "series": 1
+        },
+        {
+          "title": "전사들 :그림자의 환영",
+          "author": "에린 헌터,옮김: 서현정",
+          "publisher": "가람어린이",
+          "cover": "https://image.aladin.co.kr/product/37277/57/cover200/k882031428_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7157390",
+          "isbn": "9791165184308",
+          "loans": 3,
+          "rank": 10,
+          "series": 1
+        },
+        {
+          "title": "우리가 빛의 속도로 갈 수 없다면 :김초엽 소설",
+          "author": "김초엽",
+          "publisher": "허블",
+          "cover": "https://image.aladin.co.kr/product/19359/16/cover/s972635417_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=5430429",
+          "isbn": "9791190090018",
           "loans": 3,
           "rank": 11,
           "series": 1
@@ -378,6 +378,28 @@
           "series": 1
         },
         {
+          "title": "돈의 심리학 :당신은 왜 부자가 되지 못했는가",
+          "author": "모건 하우절 지음, 이지연 옮김",
+          "publisher": "인플루엔셜",
+          "cover": "https://image.aladin.co.kr/product/25967/85/cover/k412737326_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=5846583",
+          "isbn": "9791191056372",
+          "loans": 3,
+          "rank": 14,
+          "series": 1
+        },
+        {
+          "title": "가시고기 :조창인 장편소설",
+          "author": "조창인",
+          "publisher": "산지",
+          "cover": "https://image.aladin.co.kr/product/19054/8/cover/k882635296_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=5404492",
+          "isbn": "9791196436520",
+          "loans": 3,
+          "rank": 15,
+          "series": 1
+        },
+        {
           "title": "잃어버린 건 없는지 잊은 건 아닌지 :이꽃님 장편소설",
           "author": "이꽃님",
           "publisher": "이끌",
@@ -385,7 +407,7 @@
           "link": "https://data4library.kr/bookV?seq=7220845",
           "isbn": "9791198792129",
           "loans": 3,
-          "rank": 14,
+          "rank": 16,
           "series": 1
         },
         {
@@ -396,7 +418,7 @@
           "link": "https://data4library.kr/bookV?seq=5547022",
           "isbn": "8809505724815",
           "loans": 2,
-          "rank": 15,
+          "rank": 17,
           "series": 1
         },
         {
@@ -407,7 +429,7 @@
           "link": "https://data4library.kr/bookV?seq=2321552",
           "isbn": "9780192727510",
           "loans": 2,
-          "rank": 16,
+          "rank": 18,
           "series": 1
         },
         {
@@ -418,7 +440,7 @@
           "link": "https://data4library.kr/bookV?seq=1172227",
           "isbn": "9780192729125",
           "loans": 2,
-          "rank": 17,
+          "rank": 19,
           "series": 1
         },
         {
@@ -428,28 +450,6 @@
           "cover": "https://image.aladin.co.kr/product/1254/14/cover/019272990x_1.jpg",
           "link": "https://data4library.kr/bookV?seq=2422763",
           "isbn": "9780192729903",
-          "loans": 2,
-          "rank": 18,
-          "series": 1
-        },
-        {
-          "title": "Who was Helen Keller?",
-          "author": "by Gare Thompson, illustrated by Nancy Harrison",
-          "publisher": "Grosset & Dunlap",
-          "cover": "https://bookthumb-phinf.pstatic.net/cover/004/457/00445780.jpg?type=m1&udate=20141217",
-          "link": "https://data4library.kr/bookV?seq=2403832",
-          "isbn": "9780448431444",
-          "loans": 2,
-          "rank": 19,
-          "series": 1
-        },
-        {
-          "title": "Who was Martin Luther King, Jr.?",
-          "author": "by Bonnie Bader, illustrated by Elizabeth Wolf",
-          "publisher": "Grosset & Dunlap",
-          "cover": "https://image.aladin.co.kr/product/102/99/cover/0448447231_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=2286290",
-          "isbn": "9780448447230",
           "loans": 2,
           "rank": 20,
           "series": 1
@@ -468,7 +468,7 @@
           "cover": "https://image.aladin.co.kr/product/4086/97/cover/8936434128_2.jpg",
           "link": "https://data4library.kr/bookV?seq=2037399",
           "isbn": "9788936434120",
-          "loans": 36,
+          "loans": 31,
           "rank": 1,
           "series": 1
         },
@@ -492,28 +492,6 @@
           "isbn": "9791173473968",
           "loans": 28,
           "rank": 3,
-          "series": 5
-        },
-        {
-          "title": "흔한남매의 흔한 호기심 :일상에서 만나는 과학 상식",
-          "author": "원작: 흔한남매, 유난희",
-          "publisher": "미래엔",
-          "cover": "https://image.aladin.co.kr/product/30224/42/cover/k502839203_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6568400",
-          "isbn": "9791168413931",
-          "loans": 27,
-          "rank": 4,
-          "series": 2
-        },
-        {
-          "title": "흔한남매 이상한 나라의 고전 읽기",
-          "author": "최재훈 글, 정주연 그림",
-          "publisher": "미래엔",
-          "cover": "https://image.aladin.co.kr/product/31222/3/cover/k112831250_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6647602",
-          "isbn": "9791168415034",
-          "loans": 26,
-          "rank": 5,
           "series": 4
         },
         {
@@ -523,8 +501,8 @@
           "cover": "https://image.aladin.co.kr/product/27877/5/cover/8954682154_1.jpg",
           "link": "https://data4library.kr/bookV?seq=6086446",
           "isbn": "9788954682152",
-          "loans": 25,
-          "rank": 6,
+          "loans": 26,
+          "rank": 4,
           "series": 1
         },
         {
@@ -534,85 +512,8 @@
           "cover": "https://image.aladin.co.kr/product/26302/71/cover/8954677150_1.jpg",
           "link": "https://data4library.kr/bookV?seq=5857188",
           "isbn": "9788954677158",
-          "loans": 23,
-          "rank": 7,
-          "series": 1
-        },
-        {
-          "title": "나미야 잡화점의 기적 :히가시노 게이고 장편소설",
-          "author": "히가시노 게이고, 양윤옥",
-          "publisher": "현대문학",
-          "cover": "https://image.aladin.co.kr/product/15848/6/cover/k622533431_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=1902173",
-          "isbn": "9788972756194",
-          "loans": 23,
-          "rank": 8,
-          "series": 1
-        },
-        {
-          "title": "채식주의자 :한강 장편소설",
-          "author": "한강",
-          "publisher": "창비",
-          "cover": "https://image.aladin.co.kr/product/29137/2/cover/8936434594_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6428779",
-          "isbn": "9788936434595",
-          "loans": 22,
-          "rank": 9,
-          "series": 1
-        },
-        {
-          "title": "아버지의 해방일지 :정지아 장편소설",
-          "author": "정지아",
-          "publisher": "창비",
-          "cover": "https://image.aladin.co.kr/product/30048/51/cover/8936438832_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6551957",
-          "isbn": "9788936438838",
-          "loans": 22,
-          "rank": 10,
-          "series": 1
-        },
-        {
-          "title": "혼모노 :성해나 소설집",
-          "author": "성해나",
-          "publisher": "창비",
-          "cover": "https://image.aladin.co.kr/product/36101/66/cover200/893643974x_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7035395",
-          "isbn": "9788936439743",
-          "loans": 22,
-          "rank": 11,
-          "series": 1
-        },
-        {
-          "title": "지푸라기 왕관을 쓴 여자 :박상영 장편소설",
-          "author": "박상영",
-          "publisher": "인플루엔셜",
-          "cover": "https://image.aladin.co.kr/product/39834/40/cover200/k032130812_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7297888",
-          "isbn": "9791168344044",
-          "loans": 22,
-          "rank": 12,
-          "series": 1
-        },
-        {
-          "title": "안녕이라 그랬어 :김애란 소설",
-          "author": "김애란",
-          "publisher": "문학동네",
-          "cover": "https://image.aladin.co.kr/product/36566/52/cover200/k462039240_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7073819",
-          "isbn": "9791141602376",
-          "loans": 21,
-          "rank": 13,
-          "series": 1
-        },
-        {
-          "title": "흔한남매 과학 탐험대",
-          "author": "원작: 흔한남매, 임혜영",
-          "publisher": "김영사",
-          "cover": "https://image.aladin.co.kr/product/33970/53/cover200/8934905859_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6878576",
-          "isbn": "9788934905851",
-          "loans": 20,
-          "rank": 14,
+          "loans": 25,
+          "rank": 5,
           "series": 1
         },
         {
@@ -622,8 +523,118 @@
           "cover": "https://image.aladin.co.kr/product/25151/14/cover/8954674631_1.jpg",
           "link": "https://data4library.kr/bookV?seq=5769270",
           "isbn": "9788954674638",
-          "loans": 20,
+          "loans": 24,
+          "rank": 6,
+          "series": 1
+        },
+        {
+          "title": "흔한남매의 흔한 호기심 :일상에서 만나는 과학 상식",
+          "author": "원작: 흔한남매, 유난희",
+          "publisher": "미래엔",
+          "cover": "https://image.aladin.co.kr/product/30224/42/cover/k502839203_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6568400",
+          "isbn": "9791168413931",
+          "loans": 24,
+          "rank": 7,
+          "series": 2
+        },
+        {
+          "title": "흔한남매 이상한 나라의 고전 읽기",
+          "author": "최재훈 글, 정주연 그림",
+          "publisher": "미래엔",
+          "cover": "https://image.aladin.co.kr/product/31222/3/cover/k112831250_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6647602",
+          "isbn": "9791168415034",
+          "loans": 24,
+          "rank": 8,
+          "series": 3
+        },
+        {
+          "title": "혼모노 :성해나 소설집",
+          "author": "성해나",
+          "publisher": "창비",
+          "cover": "https://image.aladin.co.kr/product/36101/66/cover200/893643974x_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7035395",
+          "isbn": "9788936439743",
+          "loans": 23,
+          "rank": 9,
+          "series": 1
+        },
+        {
+          "title": "홍학의 자리 :정해연 장편소설",
+          "author": "정해연",
+          "publisher": "문학동네",
+          "cover": "https://image.aladin.co.kr/product/27587/94/cover/8954681158_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6050062",
+          "isbn": "9788954681155",
+          "loans": 22,
+          "rank": 10,
+          "series": 1
+        },
+        {
+          "title": "안녕이라 그랬어 :김애란 소설",
+          "author": "김애란",
+          "publisher": "문학동네",
+          "cover": "https://image.aladin.co.kr/product/36566/52/cover200/k462039240_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7073819",
+          "isbn": "9791141602376",
+          "loans": 22,
+          "rank": 11,
+          "series": 1
+        },
+        {
+          "title": "나미야 잡화점의 기적 :히가시노 게이고 장편소설",
+          "author": "히가시노 게이고, 양윤옥",
+          "publisher": "현대문학",
+          "cover": "https://image.aladin.co.kr/product/15848/6/cover/k622533431_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=1902173",
+          "isbn": "9788972756194",
+          "loans": 21,
+          "rank": 12,
+          "series": 1
+        },
+        {
+          "title": "지푸라기 왕관을 쓴 여자 :박상영 장편소설",
+          "author": "박상영",
+          "publisher": "인플루엔셜",
+          "cover": "https://image.aladin.co.kr/product/39834/40/cover200/k032130812_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7297888",
+          "isbn": "9791168344044",
+          "loans": 21,
+          "rank": 13,
+          "series": 1
+        },
+        {
+          "title": "투명한 나선",
+          "author": "히가시노 게이고, 김선영",
+          "publisher": "교보문고",
+          "cover": "https://image.aladin.co.kr/product/39802/11/cover200/k082130602_3.jpg",
+          "link": "https://data4library.kr/bookV?seq=7297704",
+          "isbn": "9791170614043",
+          "loans": 21,
+          "rank": 14,
+          "series": 1
+        },
+        {
+          "title": "어서오세요, 휴남동 서점입니다 :황보름 장편소설",
+          "author": "황보름",
+          "publisher": "클레이하우스",
+          "cover": "https://image.aladin.co.kr/product/28685/95/cover/k362836265_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6389692",
+          "isbn": "9791197377143",
+          "loans": 21,
           "rank": 15,
+          "series": 1
+        },
+        {
+          "title": "똥볶이 할멈 :K-히어로 판타지",
+          "author": "강효미, 김무연",
+          "publisher": "따끈따끈책방",
+          "cover": "https://image.aladin.co.kr/product/36757/22/cover200/k472030292_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7093150",
+          "isbn": "9791198948762",
+          "loans": 21,
+          "rank": 16,
           "series": 1
         },
         {
@@ -634,7 +645,7 @@
           "link": "https://data4library.kr/bookV?seq=5439175",
           "isbn": "9791164060481",
           "loans": 20,
-          "rank": 16,
+          "rank": 17,
           "series": 1
         },
         {
@@ -645,39 +656,28 @@
           "link": "https://data4library.kr/bookV?seq=6738249",
           "isbn": "9791168341180",
           "loans": 20,
-          "rank": 17,
-          "series": 1
-        },
-        {
-          "title": "투명한 나선",
-          "author": "히가시노 게이고, 김선영",
-          "publisher": "교보문고",
-          "cover": "https://image.aladin.co.kr/product/39802/11/cover200/k082130602_3.jpg",
-          "link": "https://data4library.kr/bookV?seq=7297704",
-          "isbn": "9791170614043",
-          "loans": 20,
           "rank": 18,
           "series": 1
         },
         {
-          "title": "인비인 :성해나 기담집",
-          "author": "성해나",
-          "publisher": "한겨레출판",
-          "cover": "https://image.aladin.co.kr/product/39581/25/cover200/k692139247_2.jpg",
-          "link": "https://data4library.kr/bookV?seq=7282052",
-          "isbn": "9791172134297",
+          "title": "(흔한남매) 수수께끼 어드벤처 :수수께끼로 배우는 교과 지식",
+          "author": "원작: 흔한남매, 도니패밀리",
+          "publisher": "미래엔",
+          "cover": "https://image.aladin.co.kr/product/30112/78/cover/k402839980_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6558774",
+          "isbn": "9791168413078",
           "loans": 20,
           "rank": 19,
           "series": 1
         },
         {
-          "title": "마흔에 읽는 쇼펜하우어 :마음의 위기를 다스리는 철학 수업",
-          "author": "강용수 지음",
-          "publisher": "유노콘텐츠그룹",
-          "cover": "https://image.aladin.co.kr/product/32361/59/cover/k592935565_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6754766",
-          "isbn": "9791192300818",
-          "loans": 20,
+          "title": "고양이 해결사 깜냥",
+          "author": "홍민정 동화, 김재희 그림",
+          "publisher": "창비",
+          "cover": "https://image.aladin.co.kr/product/31192/21/cover/8936448374_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=3020356",
+          "isbn": "9788936448370",
+          "loans": 19,
           "rank": 20,
           "series": 1
         }
