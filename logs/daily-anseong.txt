@@ -74,9 +74,11 @@
 학교 58곳 중 58곳 확인 (실패 0), 식단 있는 학교 56곳
   KOPIS 안성 아동공연 1건
   KOPIS 안성 아동공연 1건
+  다시 시도 1/2: <urlopen error timed out>
+  다시 시도 2/2: <urlopen error timed out>
+  관광공사 실패: 접속 실패: https://apis.data.go.kr/B551011/KorService2/searchFestival2
   관광공사 안성 축제·행사 0건
-  다시 시도 1/2: HTTP Error 429: Too Many Requests
-  다시 시도 2/2: HTTP Error 429: Too Many Requests
+  다시 시도 1/1: HTTP Error 429: Too Many Requests
   문화포털 건너뜀: 접속 실패: https://api.kcisa.kr/openapi/CNV_060/request
   문화포털 안성 가족 행사 0건
 공연·축제 1건, 체험·교육 0건 저장
@@ -84,12 +86,20 @@
   교육청 기간제·사립교원: 0건
   교육청 시간강사·방과후: 0건
   교육청 교육공무직: 0건
-  어린이집 구인: 2건
+  다시 시도 1/3: <urlopen error timed out>
+  다시 시도 2/3: <urlopen error timed out>
+  다시 시도 3/3: <urlopen error timed out>
+  어린이집 목록 실패: 접속 실패: https://gyeonggi.childcare.go.kr/ccef/job/JobOfferSlPL.jsp
+어린이집 구인 실패: 접속 실패: https://gyeonggi.childcare.go.kr/ccef/job/JobOfferSlPL.jsp
 학교·유치원 1건, 어린이집 2건 저장
   [학교] 시간강사·방과후 양성중학교 2026학년도 방과후학교 외부강사(개인 위탁) 공고문 2026-12-31
   [어린이집] 푸른나무어린이집 보육교사 공도읍 2026-12-31 보육사업 지침 준용
   [어린이집] 나라어린이집 보육교사 죽산면 2026-12-31 보육사업 지침 준용
 안성 : 운동교실 준비 중
+  검색 실패 web '안성사랑카드 할인': <urlopen error timed out>
+  검색 실패 web '안성사랑카드 할인': <urlopen error timed out>
+  검색 실패 blog '안성사랑카드 할인': <urlopen error timed out>
+  검색 실패 blog '안성사랑카드 할인': <urlopen error timed out>
   동네 가게 할인 0건
 저장: 안성 할인 0건 (지역화폐 0, 백화점 0)
 anseong: 좌석 연결 없음 (건너뜀)
