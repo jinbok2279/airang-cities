@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-13 18:26:11",
+ "updated_at": "2026-12-14 06:57:40",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -16,21 +16,6 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=159433&menuNo=200009",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=d21cac153c15493cb42c13f03bcae1b2&thumb=Y"
-  },
-  {
-   "id": "KPF305458",
-   "title": "어린이 서커스 매직쇼 [서울 도봉]",
-   "start": "2026-12-13",
-   "end": "2026-12-13",
-   "place": "도봉구민회관",
-   "time": "",
-   "grade": "아동공연",
-   "price": "",
-   "free": false,
-   "kind": "서커스/마술",
-   "src": "kopis",
-   "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF305458",
-   "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF305458_261104_140451.jpg"
   }
  ],
  "lib": [
@@ -175,26 +160,6 @@
    "link": "https://umppa.seoul.go.kr/icare/user/kidsCafeResve/BD_selectKidsCafeResveCal.do?q_fcltyId=DB260801"
   },
   {
-   "id": "RS261118174230321375",
-   "title": "(도봉구) 발바닥공원 힐링센터 힐링체험(성인)",
-   "lib": "발바닥공원 힐링센터",
-   "target": "성인(19세이상(유아동반X))",
-   "place": "발바닥공원 힐링센터",
-   "start": "2026-12-02",
-   "end": "2026-12-31",
-   "period": "",
-   "applyStart": "2026-11-20",
-   "applyEnd": "2026-12-24",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": true,
-   "src": "yeyak",
-   "kind": "산림여가",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261118174230321375"
-  },
-  {
    "id": "RS261119141638360566",
    "title": "[도봉구]12월_무수골 녹색복지센터[산림치유센터] 무수한 휴_무 (일반인 13세 이상)",
    "lib": "무수골 녹색복지센터(산림치유센터)",
@@ -315,26 +280,6 @@
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261201161741119077"
   },
   {
-   "id": "RS261128144527039501",
-   "title": "[방학특강/ 초4-6] 라임 윈터스쿨 : 크래프트반",
-   "lib": "서울로봇인공지능과학관",
-   "target": "청소년(초등학생)",
-   "place": "서울로봇인공지능과학관",
-   "start": "2026-11-28",
-   "end": "2027-01-22",
-   "period": "",
-   "applyStart": "2026-12-01",
-   "applyEnd": "2027-01-18",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": false,
-   "src": "yeyak",
-   "kind": "자연/과학",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261128144527039501"
-  },
-  {
    "id": "RS261208150306221494",
    "title": "[1월] [아뜰리에] [RAIM] [서울로봇인공지능과학관]",
    "lib": "서울로봇인공지능과학관",
@@ -353,6 +298,66 @@
    "src": "yeyak",
    "kind": "자연/과학",
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261208150306221494"
+  },
+  {
+   "id": "RS261213101452218833",
+   "title": "[주말/가족프로그램] 1-2월 라임 위크앤드(로봇 엔지니어링)",
+   "lib": "서울로봇인공지능과학관",
+   "target": "가족(7세 이상)",
+   "place": "서울로봇인공지능과학관",
+   "start": "2026-12-13",
+   "end": "2027-02-27",
+   "period": "",
+   "applyStart": "2026-12-15",
+   "applyEnd": "2027-02-26",
+   "apply": "",
+   "count": "",
+   "status": "접수전",
+   "btn": "",
+   "free": false,
+   "src": "yeyak",
+   "kind": "자연/과학",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261213101452218833"
+  },
+  {
+   "id": "RS261213153852831522",
+   "title": "[주말/가족프로그램] 1-2월 라임 위크앤드(AI 리터러시)",
+   "lib": "서울로봇인공지능과학관",
+   "target": "가족(8세 이상)",
+   "place": "서울로봇인공지능과학관",
+   "start": "2026-12-13",
+   "end": "2027-02-27",
+   "period": "",
+   "applyStart": "2026-12-15",
+   "applyEnd": "2027-02-26",
+   "apply": "",
+   "count": "",
+   "status": "접수전",
+   "btn": "",
+   "free": false,
+   "src": "yeyak",
+   "kind": "자연/과학",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261213153852831522"
+  },
+  {
+   "id": "RS261213162331451982",
+   "title": "[일요일/일일교육프로그램] 1-2월 라임:ON",
+   "lib": "서울로봇인공지능과학관",
+   "target": "초등학생(8세 이상~)",
+   "place": "서울로봇인공지능과학관",
+   "start": "2026-12-13",
+   "end": "2027-02-28",
+   "period": "",
+   "applyStart": "2026-12-15",
+   "applyEnd": "2027-02-27",
+   "apply": "",
+   "count": "",
+   "status": "접수전",
+   "btn": "",
+   "free": false,
+   "src": "yeyak",
+   "kind": "자연/과학",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261213162331451982"
   }
  ],
  "adult": [
