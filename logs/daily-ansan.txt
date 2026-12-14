@@ -129,38 +129,63 @@
   libSrch 다시 시도 2/3: Expecting value: line 1 column 1 (char 0)
 상록구: 도서관 11곳
   libSrch 다시 시도 1/3: Expecting value: line 1 column 1 (char 0)
+단원구: 도서관 16곳
+  libSrch 다시 시도 1/3: Expecting value: line 1 column 1 (char 0)
   libSrch 다시 시도 2/3: Expecting value: line 1 column 1 (char 0)
   libSrch 다시 시도 3/3: Expecting value: line 1 column 1 (char 0)
 Traceback (most recent call last):
   File "/home/runner/work/airang-cities/airang-cities/libs.py", line 128, in <module>
     main()
-  File "/home/runner/work/airang-cities/airang-cities/libs.py", line 69, in main
-    resp = lib4.call("libSrch", region=lib4.REGION, dtl_region=code, pageNo=1, pageSize=200)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/airang-cities/airang-cities/libs.py", line 90, in main
+    resp = lib4.call("libSrch", region=lib4.REGION, pageNo=1, pageSize=500)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/airang-cities/airang-cities/lib4.py", line 41, in call
     raise RuntimeError(f"{name} 실패: {last}")
 RuntimeError: libSrch 실패: Expecting value: line 1 column 1 (char 0)
 [초등 인기 도서]
   상록구: 60권
-  loanItemSrch 다시 시도 1/3: Expecting value: line 1 column 1 (char 0)
-  단원구: 60권
-  1. 흔한남매 / 원작: 흔한남매, 유난희 (대출 15)
-  2. 에그박사 :Egg&bugs / 원작: 에그박사, 홍종현 (대출 13)
-  3. 흔한남매의 흔한 호기심 :일상에서 만나는 과학 상식 / 원작: 흔한남매, 유난희 (대출 12)
-  4. 설민석의 한국사 대모험 / 설민석,정현희 (대출 10)
-  5. 세계를 건너 너에게 갈게 :이꽃님 장편소설 / 글쓴이: 이꽃님 (대출 7)
+  loanItemSrch 다시 시도 1/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 2/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 3/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  단원구 실패: loanItemSrch 실패: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  1. 흔한남매 / 원작: 흔한남매, 유난희 (대출 9)
+  2. 세계를 건너 너에게 갈게 :이꽃님 장편소설 / 글쓴이: 이꽃님 (대출 7)
+  3. 설민석의 한국사 대모험 / 설민석,정현희 (대출 7)
+  4. 흔한남매의 흔한 호기심 :일상에서 만나는 과학 상식 / 원작: 흔한남매, 유난희 (대출 7)
+  5. 그리스 로마 신화 / 김민희,정보 강대진 (대출 6)
 [청소년 인기 도서]
-  loanItemSrch 다시 시도 1/3: Expecting value: line 1 column 1 (char 0)
-  상록구: 60권
-  단원구: 60권
+  loanItemSrch 다시 시도 1/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 2/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 3/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  상록구 실패: loanItemSrch 실패: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 1/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 2/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 3/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  단원구 실패: loanItemSrch 실패: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 1/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 2/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 3/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  시도 전체도 실패: loanItemSrch 실패: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  실패: 4개 구 모두 실패
   1. 절창 :구병모 장편소설 / 구병모 (대출 4)
   2. 채식주의자 :한강 장편소설 / 한강 (대출 4)
   3. 채식주의자:한강 연작소설 / 한강 (대출 3)
   4. 인간 실격 / 다자이 오사무 지음, 김춘미 옮김 (대출 3)
   5. 홍학의 자리 :정해연 장편소설 / 정해연 (대출 3)
 [안산시 대출 베스트]
-  상록구: 60권
-  단원구: 60권
+  loanItemSrch 다시 시도 1/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 2/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 3/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  상록구 실패: loanItemSrch 실패: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 1/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 2/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 3/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  단원구 실패: loanItemSrch 실패: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 1/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 2/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 3/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  시도 전체도 실패: loanItemSrch 실패: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  실패: 4개 구 모두 실패
   1. 흔한남매 / 원작: 흔한남매, 유난희 (대출 37)
   2. 흔한남매의 흔한 호기심 :일상에서 만나는 과학 상식 / 원작: 흔한남매, 유난희 (대출 32)
   3. 내일 네 컷 사진관 :내일을 찍어 드립니다 / 제성은 글, 최재욱 그림 (대출 32)
