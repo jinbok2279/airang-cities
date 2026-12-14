@@ -1,25 +1,32 @@
-== benefits
-  중앙부처 복지 실패: HTTP Error 429: Too Many Requests
-    (서버 전체 20건, 한 번에 20건)
-  시 혜택 칸: ['aplyMtdNm', 'bizChrDeptNm', 'ctpvNm', 'inqNum', 'intrsThemaNmArray', 'lastModYmd', 'lifeNmArray', 'servDgst', 'servDtlLink', 'servId', 'servNm', 'sggNm', 'sprtCycNm', 'srvPvsnNm']
-  이천시 혜택 20건 중 아이·가족 7건
-  나라 혜택: 다른 도시 것을 빌려 씀 하남 2026-11-02 05:36
-  저장: 68 KB, 113 건
+== libs
+  libSrch 다시 시도 1/3: <urlopen error timed out>
+  libSrch 다시 시도 2/3: <urlopen error timed out>
+  libSrch 다시 시도 3/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+Traceback (most recent call last):
+  File "/home/runner/work/airang-cities/airang-cities/libs.py", line 138, in <module>
+    main()
+  File "/home/runner/work/airang-cities/airang-cities/libs.py", line 69, in main
+    resp = lib4.call("libSrch", region=lib4.REGION, dtl_region=code, pageNo=1, pageSize=200)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/airang-cities/airang-cities/lib4.py", line 41, in call
+    raise RuntimeError(f"{name} 실패: {last}")
+RuntimeError: libSrch 실패: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
 == 결과 파일
-total 588
-drwxr-xr-x  2 runner runner   4096 Nov  2 03:57 .
-drwxr-xr-x 65 runner runner   4096 Nov  2 03:57 ..
--rw-r--r--  1 runner runner 150509 Nov  2 04:00 academies.json
--rw-r--r--  1 runner runner  70181 Nov  2 04:00 benefits.json
--rw-r--r--  1 runner runner  26254 Nov  2 04:00 books.json
--rw-r--r--  1 runner runner    137 Nov  2 04:00 deals.json
--rw-r--r--  1 runner runner  35623 Nov  2 04:00 elite.json
--rw-r--r--  1 runner runner    141 Nov  2 04:00 events.json
--rw-r--r--  1 runner runner  74500 Nov  2 04:00 hospitals.json
--rw-r--r--  1 runner runner   8320 Nov  2 04:00 jobs.json
--rw-r--r--  1 runner runner  22588 Nov  2 04:00 kinder.json
--rw-r--r--  1 runner runner  87954 Nov  2 04:00 latest.json
--rw-r--r--  1 runner runner   2865 Nov  2 04:00 libs.json
--rw-r--r--  1 runner runner  76130 Nov  2 04:00 meals.json
--rw-r--r--  1 runner runner    116 Nov  2 04:00 sports.json
--rw-r--r--  1 runner runner    217 Nov  2 04:00 weather.json
+total 1204
+drwxr-xr-x  2 runner runner   4096 Dec 14 14:39 .
+drwxr-xr-x 95 runner runner   4096 Dec 14 14:39 ..
+-rw-r--r--  1 runner runner 150272 Dec 14 14:42 academies.json
+-rw-r--r--  1 runner runner  70179 Dec 14 14:42 benefits.json
+-rw-r--r--  1 runner runner  25980 Dec 14 14:42 books.json
+-rw-r--r--  1 runner runner  40180 Dec 14 14:42 childcare.json
+-rw-r--r--  1 runner runner    137 Dec 14 14:42 deals.json
+-rw-r--r--  1 runner runner  35626 Dec 14 14:42 elite.json
+-rw-r--r--  1 runner runner    141 Dec 14 14:42 events.json
+-rw-r--r--  1 runner runner  74170 Dec 14 14:42 hospitals.json
+-rw-r--r--  1 runner runner   2694 Dec 14 14:42 jobs.json
+-rw-r--r--  1 runner runner  26149 Dec 14 14:42 kinder.json
+-rw-r--r--  1 runner runner 686576 Dec 14 14:42 latest.json
+-rw-r--r--  1 runner runner   2865 Dec 14 14:42 libs.json
+-rw-r--r--  1 runner runner  71751 Dec 14 14:42 meals.json
+-rw-r--r--  1 runner runner    116 Dec 14 14:42 sports.json
+-rw-r--r--  1 runner runner    216 Dec 14 14:42 weather.json
