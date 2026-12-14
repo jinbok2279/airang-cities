@@ -37,11 +37,22 @@ jobs:
         run: |
           mkdir -p logs; : > logs/weather.txt; rm -rf /tmp/airang-air
           # 도시 목록은 city.py 에서 (도시를 열면 자동으로 포함)
-          PAIRS=$(python3 -c "import os;os.environ['CITY']='성남';import city;print(' '.join(n+':'+city.CITIES[n]['domain'] for n in city.CITIES))")
-          for pair in $PAIRS; do
-            c=${pair%%:*}; d=${pair##*:}; rm -rf output; mkdir -p output
-            CITY=$c python -u weather.py 2>&1 | tee -a logs/weather.txt; [ -f output/weather.json ] && mkdir -p data/$d && cp output/weather.json data/$d/ || echo "::warning::$c 날씨 실패"
-          done
+          # 오래된 도시부터 (실행이 중간에 끊겨도 다음 실행이 못 받은 도시를 먼저 받게) · 3곳씩 동시에 (2026-12-14)
+          PAIRS=$(python3 -c "
+          import os,json;os.environ['CITY']='성남';import city
+          def age(d):
+              try: return json.load(open(f'data/{d}/weather.json',encoding='utf-8')).get('updated','')
+              except Exception: return ''
+          ps=[(n,city.CITIES[n]['domain']) for n in city.CITIES]
+          print(' '.join(n+':'+d for n,d in sorted(ps,key=lambda x:age(x[1]))))")
+          one() {   # 도시 하나: 자기 폴더에서 돌려서 output 이 섞이지 않게
+            c=${1%%:*}; d=${1##*:}; w=$(mktemp -d); ln -s "$PWD"/*.py "$w"/; mkdir -p "$w/output"
+            (cd "$w" && CITY=$c python -u weather.py > log.txt 2>&1); cat "$w/log.txt"
+            [ -f "$w/output/weather.json" ] && mkdir -p data/$d && cp "$w/output/weather.json" data/$d/ || echo "::warning::$c 날씨 실패"
+            rm -rf "$w"
+          }
+          export -f one
+          printf '%s\n' $PAIRS | xargs -P 3 -I{} bash -c 'one "$@"' _ {} 2>&1 | tee -a logs/weather.txt
         env:
           WEATHER_KEY: ${{ secrets.WEATHER_KEY }}
       - if: always()
