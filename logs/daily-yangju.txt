@@ -78,37 +78,58 @@
   예: 고암초등학교병설유치원 공립(병설)  고암동 정원 38 현원 20 차량 {'yn': 'N', 'cnt': 0}
   예: 광숭초등학교병설유치원 공립(병설)  삼숭동 정원 18 현원 8 차량 {'yn': 'N', 'cnt': 0}
 학교 64곳 중 64곳 확인 (실패 0), 식단 있는 학교 59곳
-: 도서관 10곳
-  libSrch 다시 시도 1/3: Expecting value: line 1 column 1 (char 0)
-  libSrch 다시 시도 2/3: Expecting value: line 1 column 1 (char 0)
-  libSrch 다시 시도 3/3: Expecting value: line 1 column 1 (char 0)
+  libSrch 다시 시도 1/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  libSrch 다시 시도 2/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  libSrch 다시 시도 3/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
 Traceback (most recent call last):
   File "/home/runner/work/airang-cities/airang-cities/libs.py", line 128, in <module>
     main()
-  File "/home/runner/work/airang-cities/airang-cities/libs.py", line 90, in main
-    resp = lib4.call("libSrch", region=lib4.REGION, pageNo=1, pageSize=500)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/airang-cities/airang-cities/libs.py", line 69, in main
+    resp = lib4.call("libSrch", region=lib4.REGION, dtl_region=code, pageNo=1, pageSize=200)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/airang-cities/airang-cities/lib4.py", line 41, in call
     raise RuntimeError(f"{name} 실패: {last}")
-RuntimeError: libSrch 실패: Expecting value: line 1 column 1 (char 0)
+RuntimeError: libSrch 실패: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
 [초등 인기 도서]
-  : 60권
+  loanItemSrch 다시 시도 1/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 2/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 3/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+   실패: loanItemSrch 실패: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 1/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 2/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 3/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  시도 전체도 실패: loanItemSrch 실패: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  실패: 4개 구 모두 실패
   1. 흔한남매의 흔한 호기심 :일상에서 만나는 과학 상식 / 원작: 흔한남매, 유난희 (대출 6)
   2. 흔한남매 / 원작: 흔한남매, 유난희 (대출 6)
   3. 그램그램 영문법 원정대 / 장영준,김덕영 (대출 5)
   4. 흔한남매 불꽃 튀는 우리말 :초등 국어 고수 되기 프로젝트 / 원작: 흔한남매, 유희석 (대출 5)
   5. 푸른 사자 와니니 :이현 장편동화 / 이현, 그린이: 오윤화 (대출 4)
 [청소년 인기 도서]
-  : 60권
+  loanItemSrch 다시 시도 1/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 2/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 3/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+   실패: loanItemSrch 실패: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 1/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 2/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 3/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  시도 전체도 실패: loanItemSrch 실패: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  실패: 4개 구 모두 실패
   1. 마법천자문 :손오공의 한자 대탐험 / 스튜디오시리얼,정수영 (대출 4)
   2. Why? 발표력 / 박세준, 박종성 (대출 2)
   3. 소년이 온다 :한강 장편소설 / 한강 (대출 2)
   4. 율의 시선 :김민서 장편소설 / 김민서 (대출 2)
   5. 선량한 차별주의자 / 김지혜 지음 (대출 2)
 [양주시 대출 베스트]
-  loanItemSrch 다시 시도 1/3: Expecting value: line 1 column 1 (char 0)
-  loanItemSrch 다시 시도 2/3: Expecting value: line 1 column 1 (char 0)
-  : 60권
+  loanItemSrch 다시 시도 1/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 2/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 3/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+   실패: loanItemSrch 실패: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 1/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 2/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 3/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  시도 전체도 실패: loanItemSrch 실패: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  실패: 4개 구 모두 실패
   1. 흔한남매 / 원작: 흔한남매, 유난희 (대출 20)
   2. 소년이 온다 :한강 장편소설 / 한강 (대출 15)
   3. 불편한 편의점 :김호연 장편소설 / 김호연 (대출 14)
