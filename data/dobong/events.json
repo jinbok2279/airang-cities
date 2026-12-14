@@ -1,7 +1,22 @@
 {
- "updated_at": "2026-12-14 18:57:37",
+ "updated_at": "2026-12-15 06:50:11",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
+  {
+   "id": "S505a67da8a",
+   "title": "[서울로봇인공지능과학관] 안데르센 인사이드 아웃: 로봇과 동화의 만남",
+   "start": "2026-12-11",
+   "end": "2027-09-30",
+   "place": "서울로봇인공지능과학관 기획전시실 4F",
+   "time": "9:30~17:30 매주 월요일 휴관",
+   "grade": "전 연령 누구나 (8세 미만 보호자 포함 최소 2명 예",
+   "price": "",
+   "free": true,
+   "kind": "전시/미술",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160526&menuNo=200009",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=c0512686641048bba7974f0fe5fd3e75&thumb=Y"
+  },
   {
    "id": "S03dea920c7",
    "title": "[서울로봇인공지능과학관] 연장 운영 안내",
@@ -19,6 +34,26 @@
   }
  ],
  "lib": [
+  {
+   "id": "RS261027140829265399",
+   "title": "[주말가족/라임워크숍] 윈터기프트",
+   "lib": "서울로봇인공지능과학관",
+   "target": "가족(초등학생 이상 가족 동반)",
+   "place": "서울로봇인공지능과학관",
+   "start": "2026-10-27",
+   "end": "2026-12-20",
+   "period": "",
+   "applyStart": "2026-10-27",
+   "applyEnd": "2026-12-19",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": false,
+   "src": "yeyak",
+   "kind": "자연/과학",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261027140829265399"
+  },
   {
    "id": "RXML-DB241103",
    "title": "서울형 키즈카페 도봉구 쌍문2동점(쌍문별 탐험대)",
