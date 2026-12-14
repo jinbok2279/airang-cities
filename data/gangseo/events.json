@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-14 18:54:35",
+ "updated_at": "2026-12-15 06:47:04",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -183,6 +183,26 @@
    "src": "yeyak",
    "kind": "서울형키즈카페",
    "link": "https://umppa.seoul.go.kr/icare/user/kidsCafeResve/BD_selectKidsCafeResveCal.do?q_fcltyId=GS260401"
+  },
+  {
+   "id": "RS261120090046913362",
+   "title": "[서울식물원/생태탐방/토요일/12월] 식물문화센터: 서울식물원의 새",
+   "lib": "서울식물원 식물문화센터",
+   "target": "제한없음(초등학생 이상 누구나)",
+   "place": "서울식물원 식물문화센터",
+   "start": "2026-11-17",
+   "end": "2026-12-31",
+   "period": "",
+   "applyStart": "2026-11-24",
+   "applyEnd": "2026-12-24",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": false,
+   "src": "yeyak",
+   "kind": "교육체험",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261120090046913362"
   },
   {
    "id": "RS261118092842971448",
@@ -507,6 +527,21 @@
  ],
  "adult": [
   {
+   "id": "S28b7fce469",
+   "title": "[서울식물원] 2026 서울식물원 겨울전시 [겨울과 식물사이 : 오늘, 난·겨울의 축복, 포인세티아]",
+   "start": "2026-11-13",
+   "end": "2027-01-31",
+   "place": "서울식물원 전시온실(지중해관, 열대관)",
+   "time": "9:30~17:00 (16:00 입장 마감)",
+   "grade": "누구나",
+   "price": "입장권 별도",
+   "free": false,
+   "kind": "전시/미술",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160530&menuNo=200009",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=69635767faeb4beeb14f6cf99086d1f8&thumb=Y"
+  },
+  {
    "id": "S40e8ffad9e",
    "title": "[서울식물원] 2026 서울식물원 기획전시 《다정한 균형: 서로를 비추는》",
    "start": "2026-06-23",
@@ -520,6 +555,21 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=158400&menuNo=200009",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=f58a4482c9fc4a3faa24ef90fd63dda0&thumb=Y"
+  },
+  {
+   "id": "S9f3bebc772",
+   "title": "[서울식물원] 정원지원실 기획전 「초록, 속」 12월 [베란다 캠핑]",
+   "start": "2026-12-01",
+   "end": "2027-02-28",
+   "place": "서울식물원 식물문화센터 1층 정원지원실 (온실 출구 맞은편)",
+   "time": "화-일요일 10:00~17:00 (매주 월요일 휴관)",
+   "grade": "누구나",
+   "price": "관람료 별도",
+   "free": false,
+   "kind": "전시/미술",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160531&menuNo=200009",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=589796c9f92f4a62a4027555f6e75dd3&thumb=Y"
   },
   {
    "id": "RS260223124613897595",
