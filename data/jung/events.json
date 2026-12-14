@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-14 19:14:01",
+ "updated_at": "2026-12-15 06:56:09",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -359,6 +359,21 @@
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=ae987af681074ce590b1aaba60cdca80&thumb=Y"
   },
   {
+   "id": "Sc4d02982a4",
+   "title": "[남산골한옥마을] 2026 남산골 세시절기 [동지]",
+   "start": "2026-12-19",
+   "end": "2026-12-19",
+   "place": "남산골한옥마을 일대",
+   "time": "10:00~16:00",
+   "grade": "시민 누구나",
+   "price": "",
+   "free": true,
+   "kind": "축제-전통/역사",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160522&menuNo=200010",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=4d99ab54bca041bebda12104a46bec38&thumb=Y"
+  },
+  {
    "id": "T2630385",
    "title": "2027 코리아그랜드세일",
    "start": "2026-12-23",
@@ -508,6 +523,26 @@
  ],
  "adult": [
   {
+   "id": "RS261120090809504161",
+   "title": "(토)다함께 숲향차",
+   "lib": "남산 한남유아숲체험원",
+   "target": "성인(성인만 가능)",
+   "place": "남산 한남유아숲체험원",
+   "start": "2026-12-05",
+   "end": "2026-12-19",
+   "period": "",
+   "applyStart": "2026-11-20",
+   "applyEnd": "2026-12-17",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": true,
+   "src": "yeyak",
+   "kind": "공원탐방",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261120090809504161"
+  },
+  {
    "id": "S97efb6d0e9",
    "title": "2026 서울로미디어캔버스 네 번째 전시",
    "start": "2026-12-01",
@@ -566,6 +601,21 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=156491&menuNo=200009",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=bfa59aa56eed4af8b441d88bad873037&thumb=Y"
+  },
+  {
+   "id": "Sf13ff28581",
+   "title": "[덕수궁] 대한제국 황실 만찬, AI로 차리다",
+   "start": "2026-11-03",
+   "end": "2027-03-28",
+   "place": "덕수궁 돈덕전 1층",
+   "time": "9:00~17:30 (입장마감 17:00)",
+   "grade": "누구나",
+   "price": "덕수궁 입장료 별도",
+   "free": false,
+   "kind": "전시/미술",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160532&menuNo=200009",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=ebf15c71894245a5bc846d083e4ce734&thumb=Y"
   },
   {
    "id": "Sbda68814a4",
@@ -703,26 +753,6 @@
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=91b471be2e4c4e418a8b1e7810f37737&thumb=Y"
   },
   {
-   "id": "RS251230093039477123",
-   "title": "한양도성 유적전시관 전시 해설 운영(2026)",
-   "lib": "한양도성유적전시관",
-   "target": "제한없음",
-   "place": "한양도성유적전시관",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "period": "",
-   "applyStart": "2026-01-01",
-   "applyEnd": "2026-12-31",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": true,
-   "src": "yeyak",
-   "kind": "전시/관람",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S251230093039477123"
-  },
-  {
    "id": "RS261209105045755549",
    "title": "제2회 서울 나눔-이음 기념식",
    "lib": "동대문디자인플라자(DDP)",
@@ -741,6 +771,26 @@
    "src": "yeyak",
    "kind": "문화행사",
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261209105045755549"
+  },
+  {
+   "id": "RS251230093039477123",
+   "title": "한양도성 유적전시관 전시 해설 운영(2026)",
+   "lib": "한양도성유적전시관",
+   "target": "제한없음",
+   "place": "한양도성유적전시관",
+   "start": "2026-01-01",
+   "end": "2026-12-31",
+   "period": "",
+   "applyStart": "2026-01-01",
+   "applyEnd": "2026-12-31",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": true,
+   "src": "yeyak",
+   "kind": "전시/관람",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S251230093039477123"
   },
   {
    "id": "S2117630730",
