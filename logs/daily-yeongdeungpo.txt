@@ -58,31 +58,58 @@
   예: 돈보스꼬유치원 사립(법인)  영등포동 정원 190 현원 188 차량 {'yn': 'Y', 'cnt': 1}
   예: 동천유치원 사립(사인)  신길동 정원 82 현원 21 차량 {'yn': 'Y', 'cnt': 1}
 학교 44곳 중 44곳 확인 (실패 0), 식단 있는 학교 44곳
-: 도서관 8곳
-  libSrch 다시 시도 1/3: Expecting value: line 1 column 1 (char 0)
-  표준데이터 건너뜀: <urlopen error timed out>
-영등포구 도서관 8곳 저장
-  [] 대림도서관 · 평일: 09:00~22:00, 주말: 09:00~17: · 휴관 매주 월요일 / 법정공휴일
-  [] 문래도서관 · 평일 09:00~22:00, 주말 09:00~17:00 · 휴관 매주 월요일 / 법정공휴일
-  [] 서울특별시교육청영등포평생학습관 · 자료실 : 평일 9~18시(문헌정보실은 20시), 주말 · 휴관 매월 두번째, 네번째 월요일 / 법정공휴일, 휴관이 필
-  [] 선유도서관 · - · 휴관 매주 월요일 / 법정공휴일
-  [] 신길도서관 · 평일 09:00~22:00, 주말 09:00~17:00 · 휴관 매주 월요일 / 법정공휴일
+  libSrch 다시 시도 1/3: <urlopen error timed out>
+  libSrch 다시 시도 2/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  libSrch 다시 시도 3/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+Traceback (most recent call last):
+  File "/home/runner/work/airang-cities/airang-cities/libs.py", line 128, in <module>
+    main()
+  File "/home/runner/work/airang-cities/airang-cities/libs.py", line 69, in main
+    resp = lib4.call("libSrch", region=lib4.REGION, dtl_region=code, pageNo=1, pageSize=200)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/airang-cities/airang-cities/lib4.py", line 41, in call
+    raise RuntimeError(f"{name} 실패: {last}")
+RuntimeError: libSrch 실패: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
 [초등 인기 도서]
-  : 60권
+  loanItemSrch 다시 시도 1/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 2/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 3/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+   실패: loanItemSrch 실패: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 1/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 2/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 3/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  시도 전체도 실패: loanItemSrch 실패: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  실패: 4개 구 모두 실패
   1. 변호사 어벤저스 :어린이 법학 동화 / 고희정, 최미란 (대출 6)
   2. 밤낮 레스토랑 / 글·노예지 (대출 6)
   3. 흔한남매의 흔한 호기심 :일상에서 만나는 과학 상식 / 원작: 흔한남매, 유난희 (대출 6)
   4. 물리박사 김상욱의 수상한 연구실 :어린이를 위한 세상의 모든 과학 / 김하연, 정순규 (대출 6)
   5. 흔한남매 / 원작: 흔한남매, 유난희 (대출 6)
 [청소년 인기 도서]
-  : 60권
+  loanItemSrch 다시 시도 1/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 2/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 3/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+   실패: loanItemSrch 실패: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 1/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 2/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 3/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  시도 전체도 실패: loanItemSrch 실패: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  실패: 4개 구 모두 실패
   1. We Found a Hat (Paperback) / 존 클라센 (지은이) (대출 3)
   2. 이해하는 미적분 수업 - 풀지 못한 미적분은 무용하고 이해하지 못한 미적분은 공허하다 / 데이비드 애치슨 (지은이), 김의석 (옮긴이) (대출 3)
   3. 해리포터와 불의 잔 (2disc) - 한국어 더빙 수록 / 마이크 뉴웰 (감독), 엠마 왓슨, 루퍼트 그린트, 다니엘 래드클리프 (출연) (대출 2)
   4. A People's History of the United States (Paperback, Deckle Edge) / 하워드 진 (지은이) (대출 2)
   5. Oxford Reading Tree: Level 3: More Stories B: Book Week (Paperback) / Roderick Hunt (대출 2)
 [영등포구 대출 베스트]
-  : 60권
+  loanItemSrch 다시 시도 1/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 2/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 3/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+   실패: loanItemSrch 실패: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 1/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 2/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 3/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  시도 전체도 실패: loanItemSrch 실패: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  실패: 4개 구 모두 실패
   1. 혼모노 :성해나 소설집 / 성해나 (대출 30)
   2. 모순 :양귀자 장편소설 / 양귀자 (대출 28)
   3. 안녕이라 그랬어 :김애란 소설 / 김애란 (대출 27)
@@ -91,14 +118,10 @@
   서울시 문화행사 영등포구 아이·가족 4건, 엄마·아빠 1건
   KOPIS 영등포 아동공연 3건
   KOPIS 영등포 아동공연 3건
-  다시 시도 1/2: <urlopen error timed out>
-  다시 시도 2/2: <urlopen error timed out>
-  관광공사 실패: 접속 실패: https://apis.data.go.kr/B551011/KorService2/searchFestival2
-  관광공사 영등포 축제·행사 0건
-  다시 시도 1/2: HTTP Error 429: Too Many Requests
-  다시 시도 2/2: HTTP Error 429: Too Many Requests
+  관광공사 영등포 축제·행사 1건
+  다시 시도 1/1: HTTP Error 429: Too Many Requests
   문화포털 건너뜀: 접속 실패: https://api.kcisa.kr/openapi/CNV_060/request
-  문화포털 영등포 가족 행사 1건
+  문화포털 영등포 가족 행사 0건
   서울시 공공서비스예약 영등포구 아이·가족 9건 (키즈카페 3곳), 엄마·아빠 5건
 공연·축제 9건, 체험·교육 9건 저장
   [행사] 2026-12-02 아기상어 쿵짝쿵짝 뮤지컬 [서울 영등포] | 영등포 타임스퀘어 | 아동공연 
@@ -119,10 +142,6 @@
   [교육] 접수중 한강생태공원새들의 이야기 | 제한없음(누구나(아동은 보호자 동반 필수)) 2026-12-31
 경기도가 아니라 채용 정보는 건너뜀
 영등포 : 운동교실 준비 중
-  검색 실패 web '영등포사랑상품권 할인': <urlopen error timed out>
-  검색 실패 web '영등포사랑상품권 할인': <urlopen error timed out>
-  검색 실패 blog '영등포사랑상품권 할인': <urlopen error timed out>
-  검색 실패 blog '영등포사랑상품권 할인': <urlopen error timed out>
   동네 가게 할인 0건
 저장: 영등포 할인 0건 (지역화폐 0, 백화점 0)
 yeongdeungpo: 좌석 연결 없음 (건너뜀)
