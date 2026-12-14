@@ -142,7 +142,9 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - name: 수집
+        timeout-minutes: 80   # 2026-12-15: 작업 전체(90분)가 끊기기 전에 멈춰서 아래 '저장'이 꼭 돌게
         run: |
+          T0=$(date +%s)
           mkdir -p output && cp data/${{ matrix.d }}/*.json output/ 2>/dev/null || true   # 실패한 수집기는 이전 파일 유지
           mkdir -p logs; : > logs/daily-${{ matrix.d }}.txt   # 실행마다 새 기록 (예전 오류가 남아 아침 점검을 헷갈리게 하지 않게)
           # 도서관 정보나루는 하루 호출 한도가 있어 적당히: 도서관 목록은 주 1번, 인기 도서는 주 2번 — 도시마다 요일이 다름 (파일이 없거나 12일 넘으면 바로)
@@ -153,13 +155,16 @@ jobs:
           { [ "$DOW" = "$SLOT" ] || [ ! -f output/libs.json ] || [ "$LIBOLD" = "1" ]; } && LIST="$LIST libs"
           { [ "$DOW" = "$SLOT" ] || [ "$DOW" = "$SLOT2" ] || [ ! -f output/books.json ]; } && LIST="$LIST books"
           for s in $LIST events jobs sports deals; do
+            if [ $(( $(date +%s) - T0 )) -gt 4200 ]; then echo "::warning::${{ matrix.city }} 70분이 지나 $s 부터는 다음 실행에서 받음"; break; fi
             echo "::group::$s"; f=$(python3 -c "import city;print(city.SCRIPTS.get('$s','$s'))"); timeout 1500 python -u $f.py 2>&1 | tee -a logs/daily-${{ matrix.d }}.txt || echo "::warning::${{ matrix.city }} $s 실패 (이전 파일 유지)"; echo "::endgroup::"
           done
           if [ "$(date +%d)" = "01" ] || [ ! -f output/elite.json ]; then python -u elite.py || true; fi   # 매달 1일 + 아직 없는 도시는 바로
           python -u libseats.py ${{ matrix.d }} 2>&1 | tee -a logs/daily-${{ matrix.d }}.txt || true   # libs.py가 새로 만든 목록에 열람실 빈자리 다시 채움 (연결한 도시만)
       - name: 저장
+        if: always()   # 2026-12-15: 수집이 시간 초과로 끊겨도 받은 것은 저장
         run: |
-          mkdir -p data/${{ matrix.d }} && cp output/*.json data/${{ matrix.d }}/
+          # 깨진 파일(쓰다 끊긴 것)은 버리고 제대로 된 JSON 만 저장
+          mkdir -p data/${{ matrix.d }}; for f in output/*.json; do python3 -c "import json,sys;json.load(open(sys.argv[1]))" "$f" 2>/dev/null && cp "$f" data/${{ matrix.d }}/ || echo "::warning::${{ matrix.city }} $(basename $f) 깨져서 저장 안 함"; done
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/${{ matrix.d }} logs/daily-${{ matrix.d }}.txt 2>/dev/null || git add data/${{ matrix.d }}; git diff --cached --quiet && exit 0
           git commit -m "${{ matrix.city }} 하루 수집"
