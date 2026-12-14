@@ -60,38 +60,58 @@
   예: 강천초등학교병설유치원 공립(병설)  강천면 정원 18 현원 8 차량 {'yn': 'Y', 'cnt': 2}
   예: 금당초등학교병설유치원 공립(병설)  가남면 정원 18 현원 3 차량 {'yn': 'Y', 'cnt': 1}
 학교 46곳 중 46곳 확인 (실패 0), 식단 있는 학교 34곳
-: 도서관 9곳
-  libSrch 다시 시도 1/3: Expecting value: line 1 column 1 (char 0)
-  libSrch 다시 시도 2/3: Expecting value: line 1 column 1 (char 0)
-  libSrch 다시 시도 3/3: Expecting value: line 1 column 1 (char 0)
+  libSrch 다시 시도 1/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  libSrch 다시 시도 2/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  libSrch 다시 시도 3/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
 Traceback (most recent call last):
   File "/home/runner/work/airang-cities/airang-cities/libs.py", line 128, in <module>
     main()
-  File "/home/runner/work/airang-cities/airang-cities/libs.py", line 90, in main
-    resp = lib4.call("libSrch", region=lib4.REGION, pageNo=1, pageSize=500)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/airang-cities/airang-cities/libs.py", line 69, in main
+    resp = lib4.call("libSrch", region=lib4.REGION, dtl_region=code, pageNo=1, pageSize=200)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/airang-cities/airang-cities/lib4.py", line 41, in call
     raise RuntimeError(f"{name} 실패: {last}")
-RuntimeError: libSrch 실패: Expecting value: line 1 column 1 (char 0)
+RuntimeError: libSrch 실패: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
 [초등 인기 도서]
-  loanItemSrch 다시 시도 1/3: Expecting value: line 1 column 1 (char 0)
-  : 60권
+  loanItemSrch 다시 시도 1/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 2/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 3/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+   실패: loanItemSrch 실패: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 1/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 2/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 3/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  시도 전체도 실패: loanItemSrch 실패: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  실패: 4개 구 모두 실패
   1. 설민석의 한국사 대모험 / 설민석,정현희 (대출 6)
   2. 마법천자문 :손오공의 한자 대탐험 / 스튜디오시리얼,정수영 (대출 5)
   3. 흔한남매 / 원작: 흔한남매, 유난희 (대출 5)
   4. 바이킹 타면 과학 드립니다 / 정윤선 (지은이), 시미씨 (그림) (대출 4)
   5. 오늘도 멋진 생각이야! :상상을 키워 주는 철학 그림책 / 베아트리스 로드리게즈 지음, 정수민 옮김 (대출 4)
 [청소년 인기 도서]
-  loanItemSrch 다시 시도 1/3: Expecting value: line 1 column 1 (char 0)
-  : 60권
+  loanItemSrch 다시 시도 1/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 2/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 3/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+   실패: loanItemSrch 실패: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 1/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 2/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 3/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  시도 전체도 실패: loanItemSrch 실패: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  실패: 4개 구 모두 실패
   1. (Britannica) 역사 속의 인물 / 봄봄 스토리, 이정태 (대출 2)
   2. 스웨덴·노르웨이 / 글·조지현 (대출 2)
   3. 데일 카네기의 인간관계 수업 / 데일 카네기 지음, 김상현 엮음 (대출 2)
   4. 행복할 거야 이래도 되나 싶을 정도로 :일홍 에세이 / 일홍 (대출 2)
   5. 설민석의 한국사 대모험 / 설민석,정현희 (대출 2)
 [여주시 대출 베스트]
-  loanItemSrch 다시 시도 1/3: Expecting value: line 1 column 1 (char 0)
-  : 60권
+  loanItemSrch 다시 시도 1/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 2/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 3/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+   실패: loanItemSrch 실패: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 1/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 2/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  loanItemSrch 다시 시도 3/3: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  시도 전체도 실패: loanItemSrch 실패: 1일 500건 이상 요청 시 IP 등록이 필요합니다. 등록 된 IP를 확인하시기 바랍니다.
+  실패: 4개 구 모두 실패
   1. 흔한남매 / 원작: 흔한남매, 유난희 (대출 13)
   2. 한그릇 :변정원 그림책 / 변정원 (대출 10)
   3. 흔한남매의 흔한 호기심 :일상에서 만나는 과학 상식 / 원작: 흔한남매, 유난희 (대출 10)
