@@ -40,13 +40,13 @@ def key_param():
     return KEY if "%" in KEY else urllib.parse.quote(KEY, safe="")
 
 
-def get_json(url, params, tries=3):
+def get_json(url, params, tries=2):
     full = url + "?serviceKey=" + key_param() + "&" + urllib.parse.urlencode(params)
     last = ""
     for i in range(tries):
         try:
             req = urllib.request.Request(full, headers={"User-Agent": "Mozilla/5.0 (edu-collector weather)"})
-            with urllib.request.urlopen(req, timeout=30) as res:
+            with urllib.request.urlopen(req, timeout=15) as res:   # 2026-12-14: 기상청이 느린 날 30초×3번 기다리다 28분 제한에 걸려 35개 도시가 못 받음
                 raw = res.read().decode("utf-8", errors="replace")
             try:
                 return json.loads(raw)
