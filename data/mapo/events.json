@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-14 18:48:05",
+ "updated_at": "2026-12-15 06:44:41",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -194,6 +194,21 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160408&menuNo=200008",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=1346c90f9b674a308bf3171004086363&thumb=Y"
+  },
+  {
+   "id": "KPF307394",
+   "title": "꽥꽥탐험대: One Shot, One Team [서울]",
+   "start": "2027-02-13",
+   "end": "2027-02-28",
+   "place": "마포아트센터",
+   "time": "",
+   "grade": "아동공연",
+   "price": "",
+   "free": false,
+   "kind": "뮤지컬",
+   "src": "kopis",
+   "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF307394",
+   "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF307394_261125_110750.gif"
   }
  ],
  "lib": [
@@ -316,6 +331,26 @@
    "src": "yeyak",
    "kind": "서울형키즈카페",
    "link": "https://umppa.seoul.go.kr/icare/user/kidsCafeResve/BD_selectKidsCafeResveCal.do?q_fcltyId=MP260706"
+  },
+  {
+   "id": "RS261124130028390107",
+   "title": "[월드컵공원]  우리가족 생화 크리스마스리스 만들기 (12월)",
+   "lib": "노을에코교실(구, 노을여가센터)",
+   "target": "가족(초등학생)",
+   "place": "노을에코교실(구, 노을여가센터)",
+   "start": "2026-11-25",
+   "end": "2026-12-25",
+   "period": "",
+   "applyStart": "2026-11-25",
+   "applyEnd": "2026-12-24",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": false,
+   "src": "yeyak",
+   "kind": "자연/과학",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261124130028390107"
   },
   {
    "id": "RS261123105835411100",
