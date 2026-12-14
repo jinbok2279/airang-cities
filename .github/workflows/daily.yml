@@ -145,11 +145,11 @@ jobs:
         run: |
           mkdir -p output && cp data/${{ matrix.d }}/*.json output/ 2>/dev/null || true   # 실패한 수집기는 이전 파일 유지
           mkdir -p logs; : > logs/daily-${{ matrix.d }}.txt   # 실행마다 새 기록 (예전 오류가 남아 아침 점검을 헷갈리게 하지 않게)
-          # 도서관 정보나루는 하루 호출 한도가 있어 적당히: 도서관 목록은 주 1번, 인기 도서는 주 2번 — 도시마다 요일이 다름 (파일이 없거나 9일 넘으면 바로)
+          # 도서관 정보나루는 하루 호출 한도가 있어 적당히: 도서관 목록은 주 1번, 인기 도서는 주 2번 — 도시마다 요일이 다름 (파일이 없거나 12일 넘으면 바로)
           # 2026-12-14: 93곳이 모두 월요일에 받으니 정보나루 하루 500건 한도(넘으면 IP 등록 요구)에 걸림 → 도시마다 요일을 나눠 받음
           DOW=$(TZ=Asia/Seoul date +%u); LIST="collect academies kinder meals"
           SLOT=$(( $(printf '%s' "${{ matrix.d }}" | cksum | cut -d' ' -f1) % 7 + 1 )); SLOT2=$(( (SLOT + 2) % 7 + 1 ))   # 이 도시의 요일 (1=월)
-          LIBOLD=$(python3 -c "import json,datetime as d;u=json.load(open('output/libs.json')).get('updated_at','')[:10];print(1 if not u or (d.date.today()-d.date.fromisoformat(u)).days>=9 else 0)" 2>/dev/null || echo 1)
+          LIBOLD=$(python3 -c "import json,datetime as d;u=json.load(open('output/libs.json')).get('updated_at','')[:10];print(1 if not u or (d.date.today()-d.date.fromisoformat(u)).days>=12 else 0)" 2>/dev/null || echo 1)
           { [ "$DOW" = "$SLOT" ] || [ ! -f output/libs.json ] || [ "$LIBOLD" = "1" ]; } && LIST="$LIST libs"
           { [ "$DOW" = "$SLOT" ] || [ "$DOW" = "$SLOT2" ] || [ ! -f output/books.json ]; } && LIST="$LIST books"
           for s in $LIST events jobs sports deals; do
