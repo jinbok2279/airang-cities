@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-14 19:09:38",
+ "updated_at": "2026-12-15 06:54:04",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -87,6 +87,21 @@
    "src": "kopis",
    "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF305630",
    "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF305630_261106_103706.jpg"
+  },
+  {
+   "id": "KPF308671",
+   "title": "피터팬 [용산]",
+   "start": "2027-02-13",
+   "end": "2027-02-13",
+   "place": "용산아트홀",
+   "time": "",
+   "grade": "아동공연",
+   "price": "",
+   "free": false,
+   "kind": "뮤지컬",
+   "src": "kopis",
+   "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF308671",
+   "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308671_261210_133023.jpg"
   }
  ],
  "lib": [
@@ -129,6 +144,26 @@
    "src": "yeyak",
    "kind": "공원탐방",
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261120091947982394"
+  },
+  {
+   "id": "RS261106113301822114",
+   "title": "찾아라! 용산공원 - 보드게임(4~6학년 대상)",
+   "lib": "용산도시기억전시관",
+   "target": "초등학생(4~6학년)",
+   "place": "용산도시기억전시관",
+   "start": "2026-11-21",
+   "end": "2026-12-26",
+   "period": "",
+   "applyStart": "2026-11-06",
+   "applyEnd": "2026-12-21",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": true,
+   "src": "yeyak",
+   "kind": "교육체험",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261106113301822114"
   },
   {
    "id": "RXML-YS241201",
