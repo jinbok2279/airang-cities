@@ -87,9 +87,19 @@ def main():
                 "lat": r.get("latitude") or "", "lng": r.get("longitude") or "",
             })
     # 세부지역 코드로 안 잡히는 도서관 (예: 인천 미추홀구 — 정보나루에 세부지역 코드 없음) → 시도 전체에서 주소로 찾기
-    resp = lib4.call("libSrch", region=lib4.REGION, pageNo=1, pageSize=500)
+    # 2026-12-14: 경기 전체 500곳 한 번에 달라고 하면 정보나루가 빈 응답을 줘서 이천·구리 목록이 2주째 멈춤 → 200곳씩 나눠 받고, 실패해도 위에서 받은 목록은 저장
+    rows_all = []
+    for page in range(1, 8):
+        try:
+            got = lib4.items(lib4.call("libSrch", region=lib4.REGION, pageNo=page, pageSize=200), "libs", "lib")
+        except Exception as e:
+            print(f"  시도 전체 목록 {page}쪽 건너뜀: {str(e)[:80]}")
+            break
+        rows_all += got
+        if len(got) < 200:
+            break
     extra = 0
-    for r in lib4.items(resp, "libs", "lib"):
+    for r in rows_all:
         name = " ".join(str(r.get("libName") or "").split())
         if not name or name in seen or SKIP.search(name) or not in_area(r.get("address") or ""):
             continue
