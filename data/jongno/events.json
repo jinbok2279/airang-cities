@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-14 19:11:41",
+ "updated_at": "2026-12-15 06:56:48",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -466,6 +466,21 @@
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=3dba28ac3fae451da558797428b57fd6&thumb=Y"
   },
   {
+   "id": "S185cb48a87",
+   "title": "[운현궁] 2026 운현궁에서 맞이하는 작은 설, 동지",
+   "start": "2026-12-19",
+   "end": "2026-12-19",
+   "place": "운현궁 일원",
+   "time": "11:00~16:00",
+   "grade": "누구나",
+   "price": "무료(일부 체험 유료)",
+   "free": false,
+   "kind": "축제-전통/역사",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160370&menuNo=200010",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=369d7801899a465bb5388bdc514d4085&thumb=Y"
+  },
+  {
    "id": "S78d4da59bb",
    "title": "연극 [긴 제목의 연극]",
    "start": "2026-12-24",
@@ -524,6 +539,21 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160475&menuNo=200008",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=ac10498a4cfa43bfbe13faabbae2988d&thumb=Y"
+  },
+  {
+   "id": "Sf45223ffd8",
+   "title": "[한양도성박물관] 2026년 한양도성박물관 [겨울방학 교육 프로그램]",
+   "start": "2027-01-06",
+   "end": "2027-02-04",
+   "place": "한양도성박물관",
+   "time": "교육별 상이",
+   "grade": "초등학생 및 가족 단체",
+   "price": "",
+   "free": true,
+   "kind": "교육/체험",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160529&menuNo=200011",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=0a2ccaa287424e57b1a74a78d469f872&thumb=Y"
   },
   {
    "id": "S4d3a2fe8f6",
@@ -803,15 +833,35 @@
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261210140537110053"
   },
   {
+   "id": "RS261214095621975412",
+   "title": "2027년 겨울방학 교육프로그램 \"내 친구 박물관\" 모집",
+   "lib": "서울역사박물관",
+   "target": "어린이(내 친구 박물관)",
+   "place": "서울역사박물관",
+   "start": "2026-12-14",
+   "end": "2027-02-02",
+   "period": "",
+   "applyStart": "2026-12-16",
+   "applyEnd": "2026-12-29",
+   "apply": "",
+   "count": "",
+   "status": "접수전",
+   "btn": "",
+   "free": true,
+   "src": "yeyak",
+   "kind": "역사",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261214095621975412"
+  },
+  {
    "id": "RS261124150749104338",
    "title": "(토)광화문역사탐험대",
    "lib": "광화문광장 감사의 정원 프리덤홀",
-   "target": "어린이",
+   "target": "어린이(주요 대상 : 초등학생 (※ 보호자 동반))",
    "place": "광화문광장 감사의 정원 프리덤홀",
    "start": "2026-12-26",
    "end": "2027-02-27",
    "period": "",
-   "applyStart": "2026-12-18",
+   "applyStart": "2026-12-21",
    "applyEnd": "2027-02-27",
    "apply": "",
    "count": "",
@@ -1030,6 +1080,46 @@
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=872c8002d294443cae00afbcc4b80b93&thumb=Y"
   },
   {
+   "id": "RS261130140350271122",
+   "title": "「탑골공원 및 원각사지 십층석탑」공개관람 (종로구민)",
+   "lib": "탑골공원",
+   "target": "제한없음",
+   "place": "탑골공원",
+   "start": "2026-12-04",
+   "end": "2027-01-09",
+   "period": "",
+   "applyStart": "2026-12-07",
+   "applyEnd": "2027-01-07",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": true,
+   "src": "yeyak",
+   "kind": "전시/관람",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261130140350271122"
+  },
+  {
+   "id": "RS261204150207483004",
+   "title": "경교장 전시해설 사전예약 (12월)",
+   "lib": "경교장(사적 제465호)",
+   "target": "제한없음",
+   "place": "경교장(사적 제465호)",
+   "start": "2026-12-15",
+   "end": "2026-12-31",
+   "period": "",
+   "applyStart": "2026-12-08",
+   "applyEnd": "2026-12-30",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": true,
+   "src": "yeyak",
+   "kind": "전시/관람",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261204150207483004"
+  },
+  {
    "id": "RS260506122510832177",
    "title": "광화문광장 감사의 정원 프리덤 홀 전시 해설",
    "lib": "광화문광장 감사의 정원 프리덤홀",
@@ -1225,26 +1315,6 @@
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260326130959143426"
   },
   {
-   "id": "RS261204150207483004",
-   "title": "경교장 전시해설 사전예약 (12월)",
-   "lib": "경교장(사적 제465호)",
-   "target": "제한없음",
-   "place": "경교장(사적 제465호)",
-   "start": "2026-12-15",
-   "end": "2026-12-31",
-   "period": "",
-   "applyStart": "2026-12-08",
-   "applyEnd": "2026-12-30",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": true,
-   "src": "yeyak",
-   "kind": "전시/관람",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261204150207483004"
-  },
-  {
    "id": "S3c537c38d9",
    "title": "2026 제11회 서화·공예 명장대전",
    "start": "2026-12-16",
@@ -1303,6 +1373,21 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160504&menuNo=200009",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=363c905d719049a1b597d20d37b3e2d2&thumb=Y"
+  },
+  {
+   "id": "S8201a6206d",
+   "title": "[운현궁] 2026 기획전시 ['新오우가' - 묵향의 숨결 운현에 머물다]",
+   "start": "2026-12-19",
+   "end": "2026-12-19",
+   "place": "운현궁 기획전시실",
+   "time": "10:00~17:00",
+   "grade": "누구나",
+   "price": "",
+   "free": true,
+   "kind": "전시/미술",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160518&menuNo=200009",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=09f043c5ae4e4ab488bd4f17153911d1&thumb=Y"
   },
   {
    "id": "S41df8fdbf1",
@@ -1410,16 +1495,31 @@
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=63916726906c488cbe08ad40791e8ba8&thumb=Y"
   },
   {
-   "id": "RS261206142836482886",
+   "id": "Secf8747d63",
+   "title": "An Evening of A Cappella with the Princeton Katzenjammers",
+   "start": "2027-01-16",
+   "end": "2027-01-16",
+   "place": "아트센터 림 아트홀 (지하2층)",
+   "time": "16:00~15:30",
+   "grade": "누구나",
+   "price": "전석 25,000원 / 학생 18,000원",
+   "free": false,
+   "kind": "클래식",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160519&menuNo=200008",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=5be97818f9ab4cda8083cebc5a2a4bb7&thumb=Y"
+  },
+  {
+   "id": "RS261214092014825481",
    "title": "[서울한옥홍보관] 서울한옥답사",
    "lib": "서울한옥홍보관",
    "target": "제한없음",
    "place": "서울한옥홍보관",
-   "start": "2026-12-19",
-   "end": "2026-12-19",
+   "start": "2026-12-26",
+   "end": "2026-12-26",
    "period": "",
-   "applyStart": "2026-12-14",
-   "applyEnd": "2026-12-19",
+   "applyStart": "2026-12-21",
+   "applyEnd": "2026-12-26",
    "apply": "",
    "count": "",
    "status": "접수전",
@@ -1427,7 +1527,7 @@
    "free": true,
    "src": "yeyak",
    "kind": "문화행사",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261206142836482886"
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261214092014825481"
   }
  ]
 }
