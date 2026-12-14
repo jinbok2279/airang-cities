@@ -13,7 +13,7 @@ concurrency: { group: childcare, cancel-in-progress: false }
 jobs:
   c:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 65
     env:
       CHILDCARE_KEY: ${{ secrets.CHILDCARE_KEY }}
     steps:
@@ -24,13 +24,20 @@ jobs:
         run: |
           mkdir -p logs; : > logs/childcare.txt
           LIST="${{ github.event.inputs.only }}"
-          [ -z "$LIST" ] && LIST=$(CITY=성남 python3 -c "import city;print(' '.join(city.CITIES))")
-          ok=0; bad=""
+          # 2026-12-15: 오래된 도시부터 (중간에 끊겨도 다음 실행이 못 받은 곳부터) · 50분 지나면 새 도시는 시작 안 함
+          [ -z "$LIST" ] && LIST=$(CITY=성남 python3 -c "
+          import city,json
+          def age(c):
+              try: return json.load(open('data/'+city.CITIES[c]['domain']+'/childcare.json',encoding='utf-8')).get('updated_at','')
+              except Exception: return ''
+          print(' '.join(sorted(city.CITIES,key=age)))")
+          ok=0; bad=""; T0=$(date +%s)
           for c in $LIST; do
+            if [ $(( $(date +%s) - T0 )) -gt 3000 ]; then echo "::warning::50분이 지나 남은 도시는 다음 실행에서 받음"; break; fi
             d=$(CITY=$c python3 -c "import city;print(city.C['domain'])")
             rm -rf output; mkdir -p output; cp data/$d/*.json output/ 2>/dev/null || true
             echo "::group::$c"
-            if CITY=$c timeout 600 python -u childcare.py 2>&1 | tee -a logs/childcare.txt; [ ${PIPESTATUS[0]} = 0 ]; then
+            if CITY=$c timeout 420 python -u childcare.py 2>&1 | tee -a logs/childcare.txt; [ ${PIPESTATUS[0]} = 0 ]; then
               mkdir -p data/$d && cp output/childcare.json data/$d/ && ok=$((ok+1))
             else bad="$bad $c"; echo "::warning::$c 어린이집 실패 (이전 파일 유지)"; fi
             echo "::endgroup::"
@@ -38,6 +45,7 @@ jobs:
           echo "성공 $ok 곳 · 실패:${bad:- 없음}" | tee -a logs/childcare.txt
           [ $ok -gt 0 ]
       - name: 저장
+        if: always()   # 2026-12-15: 시간이 다 돼 끊겨도 받은 도시는 저장 (예전엔 통째로 버려짐)
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/*/childcare.json logs/childcare.txt; git diff --cached --quiet && exit 0

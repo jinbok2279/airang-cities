@@ -30,7 +30,7 @@ def call(code):
     req = urllib.request.Request(url, headers={"User-Agent": "airang/1.0 (childcare-collector)"})
     for i in range(3):
         try:
-            with urllib.request.urlopen(req, timeout=90) as r:
+            with urllib.request.urlopen(req, timeout=60) as r:   # 2026-12-15: 90초×3번이면 느린 날 한 시간 안에 몇 도시밖에 못 받음
                 t = r.read().decode("utf-8", "replace")
             items = re.findall(r"<item>(.*?)</item>", t, re.S)
             if not items and "<item" not in t:
