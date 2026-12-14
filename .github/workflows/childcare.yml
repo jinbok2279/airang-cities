@@ -38,7 +38,7 @@ jobs:
             rm -rf output; mkdir -p output; cp data/$d/*.json output/ 2>/dev/null || true
             echo "::group::$c"
             if CITY=$c timeout 420 python -u childcare.py 2>&1 | tee -a logs/childcare.txt; [ ${PIPESTATUS[0]} = 0 ]; then
-              mkdir -p data/$d && cp output/childcare.json data/$d/ && ok=$((ok+1))
+              if msg=$(python3 guard.py output/childcare.json data/$d/childcare.json); then mkdir -p data/$d && cp output/childcare.json data/$d/ && ok=$((ok+1)); else echo "::warning::$c $msg"; bad="$bad $c"; fi
             else bad="$bad $c"; echo "::warning::$c 어린이집 실패 (이전 파일 유지)"; fi
             echo "::endgroup::"
           done

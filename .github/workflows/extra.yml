@@ -43,7 +43,7 @@ jobs:
           run() {  # $1=도시 $2=폴더 $3=수집기 $4=결과 파일
             rm -rf output; mkdir -p output; cp data/$2/*.json output/ 2>/dev/null || true
             CITY=$1 timeout 1200 python -u $3.py 2>&1 | tee logs/extra-$2-$3.txt || echo "::warning::$1 $3 실패 (이전 파일 유지)"
-            [ -f output/$4 ] && python3 -c "import json,sys;json.load(open(sys.argv[1]))" output/$4 2>/dev/null && cp output/$4 data/$2/   # 깨진 파일은 저장 안 함
+            [ -f output/$4 ] && { msg=$(python3 guard.py output/$4 data/$2/$4) && cp output/$4 data/$2/ || echo "::warning::$1 $msg"; }   # 깨졌거나 확 줄면 저장 안 함
           }
           case "${{ steps.w.outputs.what }}" in
             seats)   run 용인 yongin yongin_seats seats.json
