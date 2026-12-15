@@ -108,7 +108,8 @@
   관광공사 안양 축제·행사 0건
   안양문화예술재단 실패: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)>
   안양문화예술재단 공연·전시 0건
-  다시 시도 1/1: The read operation timed out
+  다시 시도 1/2: HTTP Error 429: Too Many Requests
+  다시 시도 2/2: HTTP Error 429: Too Many Requests
   문화포털 건너뜀: 접속 실패: https://api.kcisa.kr/openapi/CNV_060/request
   문화포털 안양 가족 행사 0건
 공연·축제 11건, 체험·교육 0건 저장
@@ -132,7 +133,7 @@
   [어린이집] 엄마뽀뽀어린이집 보육교사 호계1동 2027-01-29 보육사업 지침 준용
 안양 : 운동교실 준비 중
   동네 가게 할인 0건
-  롯데백화점 평촌점: 5건 중 3건
+  롯데백화점 평촌점: 4건 중 3건
   NC백화점 평촌점: 0건 중 0건
 저장: 안양 할인 5건 (지역화폐 2, 백화점 3)
   [지역화폐] 2026-12-04 2027 지역사랑상품권 할인율 확인법｜안양사랑페이·안산 다온 충전 한도는 어디서?
