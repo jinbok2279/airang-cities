@@ -78,7 +78,7 @@
   libSrch 다시 시도 2/3: Expecting value: line 1 column 1 (char 0)
   libSrch 다시 시도 3/3: Expecting value: line 1 column 1 (char 0)
   시도 전체 목록 1쪽 건너뜀: libSrch 실패: Expecting value: line 1 column 1 (char 0)
-  표준데이터 건너뜀: <urlopen error timed out>
+  표준데이터로 더한 도서관 0곳
 이천시 도서관 5곳 저장
   [] 이천시립도서관 · 자료실 운영시간 화~금 : 9:00~22:00(가족열람 · 휴관 매주 월요일 / 법정공휴일, 단 열람실은 신정, 설, 
   [] 이천시립마장도서관 · 08:00~23:00 · 휴관 매주 월요일 / 법정공휴일
@@ -86,7 +86,6 @@
   [] 이천시립청미도서관 · 09:00~23:00 · 휴관 매주 월요일 / 법정공휴일
   [] 이천시립효양도서관 · 08:00~23:00 · 휴관 매주 금요일 / 법정공휴일, 임시휴관일(도서의 정리, 
 [초등 인기 도서]
-  loanItemSrch 다시 시도 1/3: The read operation timed out
   : 60권
   1. 흔한남매 / 원작: 흔한남매, 유난희 (대출 6)
   2. 이선비, 한양에 가다 :옛날 교통과 통신 / 세계로 글, 이우창 그림 (대출 5)
@@ -94,7 +93,6 @@
   4. 악플러 욕괴물 / 송보혜, 장여회 (대출 5)
   5. 어둠을 치우는 사람들 / 박보람 쓰고, 휘리 그림 (대출 5)
 [청소년 인기 도서]
-  loanItemSrch 다시 시도 1/3: The read operation timed out
   : 60권
   1. 전지적 독자 시점 Part 4 03 / 싱숑 (지은이) (대출 3)
   2. 이기적 유전자 / 리처드 도킨스 지음, 이상임 옮김 (대출 2)
@@ -103,7 +101,7 @@
   5. 선량한 차별주의자 / 김지혜 지음 (대출 2)
 [이천시 대출 베스트]
   loanItemSrch 다시 시도 1/3: Expecting value: line 1 column 1 (char 0)
-  loanItemSrch 다시 시도 2/3: Expecting value: line 1 column 1 (char 0)
+  loanItemSrch 다시 시도 2/3: The read operation timed out
   : 60권
   1. 긴긴밤 / 루리 글·그림 (대출 12)
   2. 그랬다고 적었다 :김애란 산문 / 김애란 (대출 10)
@@ -112,11 +110,9 @@
   5. 손 큰 할머니의 만두 만들기 / 채인선, 이억배 (대출 9)
   KOPIS 이천 아동공연 1건
   KOPIS 이천 아동공연 1건
-  다시 시도 1/2: <urlopen error timed out>
-  다시 시도 2/2: <urlopen error timed out>
-  관광공사 실패: 접속 실패: https://apis.data.go.kr/B551011/KorService2/searchFestival2
   관광공사 이천 축제·행사 0건
-  다시 시도 1/1: HTTP Error 429: Too Many Requests
+  다시 시도 1/2: HTTP Error 429: Too Many Requests
+  다시 시도 2/2: HTTP Error 429: Too Many Requests
   문화포털 건너뜀: 접속 실패: https://api.kcisa.kr/openapi/CNV_060/request
   문화포털 이천 가족 행사 0건
 공연·축제 1건, 체험·교육 0건 저장
@@ -137,10 +133,6 @@
   [어린이집] 에스케이하이닉스어린이집 보조교사 대월면 2026-12-31 보육사업 지침 준용
   [어린이집] 에스케이하이닉스어린이집 조리원 대월면 2026-12-31 보육사업 지침 준용
 이천 : 운동교실 준비 중
-  검색 실패 web '이천사랑지역화폐 할인': <urlopen error timed out>
-  검색 실패 web '이천사랑지역화폐 할인': <urlopen error timed out>
-  검색 실패 blog '이천사랑지역화폐 할인': <urlopen error timed out>
-  검색 실패 blog '이천사랑지역화폐 할인': <urlopen error timed out>
   동네 가게 할인 0건
 저장: 이천 할인 0건 (지역화폐 0, 백화점 0)
 icheon: 좌석 연결 없음 (건너뜀)
