@@ -106,11 +106,9 @@
 학교 90곳 중 90곳 확인 (실패 0), 식단 있는 학교 87곳
   KOPIS 아산 아동공연 4건
   KOPIS 아산 아동공연 4건
-  다시 시도 1/2: <urlopen error timed out>
-  다시 시도 2/2: <urlopen error timed out>
-  관광공사 실패: 접속 실패: https://apis.data.go.kr/B551011/KorService2/searchFestival2
   관광공사 아산 축제·행사 0건
-  다시 시도 1/1: The read operation timed out
+  다시 시도 1/2: HTTP Error 429: Too Many Requests
+  다시 시도 2/2: HTTP Error 429: Too Many Requests
   문화포털 건너뜀: 접속 실패: https://api.kcisa.kr/openapi/CNV_060/request
   문화포털 아산 가족 행사 0건
 공연·축제 4건, 체험·교육 0건 저장
@@ -120,10 +118,6 @@
   [행사] 2027-01-24 빨간모자와 늑대 [아산] | 아산시 평생학습관(아산아트홀) | 아동공연 
 경기도가 아니라 채용 정보는 건너뜀
 아산 : 운동교실 준비 중
-  검색 실패 web '아산페이 할인': <urlopen error timed out>
-  검색 실패 web '아산페이 할인': <urlopen error timed out>
-  검색 실패 blog '아산페이 할인': <urlopen error timed out>
-  검색 실패 blog '아산페이 할인': <urlopen error timed out>
   동네 가게 할인 0건
 저장: 아산 할인 0건 (지역화폐 0, 백화점 0)
 asan: 좌석 연결 없음 (건너뜀)
