@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-14 18:53:24",
+ "updated_at": "2026-12-16 00:44:38",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -46,19 +46,6 @@
    "src": "tour",
    "img": "https://tong.visitkorea.or.kr/cms/resource/54/3579654_image2_1.jpg",
    "link": "https://search.naver.com/search.naver?query=%EA%B0%95%EB%82%A8%EC%95%84%EC%9D%B4%EC%A6%88%20%EB%AF%B8%EB%94%94%EC%96%B4%20%EC%9C%88%ED%84%B0%ED%8E%98%EC%8A%A4%ED%83%80"
-  },
-  {
-   "id": "Caaac6abd43",
-   "title": "연극 <자전거 배우기>",
-   "start": "2026-12-15",
-   "end": "2026-12-15",
-   "place": "서울숲 갤러리아포레 B1 MMM",
-   "time": "20261215 ~ 20261215",
-   "grade": "",
-   "price": "",
-   "free": false,
-   "src": "culture",
-   "link": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=79725"
   },
   {
    "id": "S50c124a979",
@@ -119,6 +106,21 @@
    "src": "kopis",
    "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF306325",
    "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF306325_261113_102858.gif"
+  },
+  {
+   "id": "KPF308964",
+   "title": "김동희 세계관, 환장 RPG: 핵쟁이 마왕과의 대결 [서울]",
+   "start": "2027-01-21",
+   "end": "2027-01-29",
+   "place": "소월아트홀 (성동문화회관)",
+   "time": "",
+   "grade": "아동공연",
+   "price": "",
+   "free": false,
+   "kind": "뮤지컬",
+   "src": "kopis",
+   "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF308964",
+   "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308964_261215_113257.png"
   }
  ],
  "lib": [
@@ -163,26 +165,6 @@
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261123110756317542"
   },
   {
-   "id": "RS261123111441483389",
-   "title": "[서울숲]신기한생물교실 (12월)-일",
-   "lib": "서울숲>서울숲 커뮤니티센터",
-   "target": "어린이(8세 이상 어린이)",
-   "place": "서울숲>서울숲 커뮤니티센터",
-   "start": "2026-11-25",
-   "end": "2026-12-20",
-   "period": "",
-   "applyStart": "2026-11-25",
-   "applyEnd": "2026-12-18",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": false,
-   "src": "yeyak",
-   "kind": "자연/과학",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261123111441483389"
-  },
-  {
    "id": "RS251224131709674675",
    "title": "[연간/6세 이상~성인]서울하수도과학관 2026년 전시해설 프로그램(전시실+재이용수 처리실)",
    "lib": "서울하수도과학관(주차료 변경)",
@@ -201,46 +183,6 @@
    "src": "yeyak",
    "kind": "자연/과학",
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S251224131709674675"
-  },
-  {
-   "id": "RXML-SD221201",
-   "title": "서울형 키즈카페 성동구 금호2·3가동점(금호 키즈카페)",
-   "lib": "서울특별시 성동구 무수막18길 1 금호2,3가동주민센터 4층 (금호동2가)",
-   "target": "유아",
-   "place": "서울특별시 성동구 무수막18길 1 금호2,3가동주민센터 4층 (금호동2가)",
-   "start": "2026-12-14",
-   "end": "2026-12-21",
-   "period": "",
-   "applyStart": "2026-12-14",
-   "applyEnd": "2026-12-21",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": false,
-   "src": "yeyak",
-   "kind": "서울형키즈카페",
-   "link": "https://umppa.seoul.go.kr/icare/user/kidsCafeResve/BD_selectKidsCafeResveCal.do?q_fcltyId=SD221201"
-  },
-  {
-   "id": "RXML-SD240701",
-   "title": "서울형 키즈카페 성동구 성수1가1동점(성수 키즈카페)",
-   "lib": "서울특별시 성동구 뚝섬로3길 18 성수1가1동주민센터 1층 (성수동1가)",
-   "target": "유아",
-   "place": "서울특별시 성동구 뚝섬로3길 18 성수1가1동주민센터 1층 (성수동1가)",
-   "start": "2026-12-14",
-   "end": "2026-12-21",
-   "period": "",
-   "applyStart": "2026-12-14",
-   "applyEnd": "2026-12-21",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": false,
-   "src": "yeyak",
-   "kind": "서울형키즈카페",
-   "link": "https://umppa.seoul.go.kr/icare/user/kidsCafeResve/BD_selectKidsCafeResveCal.do?q_fcltyId=SD240701"
   },
   {
    "id": "RS260309213721928622",
@@ -303,6 +245,46 @@
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261123125224530347"
   },
   {
+   "id": "RXML-SD221201",
+   "title": "서울형 키즈카페 성동구 금호2·3가동점(금호 키즈카페)",
+   "lib": "서울특별시 성동구 무수막18길 1 금호2,3가동주민센터 4층 (금호동2가)",
+   "target": "유아",
+   "place": "서울특별시 성동구 무수막18길 1 금호2,3가동주민센터 4층 (금호동2가)",
+   "start": "2026-12-15",
+   "end": "2026-12-28",
+   "period": "",
+   "applyStart": "2026-12-15",
+   "applyEnd": "2026-12-28",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": false,
+   "src": "yeyak",
+   "kind": "서울형키즈카페",
+   "link": "https://umppa.seoul.go.kr/icare/user/kidsCafeResve/BD_selectKidsCafeResveCal.do?q_fcltyId=SD221201"
+  },
+  {
+   "id": "RXML-SD240701",
+   "title": "서울형 키즈카페 성동구 성수1가1동점(성수 키즈카페)",
+   "lib": "서울특별시 성동구 뚝섬로3길 18 성수1가1동주민센터 1층 (성수동1가)",
+   "target": "유아",
+   "place": "서울특별시 성동구 뚝섬로3길 18 성수1가1동주민센터 1층 (성수동1가)",
+   "start": "2026-12-15",
+   "end": "2026-12-28",
+   "period": "",
+   "applyStart": "2026-12-15",
+   "applyEnd": "2026-12-28",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": false,
+   "src": "yeyak",
+   "kind": "서울형키즈카페",
+   "link": "https://umppa.seoul.go.kr/icare/user/kidsCafeResve/BD_selectKidsCafeResveCal.do?q_fcltyId=SD240701"
+  },
+  {
    "id": "RS261123130101786768",
    "title": "(서울숲) 정원이 즐겁다(수, 10시/ 금, 10시) / 12월",
    "lib": "서울숲 칠엽수 마당",
@@ -332,7 +314,7 @@
    "end": "2027-01-21",
    "period": "",
    "applyStart": "2026-12-21",
-   "applyEnd": "2027-01-11",
+   "applyEnd": "2027-01-20",
    "apply": "",
    "count": "",
    "status": "접수전",
