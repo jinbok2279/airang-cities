@@ -6,6 +6,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - run: python3 tools/probe_alio.py
+      - run: python3 tools/probe_keys.py
         env:
-          WEATHER_KEY: ${{ secrets.WEATHER_KEY }}
+          GG_KEY: ${{ secrets.GG_KEY }}
+          WORK24_GOV_KEY: ${{ secrets.WORK24_GOV_KEY }}
+          WORK24_CODE_KEY: ${{ secrets.WORK24_CODE_KEY }}
