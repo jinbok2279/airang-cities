@@ -57,11 +57,10 @@
   예: 리라유치원 사립(사인)  원당동 정원 140 현원 140 차량 {'yn': 'Y', 'cnt': 2}
   예: 명문유치원 사립(사인)  원당동 정원 100 현원 99 차량 {'yn': 'Y', 'cnt': 2}
 학교 41곳 중 41곳 확인 (실패 0), 식단 있는 학교 40곳
-  다시 시도 1/2: HTTP Error 400: Bad Request
   KOPIS 검단 아동공연 5건
   KOPIS 검단 아동공연 5건
   관광공사 검단 축제·행사 0건
-  다시 시도 1/1: The read operation timed out
+  다시 시도 1/1: HTTP Error 429: Too Many Requests
   문화포털 건너뜀: 접속 실패: https://api.kcisa.kr/openapi/CNV_060/request
   문화포털 검단 가족 행사 0건
 공연·축제 5건, 체험·교육 0건 저장
