@@ -110,17 +110,21 @@
 학교 93곳 중 93곳 확인 (실패 0), 식단 있는 학교 91곳
   libSrch 다시 시도 1/3: Expecting value: line 1 column 1 (char 0)
   libSrch 다시 시도 2/3: Expecting value: line 1 column 1 (char 0)
+: 도서관 36곳
+  libSrch 다시 시도 1/3: Expecting value: line 1 column 1 (char 0)
+  libSrch 다시 시도 2/3: Expecting value: line 1 column 1 (char 0)
   libSrch 다시 시도 3/3: Expecting value: line 1 column 1 (char 0)
-Traceback (most recent call last):
-  File "/home/runner/work/airang-cities/airang-cities/libs.py", line 138, in <module>
-    main()
-  File "/home/runner/work/airang-cities/airang-cities/libs.py", line 69, in main
-    resp = lib4.call("libSrch", region=lib4.REGION, dtl_region=code, pageNo=1, pageSize=200)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/airang-cities/airang-cities/lib4.py", line 41, in call
-    raise RuntimeError(f"{name} 실패: {last}")
-RuntimeError: libSrch 실패: Expecting value: line 1 column 1 (char 0)
+  시도 전체 목록 1쪽 건너뜀: libSrch 실패: Expecting value: line 1 column 1 (char 0)
+  표준데이터로 더한 도서관 0곳
+노원구 도서관 14곳 저장
+  [] 공릉행복도서관 · 평일 09:00~18:00, 주말 09:00~17:00 · 휴관 매주 일요일 / 법정공휴일
+  [] 노원구청 종합자료실 · 평일 09:00 ~ 18:00 · 휴관 매주 토요일, 일요일 / 법정공휴일
+  [] 노원어린이도서관 · 평일/주말 09:00~18:00 · 휴관 매주 월요일 / 법정공휴일
+  [] 노원중앙도서관 · 9:00~22:00 * 자세한 운영 시간은 홈페이지를  · 휴관 매월 첫째, 셋째 월요일 / 일요일을 제외한 법정공휴일
+  [] 불암도서관 · 평일 09:00~20:00, 주말 09:00~18:00 · 휴관 매주 월요일 / 법정공휴일
 [초등 인기 도서]
+  loanItemSrch 다시 시도 1/3: Expecting value: line 1 column 1 (char 0)
+  loanItemSrch 다시 시도 2/3: Expecting value: line 1 column 1 (char 0)
   : 60권
   1. 비밀요원 레너드 / 박설연, 김덕영 (대출 8)
   2. 고양이 해결사 깜냥 / 홍민정 동화, 김재희 그림 (대출 7)
@@ -128,7 +132,6 @@ RuntimeError: libSrch 실패: Expecting value: line 1 column 1 (char 0)
   4. 수국 찻집 :김지안 그림책 / 김지안 (대출 6)
   5. Who? 이강인 =Kang In / 이혜원, 리버앤드스타 스튜디오 (대출 6)
 [청소년 인기 도서]
-  loanItemSrch 다시 시도 1/3: The read operation timed out
   : 60권
   1. 프린키피아 / 아이작 뉴턴 지음, 박병철 옮김 (대출 11)
   2. 특이점이 온다 :기술이 인간을 초월하는 순간 / 레이 커즈와일, 해제: 정재승 (대출 9)
@@ -136,7 +139,7 @@ RuntimeError: libSrch 실패: Expecting value: line 1 column 1 (char 0)
   4. 커넥토그래피 혁명 :글로벌 연결 혁명은 어떻게 새로운 미래를 만들고 있는가 / 파라그 카나 지음, 고영태 옮김 (대출 6)
   5. 데미안 / 헤르만 헤세, 전영애 (대출 4)
 [노원구 대출 베스트]
-  loanItemSrch 다시 시도 1/3: The read operation timed out
+  loanItemSrch 다시 시도 1/3: Expecting value: line 1 column 1 (char 0)
   : 60권
   1. 이중 하나는 거짓말 :김애란 장편소설 / 김애란 (대출 54)
   2. 안녕이라 그랬어 :김애란 소설 / 김애란 (대출 42)
@@ -147,8 +150,7 @@ RuntimeError: libSrch 실패: Expecting value: line 1 column 1 (char 0)
   KOPIS 노원 아동공연 1건
   KOPIS 노원 아동공연 1건
   관광공사 노원 축제·행사 0건
-  다시 시도 1/2: HTTP Error 429: Too Many Requests
-  다시 시도 2/2: HTTP Error 429: Too Many Requests
+  다시 시도 1/1: HTTP Error 429: Too Many Requests
   문화포털 건너뜀: 접속 실패: https://api.kcisa.kr/openapi/CNV_060/request
   문화포털 노원 가족 행사 0건
   서울시 공공서비스예약 노원구 아이·가족 24건 (키즈카페 2곳), 엄마·아빠 39건
