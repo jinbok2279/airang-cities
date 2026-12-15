@@ -943,9 +943,9 @@ function viewMy() {
   const M = [["acas", "✏️", "t-indigo", "학원·<br>수강료"], ["kinders", "🧸", "t-sun", "유치원·<br>어린이집"], ["library", "📚", "t-mint", "도서관<br>찾기"], ["books", "📖", "t-coral", "대출<br>베스트"],
 {{/if}}
 {{#if nojobs}}
-    ["schools", "🏫", "t-lilac", "학교<br>일정"], ["elite", "🎓", "t-indigo", "특목·<br>자사고", 1], ["deals", "🏷️", "t-coral", "동네<br>할인"], ["sports", "🏊", "t-mint", "운동<br>교실"], ["jobs", "💼", "t-coral", "공공<br>일자리"], ["safety", "🛡️", "t-lilac", "성범죄자<br>알림e"]];
+    ["schools", "🏫", "t-lilac", "학교<br>일정"], ["elite", "🎓", "t-indigo", "특목·<br>자사고", 1], ["deals", "🏷️", "t-coral", "동네<br>할인"], ["sports", "🏊", "t-mint", "운동<br>교실"], ["jobs", "💼", "t-coral", "일자리"], ["safety", "🛡️", "t-lilac", "성범죄자<br>알림e"]];
 {{#else}}
-    ["schools", "🏫", "t-lilac", "학교<br>일정"], ["elite", "🎓", "t-indigo", "특목·<br>자사고", 1], ["deals", "🏷️", "t-coral", "동네<br>할인"], ["sports", "🏊", "t-mint", "운동<br>교실"], ["jobs", "💼", "t-coral", "엄마<br>일자리"], ["safety", "🛡️", "t-lilac", "성범죄자<br>알림e"]];
+    ["schools", "🏫", "t-lilac", "학교<br>일정"], ["elite", "🎓", "t-indigo", "특목·<br>자사고", 1], ["deals", "🏷️", "t-coral", "동네<br>할인"], ["sports", "🏊", "t-mint", "운동<br>교실"], ["jobs", "💼", "t-coral", "일자리"], ["safety", "🛡️", "t-lilac", "성범죄자<br>알림e"]];
 {{/if}}
   $view.innerHTML = `<h1 style="font-size:27px;font-weight:800;margin-bottom:16px">전체 메뉴</h1>
     <div class="mgrid3">${M.map(([r, e, t, l]) => r === "safety"   // 아이 안전: 여성가족부 공식 사이트로 가는 링크만 (정보는 앱에 모으지 않음)
@@ -2084,7 +2084,7 @@ function viewPremium() {
 }
 function premSet(k, v) { const y = window.scrollY; premF[k] = v; if (k === "gu") premF.dong = ""; render(); window.scrollTo(0, y); }
 
-// ---------- 엄마 일자리 (경기도교육청 구인구직 · 경기육아종합지원센터) ----------
+// ---------- 일자리 (경기도교육청 구인구직 · 경기육아종합지원센터) ----------
 {{#if nojobs}}
 const HAS_LOCALJOBS = false;   // 경기 밖: 교육청·어린이집 구인 자료가 없어 공공기관 일자리만
 {{#else}}
@@ -2150,16 +2150,16 @@ function homeJobs() {
   if (!n) return "";
   return `<section class="section"><button class="lift" onclick="go('jobs')" style="width:100%;border:0;cursor:pointer;text-align:left;padding:16px 18px;display:flex;gap:14px;align-items:center;font:inherit;color:var(--ink)">
     <span class="tile t-mint" style="width:44px;height:44px;font-size:20px">💼</span>
-    <div style="flex:1;min-width:0"><div style="font-weight:800">엄마 일자리</div><div style="font-size:12px;color:var(--muted);margin-top:4px">{{name}} 학교·유치원·어린이집 채용 ${n}건 모집 중</div></div><span style="color:var(--muted)">›</span></button></section>`;
+    <div style="flex:1;min-width:0"><div style="font-weight:800">일자리</div><div style="font-size:12px;color:var(--muted);margin-top:4px">{{name}} 학교·유치원·어린이집 채용 ${n}건 모집 중</div></div><span style="color:var(--muted)">›</span></button></section>`;
 }
 function pickJob(k, v) { const y = window.scrollY; jobF[k] = v; render(); window.scrollTo(0, y); }
 function viewJobs() {
   const back = `<button class="back glass" onclick="history.back()" aria-label="뒤로">${icon.back}</button>
 {{#if nojobs}}
-    <h1 style="font-size:25px;font-weight:800;margin-top:14px">공공 일자리</h1>
+    <h1 style="font-size:25px;font-weight:800;margin-top:14px">일자리</h1>
     <p style="font-size:13px;color:var(--muted);margin:6px 0 0">{{f.sidoShort}}에서 일하는 공기업·공공기관 채용 공고를 매일 모아 드려요.</p>`;
 {{#else}}
-    <h1 style="font-size:25px;font-weight:800;margin-top:14px">엄마 일자리</h1>
+    <h1 style="font-size:25px;font-weight:800;margin-top:14px">일자리</h1>
     <p style="font-size:13px;color:var(--muted);margin:6px 0 0">{{name}} 학교·유치원·어린이집과 공공기관 채용 공고를 매일 모아 드려요.</p>`;
 {{/if}}
   if (!JOBS || (!ALIO && alioLoading !== false)) {
@@ -2265,12 +2265,12 @@ function viewElite() {
 // ---------- 업데이트 소식 (날짜별) ----------
 const NEWS = [
 {{#if nojobs}}
-  { d: "2026-12-15", v: "1.0.83", t: "공공 일자리가 생겼어요", items: [
-    "💼 전체 메뉴에 <b>공공 일자리</b>가 생겼어요. {{f.sidoShort}}에서 일하는 공기업·공공기관 <b>기간제·계약직·청년인턴</b> 공고를 매일 모아 보여 드려요.",
+  { d: "2026-12-15", v: "1.0.83", t: "일자리 메뉴가 생겼어요", items: [
+    "💼 전체 메뉴에 <b>일자리</b>가 생겼어요. {{f.sidoShort}}에서 일하는 공기업·공공기관 <b>기간제·계약직·청년인턴</b> 공고를 매일 모아 보여 드려요.",
     "🏷️ 학력무관 공고, 마감 임박 공고를 한눈에 볼 수 있고, 누르면 잡알리오 원문으로 이어져요."] },
 {{#else}}
   { d: "2026-12-15", v: "1.0.83", t: "공공기관 일자리 추가", items: [
-    "💼 <b>엄마 일자리</b>에 <b>공공기관</b> 탭이 생겼어요. 경기에서 일하는 공기업·공공기관 <b>기간제·계약직·청년인턴</b> 공고를 매일 모아 보여 드려요.",
+    "💼 <b>일자리</b>에 <b>공공기관</b> 탭이 생겼어요. 경기에서 일하는 공기업·공공기관 <b>기간제·계약직·청년인턴</b> 공고를 매일 모아 보여 드려요.",
     "📍 공고 제목이나 기관 이름에 {{name}}이 들어간 공고는 맨 위에 보여 드려요."] },
 {{/if}}
   { d: "2026-12-14", v: "1.0.81", t: "겨울방학 뭐 하지?", items: [
@@ -2324,7 +2324,7 @@ const NEWS = [
     "🏙️ <b>다른 도시 둘러보기</b>를 경기도·서울·인천 버튼으로 나눴어요. 아이랑은 이제 경기·서울·인천 55곳에서 볼 수 있어요."] },
   { d: "2026-10-23", v: "1.0.56", t: "아래 메뉴가 바뀌었어요", items: [
     "🎁 아래 메뉴에 <b>혜택</b>과 <b>동네병원</b>이 생겼어요. 한 번에 바로 들어갈 수 있어요.",
-    "🏊 <b>운동교실</b>과 <b>엄마 일자리</b>는 <b>전체</b> 메뉴 안으로 옮겼어요."] },
+    "🏊 <b>운동교실</b>과 <b>일자리</b>는 <b>전체</b> 메뉴 안으로 옮겼어요."] },
   { d: "2026-10-23", v: "1.0.53", t: "놓치기 쉬운 혜택 · 동네 약국", items: [
     "🎁 전체 메뉴에 <b>놓치기 쉬운 혜택</b>이 생겼어요. 임신·출산, 영유아, 아동, 다자녀처럼 상황별로 받을 수 있는 혜택을 모았어요.",
     "👶 아이를 등록했다면 <b>우리 아이 맞춤</b>으로 해당될 만한 혜택만 골라 볼 수 있어요.",
@@ -2387,7 +2387,7 @@ const NEWS = [
     "⏰ 아이 학원의 수업 요일과 시간을 넣으면 <b>휴대폰 캘린더</b>에 추가할 수 있어요.",
     "수업 <b>시작 10분 전, 끝나기 10분 전</b>에 알림이 와요."] },
   { d: "2026-10-09", v: "1.0.5", t: "시범 운영을 시작했어요", items: [
-    "우리 아이 학교 일정, 도서관 빈자리·대출 베스트, 유치원 빈자리, 학원 찾기, 아이와 갈 행사, 특목·자사고, 엄마 일자리를 한곳에서 볼 수 있어요.",
+    "우리 아이 학교 일정, 도서관 빈자리·대출 베스트, 유치원 빈자리, 학원 찾기, 아이와 갈 행사, 특목·자사고, 일자리를 한곳에서 볼 수 있어요.",
     "회원가입 없이 바로 쓸 수 있어요."] },
 {{#elif suwon}}
   { d: "2026-10-13", v: "1.0.41", t: "급식 알레르기를 바로 알려 드려요", items: [
@@ -2417,7 +2417,7 @@ const NEWS = [
   { d: "2026-10-11", v: "1.0.0", t: "아이랑 {{name}} 시범 운영을 시작했어요", items: [
     "🏫 {{name}} 초·중·고 <b>학교 일정과 급식</b>을 우리 아이 기준으로 모아 보여 드려요.",
     "📚 {{f.sgg}} 공공도서관 <b>운영시간·휴관일</b>과 {{name}} 아이들이 많이 빌린 <b>인기 도서</b>를 볼 수 있어요.",
-    "🧸 유치원 빈자리, ✏️ 학원 찾기·수강료 비교, 🎪 아이와 갈 공연·축제, 🎓 특목·자사고, 💼 엄마 일자리를 한곳에서 볼 수 있어요.",
+    "🧸 유치원 빈자리, ✏️ 학원 찾기·수강료 비교, 🎪 아이와 갈 공연·축제, 🎓 특목·자사고, 💼 일자리를 한곳에서 볼 수 있어요.",
     "회원가입 없이 무료로 쓸 수 있어요."] },
 {{#elif seongnam}}
   { d: "2026-10-16", v: "1.0.45", t: "아이랑 {{name}} 시범 운영을 시작했어요", items: [
@@ -2425,7 +2425,7 @@ const NEWS = [
     "📚 {{f.sgg}} 공공도서관 <b>운영시간·휴관일</b>과 {{name}} 아이들이 많이 빌린 <b>인기 도서</b>를 볼 수 있어요.",
     "🧸 <b>유치원</b> 빈자리·통학버스, 교육청에 등록된 <b>학원·교습소</b>와 수강료를 동네별로 찾아볼 수 있어요.",
     "🏊 <b>아이랑 운동교실</b>에서 {{name}}도시개발공사 체육센터의 수영·요가·필라테스 강좌를 모아 보여 드려요.",
-    "🎪 아이와 갈 만한 <b>공연·축제</b>와 학교·어린이집 <b>엄마 일자리</b>도 매일 모아 드려요.",
+    "🎪 아이와 갈 만한 <b>공연·축제</b>와 학교·어린이집 <b>일자리</b>도 매일 모아 드려요.",
     "🔒 이름·전화번호를 받지 않아요. 아이 정보는 이 휴대폰에만 저장돼요."] },
 {{#elif nojobs}}
   { d: "{{f.start}}", v: "{{f.startVer}}", t: "아이랑 {{name}} 시범 운영을 시작했어요", items: [
@@ -2439,13 +2439,13 @@ const NEWS = [
     "🏫 {{name}} 초·중·고 <b>학교 일정과 급식</b>을 우리 아이 기준으로 모아 보여 드려요. 급식 <b>알레르기</b>도 알려 드려요.",
     "📚 {{f.sgg}} 공공도서관 <b>운영시간·휴관일</b>과 {{name}} 아이들이 많이 빌린 <b>인기 도서</b>를 볼 수 있어요.",
     "🧸 <b>유치원</b> 빈자리·통학버스, 교육청에 등록된 <b>학원·교습소</b>와 수강료를 동네별로 찾아볼 수 있어요.",
-    "🎪 아이와 갈 만한 <b>공연·축제</b>와 학교·어린이집 <b>엄마 일자리</b>도 매일 모아 드려요.",
+    "🎪 아이와 갈 만한 <b>공연·축제</b>와 학교·어린이집 <b>일자리</b>도 매일 모아 드려요.",
     "🔒 이름·전화번호를 받지 않아요. 아이 정보는 이 휴대폰에만 저장돼요."] },
 {{/if}}
 ];
 function newsDate(d) { const [y, m, dd] = d.split("-").map(Number); return `${m}월 ${dd}일`; }
 // 새 버전으로 바뀐 걸 홈 맨 위에 한 번 알려 줌 (닫거나 소식을 보면 사라짐)
-const APP_VER = "1.0.83";
+const APP_VER = "1.0.84";
 let UPDATED_FROM = null;
 const IS_NEW_PHONE = !store("edu.appVer");   // 이 휴대폰에서 처음 열었는지 (예전에 쓴 적 있으면 앱 버전이 남아 있음)
 (function () { const last = store("edu.appVer"); if (last && last !== APP_VER) UPDATED_FROM = last; if (!last) store("edu.appVer", APP_VER); })();
@@ -2561,7 +2561,7 @@ const PATH_NAMES = { "/premium": "수강료 비교", "/deals": "동네 할인", 
   "/kid/new": "아이 추가 화면", "/kid/edit": "아이 수정 화면", "/admin": "관리자" };
 function pathName(p) {
   if (PATH_NAMES[p]) return PATH_NAMES[p];
-  const more = { "/events": "아이랑 문화생활 (행사)", "/sports": "아이랑 운동교실", "/jobs": "엄마 일자리", "/ad": "가게 정보 (광고)", "/news": "업데이트 소식", "/books": "인기 도서", "/elite": "특목·자사고", "/premium": "학원 리포트", "/about": "이용 안내", "/admin": "관리자" };
+  const more = { "/events": "아이랑 문화생활 (행사)", "/sports": "아이랑 운동교실", "/jobs": "일자리", "/ad": "가게 정보 (광고)", "/news": "업데이트 소식", "/books": "인기 도서", "/elite": "특목·자사고", "/premium": "학원 리포트", "/about": "이용 안내", "/admin": "관리자" };
   if (more[p]) return more[p];
   if (p.startsWith("/school/")) { const sc = DATA.schools.find(s => s.code === p.slice(8)); return "학교: " + (sc ? sc.name : p.slice(8)); }
   if (p.startsWith("/library/")) return "도서관: " + decodeURIComponent(p.slice(9));
