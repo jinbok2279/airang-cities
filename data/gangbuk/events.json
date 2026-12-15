@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-15 06:43:22",
+ "updated_at": "2026-12-16 00:46:28",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -20,36 +20,16 @@
  ],
  "lib": [
   {
-   "id": "RS261119175728676514",
-   "title": "북서울꿈의숲정원문화힐링센터_(일)자연을 담은 향기정원",
-   "lib": "북서울꿈의숲",
-   "target": "제한없음",
-   "place": "북서울꿈의숲",
-   "start": "2026-12-01",
-   "end": "2026-12-20",
-   "period": "",
-   "applyStart": "2026-11-20",
-   "applyEnd": "2026-12-20",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": false,
-   "src": "yeyak",
-   "kind": "교육체험",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261119175728676514"
-  },
-  {
    "id": "RXML-GB230601",
    "title": "서울형 키즈카페 강북구 번3동점(강북구 'PLAY ON')",
    "lib": "서울특별시 강북구 오현로 208 번동주공아파트 309동, 1층 (주민복지관 1, 어린이실내놀이터)",
    "target": "유아",
    "place": "서울특별시 강북구 오현로 208 번동주공아파트 309동, 1층 (주민복지관 1, 어린이실내놀이터)",
-   "start": "2026-12-14",
-   "end": "2026-12-21",
+   "start": "2026-12-15",
+   "end": "2026-12-28",
    "period": "",
-   "applyStart": "2026-12-14",
-   "applyEnd": "2026-12-21",
+   "applyStart": "2026-12-15",
+   "applyEnd": "2026-12-28",
    "apply": "",
    "count": "",
    "status": "접수중",
@@ -65,11 +45,11 @@
    "lib": "서울특별시 강북구 삼양로 220 반도중앙교회 교육관 1층 (미아동)",
    "target": "유아",
    "place": "서울특별시 강북구 삼양로 220 반도중앙교회 교육관 1층 (미아동)",
-   "start": "2026-12-14",
-   "end": "2026-12-21",
+   "start": "2026-12-15",
+   "end": "2026-12-28",
    "period": "",
-   "applyStart": "2026-12-14",
-   "applyEnd": "2026-12-21",
+   "applyStart": "2026-12-15",
+   "applyEnd": "2026-12-28",
    "apply": "",
    "count": "",
    "status": "접수중",
@@ -98,26 +78,6 @@
    "src": "yeyak",
    "kind": "농장체험",
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S250721131217594884"
-  },
-  {
-   "id": "RS260209115119291423",
-   "title": "북한산천문교육센터 1월 정기체험 프로그램",
-   "lib": "(강북구)북한산천문교육센터",
-   "target": "초등학생",
-   "place": "(강북구)북한산천문교육센터",
-   "start": "2026-02-09",
-   "end": "2027-01-27",
-   "period": "",
-   "applyStart": "2026-12-01",
-   "applyEnd": "2027-01-27",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": false,
-   "src": "yeyak",
-   "kind": "자연/과학",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260209115119291423"
   }
  ],
  "adult": [
@@ -215,6 +175,26 @@
    "src": "yeyak",
    "kind": "도시농업",
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S250605185735074262"
+  },
+  {
+   "id": "RS261119175049862474",
+   "title": "북서울꿈의숲정원문화힐링센터_달빛 가드닝 (토)",
+   "lib": "북서울꿈의숲",
+   "target": "성인",
+   "place": "북서울꿈의숲",
+   "start": "2026-12-01",
+   "end": "2026-12-19",
+   "period": "",
+   "applyStart": "2026-11-20",
+   "applyEnd": "2026-12-19",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": false,
+   "src": "yeyak",
+   "kind": "교육체험",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261119175049862474"
   }
  ]
 }
