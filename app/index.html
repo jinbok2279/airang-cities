@@ -505,11 +505,12 @@ function viewSports() {
   if (SPORTS.soon) { $view.innerHTML = back + `<div class="lift empty" style="margin-top:16px;line-height:1.7">{{f.sgg}} 체육센터 강좌는 준비 중이에요.<br>곧 수영·요가·필라테스 강좌를 모아 보여 드릴게요.</div>`; return; }
 {{/if}}
   const C = Object.fromEntries((SPORTS.centers || []).map(c => [c.id, c]));
-  const all = (SPORTS.programs || []).filter(p => (spTab === "kid" ? p.kid : !p.kid) && !/불가/.test(p.name) && !/^0원/.test(p.price || ""));
+  const isKidSp = p => p.kid || /청소년/.test(p.name || "");   // 청소년 강좌도 아이 쪽 (12-15)
+  const all = (SPORTS.programs || []).filter(p => (spTab === "kid" ? isKidSp(p) : !isKidSp(p)) && !/불가/.test(p.name) && !/^0원/.test(p.price || ""));
   const cats = ["전체", ...Object.keys(SP_ICON).filter(k => all.some(p => p.cat === k))];
   const left = p => p.cap ? Math.max(0, p.cap - (p.applied || 0)) : null;
   const list = all.filter(p => (spCat === "전체" || p.cat === spCat) && (!spOpen || left(p) !== 0)).sort((a, b) => (left(a) === 0) - (left(b) === 0));
-  const seg = `<div class="seg" role="tablist"><button class="${spTab === "kid" ? "on" : ""}" onclick="pickSp('kid')">🧒 아이 강좌</button><button class="${spTab === "mom" ? "on" : ""}" onclick="pickSp('mom')">👩 엄마·가족 강좌</button></div>`;
+  const seg = `<div class="seg" role="tablist"><button class="${spTab === "kid" ? "on" : ""}" onclick="pickSp('kid')">🧒 아이 강좌</button><button class="${spTab === "mom" ? "on" : ""}" onclick="pickSp('mom')">🧑 어른 강좌</button></div>`;
   const chips = `<div style="display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;margin:-4px 0 6px">${cats.map(k => `<button class="btn ${spCat === k ? "btn-3d" : "btn-soft"}" style="height:36px;font-size:13px;padding:0 14px;flex:0 0 auto" onclick="pickSp('', '${k}')">${k === "전체" ? "전체" : (SP_ICON[k] ? e3d(SP_ICON[k], 18) + " " : "") + k}</button>`).join("")}${SPORTS.live ? `<button class="btn ${spOpen ? "btn-3d" : "btn-soft"}" style="height:36px;font-size:13px;padding:0 14px;flex:0 0 auto" onclick="pickSp('', 'open')">🟢 자리 있는 반만</button>` : ""}</div>${SPORTS.live ? `<p style="font-size:12.5px;color:var(--muted);margin:0 2px 10px">${list.length}개 반 · 남은 자리 있는 반 ${list.filter(p => left(p) !== 0).length}개</p>` : ""}`;
   const card = p => { const c = C[p.c] || {};
     return `<div class="lift" style="padding:14px 16px;margin-bottom:10px">
@@ -1434,10 +1435,10 @@ function viewEvents() {
 {{#if yongin}}
   const seg = `<div class="seg" role="tablist"><button class="${evTab === "city" ? "on" : ""}" role="tab" onclick="pickEvTab('city')">공연·축제 ${c.length}</button><button class="${evTab === "lib" ? "on" : ""}" role="tab" onclick="pickEvTab('lib')">도서관 프로그램 ${l.length}</button></div>`;
 {{#else}}
-  const a = adultEvents();   // 서울: 엄마·아빠 (어른 대상 강연·교육·전시)
+  const a = adultEvents();   // 서울: 어른 행사 (어른 대상 강연·교육·전시)
   if (evTab === "adult" && !a.length) evTab = "city";
   const tb = (k, label, n) => `<button class="${evTab === k ? "on" : ""}" role="tab" onclick="pickEvTab('${k}')">${label} ${n}</button>`;
-  const seg = !l.length && !a.length ? `<div style="height:14px"></div>` : `<div class="seg" role="tablist">${tb("city", "공연·축제", c.length)}${l.length ? tb("lib", "체험·교육", l.length) : ""}${a.length ? tb("adult", "엄마·아빠", a.length) : ""}</div>`;
+  const seg = !l.length && !a.length ? `<div style="height:14px"></div>` : `<div class="seg" role="tablist">${tb("city", "공연·축제", c.length)}${l.length ? tb("lib", "체험·교육", l.length) : ""}${a.length ? tb("adult", "어른 행사", a.length) : ""}</div>`;
 {{/if}}
   let body;
   if (evTab === "adult") body = `<p style="font-size:12.5px;color:var(--muted);margin:2px 2px 10px;line-height:1.6">우리 구에서 열리는 어른 대상 강연·교육·전시예요. 아이 없이 가는 행사도 있어요.</p><div class="lift card-pad">${a.map(e => e.src === "yeyak" ? libRow(e) : cityRow(e)).join("")}</div>`;
@@ -2318,7 +2319,7 @@ const NEWS = [
     "🛡️ 전체 메뉴에 <b>성범죄자 알림e</b>가 생겼어요. 누르면 여성가족부 공식 사이트에서 우리 동네 공개 대상자를 확인할 수 있어요(본인 인증 필요).",
     "✏️ <b>학원 찾기</b>와 <b>수강료 비교</b>를 <b>학원·수강료</b> 하나로 합쳤어요. 수강료 비교는 학원 화면 안 버튼으로 볼 수 있어요.",
 {{#if seoul}}
-    "🎪 <b>문화생활</b>에 서울시 행사가 많이 늘었어요. <b>체험·교육</b>(서울형 키즈카페·숲 체험)과 어른 대상 강연·교육을 모은 <b>엄마·아빠</b> 탭이 생겼어요.",
+    "🎪 <b>문화생활</b>에 서울시 행사가 많이 늘었어요. <b>체험·교육</b>(서울형 키즈카페·숲 체험)과 어른 대상 강연·교육을 모은 <b>어른 행사</b> 탭이 생겼어요.",
 {{/if}}
     "📚 <b>도서관 찾기</b>에 구립·시립 도서관과 어린이도서관이 더 들어가요.",
     "🏙️ <b>다른 도시 둘러보기</b>를 경기도·서울·인천 버튼으로 나눴어요. 아이랑은 이제 경기·서울·인천 55곳에서 볼 수 있어요."] },
@@ -2353,7 +2354,7 @@ const NEWS = [
     "🔒 알레르기 정보는 이 휴대폰에만 저장돼요."] },
   { d: "2026-10-12", v: "1.0.39", t: "시 체육센터 강좌를 한눈에 볼 수 있어요", items: [
     "🏊 <b>아이랑 운동교실</b>이 생겼어요. 시에서 운영하는 체육센터의 수영·헬스·요가·필라테스·댄스·사우나 강좌를 모아 보여 드려요.",
-    "🧒 <b>아이 강좌</b>와 <b>엄마·가족 강좌</b>로 나눠 보고, 종목 버튼으로 골라 볼 수 있어요.",
+    "🧒 <b>아이 강좌</b>와 <b>어른 강좌</b>로 나눠 보고, 종목 버튼으로 골라 볼 수 있어요.",
     "📞 강좌마다 요일·시간, 대상, 한 달 요금과 <b>수강신청 바로가기</b>, 전화 버튼이 있어요."] },
   { d: "2026-10-12", v: "1.0.37", t: "아이 일정을 직접 넣을 수 있어요", items: [
     "📝 홈 아이 일정 아래 <b>+ 내 일정 추가</b>로 준비물, 병원, 생일, 상담 같은 일정을 직접 넣을 수 있어요.",
@@ -2396,7 +2397,7 @@ const NEWS = [
     "🔒 알레르기 정보는 이 휴대폰에만 저장돼요."] },
   { d: "2026-10-12", v: "1.0.39", t: "시 체육센터 강좌를 한눈에 볼 수 있어요", items: [
     "🏊 <b>아이랑 운동교실</b>이 생겼어요. 시에서 운영하는 체육센터의 수영·헬스·요가·필라테스·댄스·사우나 강좌를 모아 보여 드려요.",
-    "🧒 <b>아이 강좌</b>와 <b>엄마·가족 강좌</b>로 나눠 보고, 종목 버튼으로 골라 볼 수 있어요.",
+    "🧒 <b>아이 강좌</b>와 <b>어른 강좌</b>로 나눠 보고, 종목 버튼으로 골라 볼 수 있어요.",
     "📞 강좌마다 요일·시간, 대상, 한 달 요금과 <b>수강신청 바로가기</b>, 전화 버튼이 있어요.",
     "🟢 강좌마다 <b>남은 자리</b>를 보여 드려요. 하루 세 번 새로 받아요."] },
   { d: "2026-10-12", v: "1.0.37", t: "아이 일정을 직접 넣을 수 있어요", items: [
