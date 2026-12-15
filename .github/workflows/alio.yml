@@ -1,0 +1,31 @@
+name: 공공기관 일자리 (잡알리오)
+# 전국 접수 중 공고를 한 번 받아 도시별 data/<도시>/alio.json 으로 나눔 (공공데이터포털 키 = WEATHER_KEY)
+on:
+  schedule:
+    - cron: "40 21 * * *"   # 한국 06:40
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: alio, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: 수집
+        timeout-minutes: 8
+        env:
+          WEATHER_KEY: ${{ secrets.WEATHER_KEY }}
+        run: python3 alio.py
+      - name: 저장
+        if: always()
+        run: |
+          # 깨졌거나 예전보다 확 줄면 저장 안 함 (guard.py) — 받은 도시만 저장
+          ok=0; for f in output_alio/*/alio.json; do [ -f "$f" ] || continue; d=$(basename $(dirname $f)); mkdir -p data/$d
+            if msg=$(python3 guard.py "$f" data/$d/alio.json); then cp "$f" data/$d/ && ok=$((ok+1)); else echo "::warning::$d $msg"; fi; done
+          echo "저장 $ok 도시"
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/*/alio.json; git diff --cached --quiet && exit 0
+          git commit -qm "공공기관 일자리 수집"
+          for i in 1 2 3 4 5 6; do git pull --rebase -X theirs --autostash && git push && break; sleep $((i*7)); done
