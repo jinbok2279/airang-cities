@@ -1,7 +1,23 @@
 {
- "updated_at": "2026-12-16 18:58:52",
+ "updated_at": "2026-12-17 07:00:07",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
- "city": [],
+ "city": [
+  {
+   "id": "S771b8500e5",
+   "title": "[답십리영화미디어아트센터] 2026 국립아시아문화전당재단 미디어아트 협력전시 [익숙한 세계, 낯선 감각]",
+   "start": "2026-10-13",
+   "end": "2027-01-17",
+   "place": "답십리영화미디어아트센터 1층 기획전시실·홀",
+   "time": "9:00~18:00",
+   "grade": "누구나",
+   "price": "",
+   "free": true,
+   "kind": "전시/미술",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160563&menuNo=200009",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=940cf018b177430da1dc459e408df60f&thumb=Y"
+  }
+ ],
  "lib": [
   {
    "id": "RS261209092035781104",
@@ -125,26 +141,6 @@
   }
  ],
  "adult": [
-  {
-   "id": "RS261117161357239439",
-   "title": "[무료] 한방북토크 :『500년 전의 조선사람들, 펜데믹에 할퀴다』역사 속 전염병을 통해 만나는 조선 사람들의 삶과 건강 이야기",
-   "lib": "서울한방진흥센터",
-   "target": "제한없음(누구나)",
-   "place": "서울한방진흥센터",
-   "start": "2026-11-18",
-   "end": "2026-12-16",
-   "period": "",
-   "applyStart": "2026-11-18",
-   "applyEnd": "2026-12-16",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": true,
-   "src": "yeyak",
-   "kind": "교양/어학",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261117161357239439"
-  },
   {
    "id": "RS261125161046843794",
    "title": "동대문구 반려식물클리닉(12월)",
