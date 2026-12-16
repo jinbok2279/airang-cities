@@ -55,7 +55,8 @@ def indexable(key, pretty, title):
     if path in (KEEP.get(key) or []):
         return True
     if path.startswith("/guide/events"):
-        return False                          # 행사가 없는 날은 비는 페이지
+        m = re.search(r"행사 ([0-9]+)개", title)   # 12-17: 행사 이름·날짜로 찾는 사람이 많아서 3개 이상이면 검색에 넣음 (없는 날은 빈 페이지라 뺌)
+        return bool(m) and int(m.group(1)) >= 3
     if path.startswith("/guide/academy/"):
         m = re.search(r"([0-9][0-9,]*)곳", title)   # 제목의 학원 수 (예: '반포동 수학학원 67곳 교습비')
         return bool(m) and int(m.group(1).replace(",", "")) >= MIN_ACADEMIES
@@ -79,12 +80,81 @@ def won(n):
     return f"{n:,}원" if n else ""
 
 
-def page(c, key, path, title, desc, body, crumbs, index=True):
-    """공통 틀: 제목·설명·주소 표준·앱으로 가기 (index=False면 검색 제외 표시)"""
+ORG = {"@type": "Organization", "@id": "https://songgollab.co.kr/#org", "name": "송골랩", "alternateName": "SONGGOLLAB", "url": "https://songgollab.co.kr"}
+
+
+def ld(obj):
+    """구조화 데이터(JSON-LD) — 화면에 보이는 내용과 같은 것만 넣는다 (2026-12-17 AI·검색 노출)"""
+    return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>"
+
+
+def faq_html(qa):
+    """화면에 보이는 '자주 묻는 질문' + 같은 내용의 FAQPage 구조화 데이터"""
+    if not qa:
+        return "", None
+    h = "<h2>자주 묻는 질문</h2><div class='card faq'>" + "".join(f"<p><b>Q. {E(q)}</b><br>{E(a)}</p>" for q, a in qa) + "</div>"
+    return h, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]}
+
+
+def robots(site):
+    """모든 로봇 허용 + AI 검색 로봇은 이름으로도 허용 (2026-12-17). 학습용 로봇(GPTBot·ClaudeBot·Google-Extended)은 * 규칙을 따름 — 막을지는 대표님 결정"""
+    ai = ["OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Bingbot", "Yeti", "Googlebot"]
+    return "User-agent: *\nAllow: /\n\n" + "".join(f"User-agent: {b}\n" for b in ai) + "Allow: /\n\n" + f"Sitemap: {site}/sitemap.xml\n"
+
+
+STATS = {}   # 도시별 숫자 (입구 허브·소개 페이지용)
+
+
+def home_summary(key, out, c, sgg, st):
+    """도시 홈(앱 파일)에 '읽히는 글'을 미리 넣는다 — 앱이 뜨면 덮여서 사람 화면은 그대로 (2026-12-17)
+    JS를 실행하지 않는 검색·AI 로봇이 '불러오는 중…' 대신 도시 요약을 읽게 함. 제목·설명·구조화 데이터도 함께."""
+    f = os.path.join(out, key, "index.html")
+    if not os.path.exists(f):
+        return
+    h = open(f, encoding="utf-8").read()
+    nm = c["name"]; site = f"https://{key}.songgollab.co.kr"
+    li = [(f"소아과 {st['peds']}곳 · 저녁 8시 이후 {st['late']}곳 · 일요일 {st['sun']}곳", "/guide/pediatrics") if st["peds"] else None,
+          (f"이번 주 아이와 갈 만한 행사 {st['wk']}개 (앞으로 {st['evs']}개)", "/guide/events") if st["evs"] else None,
+          (f"유치원 {st['kin']}곳 (공립 {st['pub']}곳)", "/guide/kinder") if st["kin"] else None,
+          (f"학원·교습소 {st['aca']:,}곳 · 교습비 비교", "/guide/academy/") if st["aca"] else None,
+          (f"도서관 {st['libs']}곳 운영시간", "/guide/library") if st["libs"] else None,
+          (f"겨울방학 날짜 {st['win']}개 학교", "/guide/winter") if st["win"] else None]
+    li = [x for x in li if x]
+    intro = (f"아이랑 {nm}은 송골랩이 만든 무료 지역 육아 정보 서비스예요. 회원가입 없이 {sgg}의 오늘 급식·학사일정, 지금 진료 중인 소아과, "
+             f"유치원·어린이집 빈자리, 학원 교습비, 도서관, 주말 행사를 공공데이터로 모아 매일 새로 고쳐요. 개인정보는 받지 않아요.")
+    sumh = (f'<div class="loading">불러오는 중…</div><section style="padding:8px 6px 24px;line-height:1.7;font-size:14px">'
+            f'<h1 style="font-size:19px;margin:6px 0">아이랑 {E(nm)} — {E(sgg)} 아이 키우는 집을 위한 동네 정보</h1><p>{E(intro)}</p><ul>'
+            + "".join(f'<li><a href="{u}">{E(t)}</a></li>' for t, u in li)
+            + f'</ul><p><a href="/guide/">{E(sgg)} 동네 정보 모아보기</a> · <a href="https://airang.songgollab.co.kr/">다른 지역 아이랑 (93곳)</a> · <a href="https://airang.songgollab.co.kr/about">아이랑 소개</a></p>'
+            + f'<p style="color:#6B7280;font-size:12px">공공데이터(나이스, 건강보험심사평가원, 유치원 알리미, 도서관 정보나루, 시청 공지) · {E(st["date"])} 갱신</p></section>')
+    if '<div class="loading">불러오는 중…</div>' not in h:
+        return
+    h = h.replace('<div class="loading">불러오는 중…</div>', sumh, 1)
+    title = f"{sgg} 아이 행사·급식·소아과·유치원 정보 | 아이랑 {nm}"
+    desc = f"{sgg} 소아과 {st['peds']}곳(야간 {st['late']}곳), 이번 주 행사 {st['wk']}개, 유치원 {st['kin']}곳, 학원 교습비까지. 회원가입 없는 무료 육아 정보 — 아이랑 {nm}."
+    h = re.sub(r"<title>[^<]*</title>", f"<title>{E(title)}</title>", h, count=1)
+    h = re.sub(r'<meta name="description" content="[^"]*"', f'<meta name="description" content="{E(desc)}"', h, count=1)
+    g = [{"@context": "https://schema.org", "@type": "WebSite", "name": f"아이랑 {nm}", "url": site + "/", "inLanguage": "ko", "publisher": ORG},
+         {"@context": "https://schema.org", "@type": "WebApplication", "name": f"아이랑 {nm}", "url": site + "/", "applicationCategory": "LifestyleApplication",
+          "operatingSystem": "웹 (안드로이드·아이폰·PC 브라우저)", "description": intro, "isAccessibleForFree": True,
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "areaServed": sgg, "inLanguage": "ko", "author": ORG}]
+    canon = '' if 'rel="canonical"' in h else f'<link rel="canonical" href="{site}/">'
+    h = h.replace("</head>", canon + "".join(ld(x) for x in g) + "</head>", 1)
+    open(f, "w", encoding="utf-8").write(h)
+
+
+def page(c, key, path, title, desc, body, crumbs, index=True, lds=None, cta=None):
+    """공통 틀: 제목·설명·주소 표준·앱으로 가기 (index=False면 검색 제외 표시)
+    lds: 구조화 데이터 목록, cta: [(글자, 앱 주소 #…)] 앱의 그 화면으로 바로 가는 버튼"""
     site = f"https://{key}.songgollab.co.kr"
     col = c["colors"]
     nav = " › ".join(f'<a href="{u}">{E(t)}</a>' if u else E(t) for t, u in crumbs)
     now = datetime.now(KST).strftime("%Y-%m-%d")
+    bc = {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": t, **({"item": site + re.sub(r"(index)?\.html$", "", u)} if u else {"item": f"{site}/{path}"})} for i, (t, u) in enumerate(crumbs)]}
+    graph = [bc] + [x for x in (lds or []) if x]
+    for x in graph:
+        x.setdefault("@context", "https://schema.org")
+    btns = "".join(f'<a href="/?from=안내{E(h)}">{E(t)}</a>' for t, h in (cta or []))
     return f"""<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
@@ -92,6 +162,7 @@ def page(c, key, path, title, desc, body, crumbs, index=True):
 <meta property="og:type" content="website"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{site}/{path}"><meta property="og:image" content="{site}/icon-512.png"><meta property="og:locale" content="ko_KR">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/icon-192.png" type="image/png">
+{"".join(ld(x) for x in graph)}
 <style>
 :root{{--c:{col['city']};--ink:{col['ink']};--soft:{col['soft']}}}
 *{{box-sizing:border-box}}body{{margin:0;background:#F7F5F0;color:#1B2033;font:15px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}}
@@ -105,12 +176,16 @@ h1{{font-size:24px;line-height:1.35;margin:6px 0 6px;letter-spacing:-.4px}}h2{{f
 table{{width:100%;border-collapse:collapse;font-size:14px}}td,th{{padding:8px 6px;border-bottom:1px solid #EEF0F4;text-align:left;vertical-align:top}}th{{color:#6B7280;font-weight:700;font-size:12.5px}}
 .num{{text-align:right;white-space:nowrap}}.sub{{color:#6B7280;font-size:12.5px}}.kpi{{display:flex;gap:10px;flex-wrap:wrap}}.kpi div{{flex:1;min-width:120px;background:var(--soft);border-radius:12px;padding:10px 12px}}.kpi b{{display:block;font-size:20px;color:var(--ink)}}
 footer{{margin-top:28px;font-size:12px;color:#6B7280;line-height:1.7}}
+.go{{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}}.go a{{background:var(--c);color:#fff;text-decoration:none;font-weight:700;font-size:14px;border-radius:12px;padding:9px 13px}}
+.keep{{display:flex;gap:10px;align-items:center}}.keep b{{display:block}}.faq p{{margin:8px 0 12px}}
 </style></head><body><div class="w">
 <div class="top"><img src="/icon-192.png" alt=""><b>아이랑 <span>{E(c['name'])}</span></b></div>
 <div class="crumb">{nav}</div>
 {body}
-<a class="app" href="/">아이랑 {E(c['name'])} 앱으로 보기 — 우리 아이 학교·급식·학원 한곳에</a>
-<footer>아이랑은 공공기관이 아닌 송골랩이 만든 무료 서비스예요. 공공데이터(나이스 교육정보 개방포털, 유치원 알리미, 도서관 정보나루, 국립중앙의료원 등)를 모아 보여 드려요.
+{f'<div class="go">{btns}</div>' if btns else ''}
+<a class="app" href="/?from=안내">아이랑 {E(c['name'])} 앱으로 보기 — 우리 아이 학교·급식·학원 한곳에</a>
+<div class="card keep"><span style="font-size:26px">📲</span><div><b>홈 화면에 추가하고 알림 켜기</b><span class="sub">가입 없이 무료예요. 평일 점심 메뉴, 주말 무료 행사를 알려 드려요. <a href="/?from=안내#home">앱에서 켜기 ›</a></span></div></div>
+<footer>아이랑은 공공기관이 아닌 송골랩이 만든 무료 서비스예요. 회원가입 없이 쓰고, 개인정보를 받지 않아요. <a href="https://airang.songgollab.co.kr/about">아이랑 소개</a> 공공데이터(나이스 교육정보 개방포털, 유치원 알리미, 도서관 정보나루, 국립중앙의료원 등)를 모아 보여 드려요.
 정보는 바뀔 수 있으니 방문 전 꼭 전화로 확인해 주세요. 마지막 갱신 {now}.</footer>
 </div>
 <script data-goatcounter="https://{key}-edu-app.goatcounter.com/count" data-goatcounter-settings='{{"no_onload":true}}' async src="https://gc.zgo.at/count.js"></script>
@@ -141,12 +216,12 @@ def build_city(key, out, data):
     os.makedirs(os.path.join(gd, "academy"), exist_ok=True)
     pages = []
 
-    def write(path, title, desc, body, crumbs):
+    def write(path, title, desc, body, crumbs, lds=None, cta=None):
         p = os.path.join(root, path)
         os.makedirs(os.path.dirname(p), exist_ok=True)
         pretty = re.sub(r"(index)?\.html$", "", path)   # Cloudflare Pages는 .html 없는 주소로 보여 줌
         idx = indexable(key, pretty, title)
-        doc = page(c, key, pretty, title, desc, body, crumbs, idx)
+        doc = page(c, key, pretty, title, desc, body, crumbs, idx, lds, cta)
         doc = re.sub(r'(href="/guide/[^"]*?)\.html"', r'\1"', doc)
         open(p, "w", encoding="utf-8").write(doc)
         pages.append((pretty, idx, hashlib.sha1((title + desc + body).encode("utf-8")).hexdigest()[:16]))   # 지문: 날짜 같은 매일 바뀌는 글자는 빼고 내용만
@@ -212,10 +287,13 @@ def build_city(key, out, data):
     if kin:
         rows = "".join(f"<tr><td><b>{E(k['n'])}</b><div class='sub'>{E(k.get('type'))} · {E(k.get('dong'))} · {E(k.get('tel'))}</div></td><td class='num'>{k.get('cap') or ''}</td><td>{E(k.get('time'))}</td></tr>" for k in sorted(kin, key=lambda k: (k.get('type', '')[:2] != '공립', k.get('dong', ''), k['n'])))
         pub = sum(1 for k in kin if (k.get("type") or "").startswith("공립"))
+        kqa = [(f"{sgg} 공립 유치원은 몇 곳인가요?", f"유치원 알리미 기준 {sgg} 유치원 {len(kin)}곳 가운데 공립이 {pub}곳, 사립이 {len(kin) - pub}곳이에요."),
+               ("유치원 빈자리와 한 달 비용도 볼 수 있나요?", f"아이랑 {nm} 앱의 유치원 메뉴에서 반별 빈자리와 학부모가 내는 한 달 비용(유치원 알리미 공시)을 비교할 수 있어요.")]
         write("guide/kinder.html", f"{sgg} 유치원 {len(kin)}곳 (공립 {pub}곳) 정원·운영시간 | 아이랑 {nm}",
               f"{sgg} 유치원 {len(kin)}곳(공립 {pub}곳)의 정원, 운영시간, 연락처를 동네별로 정리했어요.",
               f"""<h1>{E(sgg)} 유치원 {len(kin)}곳</h1><p class="lead">공립 {pub}곳, 사립 {len(kin) - pub}곳이에요. 유치원 알리미 자료로 정원과 운영시간을 모았어요.</p>
-<div class="card"><table><tr><th>유치원</th><th class="num">정원</th><th>운영시간</th></tr>{rows}</table></div>""", [home, ("유치원", None)])
+<div class="go"><a href="/?from=안내#kinders">🧸 빈자리·한 달 비용 보기 (앱)</a></div>
+<div class="card"><table><tr><th>유치원</th><th class="num">정원</th><th>운영시간</th></tr>{rows}</table></div>{faq_html(kqa)[0]}""", [home, ("유치원", None)], [faq_html(kqa)[1]], [("🧸 유치원 빈자리·비용", "#kinders"), ("👶 어린이집", "#cares")])
 
     # ── 도서관
     if libs:
@@ -225,32 +303,94 @@ def build_city(key, out, data):
               f"""<h1>{E(sgg)} 도서관 {len(libs)}곳 운영시간·휴관일</h1><p class="lead">공공도서관과 어린이도서관의 운영시간과 휴관일이에요.</p>
 <div class="card"><table><tr><th>도서관</th><th>운영시간</th></tr>{rows}</table></div>""", [home, ("도서관", None)])
 
-    # ── 소아청소년과
+    # ── 소아청소년과 (12-17: 맨 위에 답, 구별 페이지, 앱 '지금 진료 중'으로 바로 가기, 자주 묻는 질문)
     peds = [x for x in hos.get("clinics") or [] if "소아청소년과" in (x.get("d") or []) or "소아" in x.get("n", "")]
+    hupd = str(hos.get("updated_at") or hos.get("updated") or "")[:10]
+    def hrs(h):
+        h = h or []
+        def one(s): return f"{s[:2]}:{s[2:4]}~{s[4:6]}:{s[6:8]}" if s and len(s) == 8 else "휴진"
+        return f"평일 {one(h[0] if h else '')} · 토 {one(h[5] if len(h) > 5 else '')} · 일 {one(h[6] if len(h) > 6 else '')}"
+    def is_late(x): return any(s and len(s) == 8 and s[4:6] >= "20" for s in (x.get("h") or [])[:5])
+    def is_sat(x): return len(x.get("h") or []) > 5 and bool(x["h"][5])
+    def is_sun(x): return len(x.get("h") or []) > 6 and bool(x["h"][6])
+    gus = {}
+    for x in peds:
+        if x.get("g"):
+            gus.setdefault(x["g"], []).append(x)
+    gus = {g: v for g, v in gus.items() if len(v) >= 8} if len(gus) >= 2 else {}
+    def peds_page(lst, place, path, crumbs, gu=""):
+        late, sat, sun = [x for x in lst if is_late(x)], [x for x in lst if is_sat(x)], [x for x in lst if is_sun(x)]
+        rows = "".join(f"<tr><td><b>{E(x['n'])}</b><div class='sub'>{E(x.get('a'))}{' · ' + E(tel(x.get('t'))) if tel(x.get('t')) else ''}</div></td><td>{hrs(x.get('h'))}</td></tr>"
+                       for x in sorted(lst, key=lambda x: (not is_late(x), not is_sun(x), x['n'])))
+        pick = lambda l: ", ".join(x["n"] for x in l[:3])
+        ans = (f"{place} 소아청소년과는 {len(lst)}곳이에요. 평일 저녁 8시 넘어서까지 여는 곳은 {len(late)}곳" + (f"({pick(late)} 등)" if late else "")
+               + f", 토요일 진료 {len(sat)}곳, 일요일 진료 {len(sun)}곳" + (f"({pick(sun)} 등)" if sun else "") + "이에요.")
+        qa = [(f"{place}에 밤늦게 여는 소아과가 있나요?", f"평일 저녁 8시 넘어서까지 진료하는 소아청소년과가 {len(late)}곳 있어요." + (f" 예: {pick(late)}." if late else "") + " 진료 시간은 바뀔 수 있으니 가기 전에 전화로 꼭 확인해 주세요."),
+              (f"{place}에서 일요일에 문 여는 소아과는?", f"일요일 진료 시간이 등록된 곳은 {len(sun)}곳이에요." + (f" 예: {pick(sun)}." if sun else "") + " 공휴일은 병원마다 달라요."),
+              ("지금 진료 중인 곳만 볼 수 있나요?", f"아이랑 {nm} 앱의 동네병원 메뉴에서 '지금 진료 중'을 고르면 지금 시각 기준으로 문 연 곳만 보여요. 전화·길찾기 버튼도 있어요."),
+              ("아이가 많이 아프면 어떻게 하나요?", "숨쉬기 힘들거나 의식이 흐린 등 위급하면 바로 119에 전화하세요. 가까운 응급실은 아이랑 동네병원 메뉴의 응급실 탭에서 볼 수 있어요.")]
+        fh, fl = faq_html(qa)
+        chips = ("<h2>구별로 보기</h2><div class='chips'>" + "".join(f'<a href="/guide/pediatrics/{E(g)}.html">{E(g)} {len(v)}곳</a>' for g, v in sorted(gus.items(), key=lambda kv: -len(kv[1]))) + "</div>") if gus and not gu else ""
+        back = f"<p class='sub'><a href='/guide/pediatrics.html'>← {E(sgg)} 소아과 전체 보기</a></p>" if gu else ""
+        items = {"@type": "ItemList", "name": f"{place} 소아청소년과", "numberOfItems": len(lst), "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "item": {"@type": "MedicalClinic", "name": x["n"], "address": x.get("a") or "", **({"telephone": tel(x.get("t"))} if tel(x.get("t")) else {})}}
+            for i, x in enumerate(sorted(lst, key=lambda x: (not is_late(x), not is_sun(x), x['n']))[:30])]}
+        write(path, f"{place} 소아과 {len(lst)}곳 · 야간 {len(late)}곳·일요일 {len(sun)}곳 진료 | 아이랑 {nm}",
+              f"{place} 소아청소년과 {len(lst)}곳의 진료 시간. 저녁 8시 넘어 여는 곳 {len(late)}곳, 토요일 {len(sat)}곳, 일요일 {len(sun)}곳을 먼저 보여 드려요.",
+              f"""<h1>{E(place)} 소아청소년과 {len(lst)}곳 진료 시간</h1>
+<p class="lead"><b>{E(ans)}</b> 위급하면 바로 <b>119</b>에 전화하세요.</p>
+<div class="kpi"><div>소아청소년과<b>{len(lst)}곳</b></div><div>야간(20시 이후)<b>{len(late)}곳</b></div><div>토요일<b>{len(sat)}곳</b></div><div>일요일<b>{len(sun)}곳</b></div></div>
+<div class="go"><a href="/?from=안내#hospnow{'/' + E(gu) if gu else ''}">🟢 지금 진료 중인 곳만 보기</a></div>
+<p class="sub">건강보험심사평가원 공공데이터 · {E(hupd) or '매주'} 기준 · 지금 문 열었는지는 앱에서 시각 기준으로 바로 보여 드려요.</p>
+{chips}<div class="card"><table><tr><th>병원</th><th>진료 시간</th></tr>{rows}</table></div>{back}{fh}""",
+              crumbs, [items, fl], [("🟢 지금 진료 중 소아과", "#hospnow" + ("/" + gu if gu else "")), ("🚑 응급실·약국", "#hosp")])
     if peds:
-        def hrs(h):
-            h = h or []
-            def one(s): return f"{s[:2]}:{s[2:4]}~{s[4:6]}:{s[6:8]}" if s and len(s) == 8 else "휴진"
-            return f"평일 {one(h[0] if h else '')} · 토 {one(h[5] if len(h) > 5 else '')} · 일 {one(h[6] if len(h) > 6 else '')}"
-        late = [x for x in peds if any(s and len(s) == 8 and s[4:6] >= "20" for s in (x.get("h") or [])[:5])]
-        sun = [x for x in peds if len(x.get("h") or []) > 6 and x["h"][6]]
-        rows = "".join(f"<tr><td><b>{E(x['n'])}</b><div class='sub'>{E(x.get('a'))}</div></td><td>{hrs(x.get('h'))}</td></tr>" for x in sorted(peds, key=lambda x: (x not in late, x not in sun, x['n'])))
-        write("guide/pediatrics.html", f"{sgg} 소아과 {len(peds)}곳 · 야간·일요일 진료 | 아이랑 {nm}",
-              f"{sgg} 소아청소년과 {len(peds)}곳의 진료 시간. 저녁 8시 넘어 여는 곳 {len(late)}곳, 일요일에 여는 곳 {len(sun)}곳을 먼저 보여 드려요.",
-              f"""<h1>{E(sgg)} 소아청소년과 {len(peds)}곳 진료 시간</h1>
-<p class="lead">저녁 8시 넘어 여는 곳 {len(late)}곳, 일요일에 여는 곳 {len(sun)}곳을 위에 보여 드려요. 위급하면 바로 <b>119</b>에 전화하세요.</p>
-<div class="kpi"><div>소아청소년과<b>{len(peds)}곳</b></div><div>야간(20시 이후)<b>{len(late)}곳</b></div><div>일요일 진료<b>{len(sun)}곳</b></div></div>
-<div class="card"><table><tr><th>병원</th><th>진료 시간</th></tr>{rows}</table></div>""", [home, ("소아과", None)])
+        peds_page(peds, sgg, "guide/pediatrics.html", [home, ("소아과", None)])
+        for g, v in gus.items():
+            peds_page(v, f"{sgg} {g}", f"guide/pediatrics/{g}.html", [home, ("소아과", "/guide/pediatrics.html"), (g, None)], g)
 
-    # ── 행사
-    today = datetime.now(KST).strftime("%Y-%m-%d")
+    # ── 행사 (12-17: 검색에 다시 넣음 — 이번 주·다음 주로 나누고 날짜·시간·대상·요금, Event 구조화 데이터)
+    now_d = datetime.now(KST)
+    today = now_d.strftime("%Y-%m-%d")
     evs = [e for e in (ev.get("city") or []) + (ev.get("lib") or []) if (e.get("end") or e.get("start") or "9") >= today]
-    if True:   # 행사가 없어도 주소는 남김 (예전엔 사라져서 404) — 검색에는 안 넣음
-        rows = "".join(f"<tr><td><b>{E(e['title'])}</b><div class='sub'>{E(e.get('place') or e.get('lib'))}</div></td><td class='num'>{E(e.get('start', '')[5:].replace('-', '/'))}{' ~ ' + E(e.get('end', '')[5:].replace('-', '/')) if e.get('end') and e.get('end') != e.get('start') else ''}</td></tr>" for e in evs[:60])
-        write("guide/events.html", f"{sgg} 아이와 갈 만한 곳 · 행사 {len(evs)}개 | 아이랑 {nm}",
-              f"{sgg}에서 아이와 함께 갈 만한 공연·축제·체험 프로그램 {len(evs)}개를 날짜순으로 모았어요.",
-              f"""<h1>{E(sgg)} 아이와 갈 만한 곳 · 행사</h1><p class="lead">{f"앞으로 열리는 아이·가족 공연, 축제, 체험 프로그램 {len(evs)}개예요." if evs else "지금은 예정된 행사가 없어요. 새 행사가 올라오면 여기에 보여 드려요."}</p>
-{f'<div class="card"><table><tr><th>행사</th><th class="num">날짜</th></tr>{rows}</table></div>' if evs else ''}""", [home, ("행사", None)])
+    evs.sort(key=lambda e: (max(e.get("start") or today, today), e.get("title", "")))
+    sun_d = (now_d + timedelta(days=6 - now_d.weekday())).strftime("%Y-%m-%d")
+    nsun_d = (now_d + timedelta(days=13 - now_d.weekday())).strftime("%Y-%m-%d")
+    def md(d):
+        try:
+            t = datetime.strptime(d, "%Y-%m-%d"); return f"{t.month}/{t.day}({'월화수목금토일'[t.weekday()]})"
+        except Exception:
+            return ""
+    def on_or_before(e, d): return (e.get("start") or today) <= d
+    wk = [e for e in evs if on_or_before(e, sun_d)]
+    nx = [e for e in evs if e not in wk and on_or_before(e, nsun_d)]
+    later = [e for e in evs if e not in wk and e not in nx]
+    def evrow(e):
+        when = md(e.get("start", "")) + (" ~ " + md(e["end"]) if e.get("end") and e.get("end") != e.get("start") else "")
+        sub = " · ".join(x for x in (e.get("place") or e.get("lib"), e.get("grade") or e.get("target"), ("무료" if e.get("free") else (e.get("price") + "원" if e.get("price") and str(e.get("price"))[0].isdigit() else e.get("price") or ""))) if x)
+        tm = e.get("time") or e.get("period") or ""
+        link = e.get("link") or ""
+        t = f'<a href="{E(link)}" rel="nofollow noopener" target="_blank">{E(e["title"])}</a>' if link.startswith("http") else E(e["title"])
+        return f"<tr><td><b>{t}</b><div class='sub'>{E(sub)}</div>{f'<div class=sub>{E(tm[:80])}</div>' if tm else ''}</td><td class='num'>{E(when)}</td></tr>"
+    def sec(label, lst):
+        return f"<h2>{label} {len(lst)}개</h2><div class='card'><table>{''.join(evrow(e) for e in lst[:40])}</table></div>" if lst else ""
+    ans = (f"{md(today)} 기준, 이번 주(일요일까지) {sgg}에서 아이와 갈 만한 공연·체험·도서관 프로그램은 {len(wk)}개예요."
+           + (f" 예: {', '.join(e['title'] for e in wk[:3])}." if wk else "") + (f" 다음 주에는 {len(nx)}개가 더 있어요." if nx else ""))
+    evld = {"@type": "ItemList", "name": f"{sgg} 아이와 갈 만한 행사", "numberOfItems": len(evs), "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "item": {"@type": "Event", "name": e["title"], "startDate": e.get("start") or today, "endDate": e.get("end") or e.get("start") or today,
+         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+         "location": {"@type": "Place", "name": e.get("place") or e.get("lib") or sgg, "address": sgg}, **({"isAccessibleForFree": True} if e.get("free") else {}),
+         **({"url": e["link"]} if str(e.get("link") or "").startswith("http") else {})}} for i, e in enumerate(evs[:30])]} if evs else None
+    qa = [(f"이번 주말 {sgg}에서 아이와 갈 만한 곳은?", ans),
+          ("무료 행사만 볼 수 있나요?", f"아이랑 {nm} 앱의 문화생활 메뉴에서 무료·연령별로 골라 볼 수 있어요. 행사 정보는 시청·도서관 공지를 매일 모아요.")] if evs else []
+    fh, fl = faq_html(qa)
+    write("guide/events.html", f"{sgg} 이번 주말 아이와 갈 만한 곳 · 행사 {len(evs)}개 ({md(today)} 기준) | 아이랑 {nm}",
+          f"{sgg}에서 이번 주 {len(wk)}개, 다음 주 {len(nx)}개 — 아이와 갈 만한 공연·체험·도서관 프로그램을 날짜·장소·대상·요금과 함께 모았어요.",
+          f"""<h1>{E(sgg)} 이번 주말 아이와 갈 만한 곳 · 행사</h1>
+<p class="lead">{f"<b>{E(ans)}</b>" if evs else "지금은 예정된 행사가 없어요. 새 행사가 올라오면 여기에 보여 드려요."}</p>
+{f'<div class="kpi"><div>이번 주<b>{len(wk)}개</b></div><div>다음 주<b>{len(nx)}개</b></div><div>무료<b>{sum(1 for e in evs if e.get("free"))}개</b></div></div>' if evs else ''}
+<p class="sub">시청 문화행사·도서관 프로그램 공지를 매일 모아요 · {E(md(today))} 갱신 · 요금·예약은 원문에서 꼭 확인해 주세요.</p>
+{sec("이번 주", wk)}{sec("다음 주", nx)}{sec("그 뒤", later)}{fh}""", [home, ("행사", None)], [evld, fl], [("🎪 앱에서 행사 보기", "#events")])
 
     # ── 겨울방학: 학교별 방학 시작일·졸업식 (나이스 학사일정)
     lat = load(data, key, "latest") or {}
@@ -319,7 +459,7 @@ def build_city(key, out, data):
     if len(win) >= 3: links.append(("겨울방학 날짜 (학교별)", "/guide/winter.html", f"{len(win)}곳"))
     if els: links.append(("초등학교 입학 준비", "/guide/school-start.html", f"{len(els)}곳"))
     body = f"""<h1>{E(sgg)} 아이 키우는 집을 위한 동네 정보</h1>
-<p class="lead">학원·교습비, 유치원, 도서관, 소아과, 아이와 갈 만한 곳을 공공데이터로 모아 매일 새로 고쳐요.</p>
+<p class="lead"><b>아이랑 {E(nm)}</b>은 송골랩이 만든 무료 지역 육아 정보 서비스예요. 회원가입 없이 {E(sgg)}의 학교 급식·학사일정, 소아과 진료 시간, 유치원·어린이집, 학원 교습비, 도서관, 아이와 갈 만한 행사를 공공데이터로 모아 매일 새로 고쳐요. 경기·서울·인천·충남·충북 93개 시·군·구에서 같은 방식으로 열려 있어요.</p>
 <div class="card"><table>{''.join(f'<tr><td><a href="{u}"><b>{E(t)}</b></a></td><td class="num">{E(n)}</td></tr>' for t, u, n in links)}</table></div>
 <h2>과목별 학원</h2><div class="chips">{''.join(f'<a href="/guide/academy/{s}.html">{E(l)}학원 {n}</a>' for s, l, n in subj_links)}</div>"""
     write("guide/index.html", f"{sgg} 학원·유치원·도서관·소아과 정보 | 아이랑 {nm}",
@@ -337,11 +477,82 @@ def build_city(key, out, data):
     open(os.path.join(root, "sitemap.xml"), "w", encoding="utf-8").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"<url><loc>{E(u)}</loc>" + (f"<lastmod>{lastmod(u, h)}</lastmod>" if h else "") + "</url>\n" for u, h in urls) + "</urlset>\n")
-    open(os.path.join(root, "robots.txt"), "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\nSitemap: {site}/sitemap.xml\n")
+    open(os.path.join(root, "robots.txt"), "w", encoding="utf-8").write(robots(site))
+    st = {"peds": len(peds), "late": sum(1 for x in peds if is_late(x)) if peds else 0, "sun": sum(1 for x in peds if is_sun(x)) if peds else 0,
+          "evs": len(evs), "wk": len(wk), "kin": len(kin), "pub": sum(1 for k in kin if (k.get("type") or "").startswith("공립")),
+          "aca": len(aca), "libs": len(libs), "win": len(win) if len(win) >= 3 else 0, "date": today}
+    STATS[key] = st
+    home_summary(key, out, c, sgg, st)
     ico = os.path.join(HERE, "cities", key, "favicon.ico")   # 도시 아이콘으로 만든 것 (icon-192.png → 16·32·48)
     if os.path.exists(ico):
         shutil.copyfile(ico, os.path.join(root, "favicon.ico"))
     return len(pages), sum(1 for _, idx, _ in pages if idx)
+
+
+SIDO_FULL = (("경기", "경기도"), ("서울", "서울특별시"), ("인천", "인천광역시"), ("충남", "충청남도"), ("충북", "충청북도"))
+ABOUT_QA = [
+    ("아이랑은 어떤 서비스인가요?", "아이랑은 송골랩(SONGGOLLAB)이 만든 무료 지역 육아 정보 웹앱이에요. 우리 동네 학교 급식·학사일정, 지금 진료 중인 소아과, 유치원·어린이집 빈자리와 비용, 학원 교습비, 도서관, 주말 행사, 놓치기 쉬운 혜택을 한곳에서 보여 줘요."),
+    ("회원가입이나 설치가 필요한가요?", "아니요. 회원가입 없이 인터넷 주소로 바로 써요. 휴대폰에서 '홈 화면에 추가'를 하면 앱처럼 쓸 수 있고, 원하면 급식·행사 알림도 받을 수 있어요."),
+    ("개인정보를 저장하나요?", "아니요. 아이 학교 같은 설정은 그 휴대폰 안에만 저장되고 서버로 보내지 않아요. 방문 수는 쿠키 없이 개인을 알 수 없는 방식으로만 세요."),
+    ("어느 지역에서 쓸 수 있나요?", "경기도 31개 시·군, 서울 25개 구, 인천 11곳, 충청남도 15개 시·군, 충청북도 11개 시·군 등 93곳에서 열려 있어요. 도시마다 주소가 따로 있어요(예: yongin.songgollab.co.kr)."),
+    ("정보는 어디서 오고 얼마나 자주 바뀌나요?", "나이스 교육정보 개방포털, 건강보험심사평가원·국립중앙의료원, 유치원 알리미, 어린이집 정보공개포털, 도서관 정보나루, 기상청, 각 시청 공지 같은 공공데이터를 매일 자동으로 모아요. 정보는 바뀔 수 있으니 방문 전에 꼭 확인해 주세요."),
+    ("돈이 드나요?", "무료예요. 병원·약국 광고는 받지 않아요."),
+]
+
+
+def entry_hub(ent, today):
+    """입구(airang.songgollab.co.kr)를 93개 도시를 묶는 중심 페이지로: 도시별 숫자 요약(HTML) + 아이랑 소개 페이지 + 구조화 데이터 (2026-12-17)"""
+    f = os.path.join(ent, "index.html")
+    if not os.path.exists(f):
+        return
+    h = open(f, encoding="utf-8").read()
+    tot = {k: sum(v.get(k, 0) for v in STATS.values()) for k in ("peds", "late", "kin", "aca", "evs")}
+    secs = ""
+    for sd, full in SIDO_FULL:
+        cs = sorted([(k, c) for k, c in CFG["cities"].items() if c.get("sido", "경기") == sd], key=lambda kc: kc[1]["name"])
+        if not cs:
+            continue
+        secs += f"<h3>{full} {len(cs)}곳</h3><ul>" + "".join(
+            f'<li><a href="https://{k}.songgollab.co.kr/">아이랑 {E(c["name"])}</a> — '
+            + E(" · ".join(x for x in (f"소아과 {STATS[k]['peds']}곳" if STATS.get(k, {}).get("peds") else "", f"행사 {STATS[k]['evs']}개" if STATS.get(k, {}).get("evs") else "",
+                                      f"유치원 {STATS[k]['kin']}곳" if STATS.get(k, {}).get("kin") else "") if x))
+            + f' · <a href="https://{k}.songgollab.co.kr/guide/">동네 정보</a></li>' for k, c in cs) + "</ul>"
+    hub = (f'<details class="lift guides"><summary>📍 93개 도시 한눈에 보기 (소아과 {tot["peds"]:,}곳 · 유치원 {tot["kin"]:,}곳 · 학원 {tot["aca"]:,}곳)</summary>'
+           f'<p>아이랑은 송골랩이 만든 무료 지역 육아 정보 서비스예요. 회원가입 없이 우리 동네 급식·소아과·유치원·학원·행사를 공공데이터로 모아 매일 새로 고쳐요. <a href="/about">아이랑 소개</a></p>{secs}'
+           f'<p class="sub">{E(today)} 기준 숫자예요.</p></details>')
+    h = re.sub(r'<details class="lift guides">.*?</details>', lambda m: hub, h, count=1, flags=re.S)
+    g = [{"@context": "https://schema.org", "@type": "WebSite", "name": "아이랑", "alternateName": "아이랑 (송골랩)", "url": "https://airang.songgollab.co.kr/", "inLanguage": "ko", "publisher": ORG},
+         dict(ORG, **{"@context": "https://schema.org", "brand": {"@type": "Brand", "name": "아이랑"}})]
+    h = h.replace("</head>", '<link rel="canonical" href="https://airang.songgollab.co.kr/">' + "".join(ld(x) for x in g) + "</head>", 1)
+    open(f, "w", encoding="utf-8").write(h)
+    # 아이랑 소개 페이지 (/about) — AI·검색이 그대로 인용하기 좋은 짧은 문단과 자주 묻는 질문
+    fh, fl = faq_html(ABOUT_QA)
+    lst = "".join(f"<li><b>{full}</b>: " + ", ".join(f'<a href="https://{k}.songgollab.co.kr/">{E(c["name"])}</a>' for k, c in sorted([(k, c) for k, c in CFG["cities"].items() if c.get("sido", "경기") == sd], key=lambda kc: kc[1]["name"])) + "</li>" for sd, full in SIDO_FULL)
+    app_ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": "아이랑", "url": "https://airang.songgollab.co.kr/", "applicationCategory": "LifestyleApplication",
+              "operatingSystem": "웹 (안드로이드·아이폰·PC 브라우저)", "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+              "description": ABOUT_QA[0][1], "author": ORG, "inLanguage": "ko"}
+    fl["@context"] = "https://schema.org"
+    about = f"""<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>아이랑 소개 — 회원가입 없는 무료 지역 육아 정보 앱 (93개 시·군·구) | 송골랩</title>
+<meta name="description" content="아이랑은 송골랩이 만든 무료 지역 육아 정보 웹앱이에요. 회원가입 없이 급식·소아과·유치원 빈자리·학원 교습비·주말 행사를 경기·서울·인천·충남·충북 93곳에서 봐요.">
+<link rel="canonical" href="https://airang.songgollab.co.kr/about"><link rel="icon" href="/favicon.ico">
+{ld(app_ld)}{ld(fl)}
+<style>body{{margin:0;background:#F7F5F0;color:#1B2033;font:15px/1.7 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}}.w{{max-width:760px;margin:0 auto;padding:20px 16px 40px}}
+h1{{font-size:24px;line-height:1.35}}h2{{font-size:18px;margin-top:26px}}.card{{background:#fff;border-radius:16px;padding:14px 16px;margin:10px 0}}a{{color:#1E6A41}}.sub{{color:#6B7280;font-size:13px}}
+.btn{{display:block;text-align:center;background:#2F8F5B;color:#fff;text-decoration:none;font-weight:800;border-radius:14px;padding:13px;margin:16px 0}}</style></head>
+<body><div class="w"><p class="sub"><a href="/">아이랑</a> › 소개</p>
+<h1>아이랑 — 회원가입 없는 무료 지역 육아 정보 앱</h1>
+<p><b>아이랑은 송골랩(SONGGOLLAB)이 만든 무료 지역 육아 정보 웹앱이에요.</b> 경기·서울·인천·충남·충북 93개 시·군·구에서, 우리 동네 학교 급식과 학사일정, 지금 진료 중인 소아과, 유치원·어린이집 빈자리와 한 달 비용, 학원 교습비, 도서관, 주말 행사, 놓치기 쉬운 혜택을 한곳에서 보여 줘요. 회원가입과 설치 없이 바로 쓰고, 개인정보를 받지 않아요.</p>
+<div class="card"><b>지금 모아 둔 정보 ({E(today)} 기준)</b><br>소아청소년과 {tot['peds']:,}곳(저녁 8시 이후 {tot['late']:,}곳) · 유치원 {tot['kin']:,}곳 · 학원·교습소 {tot['aca']:,}곳 · 앞으로 열리는 아이 행사 {tot['evs']:,}개</div>
+<a class="btn" href="/">우리 동네 아이랑 고르기</a>
+{fh}
+<h2>열려 있는 지역</h2><ul>{lst}</ul>
+<p class="sub">아이랑은 공공기관이 아닌 송골랩이 만든 서비스예요. 공공데이터를 모아 보여 드리며, 정보는 바뀔 수 있으니 방문 전 꼭 확인해 주세요. 만든 곳 <a href="https://songgollab.co.kr">송골랩</a> · 문의 songgollab@gmail.com</p>
+</div></body></html>"""
+    open(os.path.join(ent, "about.html"), "w", encoding="utf-8").write(about)
+    sm = os.path.join(ent, "sitemap.xml")
+    open(sm, "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        "<url><loc>https://airang.songgollab.co.kr/</loc></url>\n" f"<url><loc>https://airang.songgollab.co.kr/about</loc><lastmod>{today}</lastmod></url>\n</urlset>\n")
 
 
 if __name__ == "__main__":
@@ -367,7 +578,8 @@ if __name__ == "__main__":
         open(os.path.join(ent, "sitemap-all.xml"), "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             + "".join(f"<sitemap><loc>https://{k}.songgollab.co.kr/sitemap.xml</loc></sitemap>\n" for k in CFG["cities"])
             + "<sitemap><loc>https://airang.songgollab.co.kr/sitemap.xml</loc></sitemap>\n</sitemapindex>\n")
-        open(os.path.join(ent, "robots.txt"), "w", encoding="utf-8").write("User-agent: *\nAllow: /\nSitemap: https://airang.songgollab.co.kr/sitemap.xml\n")
+        open(os.path.join(ent, "robots.txt"), "w", encoding="utf-8").write(robots("https://airang.songgollab.co.kr"))
+        entry_hub(ent, today)
         if os.path.exists(os.path.join(HERE, "entry", "favicon.ico")):
             shutil.copyfile(os.path.join(HERE, "entry", "favicon.ico"), os.path.join(ent, "favicon.ico"))
     if a.state:
