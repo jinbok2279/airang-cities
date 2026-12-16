@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16 19:04:37",
+ "updated_at": "2026-12-17 07:01:29",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -224,6 +224,21 @@
    "link": "https://search.naver.com/search.naver?query=%EC%84%9C%EC%9A%B8%20%EC%99%95%EA%B6%81%EC%88%98%EB%AC%B8%EC%9E%A5%20%EA%B5%90%EB%8C%80%EC%9D%98%EC%8B%9D"
   },
   {
+   "id": "T2640874",
+   "title": "서울라이트 DDP 겨울",
+   "start": "2026-12-17",
+   "end": "2026-12-31",
+   "place": "중구 을지로 281 (을지로7가)",
+   "time": "",
+   "grade": "",
+   "price": "",
+   "free": false,
+   "kind": "축제",
+   "src": "tour",
+   "img": "https://tong.visitkorea.or.kr/cms/resource/16/4185716_image2_1.png",
+   "link": "https://search.naver.com/search.naver?query=%EC%84%9C%EC%9A%B8%EB%9D%BC%EC%9D%B4%ED%8A%B8%20DDP%20%EA%B2%A8%EC%9A%B8"
+  },
+  {
    "id": "T1095732",
    "title": "서울빛초롱축제",
    "start": "2026-12-11",
@@ -267,21 +282,6 @@
    "src": "tour",
    "img": "https://tong.visitkorea.or.kr/cms/resource/01/4060301_image2_1.png",
    "link": "https://search.naver.com/search.naver?query=%ED%8E%98%EC%9D%B8%ED%84%B0%EC%A6%88"
-  },
-  {
-   "id": "T2640874",
-   "title": "서울라이트 DDP 겨울",
-   "start": "2026-12-17",
-   "end": "2026-12-31",
-   "place": "중구 을지로 281 (을지로7가)",
-   "time": "",
-   "grade": "",
-   "price": "",
-   "free": false,
-   "kind": "축제",
-   "src": "tour",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/16/4185716_image2_1.png",
-   "link": "https://search.naver.com/search.naver?query=%EC%84%9C%EC%9A%B8%EB%9D%BC%EC%9D%B4%ED%8A%B8%20DDP%20%EA%B2%A8%EC%9A%B8"
   },
   {
    "id": "S4d2b6ce159",
@@ -420,6 +420,26 @@
   }
  ],
  "lib": [
+  {
+   "id": "RS261021093100934128",
+   "title": "[서소문성지 역사박물관] (주말) 《소나무, 경계없는 울림》 전시 연계 프로그램 조각조각 앞치마 만들기",
+   "lib": "서소문성지역사박물관",
+   "target": "초등학생(1~3학년 )",
+   "place": "서소문성지역사박물관",
+   "start": "2026-11-15",
+   "end": "2026-12-20",
+   "period": "",
+   "applyStart": "2026-10-21",
+   "applyEnd": "2026-12-20",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": true,
+   "src": "yeyak",
+   "kind": "교육체험",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261021093100934128"
+  },
   {
    "id": "RS261125091929353837",
    "title": "한남 숲놀이터 (안녕 겨울 숲, 안녕 정원 숲)",
@@ -628,6 +648,21 @@
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=8db368ddcce84feb8226f5e08418e840&thumb=Y"
   },
   {
+   "id": "S2117630730",
+   "title": "[서울디자인재단] 서울라이트 DDP 2026 겨울",
+   "start": "2026-12-17",
+   "end": "2026-12-31",
+   "place": "동대문디자인플라자(DDP) 전면부 및 일대",
+   "time": "18:00~22:00 / 금·토 12.24.(목)은 23시까지 연장운영",
+   "grade": "누구나",
+   "price": "",
+   "free": true,
+   "kind": "전시/미술",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160365&menuNo=200009",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=e81caf15ae7e426bace5ce63bbd2a59a&thumb=Y"
+  },
+  {
    "id": "Sc600734bce",
    "title": "[서울디자인재단] 현대카드 컬처프로젝트 31 웨인 티보 전 [The Order of Things]",
    "start": "2026-09-19",
@@ -718,21 +753,6 @@
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=4a76f7c512b74bf8a4e877bf2b194487&thumb=Y"
   },
   {
-   "id": "Seaa68b1544",
-   "title": "와이아트갤러리 기획전 [Latent]",
-   "start": "2026-12-09",
-   "end": "2026-12-16",
-   "place": "와이아트 갤러리",
-   "time": "평일 11:00~19:00 / 토요일 12:00~18:00 / 일요일 휴무",
-   "grade": "누구나",
-   "price": "",
-   "free": true,
-   "kind": "전시/미술",
-   "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160460&menuNo=200009",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=91b471be2e4c4e418a8b1e7810f37737&thumb=Y"
-  },
-  {
    "id": "RS251230093039477123",
    "title": "한양도성 유적전시관 전시 해설 운영(2026)",
    "lib": "한양도성유적전시관",
@@ -751,21 +771,6 @@
    "src": "yeyak",
    "kind": "전시/관람",
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S251230093039477123"
-  },
-  {
-   "id": "S2117630730",
-   "title": "[서울디자인재단] 서울라이트 DDP 2026 겨울",
-   "start": "2026-12-17",
-   "end": "2026-12-31",
-   "place": "동대문디자인플라자(DDP) 전면부 및 일대",
-   "time": "18:00~22:00 / 금·토 12.24.(목)은 23시까지 연장운영",
-   "grade": "누구나",
-   "price": "",
-   "free": true,
-   "kind": "전시/미술",
-   "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160365&menuNo=200009",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=e81caf15ae7e426bace5ce63bbd2a59a&thumb=Y"
   },
   {
    "id": "S4775ef6e4c",
