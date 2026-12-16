@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16 18:52:16",
+ "updated_at": "2026-12-17 06:47:34",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -151,6 +151,21 @@
    "src": "kopis",
    "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF306264",
    "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF306264_261112_141839.jpg"
+  },
+  {
+   "id": "Sdf7dfd62f5",
+   "title": "[강남문화재단] 강남심포니오케스트라 제121회 정기연주회 [2027 신년음악회]",
+   "start": "2027-01-20",
+   "end": "2027-01-20",
+   "place": "롯데콘서트홀",
+   "time": "19:30",
+   "grade": "만7세 이상 관람가",
+   "price": "R석 50,000원, S석 30,000원, A석 20,000원",
+   "free": false,
+   "kind": "클래식",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160555&menuNo=200008",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=74cbb2476e474f3590f2613820e23d8d&thumb=Y"
   }
  ],
  "lib": [
@@ -515,6 +530,26 @@
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S240607145943269835"
   },
   {
+   "id": "RS240607151203731220",
+   "title": "송파문화관광 해설(한성백제박물관길)",
+   "lib": "송파구청",
+   "target": "제한없음(초등6학년까지 보호자 동반 필수)",
+   "place": "송파구청",
+   "start": "2024-06-07",
+   "end": "2027-12-31",
+   "period": "",
+   "applyStart": "2024-06-07",
+   "applyEnd": "2027-12-31",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": true,
+   "src": "yeyak",
+   "kind": "역사",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S240607151203731220"
+  },
+  {
    "id": "RS240607152152531185",
    "title": "송파문화관광 해설(석촌동고분군길)",
    "lib": "송파구청",
@@ -557,16 +592,16 @@
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261128212010166723"
   },
   {
-   "id": "RS261103140208764871",
-   "title": "[12월 석촌호수 아뜰리에 교육 프로그램] 라인댄스",
+   "id": "RS261103135716221203",
+   "title": "[12월 석촌호수 아뜰리에 교육 프로그램] 밸리댄스",
    "lib": "석촌호수 아뜰리에",
-   "target": "성인, 청소년",
+   "target": "성인",
    "place": "석촌호수 아뜰리에",
-   "start": "2026-12-02",
-   "end": "2026-12-30",
+   "start": "2026-12-01",
+   "end": "2026-12-29",
    "period": "",
    "applyStart": "2026-11-20",
-   "applyEnd": "2026-12-30",
+   "applyEnd": "2026-12-29",
    "apply": "",
    "count": "",
    "status": "접수중",
@@ -574,27 +609,7 @@
    "free": true,
    "src": "yeyak",
    "kind": "교육체험",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261103140208764871"
-  },
-  {
-   "id": "RS261103141140763088",
-   "title": "[12월 석촌호수 아뜰리에 교육 프로그램] 소울댄스",
-   "lib": "석촌호수 아뜰리에",
-   "target": "성인, 청소년",
-   "place": "석촌호수 아뜰리에",
-   "start": "2026-12-02",
-   "end": "2026-12-30",
-   "period": "",
-   "applyStart": "2026-11-20",
-   "applyEnd": "2026-12-30",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": true,
-   "src": "yeyak",
-   "kind": "교육체험",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261103141140763088"
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261103135716221203"
   },
   {
    "id": "RS261103140945275750",
@@ -617,6 +632,26 @@
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261103140945275750"
   },
   {
+   "id": "RS261103135945867492",
+   "title": "[12월 석촌호수 아뜰리에 교육 프로그램] 코레오그래피",
+   "lib": "석촌호수 아뜰리에",
+   "target": "성인",
+   "place": "석촌호수 아뜰리에",
+   "start": "2026-12-01",
+   "end": "2026-12-29",
+   "period": "",
+   "applyStart": "2026-11-20",
+   "applyEnd": "2026-12-29",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": true,
+   "src": "yeyak",
+   "kind": "교육체험",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261103135945867492"
+  },
+  {
    "id": "RS261103132936088449",
    "title": "[12월 석촌호수 아뜰리에 교육 프로그램] 통기타",
    "lib": "석촌호수 아뜰리에",
@@ -637,16 +672,16 @@
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261103132936088449"
   },
   {
-   "id": "RS261103140542023182",
-   "title": "[12월 석촌호수 아뜰리에 교육 프로그램] 한국무용",
+   "id": "RS261103134909076480",
+   "title": "[12월 석촌호수 아뜰리에 교육 프로그램] 판소리",
    "lib": "석촌호수 아뜰리에",
    "target": "성인, 청소년",
    "place": "석촌호수 아뜰리에",
-   "start": "2026-12-02",
-   "end": "2026-12-30",
+   "start": "2026-12-01",
+   "end": "2026-12-29",
    "period": "",
    "applyStart": "2026-11-20",
-   "applyEnd": "2026-12-30",
+   "applyEnd": "2026-12-29",
    "apply": "",
    "count": "",
    "status": "접수중",
@@ -654,7 +689,7 @@
    "free": true,
    "src": "yeyak",
    "kind": "교육체험",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261103140542023182"
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261103134909076480"
   },
   {
    "id": "RS261107165226869645",
@@ -732,26 +767,6 @@
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261119153720373956"
   },
   {
-   "id": "RS261119132042155161",
-   "title": "문화실험공간 호수 [월간 호수랩 12월] 이경수 작가와 연말 맞이 전통 회화",
-   "lib": "문화실험공간 호수",
-   "target": "제한없음(중학생 이상 누구나)",
-   "place": "문화실험공간 호수",
-   "start": "2026-11-20",
-   "end": "2026-12-31",
-   "period": "",
-   "applyStart": "2026-11-20",
-   "applyEnd": "2026-12-27",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": false,
-   "src": "yeyak",
-   "kind": "미술제작",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261119132042155161"
-  },
-  {
    "id": "RS260424135839671424",
    "title": "송파문화관광 해설(올림픽산책길)",
    "lib": "올림픽공원역",
@@ -790,26 +805,6 @@
    "src": "yeyak",
    "kind": "교육체험",
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261208004715764786"
-  },
-  {
-   "id": "RS261208150535652249",
-   "title": "전통공예체험 자개 휴대용 옷솔(먼지 클리너) 만들기 원데이클래스",
-   "lib": "잠실한강공원 사각사각플레이스",
-   "target": "성인, 어린이, 청소년",
-   "place": "잠실한강공원 사각사각플레이스",
-   "start": "2026-12-08",
-   "end": "2026-12-31",
-   "period": "",
-   "applyStart": "2026-12-11",
-   "applyEnd": "2026-12-31",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": false,
-   "src": "yeyak",
-   "kind": "교육체험",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261208150535652249"
   },
   {
    "id": "Sd2cd3f94fb",
