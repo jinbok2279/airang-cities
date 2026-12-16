@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16 18:50:18",
+ "updated_at": "2026-12-17 06:46:50",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -14,21 +14,6 @@
    "free": false,
    "src": "culture",
    "link": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=79360"
-  },
-  {
-   "id": "Sf9edd60202",
-   "title": "[서초문화원] 2026 송년음악회 : 크로스오버 콘서트",
-   "start": "2026-12-16",
-   "end": "2026-12-16",
-   "place": "서초문화예술회관 아트홀",
-   "time": "19:00",
-   "grade": "누구나",
-   "price": "",
-   "free": true,
-   "kind": "뮤지컬/오페라",
-   "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160224&menuNo=200008",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=ce49df97de6046638e869d291fc34168&thumb=Y"
   },
   {
    "id": "S8db5297160",
@@ -135,26 +120,6 @@
   }
  ],
  "lib": [
-  {
-   "id": "RS261123130846634529",
-   "title": "(매헌시민의숲)(목금,10시)조물조물 만들기 숲유치원(단체)/12월",
-   "lib": "매헌시민의숲 관리사무소 앞",
-   "target": "유아(예비초 7세반 유아기관단체)",
-   "place": "매헌시민의숲 관리사무소 앞",
-   "start": "2026-11-25",
-   "end": "2026-12-18",
-   "period": "",
-   "applyStart": "2026-11-25",
-   "applyEnd": "2026-12-17",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": true,
-   "src": "yeyak",
-   "kind": "자연/과학",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261123130846634529"
-  },
   {
    "id": "RS261123102606576531",
    "title": "(매헌시민의숲)정원나들이(12월)",
@@ -326,6 +291,21 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160479&menuNo=200008",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=3ec645db68db487caee2e21cb8dd14a8&thumb=Y"
+  },
+  {
+   "id": "S613d53c56f",
+   "title": "[재즈클럽 그루브] 내한공연 [Lee Jones 영국 재즈기타리스트 그루브 콘서트]",
+   "start": "2027-01-15",
+   "end": "2027-01-15",
+   "place": "재즈클럽 그루브",
+   "time": "20:00~22:00",
+   "grade": "누구나",
+   "price": "20,000원",
+   "free": false,
+   "kind": "콘서트",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160539&menuNo=200008",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=0a9a1626e4134656b6c90ebfa4fa33b0&thumb=Y"
   }
  ]
 }
