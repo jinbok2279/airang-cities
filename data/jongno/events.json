@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16 19:05:10",
+ "updated_at": "2026-12-17 07:01:34",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -149,6 +149,21 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=156746&menuNo=200011",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=94d1c28647de4daf8f612b8fe830a020&thumb=Y"
+  },
+  {
+   "id": "S7d964dc4bc",
+   "title": "[세종문화회관] 2026 유니버설발레단 [호두까기인형]",
+   "start": "2026-12-17",
+   "end": "2026-12-30",
+   "place": "세종대극장",
+   "time": "화-금 1회차 19:30 / 토-일 1회차 14:00, 2회차 18:00",
+   "grade": "4세 이상 관람 가능 (2022년 포함 이전 출생자)",
+   "price": "VIP석 140,000원 R석 120,000원 S석 90,000원 A석 ",
+   "free": false,
+   "kind": "무용",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160419&menuNo=200008",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=61644780b439412a9e47ebf4dac8d452&thumb=Y"
   },
   {
    "id": "S491ca7520b",
@@ -361,51 +376,6 @@
    "link": "https://search.naver.com/search.naver?query=%EC%84%9C%EC%9A%B8%EB%9D%BC%EC%9D%B4%ED%8A%B8%20%EA%B4%91%ED%99%94%EB%AC%B8"
   },
   {
-   "id": "T4115260",
-   "title": "쿼드, 연극의 질문들：〈서안화차〉",
-   "start": "2026-12-16",
-   "end": "2026-12-27",
-   "place": "종로구 동숭길 122 (동숭동)",
-   "time": "",
-   "grade": "",
-   "price": "",
-   "free": false,
-   "kind": "축제",
-   "src": "tour",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/61/4115261_image2_1.png",
-   "link": "https://search.naver.com/search.naver?query=%EC%BF%BC%EB%93%9C%2C%20%EC%97%B0%EA%B7%B9%EC%9D%98%20%EC%A7%88%EB%AC%B8%EB%93%A4%EF%BC%9A%E3%80%88%EC%84%9C%EC%95%88%ED%99%94%EC%B0%A8%E3%80%89"
-  },
-  {
-   "id": "T4082595",
-   "title": "팔색찬란",
-   "start": "2026-06-04",
-   "end": "2026-12-31",
-   "place": "종로구 효자로13길 45 (효자동)",
-   "time": "",
-   "grade": "",
-   "price": "",
-   "free": false,
-   "kind": "축제",
-   "src": "tour",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/70/4082670_image2_1.png",
-   "link": "https://search.naver.com/search.naver?query=%ED%8C%94%EC%83%89%EC%B0%AC%EB%9E%80"
-  },
-  {
-   "id": "S7d964dc4bc",
-   "title": "[세종문화회관] 2026 유니버설발레단 [호두까기인형]",
-   "start": "2026-12-17",
-   "end": "2026-12-30",
-   "place": "세종대극장",
-   "time": "화-금 1회차 19:30 / 토-일 1회차 14:00, 2회차 18:00",
-   "grade": "4세 이상 관람 가능 (2022년 포함 이전 출생자)",
-   "price": "VIP석 140,000원 R석 120,000원 S석 90,000원 A석 ",
-   "free": false,
-   "kind": "무용",
-   "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160419&menuNo=200008",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=61644780b439412a9e47ebf4dac8d452&thumb=Y"
-  },
-  {
    "id": "KPF308193",
    "title": "소리가 사라졌다 [대학로]",
    "start": "2026-12-17",
@@ -434,6 +404,36 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160485&menuNo=200008",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=a613f912c5634450bed57642af54fd93&thumb=Y"
+  },
+  {
+   "id": "T4115260",
+   "title": "쿼드, 연극의 질문들：〈서안화차〉",
+   "start": "2026-12-16",
+   "end": "2026-12-27",
+   "place": "종로구 동숭길 122 (동숭동)",
+   "time": "",
+   "grade": "",
+   "price": "",
+   "free": false,
+   "kind": "축제",
+   "src": "tour",
+   "img": "https://tong.visitkorea.or.kr/cms/resource/61/4115261_image2_1.png",
+   "link": "https://search.naver.com/search.naver?query=%EC%BF%BC%EB%93%9C%2C%20%EC%97%B0%EA%B7%B9%EC%9D%98%20%EC%A7%88%EB%AC%B8%EB%93%A4%EF%BC%9A%E3%80%88%EC%84%9C%EC%95%88%ED%99%94%EC%B0%A8%E3%80%89"
+  },
+  {
+   "id": "T4082595",
+   "title": "팔색찬란",
+   "start": "2026-06-04",
+   "end": "2026-12-31",
+   "place": "종로구 효자로13길 45 (효자동)",
+   "time": "",
+   "grade": "",
+   "price": "",
+   "free": false,
+   "kind": "축제",
+   "src": "tour",
+   "img": "https://tong.visitkorea.or.kr/cms/resource/70/4082670_image2_1.png",
+   "link": "https://search.naver.com/search.naver?query=%ED%8C%94%EC%83%89%EC%B0%AC%EB%9E%80"
   },
   {
    "id": "Sd12a105f65",
@@ -648,6 +648,26 @@
    "link": "https://umppa.seoul.go.kr/icare/user/kidsCafeResve/BD_selectKidsCafeResveCal.do?q_fcltyId=JN260701"
   },
   {
+   "id": "RS261214095621975412",
+   "title": "2027년 겨울방학 교육프로그램 '내 친구 박물관' 모집",
+   "lib": "서울역사박물관",
+   "target": "어린이(내 친구 박물관)",
+   "place": "서울역사박물관",
+   "start": "2026-12-14",
+   "end": "2027-02-02",
+   "period": "",
+   "applyStart": "2026-12-16",
+   "applyEnd": "2026-12-29",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": true,
+   "src": "yeyak",
+   "kind": "역사",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261214095621975412"
+  },
+  {
    "id": "RS260320170624732091",
    "title": "2026년 서울역사박물관 어린이박물관 관람 안내 (개인)",
    "lib": "서울역사박물관",
@@ -826,26 +846,6 @@
    "src": "yeyak",
    "kind": "교육체험",
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261210140537110053"
-  },
-  {
-   "id": "RS261214095621975412",
-   "title": "2027년 겨울방학 교육프로그램 \"내 친구 박물관\" 모집",
-   "lib": "서울역사박물관",
-   "target": "어린이(내 친구 박물관)",
-   "place": "서울역사박물관",
-   "start": "2026-12-14",
-   "end": "2027-02-02",
-   "period": "",
-   "applyStart": "2026-12-16",
-   "applyEnd": "2026-12-29",
-   "apply": "",
-   "count": "",
-   "status": "접수전",
-   "btn": "",
-   "free": true,
-   "src": "yeyak",
-   "kind": "역사",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261214095621975412"
   },
   {
    "id": "RS261203140152669589",
@@ -1325,6 +1325,21 @@
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=521b3346b9dc431bb6d41f0ba63cd0ee&thumb=Y"
   },
   {
+   "id": "Sad961fe15c",
+   "title": "야외조각전 《저 지평선을 어지럽혀라》",
+   "start": "2026-12-17",
+   "end": "2027-02-13",
+   "place": "뮤지엄헤드",
+   "time": "화-토요일 12:00~19:00",
+   "grade": "누구나",
+   "price": "",
+   "free": true,
+   "kind": "전시/미술",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160537&menuNo=200009",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=fba59111a86e4cc7a5f0a9e9b11fce15&thumb=Y"
+  },
+  {
    "id": "RS260304130746999535",
    "title": "종로구 반려식물클리닉 방문예약",
    "lib": "종로구 반려식물클리닉 센터",
@@ -1378,21 +1393,6 @@
    "src": "yeyak",
    "kind": "교육체험",
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260326130959143426"
-  },
-  {
-   "id": "Sad961fe15c",
-   "title": "야외조각전 《저 지평선을 어지럽혀라》",
-   "start": "2026-12-17",
-   "end": "2027-02-13",
-   "place": "뮤지엄헤드",
-   "time": "화-토요일 12:00~19:00",
-   "grade": "누구나",
-   "price": "",
-   "free": true,
-   "kind": "전시/미술",
-   "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160537&menuNo=200009",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=fba59111a86e4cc7a5f0a9e9b11fce15&thumb=Y"
   },
   {
    "id": "S3bd571671f",
