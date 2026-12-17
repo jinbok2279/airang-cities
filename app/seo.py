@@ -122,8 +122,10 @@ def home_summary(key, out, c, sgg, st):
     li = [x for x in li if x]
     intro = (f"아이랑 {nm}은 송골랩이 만든 무료 지역 육아 정보 서비스예요. 회원가입 없이 {sgg}의 오늘 급식·학사일정, 지금 진료 중인 소아과, "
              f"유치원·어린이집 빈자리, 학원 교습비, 도서관, 주말 행사를 공공데이터로 모아 매일 새로 고쳐요. 개인정보는 받지 않아요.")
+    br = st.get("brief") or {}
+    brh = (f'<h2 style="font-size:16px;margin:12px 0 4px">{E(br.get("title"))}</h2><p>' + " ".join(E(i["text"]) for i in br.get("items") or []) + "</p>") if br.get("date") == st.get("date") else ""
     sumh = (f'<div class="loading">불러오는 중…</div><section style="padding:8px 6px 24px;line-height:1.7;font-size:14px">'
-            f'<h1 style="font-size:19px;margin:6px 0">아이랑 {E(nm)} — {E(sgg)} 아이 키우는 집을 위한 동네 정보</h1><p>{E(intro)}</p><ul>'
+            f'<h1 style="font-size:19px;margin:6px 0">아이랑 {E(nm)} — {E(sgg)} 아이 키우는 집을 위한 동네 정보</h1><p>{E(intro)}</p>{brh}<ul>'
             + "".join(f'<li><a href="{u}">{E(t)}</a></li>' for t, u in li)
             + f'</ul><p><a href="/guide/">{E(sgg)} 동네 정보 모아보기</a> · <a href="https://airang.songgollab.co.kr/">다른 지역 아이랑 (93곳)</a> · <a href="https://airang.songgollab.co.kr/about">아이랑 소개</a></p>'
             + f'<p style="color:#6B7280;font-size:12px">공공데이터(나이스, 건강보험심사평가원, 유치원 알리미, 도서관 정보나루, 시청 공지) · {E(st["date"])} 갱신</p></section>')
@@ -480,7 +482,7 @@ def build_city(key, out, data):
     open(os.path.join(root, "robots.txt"), "w", encoding="utf-8").write(robots(site))
     st = {"peds": len(peds), "late": sum(1 for x in peds if is_late(x)) if peds else 0, "sun": sum(1 for x in peds if is_sun(x)) if peds else 0,
           "evs": len(evs), "wk": len(wk), "kin": len(kin), "pub": sum(1 for k in kin if (k.get("type") or "").startswith("공립")),
-          "aca": len(aca), "libs": len(libs), "win": len(win) if len(win) >= 3 else 0, "date": today}
+          "aca": len(aca), "libs": len(libs), "win": len(win) if len(win) >= 3 else 0, "date": today, "brief": load(data, key, "brief") or {}}
     STATS[key] = st
     home_summary(key, out, c, sgg, st)
     ico = os.path.join(HERE, "cities", key, "favicon.ico")   # 도시 아이콘으로 만든 것 (icon-192.png → 16·32·48)
