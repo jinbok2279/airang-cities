@@ -1,0 +1,23 @@
+name: 오늘의 아이 브리핑
+# 이미 모은 날씨·병원·행사 데이터로 도시별 data/<도시>/brief.json 을 만듦 (외부 AI·네트워크 안 씀, 몇 초)
+on:
+  schedule:
+    - cron: "25 20,23,2,5,8 * * *"   # 한국 05:25 · 08:25 · 11:25 · 14:25 · 17:25 (날씨가 새로 들어온 뒤)
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: brief, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: 만들기
+        run: python3 brief.py
+      - name: 저장
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/*/brief.json; git diff --cached --quiet && exit 0
+          git commit -qm "오늘의 아이 브리핑"
+          for i in 1 2 3 4 5 6; do git pull --rebase -X theirs --autostash && git push && break; sleep $((i*7)); done
