@@ -1,7 +1,20 @@
 {
- "updated_at": "2026-12-17 06:52:27",
+ "updated_at": "2026-12-18 06:49:21",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
+  {
+   "id": "C28bb6e666d",
+   "title": "2026 크리스마스 발레 ‘호두까기 인형’",
+   "start": "2026-12-18",
+   "end": "2026-12-19",
+   "place": "소월아트홀(성동문화회관)",
+   "time": "20261218 ~ 20261219",
+   "grade": "",
+   "price": "",
+   "free": false,
+   "src": "culture",
+   "link": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=79957"
+  },
   {
    "id": "Sdc9421e9d2",
    "title": "[서울디자인재단] SUP 시민참여 프로그램 [자원순환 이야기]",
@@ -33,19 +46,19 @@
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=0f77dbb41066453a9cf39fabf0b69b95&thumb=Y"
   },
   {
-   "id": "T3439947",
-   "title": "강남아이즈 미디어 윈터페스타",
-   "start": "2026-12-03",
-   "end": "2026-12-27",
-   "place": "강남구 테헤란로 지하538 (삼성동)",
-   "time": "",
-   "grade": "",
-   "price": "",
+   "id": "S8f5dfd264e",
+   "title": "[성동문화재단] 성동구민대학 겨울학기 수강생 모집",
+   "start": "2026-11-30",
+   "end": "2027-02-20",
+   "place": "성동구민대학",
+   "time": "강좌별 상이",
+   "grade": "강좌별 상이",
+   "price": "강좌별 상이",
    "free": false,
-   "kind": "축제",
-   "src": "tour",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/54/3579654_image2_1.jpg",
-   "link": "https://search.naver.com/search.naver?query=%EA%B0%95%EB%82%A8%EC%95%84%EC%9D%B4%EC%A6%88%20%EB%AF%B8%EB%94%94%EC%96%B4%20%EC%9C%88%ED%84%B0%ED%8E%98%EC%8A%A4%ED%83%80"
+   "kind": "교육/체험",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160581&menuNo=200011",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=1787fd1b06c64884829839895a8442f2&thumb=Y"
   },
   {
    "id": "S50c124a979",
@@ -61,6 +74,21 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160340&menuNo=200008",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=240d3af5e0784667b2f880ce619fa34b&thumb=Y"
+  },
+  {
+   "id": "T3439947",
+   "title": "강남아이즈 미디어 윈터페스타",
+   "start": "2026-12-03",
+   "end": "2026-12-27",
+   "place": "강남구 테헤란로 지하538 (삼성동)",
+   "time": "",
+   "grade": "",
+   "price": "",
+   "free": false,
+   "kind": "축제",
+   "src": "tour",
+   "img": "https://tong.visitkorea.or.kr/cms/resource/54/3579654_image2_1.jpg",
+   "link": "https://search.naver.com/search.naver?query=%EA%B0%95%EB%82%A8%EC%95%84%EC%9D%B4%EC%A6%88%20%EB%AF%B8%EB%94%94%EC%96%B4%20%EC%9C%88%ED%84%B0%ED%8E%98%EC%8A%A4%ED%83%80"
   },
   {
    "id": "KPF301745",
@@ -93,6 +121,21 @@
    "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF300101_260904_102331.jpg"
   },
   {
+   "id": "Sad27db98e3",
+   "title": "[성동문화재단] 다락(樂)옥수 「문화, 곁으로 오다」 LP 싸롱 시즌3-노래와 삶의 역학 : 생명을 살리는 노래들",
+   "start": "2026-12-29",
+   "end": "2026-12-29",
+   "place": "다락옥수",
+   "time": "19:00~21:00",
+   "grade": "성인 30명 선착순",
+   "price": "",
+   "free": true,
+   "kind": "교육/체험",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160579&menuNo=200011",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=891d3bb80acc47d38f1507dcd0ef145c&thumb=Y"
+  },
+  {
    "id": "KPF306325",
    "title": "멜로우TV: Run it up, 팀 나빠 [서울]",
    "start": "2027-01-09",
@@ -106,6 +149,21 @@
    "src": "kopis",
    "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF306325",
    "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF306325_261113_102858.gif"
+  },
+  {
+   "id": "S7594665465",
+   "title": "[성동문화재단] 2027 성동구민과 함께하는 신년음악회",
+   "start": "2027-01-16",
+   "end": "2027-01-16",
+   "place": "소월아트홀",
+   "time": "16:00",
+   "grade": "초등학생 이상",
+   "price": "전석 3만원 (성동구민, 학생, 복지카드 소지자 등 50% 할인)",
+   "free": false,
+   "kind": "클래식",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160578&menuNo=200008",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=7404599e7d174bbe98f418622329dab3&thumb=Y"
   },
   {
    "id": "KPF308964",
@@ -163,6 +221,26 @@
    "src": "yeyak",
    "kind": "자연/과학",
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261123110756317542"
+  },
+  {
+   "id": "RS261123111441483389",
+   "title": "[서울숲]신기한생물교실 (12월)-일",
+   "lib": "서울숲>서울숲 커뮤니티센터",
+   "target": "어린이(8세 이상 어린이)",
+   "place": "서울숲>서울숲 커뮤니티센터",
+   "start": "2026-11-25",
+   "end": "2026-12-20",
+   "period": "",
+   "applyStart": "2026-11-25",
+   "applyEnd": "2026-12-18",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": false,
+   "src": "yeyak",
+   "kind": "자연/과학",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261123111441483389"
   },
   {
    "id": "RS251224131709674675",
@@ -230,10 +308,10 @@
    "lib": "서울특별시 성동구 무수막18길 1 금호2,3가동주민센터 4층 (금호동2가)",
    "target": "유아",
    "place": "서울특별시 성동구 무수막18길 1 금호2,3가동주민센터 4층 (금호동2가)",
-   "start": "2026-12-16",
+   "start": "2026-12-17",
    "end": "2026-12-28",
    "period": "",
-   "applyStart": "2026-12-16",
+   "applyStart": "2026-12-17",
    "applyEnd": "2026-12-28",
    "apply": "",
    "count": "",
@@ -250,10 +328,10 @@
    "lib": "서울특별시 성동구 뚝섬로3길 18 성수1가1동주민센터 1층 (성수동1가)",
    "target": "유아",
    "place": "서울특별시 성동구 뚝섬로3길 18 성수1가1동주민센터 1층 (성수동1가)",
-   "start": "2026-12-16",
+   "start": "2026-12-17",
    "end": "2026-12-28",
    "period": "",
-   "applyStart": "2026-12-16",
+   "applyStart": "2026-12-17",
    "applyEnd": "2026-12-28",
    "apply": "",
    "count": "",
@@ -307,6 +385,26 @@
  ],
  "adult": [
   {
+   "id": "RS261118152535942411",
+   "title": "(서울숲)(토) 신기한 곤충나라 (2026서울숲 곤충아카데미③)",
+   "lib": "서울숲>서울숲 곤충식물원",
+   "target": "어린이(초등학생 이상)",
+   "place": "서울숲>서울숲 곤충식물원",
+   "start": "2026-11-20",
+   "end": "2026-12-26",
+   "period": "",
+   "applyStart": "2026-11-20",
+   "applyEnd": "2026-12-25",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": false,
+   "src": "yeyak",
+   "kind": "자연/과학",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261118152535942411"
+  },
+  {
    "id": "S0f91aea63b",
    "title": "[서울디자인재단] 2025 [Now for Zero-Waste Vol.2 : 새로제로] 展",
    "start": "2026-01-02",
@@ -335,6 +433,21 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160411&menuNo=200009",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=0e7c54ce94f64a459a320655f45cf1ee&thumb=Y"
+  },
+  {
+   "id": "S6cfeec56ba",
+   "title": "[성동문화재단] 성수아뜰리에 연말기획전시 《겨울, 서로의 온기가 되는 풍경》",
+   "start": "2026-12-10",
+   "end": "2026-12-31",
+   "place": "스탈릿 성수 3층 성수아뜰리에 (성수역 4번 출구 외부 연결통로)",
+   "time": "10:00~18:00 (일·월·공휴일 휴관)",
+   "grade": "누구나",
+   "price": "",
+   "free": true,
+   "kind": "전시/미술",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160580&menuNo=200009",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=2a89bcedd5c04eeb819c1fa98d8eb2da&thumb=Y"
   },
   {
    "id": "Sdf99e01ec3",
