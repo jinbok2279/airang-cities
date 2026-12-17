@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17 07:01:34",
+ "updated_at": "2026-12-18 07:02:47",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -346,6 +346,21 @@
    "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF305121_261102_152157.gif"
   },
   {
+   "id": "Sb2fc0f785e",
+   "title": "뼈의 기록",
+   "start": "2026-12-18",
+   "end": "2026-12-20",
+   "place": "아르코예술극장 소극장",
+   "time": "금요일 19:30 / 토-일요일 15:00, 19:00",
+   "grade": "14세 이상 관람 가능(2013년생 포함 이전 출생자)",
+   "price": "일반가 30,000원",
+   "free": false,
+   "kind": "연극",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160494&menuNo=200008",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=f230af724d1746d581d0270a52f4d7ab&thumb=Y"
+  },
+  {
    "id": "KPF304831",
    "title": "산타찾기 [서울 종로]",
    "start": "2026-12-04",
@@ -391,21 +406,6 @@
    "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308193_261204_125025.gif"
   },
   {
-   "id": "S2ee451b882",
-   "title": "재능 혜화 마티네 with 뮤라포맨 (MURA 4MEN) 겨울, 4개의 STORY",
-   "start": "2026-12-17",
-   "end": "2026-12-17",
-   "place": "JCC 재능문화센터 콘서트홀",
-   "time": "11:00",
-   "grade": "만 7세 이상 관람 가능",
-   "price": "전석 30,000원(JCC회원 10% 할인)",
-   "free": false,
-   "kind": "클래식",
-   "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160485&menuNo=200008",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=a613f912c5634450bed57642af54fd93&thumb=Y"
-  },
-  {
    "id": "T4115260",
    "title": "쿼드, 연극의 질문들：〈서안화차〉",
    "start": "2026-12-16",
@@ -449,21 +449,6 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160195&menuNo=200008",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=90a8f805c54847ef9d5e88f6eeeefc2e&thumb=Y"
-  },
-  {
-   "id": "Sb2fc0f785e",
-   "title": "뼈의 기록",
-   "start": "2026-12-18",
-   "end": "2026-12-20",
-   "place": "아르코예술극장 소극장",
-   "time": "금요일 19:30 / 토-일요일 15:00, 19:00",
-   "grade": "14세 이상 관람 가능(2013년생 포함 이전 출생자)",
-   "price": "일반가 30,000원",
-   "free": false,
-   "kind": "연극",
-   "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160494&menuNo=200008",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=f230af724d1746d581d0270a52f4d7ab&thumb=Y"
   },
   {
    "id": "S301b0cf197",
@@ -588,35 +573,15 @@
  ],
  "lib": [
   {
-   "id": "RS261119171213569955",
-   "title": "(토)낙산에서 승경도놀이로 정승까지!",
-   "lib": "낙산공원>낙산공원 전시관",
-   "target": "가족(초등3학년이상 가족)",
-   "place": "낙산공원>낙산공원 전시관",
-   "start": "2026-12-05",
-   "end": "2026-12-19",
-   "period": "",
-   "applyStart": "2026-11-20",
-   "applyEnd": "2026-12-17",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": true,
-   "src": "yeyak",
-   "kind": "공원탐방",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261119171213569955"
-  },
-  {
    "id": "RXML-JN220501",
    "title": "서울형 키즈카페 종로구 혜화동점(종로 혜명 아이들 상상놀이터)",
    "lib": "서울특별시 종로구 성균관로 91 올림픽기념국민생활관 2층 (혜화동)",
    "target": "어린이,유아",
    "place": "서울특별시 종로구 성균관로 91 올림픽기념국민생활관 2층 (혜화동)",
-   "start": "2026-12-16",
+   "start": "2026-12-17",
    "end": "2026-12-28",
    "period": "",
-   "applyStart": "2026-12-16",
+   "applyStart": "2026-12-17",
    "applyEnd": "2026-12-28",
    "apply": "",
    "count": "",
@@ -633,10 +598,10 @@
    "lib": "서울특별시 종로구 동망산길 62  (숭인동)",
    "target": "유아",
    "place": "서울특별시 종로구 동망산길 62  (숭인동)",
-   "start": "2026-12-16",
+   "start": "2026-12-17",
    "end": "2026-12-28",
    "period": "",
-   "applyStart": "2026-12-16",
+   "applyStart": "2026-12-17",
    "applyEnd": "2026-12-28",
    "apply": "",
    "count": "",
@@ -1040,6 +1005,21 @@
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=a24e192080094b389308b00c4768b163&thumb=Y"
   },
   {
+   "id": "S3bd571671f",
+   "title": "[서울역사박물관] 기증유물 특별전 《사대부본색 정원용》",
+   "start": "2026-12-18",
+   "end": "2027-03-28",
+   "place": "서울역사박물관 1층 기획전시실",
+   "time": "화,수,금,토,일  9:00~21:00 (입장마감 : 20:30)  목요일  9:00~18:00 (입장마감 : 17:30)",
+   "grade": "누구나",
+   "price": "",
+   "free": true,
+   "kind": "전시/미술",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160324&menuNo=200009",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=023b9cb2f569408cacdab48a7ed881fa&thumb=Y"
+  },
+  {
    "id": "Sa699ad7369",
    "title": "[서울역사박물관] 다시 모은 조각들, 인사동의 시간",
    "start": "2026-11-17",
@@ -1220,6 +1200,21 @@
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=1283870d3de44b0c97a79899176b2685&thumb=Y"
   },
   {
+   "id": "Se906718222",
+   "title": "낭만 Nangman",
+   "start": "2026-12-18",
+   "end": "2026-12-19",
+   "place": "낭만극장 (서울특별시 종로구 삼일대로 428, 4층 (낙원동, 낙원상가))",
+   "time": "12.18. (19:00 / 20:30) ~ 12.19. (17:30 / 19:00) 총 4회",
+   "grade": "누구나",
+   "price": "",
+   "free": true,
+   "kind": "전시/미술",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160504&menuNo=200009",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=363c905d719049a1b597d20d37b3e2d2&thumb=Y"
+  },
+  {
    "id": "S16b4eb8c3b",
    "title": "두산갤러리 기획전 《월트와 더그》",
    "start": "2026-12-09",
@@ -1310,21 +1305,6 @@
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S220426092440232101"
   },
   {
-   "id": "S2d00a59bec",
-   "title": "신명준 개인전 《HOME & HOME》",
-   "start": "2026-12-05",
-   "end": "2026-12-17",
-   "place": "NC문화재단",
-   "time": "화-일요일 10:00~19:00",
-   "grade": "누구나",
-   "price": "",
-   "free": true,
-   "kind": "전시/미술",
-   "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160447&menuNo=200009",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=521b3346b9dc431bb6d41f0ba63cd0ee&thumb=Y"
-  },
-  {
    "id": "Sad961fe15c",
    "title": "야외조각전 《저 지평선을 어지럽혀라》",
    "start": "2026-12-17",
@@ -1393,36 +1373,6 @@
    "src": "yeyak",
    "kind": "교육체험",
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260326130959143426"
-  },
-  {
-   "id": "S3bd571671f",
-   "title": "[서울역사박물관] 기증유물 특별전 《사대부본색 정원용》",
-   "start": "2026-12-18",
-   "end": "2027-03-28",
-   "place": "서울역사박물관 1층 기획전시실",
-   "time": "화,수,금,토,일  9:00~21:00 (입장마감 : 20:30)  목요일  9:00~18:00 (입장마감 : 17:30)",
-   "grade": "누구나",
-   "price": "",
-   "free": true,
-   "kind": "전시/미술",
-   "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160324&menuNo=200009",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=023b9cb2f569408cacdab48a7ed881fa&thumb=Y"
-  },
-  {
-   "id": "Se906718222",
-   "title": "낭만 Nangman",
-   "start": "2026-12-18",
-   "end": "2026-12-19",
-   "place": "낭만극장 (서울특별시 종로구 삼일대로 428, 4층 (낙원동, 낙원상가))",
-   "time": "12.18. (19:00 / 20:30) ~ 12.19. (17:30 / 19:00) 총 4회",
-   "grade": "누구나",
-   "price": "",
-   "free": true,
-   "kind": "전시/미술",
-   "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160504&menuNo=200009",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=363c905d719049a1b597d20d37b3e2d2&thumb=Y"
   },
   {
    "id": "S8201a6206d",
@@ -1513,6 +1463,21 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160503&menuNo=200008",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=bf2ac7dfc5224fe5bf2ad1a6b5027f8f&thumb=Y"
+  },
+  {
+   "id": "S11999b509d",
+   "title": "연극 [안녕, 피터팬]",
+   "start": "2026-12-25",
+   "end": "2026-12-27",
+   "place": "소극장 혜화당",
+   "time": "12.25(금) 18:00, 26(토) 15:00 18:00, 27(일) 15:00",
+   "grade": "누구나",
+   "price": "정가 30,000원",
+   "free": false,
+   "kind": "연극",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160348&menuNo=200008",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=ed5b05f91a044208884f4ac2585d3452&thumb=Y"
   }
  ]
 }
