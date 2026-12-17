@@ -634,7 +634,7 @@ function viewHome() {
       <div style="min-width:0;flex:1;line-height:1.15"><div style="font-size:18px;font-weight:800;letter-spacing:-.3px;white-space:nowrap">아이랑 <span style="color:var(--city-ink)">{{name}}</span></div><div style="font-size:10.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">by 송골랩</div></div>
       ${chTopBtn()}${shareTopBtn()}
       ${(() => { const rg = regionLabel().replace("{{f.sgg}} 전체", "{{name}}").replace("{{name}} ", ""); return `<button class="chip glass hb-rg" style="flex:0 0 auto;font-size:12px;padding:0 12px;height:34px" onclick="go('region')"><span class="hb-pin">${icon.pin}</span> <span class="${rg === "{{name}}" ? "hb-city" : ""}">${esc(rg)} · </span>${levelLabel()} ▾</button>`; })()}</div>
-    ${addrNote}${homeUpdated()}${hero}${homeAsk()}${homeVac()}${homeOpenKids()}${homeKeep()}${homeToday(ks)}${ks.length ? homeMeals(homeKid === "all" ? ks : ks.filter(k => k.id === homeKid)) : ""}${mine}${notice}${homeEvents()}${homeLibrary()}${homeBooks()}${homeAd()}${footer()}`;
+    ${addrNote}${homeUpdated()}${hero}${homeBrief()}${homeAsk()}${homeVac()}${homeOpenKids()}${homeKeep()}${homeToday(ks)}${ks.length ? homeMeals(homeKid === "all" ? ks : ks.filter(k => k.id === homeKid)) : ""}${mine}${notice}${homeEvents()}${homeLibrary()}${homeBooks()}${homeAd()}${footer()}`;
 }
 
 // ---------- 광고 칸 (홈 맨 아래, "광고" 표시) ----------
@@ -2446,7 +2446,7 @@ const NEWS = [
 ];
 function newsDate(d) { const [y, m, dd] = d.split("-").map(Number); return `${m}월 ${dd}일`; }
 // 새 버전으로 바뀐 걸 홈 맨 위에 한 번 알려 줌 (닫거나 소식을 보면 사라짐)
-const APP_VER = "1.0.86";
+const APP_VER = "1.0.87";
 let UPDATED_FROM = null;
 const IS_NEW_PHONE = !store("edu.appVer");   // 이 휴대폰에서 처음 열었는지 (예전에 쓴 적 있으면 앱 버전이 남아 있음)
 (function () { const last = store("edu.appVer"); if (last && last !== APP_VER) UPDATED_FROM = last; if (!last) store("edu.appVer", APP_VER); })();
@@ -3088,6 +3088,21 @@ function myPushRow() {
   const t = pushTopics(), sw = (k, label, sub) => `<div class="row" onclick="pushToggle('${k}')" style="cursor:pointer;padding-left:14px"><span>${label}<br><span style="font-size:11.5px;color:var(--muted)">${sub}</span></span><span class="val" style="font-weight:700;color:${t.includes(k) ? "var(--indigo)" : "var(--muted)"}">${t.includes(k) ? "받기 ✓" : "안 받기"}</span></div>`;
   return `<div class="row" ${act ? `onclick="${act}" style="cursor:pointer"` : ""}><span>🔔 소식 알림</span><span class="val" style="color:var(--indigo);font-weight:700">${val}</span></div>`
     + (st === "on" ? sw("m", "└ 🍚 우리 아이 점심 메뉴", kids().length ? "평일 11시 반 · 급식 있는 날만" : "아이를 등록하면 받을 수 있어요") + sw("w", "└ 🎪 이번 주말 무료 행사", "금요일 저녁 · 행사 있을 때만") : "");
+}
+// 오늘의 우리 동네 아이 브리핑 (12-17): brief.py 가 날씨·소아과·행사 데이터로 하루 몇 번 만든 글 — 외부 AI 안 씀, 데이터에 있는 것만
+let BRIEF = null, briefLoading = null;
+function loadBrief() {
+  if (!briefLoading) briefLoading = dataFetch("brief.json").then(r => r.ok ? r.json() : null).then(j => { BRIEF = j || false; if ((location.hash || "#home") === "#home") render(); }).catch(() => { BRIEF = false; });
+  return briefLoading;
+}
+function homeBrief() {
+  if (BRIEF === null) { loadBrief(); return ""; }
+  if (!BRIEF || !BRIEF.items || BRIEF.date !== isoToday()) return "";
+  const rows = BRIEF.items.map(i => `<button onclick="trackEvent('브리핑-${i.k}');go('${i.go.slice(1)}')" style="display:flex;gap:10px;align-items:flex-start;width:100%;padding:9px 0;border:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer;border-top:1px solid var(--line)">
+      <span style="font-size:20px;line-height:1.2;flex:0 0 auto">${i.icon}</span><span style="flex:1;font-size:13.5px;line-height:1.55">${esc(i.text)}</span><span style="color:var(--muted);flex:0 0 auto">›</span></button>`).join("");
+  return `<div class="lift" style="margin:12px 0 0;padding:12px 14px 4px;border-radius:16px">
+    <div style="display:flex;align-items:baseline;gap:8px;padding-bottom:6px"><b style="flex:1;font-size:15px">☀️ 오늘의 {{name}} 아이 브리핑</b><span style="font-size:11.5px;color:var(--muted)">${esc((BRIEF.updated || "").slice(11))} 기준</span></div>
+    ${rows}<div style="font-size:11px;color:var(--muted);padding:4px 0 8px">아이랑이 모은 공공데이터로 자동으로 써요. 방문 전엔 꼭 확인해 주세요.</div></div>`;
 }
 function homeOpenKids() {   // 홈: 지금 문 연 소아과 바로가기 (밤·주말엔 문구를 바꿔요)
   const n = new Date(), h = n.getHours(), wk = n.getDay() === 0 || n.getDay() === 6;
