@@ -1,174 +1,49 @@
-구로 격자 nx=58 ny=125
+마포 격자 nx=59 ny=127
   단기예보 20261217 1700: 1000건
   단기예보 20261217 0200: 944건
-  날씨: {'sky': '비', 'icon': '🌧️', 'lo': 3, 'hi': 5, 'pop': 60} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+  응답 오류: timed out
+  응답 오류: timed out
+  날씨: {'sky': '비', 'icon': '🌧️', 'lo': 3, 'hi': 5, 'pop': 60} 미세먼지: {'pm25': '좋음'}
 저장: output/weather.json
-중랑 격자 nx=62 ny=128
+광진 격자 nx=62 ny=126
   단기예보 20261217 1700: 1000건
   단기예보 20261217 0200: 944건
-  날씨: {'sky': '비', 'icon': '🌧️', 'lo': 4, 'hi': 5, 'pop': 60} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
-용인 격자 nx=63 ny=120
-  단기예보 20261217 1700: 1000건
-  단기예보 20261217 0200: 944건
-  날씨: {'sky': '비', 'icon': '🌧️', 'lo': 3, 'hi': 5, 'pop': 60} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
-양평 격자 nx=69 ny=125
-  단기예보 20261217 1700: 1000건
-  단기예보 20261217 0200: 944건
-  날씨: {'sky': '비', 'icon': '🌧️', 'lo': 4, 'hi': 5, 'pop': 60} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
-진천 격자 nx=68 ny=111
-  단기예보 20261217 1700: 1000건
-  단기예보 20261217 0200: 944건
-  날씨: {'sky': '비', 'icon': '🌧️', 'lo': 3, 'hi': 5, 'pop': 60} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
-군포 격자 nx=59 ny=122
-  단기예보 20261217 1700: 1000건
-  단기예보 20261217 0200: 944건
-  날씨: {'sky': '비', 'icon': '🌧️', 'lo': 2, 'hi': 4, 'pop': 60} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
-노원 격자 nx=61 ny=129
-  단기예보 20261217 1700: 1000건
-  단기예보 20261217 0200: 944건
-  날씨: {'sky': '비', 'icon': '🌧️', 'lo': 3, 'hi': 5, 'pop': 60} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
-가평 격자 nx=69 ny=133
-  단기예보 20261217 1700: 1000건
-  단기예보 20261217 0200: 944건
-  날씨: {'sky': '비 또는 눈', 'icon': '🌨️', 'lo': 2, 'hi': 4, 'pop': 60} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
-천안 격자 nx=62 ny=110
-  단기예보 20261217 1700: 1000건
-  단기예보 20261217 0200: 944건
-  날씨: {'sky': '비', 'icon': '🌧️', 'lo': 4, 'hi': 6, 'pop': 60} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
-제물포 격자 nx=54 ny=125
-  단기예보 20261217 1700: 1000건
-  단기예보 20261217 0200: 944건
-  날씨: {'sky': '비', 'icon': '🌧️', 'lo': 4, 'hi': 5, 'pop': 60} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
-미추홀 격자 nx=54 ny=124
-  단기예보 20261217 1700: 1000건
+  응답 오류: timed out
   응답 오류: <urlopen error timed out>
-  단기예보 20261217 0200: 0건
-  날씨: {'sky': '흐림', 'icon': '☁️', 'lo': 4, 'hi': 5, 'pop': 30} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
-하남 격자 nx=64 ny=126
-  단기예보 20261217 1700: 1000건
   응답 오류: <urlopen error timed out>
-  단기예보 20261217 0200: 0건
-  날씨: {'sky': '구름 많음', 'icon': '⛅', 'lo': 3, 'hi': 4, 'pop': 30} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
-광주 격자 nx=65 ny=123
-  단기예보 20261217 1700: 1000건
-  응답 오류: <urlopen error timed out>
-  단기예보 20261217 0200: 0건
-  날씨: {'sky': '구름 많음', 'icon': '⛅', 'lo': 3, 'hi': 4, 'pop': 30} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+  날씨: {'sky': '비', 'icon': '🌧️', 'lo': 4, 'hi': 6, 'pop': 60} 미세먼지: {}
 저장: output/weather.json
 송파 격자 nx=62 ny=126
-  응답 오류: <urlopen error timed out>
-  응답 오류: <urlopen error timed out>
-  응답 오류: <urlopen error timed out>
-  단기예보 20261217 1400: 0건
-  응답 오류: <urlopen error timed out>
-  단기예보 20261217 0200: 0건
-날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
-::warning::송파 날씨 실패
-광진 격자 nx=62 ny=126
-  응답 오류: <urlopen error timed out>
-  응답 오류: <urlopen error timed out>
-  응답 오류: <urlopen error timed out>
-  단기예보 20261217 1400: 0건
-  응답 오류: <urlopen error timed out>
-  단기예보 20261217 0200: 0건
-날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
-::warning::광진 날씨 실패
-마포 격자 nx=59 ny=127
-  응답 오류: <urlopen error timed out>
-  응답 오류: <urlopen error timed out>
-  응답 오류: <urlopen error timed out>
-  단기예보 20261217 1400: 0건
-  응답 오류: <urlopen error timed out>
-  단기예보 20261217 0200: 0건
-날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
-::warning::마포 날씨 실패
-강서 격자 nx=58 ny=126
-  응답 오류: <urlopen error timed out>
   단기예보 20261217 1700: 1000건
   단기예보 20261217 0200: 944건
-  날씨: {'sky': '비', 'icon': '🌧️', 'lo': 4, 'hi': 5, 'pop': 60} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
-서해 격자 nx=55 ny=126
-  단기예보 20261217 1700: 1000건
-  단기예보 20261217 0200: 944건
-  날씨: {'sky': '비', 'icon': '🌧️', 'lo': 3, 'hi': 5, 'pop': 60} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
-중구 격자 nx=60 ny=127
-  단기예보 20261217 1700: 1000건
-  단기예보 20261217 0200: 944건
-  날씨: {'sky': '비', 'icon': '🌧️', 'lo': 3, 'hi': 5, 'pop': 60} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
-금천 격자 nx=58 ny=124
   응답 오류: <urlopen error timed out>
-  단기예보 20261217 1700: 1000건
-  단기예보 20261217 0200: 944건
-  날씨: {'sky': '비', 'icon': '🌧️', 'lo': 4, 'hi': 5, 'pop': 60} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
-성북 격자 nx=60 ny=127
   응답 오류: <urlopen error timed out>
-  단기예보 20261217 1700: 1000건
-  단기예보 20261217 0200: 944건
-  날씨: {'sky': '비', 'icon': '🌧️', 'lo': 3, 'hi': 5, 'pop': 60} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
-양주 격자 nx=61 ny=131
-  단기예보 20261217 1700: 1000건
-  단기예보 20261217 0200: 944건
-  날씨: {'sky': '비 또는 눈', 'icon': '🌨️', 'lo': 3, 'hi': 5, 'pop': 60} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
-안성 격자 nx=65 ny=115
-  단기예보 20261217 1700: 1000건
-  단기예보 20261217 0200: 944건
-  날씨: {'sky': '비', 'icon': '🌧️', 'lo': 4, 'hi': 6, 'pop': 60} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+  응답 오류: <urlopen error timed out>
+  날씨: {'sky': '비', 'icon': '🌧️', 'lo': 4, 'hi': 6, 'pop': 60} 미세먼지: {}
 저장: output/weather.json
 포천 격자 nx=64 ny=134
-  응답 오류: <urlopen error timed out>
-  응답 오류: <urlopen error timed out>
-  응답 오류: <urlopen error timed out>
-  단기예보 20261217 1400: 0건
+  단기예보 20261217 1700: 1000건
   응답 오류: <urlopen error timed out>
   단기예보 20261217 0200: 0건
-날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
-::warning::포천 날씨 실패
+  응답 오류: <urlopen error timed out>
+  날씨: {'sky': '구름 많음', 'icon': '⛅', 'lo': 2, 'hi': 3, 'pop': 20} 미세먼지: {}
+저장: output/weather.json
 연천 격자 nx=61 ny=138
   응답 오류: <urlopen error timed out>
   응답 오류: <urlopen error timed out>
   응답 오류: <urlopen error timed out>
   단기예보 20261217 1400: 0건
-  응답 오류: <urlopen error timed out>
-  단기예보 20261217 0200: 0건
-날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
-::warning::연천 날씨 실패
+  단기예보 20261217 0200: 944건
+  날씨: {'sky': '비 또는 눈', 'icon': '🌨️', 'lo': 2, 'hi': 5, 'pop': 60} 미세먼지: {}
+저장: output/weather.json
 보령 격자 nx=54 ny=100
   응답 오류: <urlopen error timed out>
   응답 오류: <urlopen error timed out>
   응답 오류: <urlopen error timed out>
   단기예보 20261217 1400: 0건
-  응답 오류: <urlopen error timed out>
-  단기예보 20261217 0200: 0건
-날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
-::warning::보령 날씨 실패
-청양 격자 nx=57 ny=103
-  응답 오류: <urlopen error timed out>
-  응답 오류: <urlopen error timed out>
-  단기예보 20261217 1400: 798건
   단기예보 20261217 0200: 944건
-  날씨: {'sky': '비', 'icon': '🌧️', 'lo': 3, 'hi': 6, 'pop': 60} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
-옥천 격자 nx=71 ny=100
-  단기예보 20261217 1700: 1000건
-  단기예보 20261217 0200: 944건
-  날씨: {'sky': '흐림', 'icon': '☁️', 'lo': 3, 'hi': 6, 'pop': 30} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+  응답 오류: <urlopen error timed out>
+  날씨: {'sky': '비', 'icon': '🌧️', 'lo': 4, 'hi': 6, 'pop': 60} 미세먼지: {}
 저장: output/weather.json
 충주 격자 nx=76 ny=115
   응답 오류: <urlopen error timed out>
@@ -181,13 +56,12 @@
 ::warning::충주 날씨 실패
 제천 격자 nx=81 ny=118
   응답 오류: <urlopen error timed out>
-  응답 오류: <urlopen error timed out>
-  응답 오류: <urlopen error timed out>
-  단기예보 20261217 1400: 0건
+  단기예보 20261217 1700: 1000건
   응답 오류: <urlopen error timed out>
   단기예보 20261217 0200: 0건
-날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
-::warning::제천 날씨 실패
+  응답 오류: <urlopen error timed out>
+  날씨: {'sky': '흐림', 'icon': '☁️', 'lo': 1, 'hi': 2, 'pop': 30} 미세먼지: {}
+저장: output/weather.json
 남동 격자 nx=56 ny=124
   응답 오류: <urlopen error timed out>
   응답 오류: <urlopen error timed out>
@@ -215,50 +89,12 @@
   단기예보 20261217 0200: 0건
 날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
 ::warning::영종 날씨 실패
-옹진 격자 nx=51 ny=120
-  응답 오류: <urlopen error timed out>
-  응답 오류: <urlopen error timed out>
-  단기예보 20261217 1400: 798건
-  응답 오류: <urlopen error timed out>
-  단기예보 20261217 0200: 0건
-  날씨: {'sky': '흐림', 'icon': '☁️', 'lo': 6, 'hi': 6, 'pop': 30} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
-서산 격자 nx=51 ny=110
+괴산 격자 nx=74 ny=111
   단기예보 20261217 1700: 1000건
   응답 오류: <urlopen error timed out>
   단기예보 20261217 0200: 0건
-  날씨: {'sky': '흐림', 'icon': '☁️', 'lo': 4, 'hi': 5, 'pop': 30} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
-공주 격자 nx=63 ny=102
   응답 오류: <urlopen error timed out>
-  응답 오류: <urlopen error timed out>
-  단기예보 20261217 1400: 798건
-  단기예보 20261217 0200: 944건
-  날씨: {'sky': '흐림', 'icon': '☁️', 'lo': 3, 'hi': 6, 'pop': 30} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
-당진 격자 nx=54 ny=112
-  단기예보 20261217 1700: 1000건
-  단기예보 20261217 0200: 944건
-  날씨: {'sky': '비', 'icon': '🌧️', 'lo': 4, 'hi': 5, 'pop': 60} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
-금산 격자 nx=69 ny=95
-  단기예보 20261217 1700: 1000건
-  응답 오류: <urlopen error timed out>
-  단기예보 20261217 0200: 0건
-  날씨: {'sky': '구름 많음', 'icon': '⛅', 'lo': 3, 'hi': 5, 'pop': 30} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
-계룡 격자 nx=65 ny=99
-  응답 오류: <urlopen error timed out>
-  응답 오류: <urlopen error timed out>
-  응답 오류: <urlopen error timed out>
-  단기예보 20261217 1400: 0건
-  단기예보 20261217 0200: 944건
-  날씨: {'sky': '흐림', 'icon': '☁️', 'lo': 3, 'hi': 5, 'pop': 30} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
-예산 격자 nx=58 ny=107
-  단기예보 20261217 1700: 1000건
-  단기예보 20261217 0200: 944건
-  날씨: {'sky': '흐림', 'icon': '☁️', 'lo': 4, 'hi': 6, 'pop': 30} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+  날씨: {'sky': '흐림', 'icon': '☁️', 'lo': 3, 'hi': 4, 'pop': 30} 미세먼지: {}
 저장: output/weather.json
 논산 격자 nx=62 ny=97
   응답 오류: <urlopen error timed out>
@@ -269,34 +105,6 @@
   단기예보 20261217 0200: 0건
 날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
 ::warning::논산 날씨 실패
-홍성 격자 nx=55 ny=106
-  단기예보 20261217 1700: 1000건
-  응답 오류: <urlopen error timed out>
-  단기예보 20261217 0200: 0건
-  날씨: {'sky': '흐림', 'icon': '☁️', 'lo': 5, 'hi': 5, 'pop': 30} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
-태안 격자 nx=48 ny=109
-  단기예보 20261217 1700: 1000건
-  응답 오류: <urlopen error timed out>
-  단기예보 20261217 0200: 0건
-  날씨: {'sky': '흐림', 'icon': '☁️', 'lo': 5, 'hi': 6, 'pop': 30} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
-청주 격자 nx=69 ny=107
-  응답 오류: <urlopen error timed out>
-  단기예보 20261217 1700: 1000건
-  응답 오류: <urlopen error timed out>
-  단기예보 20261217 0200: 0건
-  날씨: {'sky': '구름 많음', 'icon': '⛅', 'lo': 3, 'hi': 5, 'pop': 20} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
-괴산 격자 nx=74 ny=111
-  응답 오류: <urlopen error timed out>
-  응답 오류: <urlopen error timed out>
-  응답 오류: <urlopen error timed out>
-  단기예보 20261217 1400: 0건
-  응답 오류: <urlopen error timed out>
-  단기예보 20261217 0200: 0건
-날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
-::warning::괴산 날씨 실패
 강남 격자 nx=61 ny=126
   응답 오류: <urlopen error timed out>
   응답 오류: <urlopen error timed out>
@@ -306,12 +114,6 @@
   단기예보 20261217 0200: 0건
 날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
 ::warning::강남 날씨 실패
-강북 격자 nx=61 ny=128
-  응답 오류: <urlopen error timed out>
-  단기예보 20261217 1700: 1000건
-  단기예보 20261217 0200: 944건
-  날씨: {'sky': '비', 'icon': '🌧️', 'lo': 4, 'hi': 5, 'pop': 60} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
 강동 격자 nx=62 ny=126
   응답 오류: <urlopen error timed out>
   응답 오류: <urlopen error timed out>
@@ -330,14 +132,6 @@
   단기예보 20261217 0200: 0건
 날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
 ::warning::성동 날씨 실패
-영동 격자 nx=74 ny=97
-  응답 오류: <urlopen error timed out>
-  응답 오류: <urlopen error timed out>
-  단기예보 20261217 1400: 798건
-  응답 오류: <urlopen error timed out>
-  단기예보 20261217 0200: 0건
-  날씨: {'sky': '흐림', 'icon': '☁️', 'lo': 2, 'hi': 7, 'pop': 30} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
 증평 격자 nx=71 ny=110
   응답 오류: <urlopen error timed out>
   응답 오류: <urlopen error timed out>
@@ -347,14 +141,6 @@
   단기예보 20261217 0200: 0건
 날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
 ::warning::증평 날씨 실패
-단양 격자 nx=84 ny=115
-  응답 오류: <urlopen error timed out>
-  응답 오류: <urlopen error timed out>
-  응답 오류: <urlopen error timed out>
-  단기예보 20261217 1400: 0건
-  단기예보 20261217 0200: 944건
-  날씨: {'sky': '비', 'icon': '🌧️', 'lo': 2, 'hi': 4, 'pop': 60} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
 음성 격자 nx=72 ny=113
   응답 오류: <urlopen error timed out>
   응답 오류: <urlopen error timed out>
@@ -364,14 +150,6 @@
   단기예보 20261217 0200: 0건
 날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
 ::warning::음성 날씨 실패
-동대문 격자 nx=61 ny=127
-  응답 오류: <urlopen error timed out>
-  응답 오류: <urlopen error timed out>
-  응답 오류: <urlopen error timed out>
-  단기예보 20261217 1400: 0건
-  단기예보 20261217 0200: 944건
-  날씨: {'sky': '비', 'icon': '🌧️', 'lo': 4, 'hi': 5, 'pop': 60} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
 동작 격자 nx=59 ny=126
   응답 오류: <urlopen error timed out>
   응답 오류: <urlopen error timed out>
@@ -399,3 +177,110 @@
   단기예보 20261217 0200: 0건
 날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
 ::warning::보은 날씨 실패
+오산 격자 nx=62 ny=118
+  응답 오류: <urlopen error timed out>
+  단기예보 20261217 1700: 1000건
+  응답 오류: <urlopen error timed out>
+  단기예보 20261217 0200: 0건
+  응답 오류: <urlopen error timed out>
+  날씨: {'sky': '흐림', 'icon': '☁️', 'lo': 4, 'hi': 5, 'pop': 30} 미세먼지: {}
+저장: output/weather.json
+안산 격자 nx=57 ny=121
+  응답 오류: <urlopen error timed out>
+  단기예보 20261217 1700: 1000건
+  응답 오류: <urlopen error timed out>
+  단기예보 20261217 0200: 0건
+  날씨: {'sky': '흐림', 'icon': '☁️', 'lo': 4, 'hi': 4, 'pop': 30} 미세먼지: {}
+저장: output/weather.json
+서대문 격자 nx=59 ny=127
+  응답 오류: <urlopen error timed out>
+  응답 오류: <urlopen error timed out>
+  응답 오류: <urlopen error timed out>
+  단기예보 20261217 1400: 0건
+  응답 오류: <urlopen error timed out>
+  단기예보 20261217 0200: 0건
+날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
+::warning::서대문 날씨 실패
+영등포 격자 nx=58 ny=126
+  응답 오류: <urlopen error timed out>
+  응답 오류: <urlopen error timed out>
+  응답 오류: <urlopen error timed out>
+  단기예보 20261217 1400: 0건
+  응답 오류: <urlopen error timed out>
+  단기예보 20261217 0200: 0건
+날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
+::warning::영등포 날씨 실패
+용산 격자 nx=60 ny=126
+  응답 오류: <urlopen error timed out>
+  응답 오류: <urlopen error timed out>
+  응답 오류: <urlopen error timed out>
+  단기예보 20261217 1400: 0건
+  응답 오류: <urlopen error timed out>
+  단기예보 20261217 0200: 0건
+날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
+::warning::용산 날씨 실패
+동두천 격자 nx=61 ny=134
+  응답 오류: <urlopen error timed out>
+  응답 오류: <urlopen error timed out>
+  응답 오류: <urlopen error timed out>
+  단기예보 20261217 1400: 0건
+  응답 오류: <urlopen error timed out>
+  단기예보 20261217 0200: 0건
+날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
+::warning::동두천 날씨 실패
+부여 격자 nx=59 ny=99
+  응답 오류: <urlopen error timed out>
+  응답 오류: <urlopen error timed out>
+  응답 오류: <urlopen error timed out>
+  단기예보 20261217 1400: 0건
+  응답 오류: <urlopen error timed out>
+  단기예보 20261217 0200: 0건
+날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
+::warning::부여 날씨 실패
+서천 격자 nx=55 ny=94
+  응답 오류: <urlopen error timed out>
+  단기예보 20261217 1700: 1000건
+  응답 오류: <urlopen error timed out>
+  단기예보 20261217 0200: 0건
+  응답 오류: <urlopen error timed out>
+  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': 5, 'hi': 6, 'pop': 30} 미세먼지: {}
+저장: output/weather.json
+광명 격자 nx=58 ny=125
+  응답 오류: <urlopen error timed out>
+  단기예보 20261217 1700: 1000건
+  단기예보 20261217 0200: 944건
+  날씨: {'sky': '비', 'icon': '🌧️', 'lo': 3, 'hi': 5, 'pop': 60} 미세먼지: {}
+저장: output/weather.json
+부평 격자 nx=55 ny=125
+  단기예보 20261217 1700: 1000건
+  단기예보 20261217 0200: 944건
+  응답 오류: <urlopen error timed out>
+  날씨: {'sky': '비', 'icon': '🌧️', 'lo': 4, 'hi': 5, 'pop': 60} 미세먼지: {}
+저장: output/weather.json
+안양 격자 nx=59 ny=123
+  응답 오류: <urlopen error timed out>
+  응답 오류: <urlopen error timed out>
+  응답 오류: <urlopen error timed out>
+  단기예보 20261217 1400: 0건
+  응답 오류: <urlopen error timed out>
+  단기예보 20261217 0200: 0건
+날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
+::warning::안양 날씨 실패
+관악 격자 nx=59 ny=125
+  응답 오류: <urlopen error timed out>
+  응답 오류: <urlopen error timed out>
+  단기예보 20261217 1400: 798건
+  응답 오류: <urlopen error timed out>
+  단기예보 20261217 0200: 0건
+  응답 오류: <urlopen error timed out>
+  날씨: {'sky': '구름 많음', 'icon': '⛅', 'lo': 3, 'hi': 5, 'pop': 30} 미세먼지: {}
+저장: output/weather.json
+남양주 격자 nx=64 ny=128
+  응답 오류: <urlopen error timed out>
+  응답 오류: <urlopen error timed out>
+  응답 오류: <urlopen error timed out>
+  단기예보 20261217 1400: 0건
+  응답 오류: <urlopen error timed out>
+  단기예보 20261217 0200: 0건
+날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
+::warning::남양주 날씨 실패
