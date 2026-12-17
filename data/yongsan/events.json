@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17 06:59:38",
+ "updated_at": "2026-12-18 07:02:05",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -89,6 +89,21 @@
    "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF305630_261106_103706.jpg"
   },
   {
+   "id": "KPF309150",
+   "title": "겨울왕국 시즌3, 렛잇고: 엘사의 숨겨진 세상 [서울 용산]",
+   "start": "2027-02-13",
+   "end": "2027-02-14",
+   "place": "용산아트홀",
+   "time": "",
+   "grade": "아동공연",
+   "price": "",
+   "free": false,
+   "kind": "뮤지컬",
+   "src": "kopis",
+   "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309150",
+   "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309150_261217_135541.jpg"
+  },
+  {
    "id": "KPF308671",
    "title": "피터팬 [용산]",
    "start": "2027-02-13",
@@ -105,26 +120,6 @@
   }
  ],
  "lib": [
-  {
-   "id": "RS261120093514081268",
-   "title": "(토)호시탐탐 남산탐험_숲속 친구들의 겨울 비밀",
-   "lib": "한남공원이용지원센터",
-   "target": "초등학생(초등 저학년 동반가족)",
-   "place": "한남공원이용지원센터",
-   "start": "2026-12-05",
-   "end": "2026-12-19",
-   "period": "",
-   "applyStart": "2026-11-20",
-   "applyEnd": "2026-12-17",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": true,
-   "src": "yeyak",
-   "kind": "공원탐방",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261120093514081268"
-  },
   {
    "id": "RS261120091947982394",
    "title": "염주씨가 아름다워(팔찌)",
@@ -151,10 +146,10 @@
    "lib": "서울특별시 용산구 후암로13길 8 후암교회 1층 (후암동)",
    "target": "유아",
    "place": "서울특별시 용산구 후암로13길 8 후암교회 1층 (후암동)",
-   "start": "2026-12-16",
+   "start": "2026-12-17",
    "end": "2026-12-28",
    "period": "",
-   "applyStart": "2026-12-16",
+   "applyStart": "2026-12-17",
    "applyEnd": "2026-12-28",
    "apply": "",
    "count": "",
@@ -171,10 +166,10 @@
    "lib": "서울특별시 용산구 서빙고로 17 센트럴파크타워, 2층 (한강로3가)",
    "target": "유아",
    "place": "서울특별시 용산구 서빙고로 17 센트럴파크타워, 2층 (한강로3가)",
-   "start": "2026-12-16",
+   "start": "2026-12-17",
    "end": "2026-12-28",
    "period": "",
-   "applyStart": "2026-12-16",
+   "applyStart": "2026-12-17",
    "applyEnd": "2026-12-28",
    "apply": "",
    "count": "",
@@ -191,10 +186,10 @@
    "lib": "서울특별시 용산구 효창원로86가길 28 2층 (청파동1가)",
    "target": "유아",
    "place": "서울특별시 용산구 효창원로86가길 28 2층 (청파동1가)",
-   "start": "2026-12-16",
+   "start": "2026-12-17",
    "end": "2026-12-28",
    "period": "",
-   "applyStart": "2026-12-16",
+   "applyStart": "2026-12-17",
    "applyEnd": "2026-12-28",
    "apply": "",
    "count": "",
@@ -291,6 +286,21 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=159358&menuNo=200009",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=52e233b5ee53432ba09471c9763c93ef&thumb=Y"
+  },
+  {
+   "id": "Sfc8310d7d3",
+   "title": "박준우, 카피탄 콜라치코프 2인전 《morph(morph(》",
+   "start": "2026-12-19",
+   "end": "2027-01-09",
+   "place": "서울시 용산구 대사관로12길 8, OMG",
+   "time": "13:00~19:00 (매주 일-월 휴관)",
+   "grade": "누구나",
+   "price": "",
+   "free": true,
+   "kind": "전시/미술",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160574&menuNo=200009",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=443ff65534ae47dfabc0ed6d98911d1f&thumb=Y"
   }
  ]
 }
