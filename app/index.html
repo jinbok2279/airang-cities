@@ -362,6 +362,13 @@ body.nx .scape-img{filter:brightness(.8) saturate(.9)}
 .nx-ib small{font-size:9.5px;font-weight:800;line-height:1}
 .nx-kch{background:#FEE500;border-color:#FEE500;color:#191919}
 .nx-label{display:none}
+/* V4.2 검색 조건 띠 */
+.evf{margin-top:14px;padding:12px 14px;border-radius:16px;border:1px solid #c6ff7466;background:linear-gradient(165deg,#c6ff7418,#ffffff06)}
+.evf-h{font-size:13px;font-weight:900;color:#c6ff74}.evf-h span{color:#eafaf2;margin-left:6px}
+.evf-c{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.evf-c button{min-height:40px;padding:0 12px;border-radius:20px;border:1px solid #ffffff30;background:#ffffff12;color:#eafaf2;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.evf-c .all{background:transparent;border-style:dashed}
+.evf p{margin:8px 0 0;font-size:12px;line-height:1.5;color:#b9d6ca}
 /* V4.1 아래쪽 공간: 바로가기 타일 */
 .nx-sec{margin:22px 2px 10px;font-size:13px;font-weight:900;letter-spacing:.02em;color:#9fd8bf}
 .nx-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
@@ -2143,7 +2150,7 @@ function homeVac() {
   const w = vacWindow(); if (!w || !w.show || !EVENTS) return "";
   const p = vacPrograms(), n = p.lib.length + p.city.length;
   return `<button class="lift" onclick="trackEvent('방학-홈');go('vacation')" style="width:100%;border:0;cursor:pointer;margin-top:12px;padding:13px 16px;display:flex;align-items:center;gap:12px;text-align:left;background:linear-gradient(135deg,#EAF4FF,#F3EEFF)">${e3d(w.ico, 32)}
-    <span style="flex:1;min-width:0"><b style="display:block;font-size:15px">${w.name} 뭐 하지?</b><span style="font-size:12px;color:var(--muted)">${n ? `우리 동네 ${w.name} 프로그램 ${n}개 · 돌봄 찾기` : "방학 프로그램·돌봄 찾는 곳 모음"}</span></span><span style="color:var(--muted)">›</span></button>`;
+    <span style="flex:1;min-width:0"><b style="display:block;font-size:15px">${w.name} 시즌, 뭐 하지?</b><span style="font-size:12px;color:var(--muted)">${n ? `우리 동네 방학 프로그램 ${n}개 · 돌봄 찾기` : "방학 프로그램·돌봄 찾는 곳 모음"} · 방학 날짜는 학교마다 달라요</span></span><span style="color:var(--muted)">›</span></button>`;
 }
 function viewVacation() {
   const back = `<button class="back glass" onclick="history.back()" aria-label="뒤로">${icon.back}</button>`;
@@ -2180,8 +2187,10 @@ function viewEvents() {
   const back = `<button class="back glass" onclick="history.back()" aria-label="뒤로">${icon.back}</button>
     <div style="display:flex;align-items:center;gap:10px;margin-top:14px"><h1 style="font-size:25px;font-weight:800;flex:1">아이랑 문화생활</h1><button class="btn btn-soft" style="height:36px;font-size:13px;padding:0 12px;color:var(--indigo)" onclick="shareThis('{{name}} 아이랑 갈 만한 행사 · 아이랑', '[아이랑 {{name}}] 이번 주말 아이랑 갈 만한 공연·축제·체험 모아 봤어요', 'events', '행사')">💬 알려주기</button></div>`;
   if (!EVENTS) { $view.innerHTML = back + `<div class="lift empty" style="margin-top:16px">행사 정보를 불러오는 중이에요…</div>`; return; }
-  const c = cityEvents(), l = libEvents();
-  if (evTab === "city" && !c.length && l.length) evTab = "lib";
+  const evf = evCur(), c = evApply(cityEvents(), evf), l = evApply(libEvents(), evf);
+  if (!evf && evTab === "city" && !c.length && l.length) evTab = "lib";   // 조건 검색일 때는 물어본 탭을 그대로 둠 (다른 탭으로 몰래 바꾸지 않음)
+  const fb = evf ? `<div class="evf" role="status"><div class="evf-h">적용한 조건 <span>${c.length + l.length}건</span></div><div class="evf-c">${evf.range ? `<button onclick="evClear('range')" aria-label="날짜 조건 빼기">📅 ${esc(evf.range.label)} ✕</button>` : ""}${evf.free ? `<button onclick="evClear('free')" aria-label="무료 조건 빼기">무료만 ✕</button>` : ""}${evf.paid ? `<button onclick="evClear('paid')" aria-label="유료 조건 빼기">유료만 ✕</button>` : ""}<button class="all" onclick="evClear('all')">조건 모두 지우기</button></div>
+      ${evf.indoor ? `<p>실내·야외 여부는 행사 자료에 없어서 이 조건은 적용하지 않았어요. 장소를 보고 확인해 주세요.</p>` : ""}${evf.range ? `<p>행사 기간이 이 날짜와 겹치면 포함했어요. 시간·회차는 행사마다 달라요.</p>` : ""}${evf.free ? `<p>자료에 '무료'로 적힌 행사만 보여요. 비용이 적히지 않은 행사는 빠져요.</p>` : ""}</div>` : "";
 {{#if yongin}}
   const seg = `<div class="seg" role="tablist"><button class="${evTab === "city" ? "on" : ""}" role="tab" onclick="pickEvTab('city')">공연·축제 ${c.length}</button><button class="${evTab === "lib" ? "on" : ""}" role="tab" onclick="pickEvTab('lib')">도서관 프로그램 ${l.length}</button></div>`;
 {{#else}}
@@ -2191,7 +2200,10 @@ function viewEvents() {
   const seg = !l.length && !a.length ? `<div style="height:14px"></div>` : `<div class="seg" role="tablist">${tb("city", "공연·축제", c.length)}${l.length ? tb("lib", "체험·교육", l.length) : ""}${a.length ? tb("adult", "어른 행사", a.length) : ""}</div>`;
 {{/if}}
   let body;
-  if (evTab === "adult") body = `<p style="font-size:12.5px;color:var(--muted);margin:2px 2px 10px;line-height:1.6">우리 구에서 열리는 어른 대상 강연·교육·전시예요. 아이 없이 가는 행사도 있어요.</p><div class="lift card-pad">${a.map(e => e.src === "yeyak" ? libRow(e) : cityRow(e)).join("")}</div>`;
+  const other = evTab === "lib" ? ["city", "공연·축제", c.length] : ["lib", "도서관 프로그램", l.length];
+  if (evf && !(evTab === "lib" ? l : c).length) body = `<div class="lift empty">이 조건에 맞는 ${evTab === "lib" ? "도서관 프로그램" : "공연·축제"}이 없어요.
+      ${other[2] ? `<br><button class="btn btn-soft" style="margin-top:10px;height:44px" onclick="pickEvTab('${other[0]}')">${other[1]} ${other[2]}건 보기</button>` : ""}<br><button class="btn btn-soft" style="margin-top:10px;height:44px" onclick="evClear('all')">조건 없이 전체 보기</button></div>`;
+  else if (evTab === "adult") body = `<p style="font-size:12.5px;color:var(--muted);margin:2px 2px 10px;line-height:1.6">우리 구에서 열리는 어른 대상 강연·교육·전시예요. 아이 없이 가는 행사도 있어요.</p><div class="lift card-pad">${a.map(e => e.src === "yeyak" ? libRow(e) : cityRow(e)).join("")}</div>`;
   else if (evTab === "city") body = c.length ? `<div class="lift card-pad">${c.map(cityRow).join("")}</div>` : `<div class="lift empty">앞으로 두 달 안에 열리는 가족 행사가 아직 없어요.</div>`;
   else {
     const o = l.filter(e => e.status === "접수중"), r = l.filter(e => e.status !== "접수중");
@@ -2204,7 +2216,7 @@ function viewEvents() {
 {{/if}}
   }
 {{#if yongin}}
-  $view.innerHTML = back + seg + body + `<div class="foot">누르면 {{f.sgg}}청·{{f.sgg}}도서관 페이지에서 자세한 내용과 신청 방법을 볼 수 있어요.<br>데이터 · {{f.sgg}}청 문화달력 · {{f.sgg}}도서관 문화행사 (하루 한 번 갱신${EVENTS.updated_at ? " · " + esc(EVENTS.updated_at.slice(0, 10)) + " 기준" : ""})</div>`;
+  $view.innerHTML = back + fb + seg + body + `<div class="foot">누르면 {{f.sgg}}청·{{f.sgg}}도서관 페이지에서 자세한 내용과 신청 방법을 볼 수 있어요.<br>데이터 · {{f.sgg}}청 문화달력 · {{f.sgg}}도서관 문화행사 (하루 한 번 갱신${EVENTS.updated_at ? " · " + esc(EVENTS.updated_at.slice(0, 10)) + " 기준" : ""})</div>`;
 {{#elif suwon}}
   $view.innerHTML = back + seg + body + `<div class="foot">누르면 {{name}}문화재단 페이지나 예약 페이지에서 자세한 내용과 신청 방법을 볼 수 있어요.<br>데이터 · {{name}}문화재단 행사·교육정보 · 경기아트센터 · 한국관광공사 · 출처: (재)예술경영지원센터 공연예술통합전산망(www.kopis.or.kr) (하루 한 번 갱신${EVENTS.updated_at ? " · " + esc(EVENTS.updated_at.slice(0, 10)) + " 기준" : ""})</div>`;
 {{#elif seoul}}
@@ -3196,7 +3208,7 @@ const NEWS = [
 ];
 function newsDate(d) { const [y, m, dd] = d.split("-").map(Number); return `${m}월 ${dd}일`; }
 // 새 버전으로 바뀐 걸 홈 맨 위에 한 번 알려 줌 (닫거나 소식을 보면 사라짐)
-const APP_VER = "1.0.92-next41";
+const APP_VER = "1.0.93-next42";
 let UPDATED_FROM = null;
 const IS_NEW_PHONE = !store("edu.appVer");   // 이 휴대폰에서 처음 열었는지 (예전에 쓴 적 있으면 앱 버전이 남아 있음)
 (function () { const last = store("edu.appVer"); if (last && last !== APP_VER) UPDATED_FROM = last; if (!last) store("edu.appVer", APP_VER); })();
@@ -3640,6 +3652,7 @@ function viewDeals() {
 }
 // ---------- 화면: 동네 병원 (의원 / 병원 / 응급실) ----------
 const HS_HINT = { "소아청소년과": "소아", "이비인후과": "이비인후", "내과": "내과", "피부과": "피부", "안과": "안과", "가정의학과": "가정의학|가정의원", "산부인과": "산부인|여성", "정형외과": "정형", "치과": "치과" };
+let hsAreaNote = false;
 let HOSP = null, hsLoading = null, hsTab = "clinic", hsDept = "전체", hsGu = "전체", hsQ = "", hsNear = null, hsMore = 40, hsPf = "전체", hsOf = "전체";
 function loadHosp() { if (!hsLoading) hsLoading = dataFetch("hospitals.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => { HOSP = j; if (location.hash === "#hosp") render(); }).catch(() => { HOSP = { clinics: [], hospitals: [], er: [], err: 1 }; if (location.hash === "#hosp") render(); }); return hsLoading; }
 function hsSet(k, v) { if (k === "tab") { hsTab = v; hsMore = 40; } if (k === "dept") { hsDept = v; hsMore = 40; } if (k === "gu") { hsGu = v; hsMore = 40; } if (k === "pf") { hsPf = v; hsMore = 40; } if (k === "of") { hsOf = v; hsMore = 40; } if (k === "more") hsMore += 40; viewHosp(); }
@@ -3676,6 +3689,34 @@ function hsRow(x, er) {
 const ASK_EX = ["지금 문 연 소아과", "일요일 약국", "이번 주말 행사", "도서관 빈자리", "아동 지원금"];
 const ASK_DEPT = [[/소아|열\s*나|열이|고열|열\s*\d{2}|기침|감기|장염|토해|토했|토하|구토|설사|배\s*아|배가\s*아|열꽃|수족구|독감|코로나|아기.*아파|아이.*아파|애.*아파/, "소아청소년과"], [/이비인후|콧물|비염|중이염|귀\s*아|목\s*아|편도/, "이비인후과"], [/피부|아토피|두드러기/, "피부과"], [/안과|눈병|결막|다래끼/, "안과"], [/치과|이빨|치아|충치/, "치과"], [/정형|골절|뼈|삐었/, "정형외과"], [/내과/, "내과"], [/한의/, "한의원"]];
 let askMiss = "";
+// V4.2 조건 읽기 — 날짜는 한국(Asia/Seoul) 달력 기준. 읽은 조건만 실제 필터로 적용하고, 적용 못 한 조건은 화면에 그렇다고 표시
+function krToday() { const p = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()).split("-").map(Number); return new Date(p[0], p[1] - 1, p[2]); }
+const krYmd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const addD = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const mdW = d => `${d.getMonth() + 1}/${d.getDate()}(${WD[d.getDay()]})`;
+function askRange(s) {
+  const t = krToday(), wd = t.getDay(), monOf = d => addD(d, -((d.getDay() + 6) % 7));   // 주는 월요일 시작
+  const R = (a, b, l) => ({ from: krYmd(a), to: krYmd(b), label: l || (krYmd(a) === krYmd(b) ? mdW(a) : `${mdW(a)}~${mdW(b)}`) });
+  let m;
+  if ((m = s.match(/(\d{1,2})\s*월\s*(\d{1,2})\s*일/))) { let d = new Date(t.getFullYear(), +m[1] - 1, +m[2]); if (d < t) d = new Date(t.getFullYear() + 1, +m[1] - 1, +m[2]); return R(d, d); }
+  if (/크리스마스|성탄/.test(s)) { let d = new Date(t.getFullYear(), 11, 25); if (d < t) d = new Date(t.getFullYear() + 1, 11, 25); return R(d, d); }
+  const next = /다음\s*주|담주|다음주/.test(s), dayM = s.match(/(월|화|수|목|금|토|일)\s*요일|(토|일)욜/), DI = { 일: 0, 월: 1, 화: 2, 수: 3, 목: 4, 금: 5, 토: 6 };
+  if (dayM) { const k = DI[dayM[1] || dayM[2]], base = next ? addD(monOf(t), 7) : t;
+    const d = next ? addD(base, (k + 6) % 7) : addD(t, (k - wd + 7) % 7); return R(d, d); }
+  if (/주말/.test(s)) { const sat = next ? addD(monOf(t), 12) : wd === 0 ? addD(t, -1) : addD(t, 6 - wd); const from = !next && wd === 0 ? t : sat; return R(from, addD(sat, 1), `${next ? "다음" : "이번"} 주말 ${mdW(from)}~${mdW(addD(sat, 1))}`); }
+  if (/모레/.test(s)) return R(addD(t, 2), addD(t, 2));
+  if (/내일/.test(s)) return R(addD(t, 1), addD(t, 1));
+  if (/오늘/.test(s)) return R(t, t);
+  if (next) { const m0 = addD(monOf(t), 7); return R(m0, addD(m0, 6), `다음 주 ${mdW(m0)}~${mdW(addD(m0, 6))}`); }
+  if (/이번\s*주|이번주|금주/.test(s)) return R(t, addD(monOf(t), 6), `이번 주 ${mdW(t)}~${mdW(addD(monOf(t), 6))}`);
+  return null;
+}
+let DONGS = null;
+function askArea(s) {   // 학교 자료의 읍·면·동 이름으로 동네를 찾음 (예: "포곡", "포곡읍", "역북동")
+  if (!DONGS && DATA && DATA.schools) DONGS = [...new Set(DATA.schools.map(x => x.dong).filter(d => d && /[읍면동]$/.test(d)))];
+  for (const d of DONGS || []) { const stem = d.replace(/[읍면동]$/, ""); if (stem.length >= 2 && (s.includes(d) || new RegExp(stem + "(?![가-힣]{2})").test(s))) return { full: d, stem }; }
+  return null;
+}
 function askParse(q) {
   const s = q.replace(/\s+/g, " ").trim(); if (!s) return null;
   const gu = (s.match(/([가-힣]{1,4}구)(?![가-힣])/) || [])[1] || "전체";
@@ -3686,16 +3727,18 @@ function askParse(q) {
   if (/급식|점심\s*메뉴|식단/.test(s)) return { kind: "급식", run: () => { if (nxa) nxa.meal(); else { const sc = kid0(); go(sc ? "school/" + sc.code : "schools"); } } };
   if (/학교\s*일정|학사|개학|방학식|졸업식|방학\s*(언제|며칠)|시험\s*(언제|기간)|재량\s*휴업/.test(s)) return { kind: "학사", run: () => { if (nxa) nxa.cal(); else { const sc = kid0(); go(sc ? "school/" + sc.code : "schools"); } } };
   if (/응급|응급실|119|위급|급해|다쳤|다쳐|피\s*가?\s*나|화상|데었|삼켰|숨\s*을?\s*못|경련/.test(s)) return { kind: "병원", run: () => { hsTab = "er"; hsGu = gu; hsQ = ""; hsMore = 40; askNav("hosp", viewHosp); } };
-  if (/약국|해열제|약\s*(사|살|파)/.test(s)) return { kind: "약국", run: () => { hsTab = "pharm"; hsPf = sun ? "일요일" : hol ? "공휴일" : night ? "밤 9시 이후" : now ? "지금 영업" : "전체"; hsGu = gu; hsQ = ""; hsMore = 40; askNav("hosp", viewHosp); } };
+  const area = askArea(s);
+  if (/약국|해열제|약\s*(사|살|파)/.test(s)) return { kind: "약국", run: () => { hsTab = "pharm"; hsPf = sun ? "일요일" : hol ? "공휴일" : night ? "밤 9시 이후" : now ? "지금 영업" : "전체"; hsGu = gu; hsQ = area ? area.stem : ""; hsAreaNote = !!area; hsMore = 40; askNav("hosp", viewHosp); } };
   const dept = (ASK_DEPT.find(([re]) => re.test(s)) || [])[1];
   if (dept || /병원|의원|진료|아파|아픈/.test(s)) return { kind: "병원", run: () => {
-    hsTab = "clinic"; hsDept = dept && dept !== "한의원" ? dept : "전체"; hsQ = dept === "한의원" ? "한의원" : "";
+    hsTab = "clinic"; hsDept = dept && dept !== "한의원" ? dept : "전체"; hsQ = dept === "한의원" ? "한의원" : area ? area.stem : ""; hsAreaNote = !!area && dept !== "한의원";
     hsOf = sun ? "📅 일요일" : hol ? "🎌 공휴일" : night ? "🌙 밤 8시 이후" : now ? "🟢 지금 진료 중" : "전체"; hsGu = gu; hsMore = 40; askNav("hosp", viewHosp); } };
   if (/방학|캠프|돌봄/.test(s)) return { kind: "방학", run: () => go("vacation") };
-  if (/도서관/.test(s) && /프로그램|강좌|행사|체험|수업|교실/.test(s)) return { kind: "행사", run: () => { evTab = "lib"; askNav("events", viewEvents); } };
+  const evCond = () => { const r = askRange(s), f = { range: r, free: /무료|공짜|공짜로/.test(s), paid: /유료/.test(s) && !/무료/.test(s), indoor: /실내|실내에서|안에서\s*놀/.test(s) }; return r || f.free || f.paid || f.indoor ? f : null; };
+  if (/도서관/.test(s) && /프로그램|강좌|행사|체험|수업|교실/.test(s)) return { kind: "행사", run: () => { evTab = "lib"; evGo(evCond()); } };
   if (/도서관|열람실|빈자리|좌석|(?<!일)자리|책\s*빌리|대출/.test(s) && !/일자리|알바|채용/.test(s)) return { kind: "도서관", run: () => go("library") };
   if (/책|그림책|추천\s*도서/.test(s)) return { kind: "책", run: () => go("books") };
-  if (/행사|축제|공연|전시|체험|놀\s*곳|갈\s*곳|갈\s*데|갈만|갈\s*만|놀러|나들이|주말|놀이|실내|데리고|뭐\s*하지|프로그램|강좌|교육|크리스마스|성탄|어린이날/.test(s)) return { kind: "행사", run: () => { evTab = /체험|프로그램|강좌|교육|도서관/.test(s) ? "lib" : "city"; askNav("events", viewEvents); } };
+  if (/행사|축제|공연|전시|체험|놀\s*곳|갈\s*곳|갈\s*데|갈만|갈\s*만|놀러|나들이|주말|놀이|실내|데리고|뭐\s*하지|프로그램|강좌|교육|크리스마스|성탄|어린이날/.test(s)) return { kind: "행사", run: () => { evTab = /프로그램|강좌|교육|도서관/.test(s) ? "lib" : "city"; evGo(evCond()); } };
   if (/유치원/.test(s)) return { kind: "유치원", run: () => go("kinders") };
   if (/어린이집|보육/.test(s)) return { kind: "어린이집", run: () => go("cares") };
   if (/혜택|지원금|수당|지원|바우처|출산|임신|이용권|첫만남|부모\s*급여|양육/.test(s)) return { kind: "혜택", run: () => go("bene") };
@@ -3705,6 +3748,14 @@ function askParse(q) {
   return null;
 }
 function askNav(route, view) { if (location.hash === "#" + route) view(); else go(route); }
+// 행사 조건은 그 화면 기록(history.state)에 붙여 둠 → 뒤로·앞으로 가도 조건이 유지되고, 다른 길로 들어오면 조건 없이 보임
+function evGo(f) { if (location.hash !== "#events") location.hash = "events"; try { history.replaceState(f ? { evf: f } : null, ""); } catch (e) {} viewEvents(); }
+function evCur() { const st = history.state; return st && st.evf ? st.evf : null; }
+function evClear(k) { const f = evCur(); if (!f) return; if (k === "all") { try { history.replaceState(null, ""); } catch (e) {} } else { const g = Object.assign({}, f); if (k === "range") g.range = null; else g[k] = false; try { history.replaceState(g.range || g.free || g.paid || g.indoor ? { evf: g } : null, ""); } catch (e) {} } viewEvents(); }
+function evApply(list, f) {
+  if (!f) return list;
+  return list.filter(e => (!f.range || ((e.start || "") <= f.range.to && (e.end || e.start || "") >= f.range.from)) && (!f.free || e.free === true) && (!f.paid || e.free === false));
+}
 function askGo(q) {
   q = String(q || "").trim(); if (!q) return;
   const hit = askParse(q);
@@ -3934,16 +3985,17 @@ function viewHosp(keepFocus) {
   const erNote = hsTab === "er" ? `<div style="margin:10px 0;padding:10px 12px;border-radius:12px;background:#FFF1EE;color:#9A2E1F;font-size:12.5px;line-height:1.6">응급실 빈 병상은 수시로 바뀌어요. 가기 전에 <b>응급실에 전화</b>하거나 <a href="https://www.e-gen.or.kr/" target="_blank" rel="noopener" onclick="trackEvent('병원-응급의료포털')" style="color:#C42B1C;font-weight:800">응급의료포털(실시간 병상) ›</a>에서 확인하세요. 아이가 밤·휴일에 아플 때 문 여는 <b>달빛어린이병원</b>도 응급의료포털에서 찾을 수 있어요.</div>` : "";
   const shown = list.slice(0, hsMore);
   const more = list.length > hsMore ? `<button class="btn btn-soft" style="width:100%;height:46px;font-size:14px" onclick="hsSet('more')">더 보기 (${list.length - hsMore}곳 더)</button>` : "";
+  const areaNote = hsAreaNote && q ? `<div style="font-size:12px;color:var(--muted);margin:2px 2px 8px;line-height:1.5">주소나 이름에 '${esc(q)}'이(가) 적힌 곳만 찾았어요. 도로명 주소에는 동네 이름이 없는 곳이 많아 빠진 곳이 있을 수 있어요. 📍 가까운 순도 함께 써 보세요.</div>` : "";
   const nearNote = hsNear ? `<div style="font-size:11.5px;color:var(--muted);margin:2px 0 8px">내 위치는 이 휴대폰 안에서 거리 계산에만 쓰고, 어디에도 보내지 않아요.</div>` : "";
   $view.innerHTML = head + `<div style="margin-top:14px">${seg}</div>` + filters + erNote +
-    `<div style="display:flex;align-items:center;font-size:12.5px;color:var(--muted);margin:14px 2px 10px"><b style="color:var(--ink,#1B2233);font-size:13.5px">${list.length}곳</b>${hsNear ? "&nbsp;· 가까운 순" : ""}${nowSw}</div>` + nearNote +
+    `<div style="display:flex;align-items:center;font-size:12.5px;color:var(--muted);margin:14px 2px 10px"><b style="color:var(--ink,#1B2233);font-size:13.5px">${list.length}곳</b>${hsNear ? "&nbsp;· 가까운 순" : ""}${nowSw}</div>` + nearNote + areaNote +
     (shown.map(x => hsRow(x, hsTab === "er")).join("") || `<div class="lift empty">조건에 맞는 곳이 없어요.</div>`) + more +
     `<div class="foot">⚠️ 진료 과목·진료 시간·휴진일은 바뀔 수 있어요. <b>가기 전에 꼭 병원에 전화로 확인해 주세요.</b><br>위급한 상황이면 바로 119에 전화하세요.<br>
       출처: 국립중앙의료원 전국 병·의원 찾기·약국 정보 서비스 (공공데이터포털)${HOSP.updated ? `<br>${esc(HOSP.updated)} 기준` : ""}<br>
       잘못된 정보는 <a href="mailto:songgollab@gmail.com?subject=${encodeURIComponent("[아이랑 " + city + "] 동네 병원 정보 수정 요청")}">메일로 알려 주세요</a>.</div>`;
   const inp = document.getElementById("hq");
   if (inp) {
-    inp.addEventListener("input", () => { hsQ = inp.value; hsMore = 40; viewHosp(true); });
+    inp.addEventListener("input", () => { hsQ = inp.value; hsAreaNote = false; hsMore = 40; viewHosp(true); });
     if (keepFocus) { inp.focus(); inp.setSelectionRange(hsQ.length, hsQ.length); }
   }
 }
