@@ -212,14 +212,14 @@ body.nx a{color:var(--nx-accent)}
 .nx-label{border:1px solid #ffffff27;border-radius:20px;padding:6px 9px;color:#c1d4cd;font-size:11px}
 .nx-quick{border:1px solid #ffffff54;border-radius:16px;background:#112c27;color:#e8f6f0;padding:10px 13px;font:inherit;font-weight:700;font-size:13px;cursor:pointer;min-height:40px}
 /* 도시 장면 */
-.nx-scene{position:relative;isolation:isolate;overflow:hidden;margin:0 -18px;height:min(52dvh,470px);min-height:360px;display:flex;flex-direction:column;justify-content:space-between;padding:16px 17px 14px;color:#e8f6f0}
+.nx-scene{position:relative;isolation:isolate;overflow:hidden;margin:0 -18px;height:min(38dvh,340px);min-height:280px;display:flex;flex-direction:column;justify-content:space-between;padding:16px 17px 14px;color:#e8f6f0}
 .nx-scene-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 54%;z-index:-3;filter:saturate(.92)}
 .nx-scene::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#071715d9 0%,#0d231b40 34%,transparent 55%,#071b1bc0 100%);z-index:-2}
 .nx-scene.night::after{content:"";position:absolute;inset:0;background:#13204470;z-index:-1;pointer-events:none}
 .nx-scene-head{position:relative;z-index:1;max-width:300px}
 .nx-eye{font-size:12.5px;color:#e5f6ea;display:flex;gap:7px;align-items:center;letter-spacing:.5px}
 .nx-dot{width:8px;height:8px;background:var(--nx-accent);border-radius:50%;box-shadow:0 0 15px var(--nx-accent)}
-.nx-scene h1{font-size:32px;line-height:1.12;letter-spacing:-.06em;text-shadow:0 2px 18px #000a;margin:9px 0 7px;font-weight:800}
+.nx-scene h1{font-size:26px;line-height:1.15;letter-spacing:-.06em;text-shadow:0 2px 18px #000a;margin:9px 0 7px;font-weight:800}
 .nx-sub{font-size:13px;color:#ecf8ed;text-shadow:0 1px 6px #000;margin:0}
 .nx-pins{position:absolute;inset:0;z-index:2;pointer-events:none}
 .nx-pin{position:absolute;left:-200px;transform:translate(-50%,-50%);pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:4px;background:transparent;border:0;color:#e8f6f0;font:inherit;cursor:pointer;padding:4px;min-width:48px;min-height:48px}
@@ -362,6 +362,9 @@ body.nx .scape-img{filter:brightness(.8) saturate(.9)}
 .nx-ib small{font-size:9.5px;font-weight:800;line-height:1}
 .nx-kch{background:#FEE500;border-color:#FEE500;color:#191919}
 .nx-label{display:none}
+.nx-inapp{display:flex;align-items:center;gap:8px;margin:0 -18px;padding:8px 10px 8px 16px;background:#FEE500;color:#191919;font-size:12.5px;line-height:1.35;font-weight:700}
+.nx-inapp span{flex:1}.nx-inapp button{flex:none;border:0;border-radius:10px;background:#191919;color:#FEE500;font:inherit;font-weight:900;padding:8px 10px;cursor:pointer}
+.nx-inapp .x{background:transparent;color:#191919;padding:6px}
 .nx-mic{flex:none;width:42px;height:42px;border-radius:14px;border:1px solid #ffffff30;background:linear-gradient(180deg,#ffffff1c,#ffffff08);color:#dff8ec;display:grid;place-items:center;cursor:pointer;box-shadow:inset 0 1px 0 #ffffff2a,0 3px 0 #00000055}
 .nx-mic.on{background:#ff6b5a;border-color:#ff6b5a;color:#fff;animation:nxPulse 1.1s infinite}
 @keyframes nxPulse{0%{box-shadow:0 0 0 0 #ff6b5a99}70%{box-shadow:0 0 0 12px #ff6b5a00}100%{box-shadow:0 0 0 0 #ff6b5a00}}
@@ -384,6 +387,7 @@ body.nx .scape-img{filter:brightness(.8) saturate(.9)}
 .nx-wx b{font-size:14px}.nx-wx em{font-style:normal;font-size:12px;color:#cfe8dc}
 .nx-wx i{font-style:normal;font-size:10.5px;font-weight:800;margin-top:2px}.nx-wx i.a0{color:#7fe0ff}.nx-wx i.a1{color:#a9f0a0}.nx-wx i.a2{color:#ffc46b}.nx-wx i.a3{color:#ff8f7a}
 .nx-scene-head{padding-right:118px}
+.nx-scene .nx-sub{display:none}
 .nx-focus,.nx-st,.nx-item,.nx-q,.nx-dest,.nx-chip,.nx-more{background:linear-gradient(165deg,#ffffff17,#ffffff06 60%,#00000014)!important;border:1px solid #ffffff24!important;box-shadow:inset 0 1px 0 #ffffff26,inset 0 -2px 0 #0000002e,0 14px 26px -14px #000c!important}
 .nx-focus{padding:14px;border-radius:20px}
 .nx-focus img,.nx-st img,.nx-item img,.nx-q img{filter:drop-shadow(0 6px 6px #0008)}
@@ -929,10 +933,10 @@ function nxHead(sub) {
 function nxScene(opt = {}) {
   const pins = Object.entries(NX_FAC).map(([k, f]) => `<button class="nx-pin" data-x="${f.city[0]}" data-y="${f.city[1]}" onclick="nxOpen('${k}')" aria-label="${f.name} 공간으로 가기"><span>${f.name}</span><i></i></button>`).join("");
   return `<section class="nx-scene ${opt.night ? "night" : ""}">
-    <img class="nx-scene-img" src="${NXI("city-900")}" srcset="${NXI("city-900")} 900w, ${NXI("city")} 1448w" sizes="(max-width:560px) 100vw, 560px" alt="{{name}} 개념 도시 그림" width="1448" height="1086" fetchpriority="high" decoding="async" onload="nxPins()">
+    <img class="nx-scene-img" src="${NXI("city-900")}" srcset="${NXI("city-900")} 900w, ${NXI("city")} 1448w" sizes="(max-width:560px) 100vw, 560px" alt="{{name}} 예시 그림" width="1448" height="1086" fetchpriority="high" decoding="async" onload="nxPins()">
     ${nxWx()}<div class="nx-scene-head"><div class="nx-eye"><span class="nx-dot"></span>${opt.eye || ""}</div><h1>${opt.title || ""}</h1><p class="nx-sub">${opt.sub || ""}</p></div>
     <div class="nx-pins">${pins}</div>
-    <div class="nx-scene-foot"><span class="nx-note">개념 도시 · 실제 위치 아님</span><button class="nx-launch" onclick="nxOpen()">공간 탐색</button></div></section>`;
+    <div class="nx-scene-foot"><span class="nx-note">그림은 예시 · 정보는 실제 기관 자료</span><button class="nx-launch" onclick="nxOpen()">공간 탐색</button></div></section>`;
 }
 // 핀: 그림이 화면에 잘려 보이는 비율(cover)을 계산해 건물 위에 놓고, 제목 글자와 겹치면 아래로 밀어냄
 function nxPins() {
@@ -941,10 +945,20 @@ function nxPins() {
     if (!im || !im.naturalWidth) return;
     const w = sc.clientWidth, h = sc.clientHeight, iw = im.naturalWidth, ih = im.naturalHeight, s = Math.max(w / iw, h / ih), L = (w - iw * s) / 2, T = (h - ih * s) / 2;
     const top = head ? head.offsetTop + head.offsetHeight + 18 : 60, bottom = foot ? foot.offsetTop - 34 : h - 60;
-    sc.querySelectorAll(".nx-pin").forEach(p => {
-      const x = L + Number(p.dataset.x) * iw * s, y = T + Number(p.dataset.y) * ih * s;
-      p.style.left = Math.max(46, Math.min(w - 46, x)) + "px"; p.style.top = Math.max(top + 22, Math.min(bottom, y)) + "px";
+    const P = [...sc.querySelectorAll(".nx-pin")].map(p => {
+      const x = L + Number(p.dataset.x) * iw * s, y = T + Number(p.dataset.y) * ih * s, lw = (p.querySelector("span") || p).offsetWidth || 64;
+      return { p, lw, x: Math.max(lw / 2 + 8, Math.min(w - lw / 2 - 8, x)), y: Math.max(top + 30, Math.min(bottom, y)) };
     });
+    // 이름표끼리 겹치면 옆으로 벌리고, 그래도 겹치면 위아래로 비킴 (그림이 작아진 뒤 병원·문화공간·도서관이 겹치던 문제)
+    for (let k = 0; k < 4; k++) for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) {
+      const a = P[i], b = P[j], need = (a.lw + b.lw) / 2 + 6, dx = b.x - a.x;
+      if (Math.abs(dx) >= need || Math.abs(b.y - a.y) >= 34) continue;
+      const push = (need - Math.abs(dx)) / 2, dir = dx >= 0 ? 1 : -1;
+      a.x -= dir * push; b.x += dir * push;
+      [a, b].forEach(q => { q.x = Math.max(q.lw / 2 + 8, Math.min(w - q.lw / 2 - 8, q.x)); });
+      if (Math.abs(b.x - a.x) < need - 1) b.y = b.y + 38 <= bottom ? b.y + 38 : Math.max(top + 30, b.y - 38);
+    }
+    P.forEach(q => { q.p.style.left = q.x + "px"; q.p.style.top = q.y + "px"; });
   });
 }
 window.addEventListener("resize", () => nxPins());
@@ -994,7 +1008,7 @@ function nxChips(md) {
 }
 function viewHomeNX() {
   const md = nxMd(), M = NX_MODE[md], f = nxFocus(md);
-  $view.innerHTML = `${nxHead("생활 공간")}${nxScene({ eye: `{{name}} · ${M.label}`, title: M.title, sub: M.sub, night: md === "evening" })}
+  $view.innerHTML = `${nxHead("생활 공간")}${nxInApp()}${nxScene({ eye: `{{name}} · ${M.label}`, title: M.title, sub: M.sub, night: md === "evening" })}
     <main class="nx-work">
       <div class="nx-ph"><button class="nx-say" id="nxSay" onclick="nxSay()" aria-label="오늘 소식 소리로 듣기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><span>읽어 주기</span></button><div class="nx-kicker">${M.kicker}</div><h2>${md === "evening" ? "내일을 미리 준비해요" : md === "weekend" ? "이번 주말, 어디 갈까요?" : md === "day" ? "오늘 오후를 알차게" : "오늘의 시작을 가볍게"}</h2></div>
       ${f.html}<p class="nx-why">왜 이 카드인가요? ${f.why}</p>
@@ -1012,7 +1026,7 @@ function viewTownNX() {
   $view.innerHTML = `${nxHead("동네")}${nxScene({ eye: "{{name}} · 동네", title: "우리 동네<br>생활 공간", sub: "건물을 눌러 공간으로 들어가 보세요." })}
     <main class="nx-work"><div class="nx-ph"><div class="nx-kicker">공간 탐색</div><h2>어느 공간으로 갈까요?</h2></div>
       <div class="nx-dests">${Object.entries(NX_FAC).map(([k, f]) => card(k, f)).join("")}</div>
-      <p class="nx-hint">개념 도시예요. 실제 시설 위치·운영 여부와는 관계없어요. 실제 정보는 각 공간 안에서 기관 자료로 보여 드려요.</p>
+      <p class="nx-hint">그림은 이해를 돕는 예시라 실제 건물·위치와 달라요. 각 공간 안의 정보(병원·약국·급식·행사)는 모두 실제 기관 자료예요.</p>
       <div class="nx-ph" style="margin-top:22px"><div class="nx-kicker">동네 생활</div><h2>생활 정보</h2></div>
       <div class="nx-items">${life.map(row).join("")}
         <a class="nx-item" href="https://www.sexoffender.go.kr" target="_blank" rel="noopener" onclick="trackEvent('안전-성범죄자알림e')"><span class="nx-ic">🛡</span><b>성범죄자 알림e</b><span class="nx-go">↗</span></a></div>
@@ -1125,7 +1139,7 @@ function nxText() {
 function nxPanel() {
   const W = NXW, f = NX_FAC[W.fac], act = (t, k, strong) => `<button class="nx-wa ${strong ? "strong" : ""}" data-w="${k}">${esc(t)}</button>`;
   let h;
-  if (W.stage === "city") h = `<h2>어느 공간으로 갈까요?</h2><div class="nx-dests">${Object.entries(NX_FAC).map(([k, v]) => `<button class="nx-dest" data-w="open:${k}"><img src="${NXI(v.ext)}" alt="" loading="lazy"><b>${v.name}</b></button>`).join("")}</div><small class="nx-ex">개념 도시예요. 실제 시설 위치·운영 여부와는 관계없어요.</small>`;
+  if (W.stage === "city") h = `<h2>어느 공간으로 갈까요?</h2><div class="nx-dests">${Object.entries(NX_FAC).map(([k, v]) => `<button class="nx-dest" data-w="open:${k}"><img src="${NXI(v.ext)}" alt="" loading="lazy"><b>${v.name}</b></button>`).join("")}</div><small class="nx-ex">그림은 예시예요. 안에 나오는 정보는 실제 기관 자료예요.</small>`;
   else if (W.stage === "exterior") h = `<h2>${f.name} 입구</h2><p>안으로 들어가거나 필요한 정보를 바로 열 수 있어요.</p><div class="nx-wrow">${act(f.name + " 안으로 들어가기", "interior", 1)}${f.rooms.map(r => act(r[0], r[1])).join("")}</div>
       ${f.more.length ? `<p style="margin-top:14px">같은 곳의 다른 메뉴</p><div class="nx-wrow">${f.more.map(([l, r]) => act(l, "go:" + r)).join("")}</div>` : ""}${W.fac === "hospital" ? nxErRow() : ""}`;
   else h = `<h2>${f.name} 안에서 고르세요</h2><p>${esc(f.desc)}</p><div class="nx-wrow">${f.rooms.map((r, i) => act(r[0], r[1], i === 0)).join("")}</div>${W.fac === "hospital" ? nxErRow() : ""}<small class="nx-ex">움직이는 3D 모델이 아닌 이미지 기반 개념 공간이에요. 누르면 실제 기관 자료 화면이 열려요.</small>`;
@@ -1182,7 +1196,13 @@ function nxSay() {
 function nxMic() {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition, btn = document.getElementById("nxMicBtn"), inp = document.getElementById("nxAskIn");
   if (nxRec) { try { nxRec.stop(); } catch (e) {} return; }
-  if (!SR) { toast("이 브라우저는 음성 입력이 안 돼요. 키보드의 마이크 버튼을 눌러 말해 주세요"); inp && inp.focus(); return; }
+  if (!SR || devInfo().inApp) {
+    const d = devInfo(), box = document.createElement("div"); box.className = "nx-sheet";
+    box.innerHTML = `<div class="nx-sheet-in" role="dialog" aria-label="음성 입력 안내"><b>🎙 여기서는 말로 묻기가 안 돼요</b>
+      <p>${d.inApp ? `${d.kakao ? "카톡" : "앱"} 안 화면에서는 음성 인식을 쓸 수 없어요. <b>${d.ios ? "사파리" : "크롬"}로 열면 바로 돼요.</b>` : "이 브라우저는 음성 인식을 지원하지 않아요."}</p>
+      <p>지금 바로 하려면 휴대폰 <b>키보드의 마이크 버튼</b>을 눌러 말해도 돼요.</p>
+      <div><button class="nx-wa" onclick="this.closest('.nx-sheet').remove();document.getElementById('nxAskIn').focus()">키보드로 말하기</button>${d.inApp ? `<button class="nx-wa strong" onclick="nxOutside()">${d.ios ? "사파리" : "크롬"}로 열기</button>` : ""}</div></div>`;
+    box.onclick = e => { if (e.target === box) box.remove(); }; document.body.appendChild(box); return; }
   if (!store("edu.micOk")) {   // 처음 한 번만 안내
     const box = document.createElement("div"); box.className = "nx-sheet";
     box.innerHTML = `<div class="nx-sheet-in" role="dialog" aria-label="말로 물어보기 안내"><b>🎙 말로 물어보기</b>
@@ -1202,6 +1222,15 @@ function nxMic() {
     inp.value = ""; if ((location.hash || "#home") !== "#home" && askParse(q)) askGo(q); else if ((location.hash || "#home") !== "#home") { location.hash = "#home"; setTimeout(() => askGo(q), 120); } else askGo(q); };
   try { r.start(); } catch (e) { nxRec = null; btn.classList.remove("on"); inp.placeholder = ph; }
 }
+
+// 카톡·네이버 등 앱 안 브라우저: 음성·알림·홈 화면 추가가 안 되므로 크롬(아이폰은 사파리)으로 넘기는 띠
+function nxInApp() {
+  const d = devInfo(); if (!d.inApp || store("edu.inappHide") === todayYmd()) return "";
+  const app = d.kakao ? "카톡" : "앱";
+  return `<div class="nx-inapp"><span>${app} 안에서 보고 있어요. <b>${d.ios ? "사파리" : "크롬"}</b>에서 열면 음성·알림까지 다 돼요</span>
+    <button onclick="nxOutside()">${d.ios ? "사파리" : "크롬"}로 열기</button><button class="x" onclick="store('edu.inappHide',todayYmd());this.parentNode.remove()" aria-label="오늘 그만 보기">✕</button></div>`;
+}
+function nxOutside() { const d = devInfo(); trackEvent("NX-앱밖열기"); if (d.kakao) { location.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(siteUrl()); return; } openExternal(d.ios ? "safari" : undefined); }
 // 하단 질문창
 function nxAsk(e) {
   e.preventDefault(); const inp = document.getElementById("nxAskIn"), q = inp.value.trim(); if (!q) return;
@@ -3503,28 +3532,34 @@ function hsRow(x, er) {
 // ---------- 물어보기 검색창 (홈) — 쓴 말에서 낱말을 알아듣고 맞는 화면·필터로 바로 이동. 못 알아들으면 AI 앱으로 넘김 ----------
 // 쓴 문장은 어디에도 저장·전송하지 않음. 통계는 '검색-병원' 같은 분류 이름만 셈 (2026-12-11)
 const ASK_EX = ["지금 문 연 소아과", "일요일 약국", "이번 주말 행사", "도서관 빈자리", "아동 지원금"];
-const ASK_DEPT = [[/소아|열\s*나|열이|고열|기침|감기|장염|아기.*아파|아이.*아파/, "소아청소년과"], [/이비인후|콧물|비염|중이염|귀\s*아|목\s*아|편도/, "이비인후과"], [/피부|아토피|두드러기/, "피부과"], [/안과|눈병|결막|다래끼/, "안과"], [/치과|이빨|치아|충치/, "치과"], [/정형|골절|뼈|삐었/, "정형외과"], [/내과/, "내과"], [/한의/, "한의원"]];
+const ASK_DEPT = [[/소아|열\s*나|열이|고열|열\s*\d{2}|기침|감기|장염|토해|토했|토하|구토|설사|배\s*아|배가\s*아|열꽃|수족구|독감|코로나|아기.*아파|아이.*아파|애.*아파/, "소아청소년과"], [/이비인후|콧물|비염|중이염|귀\s*아|목\s*아|편도/, "이비인후과"], [/피부|아토피|두드러기/, "피부과"], [/안과|눈병|결막|다래끼/, "안과"], [/치과|이빨|치아|충치/, "치과"], [/정형|골절|뼈|삐었/, "정형외과"], [/내과/, "내과"], [/한의/, "한의원"]];
 let askMiss = "";
 function askParse(q) {
   const s = q.replace(/\s+/g, " ").trim(); if (!s) return null;
   const gu = (s.match(/([가-힣]{1,4}구)(?![가-힣])/) || [])[1] || "전체";
   const now = /지금|열린|열려|문\s*연|여는|하는\s*곳|진료\s*중|영업/.test(s), sun = /일요일|일욜|주말/.test(s), hol = /공휴일|휴일|명절|연휴/.test(s), night = /밤|야간|저녁|늦게|새벽/.test(s);
-  if (/응급|응급실|119|위급/.test(s)) return { kind: "병원", run: () => { hsTab = "er"; hsGu = gu; hsQ = ""; hsMore = 40; askNav("hosp", viewHosp); } };
+  const nxa = typeof NX_ACT !== "undefined" ? NX_ACT : null, kid0 = () => { const k = (typeof kids === "function" ? kids() : [])[0]; return k ? kidSchool(k) : null; };
+  if (/날씨|미세\s*먼지|기온|춥|더워|덥|우산|비\s*와|비\s*오|눈\s*와|눈\s*오/.test(s) && !/실내|놀|갈\s*데|갈\s*곳/.test(s)) return { kind: "날씨", run: () => { if (typeof nxBriefOpen !== "undefined") nxBriefOpen = true; if (location.hash === "#home" || !location.hash) render(); else go("home"); setTimeout(() => { const e = document.querySelector(".nx-strip"); e && e.scrollIntoView({ behavior: "smooth", block: "center" }); }, 150); },
+    say: () => { const n = (typeof nxBriefNums === "function" && (nxBriefNums() || {}).nums) || {}; return n.sky ? `오늘은 ${n.sky}${n.lo != null ? `, 최저 ${n.lo}도 최고 ${n.hi}도` : ""}${n.air ? `, 미세먼지 ${n.air}` : ""}예요.` : "날씨 정보를 보여 드릴게요."; } };
+  if (/급식|점심\s*메뉴|식단/.test(s)) return { kind: "급식", run: () => { if (nxa) nxa.meal(); else { const sc = kid0(); go(sc ? "school/" + sc.code : "schools"); } } };
+  if (/학교\s*일정|학사|개학|방학식|졸업식|방학\s*(언제|며칠)|시험\s*(언제|기간)|재량\s*휴업/.test(s)) return { kind: "학사", run: () => { if (nxa) nxa.cal(); else { const sc = kid0(); go(sc ? "school/" + sc.code : "schools"); } } };
+  if (/응급|응급실|119|위급|급해|다쳤|다쳐|피\s*가?\s*나|화상|데었|삼켰|숨\s*을?\s*못|경련/.test(s)) return { kind: "병원", run: () => { hsTab = "er"; hsGu = gu; hsQ = ""; hsMore = 40; askNav("hosp", viewHosp); } };
   if (/약국|해열제|약\s*(사|살|파)/.test(s)) return { kind: "약국", run: () => { hsTab = "pharm"; hsPf = sun ? "일요일" : hol ? "공휴일" : night ? "밤 9시 이후" : now ? "지금 영업" : "전체"; hsGu = gu; hsQ = ""; hsMore = 40; askNav("hosp", viewHosp); } };
   const dept = (ASK_DEPT.find(([re]) => re.test(s)) || [])[1];
   if (dept || /병원|의원|진료|아파|아픈/.test(s)) return { kind: "병원", run: () => {
     hsTab = "clinic"; hsDept = dept && dept !== "한의원" ? dept : "전체"; hsQ = dept === "한의원" ? "한의원" : "";
     hsOf = sun ? "📅 일요일" : hol ? "🎌 공휴일" : night ? "🌙 밤 8시 이후" : now ? "🟢 지금 진료 중" : "전체"; hsGu = gu; hsMore = 40; askNav("hosp", viewHosp); } };
   if (/방학|캠프|돌봄/.test(s)) return { kind: "방학", run: () => go("vacation") };
-  if (/도서관|열람실|빈자리|좌석|자리/.test(s)) return { kind: "도서관", run: () => go("library") };
+  if (/도서관/.test(s) && /프로그램|강좌|행사|체험|수업|교실/.test(s)) return { kind: "행사", run: () => { evTab = "lib"; askNav("events", viewEvents); } };
+  if (/도서관|열람실|빈자리|좌석|(?<!일)자리|책\s*빌리|대출/.test(s) && !/일자리|알바|채용/.test(s)) return { kind: "도서관", run: () => go("library") };
   if (/책|그림책|추천\s*도서/.test(s)) return { kind: "책", run: () => go("books") };
-  if (/행사|축제|공연|전시|체험|놀\s*곳|갈\s*곳|갈만|나들이|주말|놀이|프로그램|강좌|교육/.test(s)) return { kind: "행사", run: () => { evTab = /체험|프로그램|강좌|교육|도서관/.test(s) ? "lib" : "city"; askNav("events", viewEvents); } };
+  if (/행사|축제|공연|전시|체험|놀\s*곳|갈\s*곳|갈\s*데|갈만|갈\s*만|놀러|나들이|주말|놀이|실내|데리고|뭐\s*하지|프로그램|강좌|교육|크리스마스|성탄|어린이날/.test(s)) return { kind: "행사", run: () => { evTab = /체험|프로그램|강좌|교육|도서관/.test(s) ? "lib" : "city"; askNav("events", viewEvents); } };
   if (/유치원/.test(s)) return { kind: "유치원", run: () => go("kinders") };
   if (/어린이집|보육/.test(s)) return { kind: "어린이집", run: () => go("cares") };
-  if (/혜택|지원금|수당|지원|바우처|출산|임신/.test(s)) return { kind: "혜택", run: () => go("bene") };
+  if (/혜택|지원금|수당|지원|바우처|출산|임신|이용권|첫만남|부모\s*급여|양육/.test(s)) return { kind: "혜택", run: () => go("bene") };
   if (/학원|과외/.test(s)) return { kind: "학원", run: () => go("acas") };
   if (/일자리|알바|채용|부업/.test(s)) return { kind: "일자리", run: () => go("jobs") };
-  if (/운동|체육|수영|태권도|축구|스포츠/.test(s)) return { kind: "운동", run: () => go("sports") };
+  if (/운동|체육|수영|태권도|축구|스포츠|줄넘기|발레|체조|농구|배드민턴|인라인|스케이트|클라이밍|합기도|검도/.test(s)) return { kind: "운동", run: () => go("sports") };
   return null;
 }
 function askNav(route, view) { if (location.hash === "#" + route) view(); else go(route); }
@@ -3532,7 +3567,7 @@ function askGo(q) {
   q = String(q || "").trim(); if (!q) return;
   const hit = askParse(q);
   const said = typeof nxVoiceQ !== "undefined" && nxVoiceQ; if (said) nxVoiceQ = false;
-  if (hit) { askMiss = ""; trackEvent("검색-" + hit.kind); hit.run(); if (said) nxTalk(`${hit.kind} 정보를 보여 드릴게요.`); return; }
+  if (hit) { askMiss = ""; trackEvent("검색-" + hit.kind); hit.run(); if (said) nxTalk(hit.say ? hit.say() : `${hit.kind} 정보를 보여 드릴게요.`); return; }
   askMiss = q; trackEvent("검색-못찾음"); if (said) nxTalk("아직 못 알아들었어요. 다른 말로 다시 물어봐 주세요.");
   const box = document.getElementById("askMiss"); if (box) box.innerHTML = askMissHtml(); else render();
 }
