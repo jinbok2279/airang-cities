@@ -194,6 +194,106 @@ a.ev{color:inherit;text-decoration:none}
 .topscape:not([hidden]) + .wrap > h1:first-child{margin-top:98px !important}
 .topscape:not([hidden]) + .wrap > .back:first-child + h1,.topscape:not([hidden]) + .wrap > h1:first-child{text-shadow:0 1px 0 #fff,0 0 14px rgba(255,255,255,.95),0 0 4px rgba(255,255,255,.9)}
 @media (max-width:350px){.topscape div{height:150px}.topscape:not([hidden]) + .wrap > .back:first-child + h1{margin-top:40px !important}.topscape:not([hidden]) + .wrap > h1:first-child{margin-top:84px !important}}
+{{#if yongin}}
+/* ---- 새 홈: 실사형 도시 (용인 시범 2026-12-18) — 밝은 민트·에메랄드·아이보리 ---- */
+body.rc{--ground:#F1F7F2;--rc-em:#1E8A55;--rc-em2:#2DB37A;--rc-mint:#DDF3E6}
+body.rc .bg{background:radial-gradient(circle at 90% 0%,#DDF3E6,transparent 50%),radial-gradient(circle at 0% 60%,rgba(255,248,226,.7),transparent 50%),var(--ground)}
+.rc-bar-top{background:linear-gradient(180deg,rgba(244,250,246,.94),rgba(244,250,246,.78))!important;gap:8px!important}
+.rc-rg{display:inline-flex;align-items:center;gap:3px;border:0;background:none;padding:2px 0 0;font:inherit;font-size:12px;font-weight:700;color:#3A4A40;cursor:pointer;max-width:100%;white-space:nowrap;overflow:hidden}
+.rc-rg span{overflow:hidden;text-overflow:ellipsis}
+.rc-rg svg{width:13px;height:13px;flex:0 0 auto}.rc-rg svg *{stroke:#1E8A55}
+.rc-ib{position:relative;flex:0 0 auto;width:44px;height:44px;border-radius:22px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.85);box-shadow:0 4px 12px -6px rgba(20,60,40,.3);display:flex;align-items:center;justify-content:center;color:#1C2B22;cursor:pointer}
+.rc-dot{position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:4px;background:#2DB37A;border:2px solid #fff}
+.rc-lv{flex:0 0 auto;height:44px;padding:0 14px;border-radius:22px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.85);box-shadow:0 4px 12px -6px rgba(20,60,40,.3);font:inherit;font-size:14px;font-weight:800;color:#1C2B22;cursor:pointer}
+@media (max-width:400px){.rc-bar-top .rc-ib{width:40px;height:40px}.rc-lv{height:40px;padding:0 10px;font-size:13px}}
+.rc-hero{position:relative;margin:-14px -18px 0;aspect-ratio:1170/877;overflow:hidden}
+.rc-city{display:block;width:100%;height:100%;object-fit:cover;background:linear-gradient(180deg,#CFE8F5,#E6F3EA)}
+.rc-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(180deg,rgba(241,247,242,0),var(--ground));pointer-events:none}
+.rc-hero-t{position:absolute;left:18px;top:6%;line-height:1.15;text-shadow:0 1px 0 #fff,0 0 12px rgba(255,255,255,.9),0 0 3px #fff}
+.rc-hero-t span{display:block;font-size:17px;font-weight:800;color:#18241C}
+.rc-hero-t b{display:block;font-size:29px;font-weight:900;color:#1E8A55;letter-spacing:-.6px}
+.rc-pin{position:absolute;transform:translate(-50%,-100%);border:0;background:none;padding:4px 6px 0;min-width:48px;min-height:48px;display:flex;flex-direction:column;align-items:center;cursor:pointer;z-index:2}
+.rc-pin span{display:block;padding:5px 12px;border-radius:16px;background:rgba(255,255,255,.95);box-shadow:0 6px 14px -6px rgba(20,40,30,.45);font-size:13.5px;font-weight:800;color:#18241C;white-space:nowrap}
+.rc-pin i{display:block;width:16px;height:16px;margin-top:4px;border-radius:50%;background:#1E8A55;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.rc-pin:active span,.rc-pin:focus-visible span{background:#1E8A55;color:#fff}
+.rc-ai{position:absolute;left:12px;bottom:24%;font-size:10.5px;font-weight:700;color:#fff;background:rgba(20,32,26,.5);border-radius:10px;padding:3px 8px;z-index:2}
+.rc-sec{margin-top:18px}
+.rc-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 2px 10px}
+.rc-head h2{display:flex;align-items:center;gap:7px;font-size:19px;font-weight:800;margin:0}
+.rc-bar{display:inline-block;width:5px;height:20px;border-radius:3px;background:#2DB37A}
+.rc-when{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.rc-link{border:0;background:none;font:inherit;font-size:13.5px;font-weight:700;color:#1C2B22;cursor:pointer;padding:8px 2px}
+.rc-panel{background:rgba(255,255,255,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.95);border-radius:22px;box-shadow:inset 0 1px 0 #fff,0 14px 28px -16px rgba(30,80,50,.28)}
+.rc-brief{display:grid;grid-template-columns:repeat(4,1fr);padding:12px 4px}
+.rc-bt{display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;font:inherit;color:inherit;cursor:pointer;padding:4px 2px;min-width:0;border-right:1px solid #E3EEE6}
+.rc-bt:last-child{border-right:0}
+.rc-bl{font-size:11.5px;font-weight:700;color:#3A4A40;margin-top:2px;white-space:nowrap}
+.rc-bt b{font-size:16.5px;font-weight:900;color:#18241C;letter-spacing:-.4px;white-space:nowrap}
+.rc-bt:nth-child(3) b{color:#1E8A55}
+.rc-bs{font-size:10.5px;color:var(--muted);white-space:nowrap}
+.rc-air{display:flex;gap:3px;margin-top:3px}.rc-air i{display:block;width:13px;height:5px;border-radius:3px;background:#E3EEE6}
+.rc-free{display:inline-block;padding:1px 8px;border-radius:9px;background:#DDF3E6;color:#1E6A41;font-weight:800}
+.rc-bmore{margin-top:8px;padding:10px 14px;border-radius:16px;background:rgba(255,255,255,.7);font-size:13px;line-height:1.6}
+.rc-bmore p{margin:4px 0}.rc-src{font-size:11px;color:var(--muted)}
+.rc-search{display:flex;gap:8px;margin-top:14px}
+.rc-search label{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:50px;padding:0 16px;border-radius:25px;background:rgba(255,255,255,.9);border:1px solid #fff;box-shadow:0 8px 18px -12px rgba(30,80,50,.35)}
+.rc-search label svg *{stroke:#1E8A55}
+.rc-search input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:14px;color:#18241C}
+.rc-btn{flex:0 0 auto;height:50px;padding:0 22px;border:0;border-radius:25px;background:linear-gradient(180deg,#2FA765,#1E8A55);color:#fff;font:inherit;font-size:15px;font-weight:800;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 #17673F,0 10px 16px -8px rgba(30,138,85,.6)}
+.rc-btn:active{transform:translateY(2px)}
+.rc-kid{display:flex;gap:4px;margin-top:16px;padding:14px 10px 12px 16px;overflow:hidden}
+.rc-kl{flex:0 0 36%;min-width:0;display:flex;flex-direction:column}
+.rc-kl h2{display:flex;align-items:center;gap:6px;font-size:19px;font-weight:800;margin:0}
+.rc-kl p{margin:6px 0 0;font-size:12px;line-height:1.5;color:#3A4A40}
+.rc-kl img{margin-top:auto;align-self:flex-end;filter:drop-shadow(0 6px 8px rgba(0,0,0,.15))}
+.rc-kright{flex:1;min-width:0;border-left:1px solid #E3EEE6;padding-left:8px}
+.rc-kr{display:flex;align-items:center;gap:7px;width:100%;min-height:48px;border:0;border-bottom:1px solid #EDF3EE;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;padding:4px 2px}
+.rc-kr:last-of-type{border-bottom:0}
+.rc-kr b{font-size:13.5px;font-weight:800;white-space:nowrap;max-width:46%;overflow:hidden;text-overflow:ellipsis}
+.rc-kv{flex:1;min-width:0;font-size:12.5px;color:#3A4A40;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc-ki{flex:0 0 auto;display:flex}
+.rc-ch{flex:0 0 auto;font-size:20px;color:#5C6A60;line-height:1}
+.rc-kids{display:flex;gap:6px;overflow-x:auto;padding-top:6px}
+.rc-kids button{flex:0 0 auto;height:30px;padding:0 12px;border-radius:15px;border:1px solid #D7E7DC;background:#fff;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.rc-kids button.on{background:#1E8A55;border-color:#1E8A55;color:#fff}
+.rc-kempty p{margin:2px 0 10px;font-size:13px;line-height:1.55;color:#3A4A40}
+.rc-quick{display:grid;grid-template-columns:repeat(4,1fr);background:rgba(255,255,255,.6);border-radius:20px;padding:8px 0}
+.rc-qt{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;border:0;border-right:1px solid #E3EEE6;background:none;font:inherit;color:inherit;cursor:pointer;padding:6px 2px;min-height:96px}
+.rc-qt:nth-child(4n){border-right:0}
+.rc-qt img{filter:drop-shadow(0 6px 6px rgba(0,0,0,.12))}
+.rc-qt b{font-size:13.5px;font-weight:800}
+.rc-quick.edit .rc-qt{opacity:.55}.rc-quick.edit .rc-qt.on{opacity:1}
+.rc-qt i{position:absolute;top:4px;right:10px;width:20px;height:20px;border-radius:10px;background:#E3EEE6;font-style:normal;font-size:12px;font-weight:900;line-height:20px;color:#3A4A40}
+.rc-qt.on i{background:#1E8A55;color:#fff}
+.rc-note{font-size:12px;color:var(--muted);margin:0 2px 8px;line-height:1.55}
+.rc-local{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory}
+.rc-lc{flex:0 0 62%;scroll-snap-align:start;display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:20px;background:linear-gradient(160deg,#fff,#EAF6EE);border:1px solid #fff;box-shadow:0 12px 22px -16px rgba(30,80,50,.4);color:inherit;text-decoration:none;min-height:150px}
+.rc-lc-top{display:flex;justify-content:space-between;align-items:flex-start}
+.rc-tag{font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:10px;background:#DDF3E6;color:#1E6A41}
+.rc-lc b{font-size:15px;font-weight:800;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rc-lc span{font-size:12px;color:var(--muted);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rc-ad{position:relative;padding:0;overflow:hidden;cursor:pointer;justify-content:flex-end}
+.rc-ad img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rc-ad::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.6))}
+.rc-adtag{position:absolute;top:10px;left:10px;z-index:1;font-size:11px!important;font-weight:800;color:#fff!important;background:rgba(20,24,40,.55);border-radius:8px;padding:2px 8px}
+.rc-ad-t{position:relative;z-index:1;padding:12px 14px}
+.rc-ad-t b{color:#fff}.rc-ad-t span{color:rgba(255,255,255,.9)!important}
+.rc-scape .scape-img{aspect-ratio:12/5}
+.rc-edu3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.rc-edu3 .rc-et{flex-direction:column;gap:6px;padding:8px 4px;min-height:96px;background:none;box-shadow:none;border:0}
+.rc-edu3 .rc-et .rc-ch{display:none}
+.rc-edugrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.rc-et{display:flex;align-items:center;gap:10px;min-height:76px;padding:10px 12px;border-radius:20px;border:1px solid #fff;background:rgba(255,255,255,.82);box-shadow:0 12px 22px -16px rgba(30,80,50,.4);font:inherit;color:inherit;cursor:pointer;text-align:left}
+.rc-et b{flex:1;min-width:0;font-size:15px;font-weight:800;word-break:keep-all}
+/* 하단바 5칸 (선 아이콘) */
+body.rc .nav{height:calc(76px + env(safe-area-inset-bottom));background:rgba(255,255,255,.92);border-radius:26px 26px 0 0}
+body.rc .navi{color:#3A4A40;font-size:12px}
+body.rc .navi .ic{width:64px;height:38px;border-radius:19px;color:#3A4A40}
+body.rc .navi.on{color:#1E8A55}
+body.rc .navi.on .ic{background:#DDF3E6;color:#1E8A55;box-shadow:none;transform:none}
+body.rc .navi svg{width:25px;height:25px}
+body.rc svg [stroke="#4B5BF0"],body.rc svg[stroke="#4B5BF0"]{stroke:#1E8A55}
+{{/if}}
 </style>
 <script data-goatcounter="https://{{key}}-edu-app.goatcounter.com/count" data-goatcounter-settings='{"no_onload": true}' async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -203,12 +303,20 @@ a.ev{color:inherit;text-decoration:none}
 <main class="wrap" id="view"><div class="loading">불러오는 중…</div></main>
 
 <nav class="nav glass" aria-label="주요 메뉴">
+{{#if yongin}}
+  <button class="navi" data-tab="home"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M3 11l9-7 9 7'/><path d='M5 10v10h5v-6h4v6h5V10'/></svg></span>홈</button>
+  <button class="navi" data-tab="edu"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M2 9l10-5 10 5-10 5z'/><path d='M6 11v5c3 2 9 2 12 0v-5'/><path d='M22 9v5'/></svg></span>교육</button>
+  <button class="navi" data-tab="events"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z'/><path d='M14 6v12' stroke-dasharray='2 2.5'/></svg></span>문화</button>
+  <button class="navi" data-tab="hosp"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z'/><path d='M12 9v6M9 12h6'/></svg></span>건강</button>
+  <button class="navi" data-tab="my"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x='4' y='4' width='7' height='7' rx='2'/><rect x='13' y='4' width='7' height='7' rx='2'/><rect x='4' y='13' width='7' height='7' rx='2'/><rect x='13' y='13' width='7' height='7' rx='2'/></svg></span>전체</button>
+{{#else}}
   <button class="navi" data-tab="home" style="--pill:#E8EBFF"><span class="ic"><img src="assets/nav-home.webp" alt="" width="32" height="32" decoding="async" onerror="this.replaceWith(document.createTextNode('🏠'))"></span>홈</button>
   <button class="navi" data-tab="kinders" style="--pill:#FFF3CC"><span class="ic"><img src="assets/icon-kindergarten.webp" alt="" width="32" height="32" decoding="async" onerror="this.replaceWith(document.createTextNode('🧸'))"></span>유치원</button>
   <button class="navi" data-tab="events" style="--pill:#FFE8EE"><span class="ic"><img src="assets/nav-culture.webp" alt="" width="32" height="32" decoding="async" onerror="this.replaceWith(document.createTextNode('🎪'))"></span>문화생활</button>
   <button class="navi" data-tab="bene"><span class="ic"><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Wrapped%20gift/3D/wrapped_gift_3d.png" alt="" width="32" height="32" decoding="async" onerror="this.replaceWith(document.createTextNode('🎁'))"></span>혜택</button>
   <button class="navi" data-tab="hosp"><span class="ic"><img src="assets/icon-hospital.webp" alt="" width="32" height="32" decoding="async" onerror="this.replaceWith(document.createTextNode('🏥'))"></span>동네병원</button>
   <button class="navi" data-tab="my" style="--pill:#EFE6FF"><span class="ic"><img src="assets/nav-all.webp" alt="" width="32" height="32" decoding="async" onerror="this.replaceWith(document.createTextNode('🧩'))"></span>전체</button>
+{{/if}}
 </nav>
 <div class="toast" id="toast" role="status"></div>
 
@@ -582,6 +690,9 @@ function footer() {
 
 // ---------- 화면: 홈 ----------
 function viewHome() {
+{{#if yongin}}
+  if (RC) return viewHomeRC();
+{{/if}}
   const ks = kids();
   if (homeKid !== "all" && !ks.some(k => k.id === homeKid)) homeKid = "all";
   const now = new Date();
@@ -637,6 +748,135 @@ function viewHome() {
     ${addrNote}${homeUpdated()}${hero}${homeBrief()}${homeAsk()}${homeVac()}${homeOpenKids()}${homeKeep()}${homeToday(ks)}${ks.length ? homeMeals(homeKid === "all" ? ks : ks.filter(k => k.id === homeKid)) : ""}${mine}${notice}${homeEvents()}${homeLibrary()}${homeBooks()}${homeAd()}${footer()}`;
 }
 
+{{#if yongin}}
+// ---------- 새 홈: 실사형 도시 (REAL CITY, 용인 시범 2026-12-18) ----------
+// 도시 그림은 AI로 그린 개념 그림 — 핀은 '그 메뉴로 가는 입구'이고 실제 시설 위치가 아님.
+// ?classic=1 을 붙이면 예전 홈으로 볼 수 있음 (비교용).
+const RC = !/[?&]classic=1/.test(location.search);
+const RC_IMG = "assets/hero-city-yongin.webp";
+const RC_PINS = [["학교", 30, 42, "edu"], ["병원", 64, 35, "hosp"], ["도서관", 83.5, 45, "library"], ["문화공간", 73, 61, "events"]];
+const rcI = (n, px, alt = "") => `<img src="assets/rc/${n}.webp" alt="${alt}" width="${px}" height="${px}" decoding="async" style="width:${px}px;height:${px}px;object-fit:contain">`;
+const RC_QM_ALL = [["meal", "급식", "school_meal"], ["hosp", "병원", "hospital"], ["bene", "혜택", "benefits_gift"], ["library", "도서관", "library_books"],
+  ["events", "행사", "weekend_calendar"], ["kinders", "유치원", "", "icon-kindergarten"], ["acas", "학원", "", "icon-acas"], ["sports", "운동교실", "", "icon-sports"],
+  ["deals", "동네 할인", "", "icon-discount"], ["jobs", "일자리", "", "icon-jobs"], ["books", "인기 도서", "", "icon-bestsellers"], ["schools", "학교 일정", "", "icon-school-calendar"]];
+let rcQmEdit = false, rcBriefOpen = false;
+function rcQm() { const v = (store("edu.qm") || "").split(",").filter(k => RC_QM_ALL.some(q => q[0] === k)); return v.length ? v : ["meal", "hosp", "bene", "library"]; }
+function rcQmIcon(q, px) { return q[2] ? rcI(q[2], px) : `<img src="assets/${q[3]}.webp" alt="" width="${px}" height="${px}" decoding="async" style="width:${px}px;height:${px}px;object-fit:contain">`; }
+function rcGo(k) {
+  trackEvent("새홈-" + k);
+  if (k === "meal") { const k1 = kids().find(x => kidSchool(x)); go(k1 ? "school/" + kidSchool(k1).code : "kid/new"); return; }
+  go(k);
+}
+function rcQmToggle(k) {
+  let v = rcQm(); v = v.includes(k) ? v.filter(x => x !== k) : v.length >= 8 ? v : [...v, k];
+  if (!v.length) { toast("빠른 메뉴는 하나 이상 있어야 해요"); return; }
+  store("edu.qm", v.join(",")); render();
+}
+function rcSkyIcon(sky) { return /눈/.test(sky || "") && !/비/.test(sky || "") ? "weather_snow" : /비|소나기|눈/.test(sky || "") ? "weather_rain" : /흐림|구름/.test(sky || "") ? "weather_cloudy" : "weather_sunny"; }
+function rcBrief() {
+  if (BRIEF === null) { loadBrief(); }
+  const b = BRIEF && BRIEF.date === isoToday() ? BRIEF : null, n = (b && b.nums) || {};
+  const AIR = ["좋음", "보통", "나쁨", "매우나쁨"], ai = AIR.indexOf(n.air);
+  const tile = (go, ic, label, val, sub, ev) => `<button class="rc-bt" onclick="${go}" aria-label="${esc(label + " " + val)}">${ic}<span class="rc-bl">${label}</span><b>${val}</b><span class="rc-bs">${sub}</span></button>`;
+  const tiles = [
+    tile(`rcBriefOpen=!rcBriefOpen;trackEvent('새홈-브리핑-날씨');render()`, rcI(rcSkyIcon(n.sky), 46), "날씨", n.sky ? esc(n.sky) : "—",
+      n.lo != null ? `최저 ${n.lo}° · 최고 ${n.hi}°` : "자료 준비 중"),
+    tile(`rcBriefOpen=!rcBriefOpen;trackEvent('새홈-브리핑-미세먼지');render()`, rcI("air_quality", 46), "미세먼지", ai >= 0 ? `<span style="color:${["#1E8A55", "#3B7FC4", "#D9822B", "#C93D22"][ai]}">${n.air}</span>` : "—",
+      ai >= 0 ? `<span class="rc-air">${AIR.map((x, i) => `<i style="${i <= ai ? `background:${["#2DB37A", "#4A90D9", "#E8963A", "#D9483B"][ai]}` : ""}"></i>`).join("")}</span>` : "자료 준비 중"),
+    tile(`trackEvent('새홈-브리핑-소아과');go('hospnow')`, rcI("night_clinic", 46), n.pedsLabel || "소아과", n.peds != null ? `소아과 ${n.peds}곳` : "보기", esc(n.pedsNote || "지금 진료 중 찾기")),
+    tile(`trackEvent('새홈-브리핑-행사');go('events')`, rcI("weekend_calendar", 46), "주말까지 행사", n.ev != null ? `${n.ev}개` : "보기", n.free ? `<span class="rc-free">무료 ${n.free}개</span>` : "아이와 갈 만한 곳"),
+  ].join("");
+  const when = b ? `${Number(b.updated.slice(5, 7))}월 ${Number(b.updated.slice(8, 10))}일 ${b.updated.slice(11)} 기준` : "";
+  const more = rcBriefOpen && b ? `<div class="rc-bmore">${b.items.map(i => `<p>${esc(i.icon)} ${esc(i.text)}</p>`).join("")}<p class="rc-src">${esc(b.source || "")}</p></div>` : "";
+  return `<section class="rc-sec"><div class="rc-head"><h2><i class="rc-bar"></i>오늘의 생활 브리핑</h2><span class="rc-when">${when}</span></div>
+    <div class="rc-panel rc-brief">${tiles}</div>${more}</section>`;
+}
+function rcSearch() {
+  return `<form class="rc-search" onsubmit="event.preventDefault();askGo(this.q.value)">
+    <label>${icon.search}<input id="askq" name="q" enterkeyhint="search" autocomplete="off" placeholder="육아·교육·행사 검색" aria-label="검색"></label>
+    <button class="rc-btn">검색</button></form><div id="askMiss">${askMissHtml()}</div>`;
+}
+function rcKid(ks) {
+  const k = homeKid !== "all" ? ks.find(x => x.id === homeKid) : ks[0];
+  const sc = k && kidSchool(k);
+  const row = (go, ic, name, val) => `<button class="rc-kr" onclick="${go}"><span class="rc-ki">${ic}</span><b>${name}</b><span class="rc-kv">${val}</span><span class="rc-ch">›</span></button>`;
+  let right;
+  if (!k) right = `<div class="rc-kempty"><p>아이를 등록하면 학교·급식·일정을 여기서 바로 볼 수 있어요. 아이 정보는 이 휴대폰에만 저장돼요.</p>
+      <button class="rc-btn" style="height:42px;padding:0 18px" onclick="trackEvent('새홈-아이추가');go('kid/new')">+ 우리 아이 추가</button></div>`;
+  else {
+    const nl = sc && nextLunch(sc.code);
+    const lunch = nl ? (dayLabel(nl.day) === "오늘" ? "" : dayLabel(nl.day) + " · ") + nl.meal[2].slice(0, 3).map(d => d[0]).join("·") : "등록된 급식 없음";
+    const next = kidEvents(k.id).find(g => !g.pub);
+    const sgo = sc ? `go('school/${sc.code}')` : `go('kid/${jsq(k.id)}')`;
+    right = row(sgo, `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E8A55" stroke-width="2" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>`, sc ? esc(sc.name) : esc(k.name), sc ? esc(kidGradeText(k, sc) || "") : "학교를 골라 주세요")
+      + row(sgo, `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E8A55" stroke-width="2" stroke-linecap="round"><path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 3c-2 2-3 5-3 8h3v10"/></svg>`, nl && dayLabel(nl.day) === "오늘" ? "오늘 급식" : "다음 급식", esc(lunch))
+      + row(next ? (next.mine ? `go('myev/${jsq(next.myId)}')` : sgo) : `go('myev/new')`, `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E8A55" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>`, "다가오는 일정", next ? esc(next.name) + ` (${md(next.date)})` : "+ 내 일정 추가");
+    if (ks.length > 1) right += `<div class="rc-kids">${ks.map(x => `<button class="${x === k ? "on" : ""}" onclick="pickKid('${jsq(x.id)}')">${esc(x.name)}</button>`).join("")}</div>`;
+  }
+  return `<section class="rc-panel rc-kid"><div class="rc-kl"><h2><svg width="24" height="24" viewBox="0 0 24 24" fill="#2DB37A"><circle cx="9" cy="7" r="3.2"/><circle cx="17" cy="8" r="2.6"/><path d="M2.5 20c0-4 3-6.5 6.5-6.5s6.5 2.5 6.5 6.5z"/><path d="M14.5 14.2c.8-.5 1.6-.7 2.5-.7 2.9 0 5 2 5 5.5h-5"/></svg>우리 아이</h2>
+      <p>학교·급식·일정을<br>한눈에 봐요</p>${rcI("child_backpack", 78)}</div><div class="rc-kright">${right}</div></section>`;
+}
+function rcQuick() {
+  const v = rcQm();
+  const tiles = rcQmEdit
+    ? RC_QM_ALL.map(q => `<button class="rc-qt ${v.includes(q[0]) ? "on" : ""}" onclick="rcQmToggle('${q[0]}')" aria-pressed="${v.includes(q[0])}">${rcQmIcon(q, 48)}<b>${q[1]}</b><i>${v.includes(q[0]) ? "✓" : "+"}</i></button>`).join("")
+    : v.map(k => RC_QM_ALL.find(q => q[0] === k)).map(q => `<button class="rc-qt" onclick="rcGo('${q[0]}')">${rcQmIcon(q, 60)}<b>${q[1]}</b></button>`).join("");
+  return `<section class="rc-sec"><div class="rc-head"><h2><svg width="20" height="20" viewBox="0 0 24 24" fill="#2DB37A"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>빠른 메뉴</h2>
+    <button class="rc-link" onclick="rcQmEdit=!rcQmEdit;render()">${rcQmEdit ? "완료" : "✎ 편집"}</button></div>
+    ${rcQmEdit ? `<p class="rc-note">홈에 둘 메뉴를 골라 주세요 (최대 8개). 이 휴대폰에만 저장돼요.</p>` : ""}
+    <div class="rc-quick ${rcQmEdit ? "edit" : ""}">${tiles}</div></section>`;
+}
+function rcLocal() {
+  const t = isoToday();
+  const evs = EVENTS ? [...cityEvents(), ...libEvents().filter(e => e.status === "접수중")].sort((a, b) => (b.free ? 1 : 0) - (a.free ? 1 : 0) || (a.start || "").localeCompare(b.start || "")).slice(0, 4) : [];
+  const card = e => { const going = (e.start || t) <= t, when = e.start === e.end || !e.end ? mdw(e.start) : `${md(e.start)} ~ ${md(e.end)}`;
+    return `<a class="rc-lc" href="${esc(safeUrl(e.link))}" target="_blank" rel="noopener" onclick='evOpen({src:"${e.src === "lib" ? "lib" : "city"}"});trackEvent("새홈-우리동네")'>
+      <div class="rc-lc-top">${rcI("weekend_calendar", 40)}<span class="rc-tag">${e.free ? "무료" : going ? "진행 중" : esc(ddayText(dday(e.start)))}</span></div>
+      <b>${esc(e.title)}</b><span>${esc(when)}${e.place ? " · " + esc(e.place) : ""}</span></a>`; };
+  const ad = AD ? `<div class="rc-lc rc-ad" onclick="adOpen('info');go('ad')" role="link" tabindex="0"><img src="${AD.img}" alt="${esc(AD.name)} 전경"><span class="rc-adtag">광고</span>
+      <div class="rc-ad-t"><b>${esc(AD.name)}</b><span>${esc(AD.where)}</span></div></div>` : "";
+  if (!evs.length && !ad) return "";
+  return `<section class="rc-sec"><div class="rc-head"><h2><svg width="20" height="20" viewBox="0 0 24 24" fill="#2DB37A"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>이번 주 우리 동네</h2>
+    <button class="rc-link" onclick="go('events')">더보기 ›</button></div>
+    <div class="rc-local">${evs.map(card).join("")}${ad}</div></section>`;
+}
+function rcHero() {
+  const pins = RC_PINS.map(([n, x, y, r]) => `<button class="rc-pin" style="left:${x}%;top:${y}%" onclick="trackEvent('새홈-도시-${n}');go('${r}')" aria-label="${n} 메뉴로 가기"><span>${n}</span><i></i></button>`).join("");
+  return `<section class="rc-hero"><img class="rc-city" src="${RC_IMG}" alt="아이랑이 그린 용인 개념 도시 그림 — 건물을 누르면 메뉴로 이동" width="1170" height="877" fetchpriority="high" decoding="async">
+    <div class="rc-hero-t"><span>아이와 함께하는</span><b>{{name}}의 오늘</b></div>${pins}<span class="rc-ai">AI로 그린 개념 도시 · 실제 위치 아님</span></section>`;
+}
+function viewHomeRC() {
+  const ks = kids();
+  if (homeKid !== "all" && !ks.some(k => k.id === homeKid)) homeKid = "all";
+  const shareCard = homeShare();
+  const rg = regionLabel().replace("{{f.sgg}} 전체", "{{f.sgg}} 전체");
+  const bell = pushState() === "on"
+    ? `<button class="rc-ib" aria-label="알림 설정" onclick="go('my')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i class="rc-dot"></i></button>`
+    : `<button class="rc-ib" aria-label="알림 켜기" onclick="pushOn('새홈-종')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>`;
+  $view.innerHTML = `<div class="homebar rc-bar-top">
+      <img src="icon-192.png?v=59" alt="송골랩 로고" width="38" height="38" style="border-radius:11px;box-shadow:0 2px 8px rgba(20,60,40,.18);flex:0 0 auto">
+      <div style="min-width:0;flex:1;line-height:1.15"><div style="font-size:19px;font-weight:800;letter-spacing:-.3px;white-space:nowrap">아이랑 <span style="color:#1E8A55">{{name}}</span></div>
+        <button class="rc-rg" onclick="go('region')">${icon.pin}<span>${esc(rg)}</span> ▾</button></div>
+      ${bell}<button class="rc-ib" aria-label="지인에게 알려주기" onclick="shareApp ? shareApp() : go('my')"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>
+      <button class="rc-lv" onclick="go('region')">${levelLabel()} ▾</button></div>
+    ${rcHero()}${homeUpdated()}${rcBrief()}${rcSearch()}${rcKid(ks)}${rcQuick()}${rcLocal()}${homeVac()}${homeKeep()}${homeNews()}${shareCard}${homeChannel(!!shareCard)}${homeLibrary()}${footer()}`;
+}
+// 교육 모음 화면 (하단바 '교육')
+function viewEdu() {
+  const ks = kids();
+  const k = ks.find(x => kidSchool(x)), sc = k && kidSchool(k);
+  const big = (go, img, name) => `<button class="rc-et" onclick="${go}">${img}<b>${name}</b><span class="rc-ch">›</span></button>`;
+  const ico = n => `<img src="assets/${n}.webp" alt="" width="54" height="54" decoding="async" style="width:54px;height:54px;object-fit:contain">`;
+  $view.innerHTML = `<section class="scape lift rc-scape"><img class="scape-img" src="assets/hero-rc-edu.webp" alt="" width="900" height="375" decoding="async" style="object-fit:cover;object-position:center 40%">
+      <div class="scape-body"><h1 style="font-size:26px;font-weight:800;margin:6px 0 2px">🎓 교육</h1><p style="margin:0;font-size:13px;color:var(--muted)">학교·급식·유치원·학원 정보를 모았어요</p></div></section>
+    <section class="rc-panel" style="padding:16px 16px 12px;margin-top:12px"><div class="rc-head" style="margin:0 0 10px"><h2>${rcI("child_backpack", 34)}우리 아이</h2>${ks.length ? `<button class="rc-link" onclick="go('my')">아이 관리 ›</button>` : ""}</div>
+      ${sc ? `<div class="rc-edu3">${big(`go('school/${sc.code}')`, ico("icon-school-calendar"), "학교")}${big(`go('school/${sc.code}')`, rcI("school_meal", 54), "급식")}${big(`go('school/${sc.code}')`, rcI("weekend_calendar", 54), "학사일정")}</div>
+        <p class="rc-note" style="margin:6px 2px 0">${esc(k.name)} · ${esc(sc.name)}</p>`
+      : `<p class="rc-note">아이를 등록하면 학교 급식과 학사일정을 바로 볼 수 있어요.</p><button class="rc-btn" style="width:100%;height:44px" onclick="go('kid/new')">+ 우리 아이 추가</button>`}</section>
+    <div class="rc-edugrid">${big("go('kinders')", ico("icon-kindergarten"), "유치원")}${big("go('cares')", e3d("🧸", 54), "어린이집")}${big("go('acas')", ico("icon-acas"), "학원·수강료")}${big("go('elite')", ico("icon-special-schools"), "특목·자사고")}${big("go('schools')", ico("icon-school-calendar"), "학교 찾기")}${big("go('sports')", ico("icon-sports"), "운동교실")}</div>
+    ${footer()}`;
+}
+{{/if}}
 // ---------- 광고 칸 (홈 맨 아래, "광고" 표시) ----------
 const AD = { id: "lagrills", name: "라그릴스 셀프바베큐", where: "처인구 포곡읍 · 에버랜드 근처", near: "에버랜드에서 놀고 → 당일 바베큐 식사 → 펜션 숙박도 가능",
   stay: { name: "라그릴스펜션", url: "https://map.naver.com/p/search/" + encodeURIComponent("라그릴스펜션"),
@@ -2446,7 +2686,7 @@ const NEWS = [
 ];
 function newsDate(d) { const [y, m, dd] = d.split("-").map(Number); return `${m}월 ${dd}일`; }
 // 새 버전으로 바뀐 걸 홈 맨 위에 한 번 알려 줌 (닫거나 소식을 보면 사라짐)
-const APP_VER = "1.0.87";
+const APP_VER = "1.0.88";
 let UPDATED_FROM = null;
 const IS_NEW_PHONE = !store("edu.appVer");   // 이 휴대폰에서 처음 열었는지 (예전에 쓴 적 있으면 앱 버전이 남아 있음)
 (function () { const last = store("edu.appVer"); if (last && last !== APP_VER) UPDATED_FROM = last; if (!last) store("edu.appVer", APP_VER); })();
@@ -3248,7 +3488,11 @@ function viewBene(keepFocus) {
 function render() {
   if (!DATA) return;
   const r = (location.hash || "#home").slice(1);
+{{#if yongin}}
+  const tab = RC ? (r === "home" || r === "" || r.startsWith("myev/") ? "home" : /^(edu|school|kinder|care|acas|aca\/|elite|sports|vacation|kid\/)/.test(r) ? "edu" : /^(events|library|books)/.test(r) ? "events" : /^(hosp)/.test(r) ? "hosp" : "my") : r.startsWith("school") ? "home" : r === "events" ? "events" : r === "bene" ? "bene" : r === "hosp" ? "hosp" : /^(kinders|kinder\/|cares|care\/)/.test(r) ? "kinders" : r === "home" || r === "" ? "home" : r.startsWith("myev/") ? "home" : "my";
+{{#else}}
   const tab = r.startsWith("school") ? "home" : r === "events" ? "events" : r === "bene" ? "bene" : r === "hosp" ? "hosp" : /^(kinders|kinder\/|cares|care\/)/.test(r) ? "kinders" : r === "home" || r === "" ? "home" : r.startsWith("myev/") ? "home" : "my";
+{{/if}}
   document.querySelectorAll(".navi").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
 {{#if yongin}}
   if (r !== "admin") { adminOpen = false; ADMIN = null; adminMonths = null; }
@@ -3272,6 +3516,9 @@ function render() {
   else if (r === "acas") viewAcaList();
   else if (r === "vacation") viewVacation();
   else if (r === "hospnow" || r.startsWith("hospnow/")) { const g = decodeURIComponent(r.split("/")[1] || ""); history.replaceState(null, "", location.pathname + location.search + "#hosp"); hsOpenKids(); if (g) { hsGu = g; viewHosp(); } }   // 검색 안내 페이지 → '지금 진료 중 소아과' 바로 (12-17)
+{{#if yongin}}
+  else if (r === "edu") viewEdu();
+{{/if}}
   else if (r === "kinders") viewKinders();
   else if (r.startsWith("kinder/")) viewKinder(decodeURIComponent(r.slice(7)));
   else if (r === "cares") viewCares();
@@ -3294,6 +3541,11 @@ function render() {
   else if (r.startsWith("library/")) viewLibraryDetail(r.slice(8));
   else if (r === "my") viewMy();
   else viewHome();
+{{#if yongin}}
+  if (RC) { const hi = /^hosp/.test(r) ? "hero-rc-health" : /^(events|vacation)/.test(r) ? "hero-rc-culture" : /^(library|books)/.test(r) ? "hero-rc-library" : /^(school|kinder|care|aca|elite|sports|edu)/.test(r) ? "hero-rc-edu" : "hero-city-{{key}}";
+    $view.querySelectorAll(".scape-img").forEach(im => { im.removeAttribute("srcset"); im.src = "assets/" + hi + ".webp"; im.style.objectFit = "cover"; });
+    const ti = document.querySelector("#topscape img"); if (ti) { ti.removeAttribute("srcset"); ti.src = "assets/" + hi + ".webp"; } }
+{{/if}}
   { const ts = document.getElementById("topscape"); if (ts) ts.hidden = !!$view.querySelector(".scape"); }
   trackView(r);
   window.scrollTo(0, 0);
@@ -3604,6 +3856,9 @@ function homeInstall() {
 async function doInstall() { if (!installEvt) return; closeInstall(); installEvt.prompt(); const ch = await installEvt.userChoice; if (ch && ch.outcome === "accepted") { trackEvent("앱-설치"); toast("홈 화면에 추가했어요"); } installEvt = null; render(); }
 window.addEventListener("appinstalled", () => { trackEvent("앱설치-완료"); installEvt = null; store("edu.installDone", "1"); closeInstall(); render(); });
 
+{{#if yongin}}
+if (RC) document.body.classList.add("rc");
+{{/if}}
 document.querySelectorAll(".navi").forEach(b => b.addEventListener("click", () => go(b.dataset.tab)));
 window.addEventListener("hashchange", render);
 window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; render(); });

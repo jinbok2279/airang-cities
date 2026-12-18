@@ -1,6 +1,6 @@
 // 아이랑 {{name}} - 오프라인 지원
 {{#if yongin}}
-const CACHE = "edu-app-v89";
+const CACHE = "edu-app-v90";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest"];
 {{#elif suwon}}
 const CACHE = "{{key}}-app-v52";
