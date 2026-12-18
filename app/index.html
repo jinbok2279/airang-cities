@@ -362,6 +362,18 @@ body.nx .scape-img{filter:brightness(.8) saturate(.9)}
 .nx-ib small{font-size:9.5px;font-weight:800;line-height:1}
 .nx-kch{background:#FEE500;border-color:#FEE500;color:#191919}
 .nx-label{display:none}
+/* V4.1 아래쪽 공간: 바로가기 타일 */
+.nx-sec{margin:22px 2px 10px;font-size:13px;font-weight:900;letter-spacing:.02em;color:#9fd8bf}
+.nx-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.nx-tile{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;min-height:96px;padding:12px 4px 10px;border-radius:18px;border:1px solid #ffffff24;color:#eafaf2;font:inherit;font-size:12.5px;font-weight:800;line-height:1.25;text-align:center;cursor:pointer;
+  background:linear-gradient(165deg,#ffffff17,#ffffff06 60%,#00000014);box-shadow:inset 0 1px 0 #ffffff26,inset 0 -2px 0 #0000002e,0 14px 26px -14px #000c;transition:transform .08s}
+.nx-tile img{width:44px;height:44px;filter:drop-shadow(0 6px 6px #0008)}
+.nx-tile:active{transform:translateY(2px)}
+@media (max-width:360px){.nx-tiles{gap:6px}.nx-tile{font-size:11.5px}.nx-tile img{width:38px;height:38px}}
+.nx-fold{margin:18px 2px 6px;font-size:12.5px;color:#b9d6ca}
+.nx-fold summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px;font-weight:800;list-style:none}
+.nx-fold summary::before{content:"ⓘ";color:#c6ff74}
+.nx-fold p{margin:0 0 6px;line-height:1.6}
 /* ---- V4.1 P0 ---- */
 .nx-scene{background:#0b1a22}
 .nx-scene-img{opacity:0;transition:opacity .35s}.nx-scene-img.ok{opacity:1}.nx-scene-img.bad{display:none}
@@ -1086,10 +1098,12 @@ function nxChips(md) {
   const c = {
     morning: [["오늘 급식", "NX_ACT.meal()"], ["학교 일정", "NX_ACT.cal()"], ["준비물·내 일정", "NX_ACT.prep()"], ["지원 혜택", "go('bene')"]],
     day: [["도서관 빈자리", "go('library')"], ["이번 주 행사", "NX_ACT.evcity()"], ["학원·수강료", "go('acas')"], ["지원 혜택", "go('bene')"]],
-    weekend: [["공연·축제", "NX_ACT.evcity()"], ["도서관 프로그램", "NX_ACT.libev()"], ["방학 모음", "go('vacation')"], ["지원 혜택", "go('bene')"]],
+    weekend: [["공연·축제", "NX_ACT.evcity()"], ["도서관 행사", "NX_ACT.libev()"], ["방학 모음", "go('vacation')"], ["지원 혜택", "go('bene')"]],
     evening: [["지금 문 연 소아과", "go('hospnow')"], ["약국", "NX_ACT.pharm()"], ["응급실", "NX_ACT.er()"], ["내일 학교 일정", "NX_ACT.cal()"]],
   }[md];
-  return `<div class="nx-chips">${c.map(([l, a]) => `<button class="nx-chip" onclick="trackEvent('NX-칩-${l}');${a}">${l}</button>`).join("")}</div>`;
+  const ic = { "오늘 급식": "school_meal", "학교 일정": "school_calendar", "준비물·내 일정": "pencil_note", "지원 혜택": "benefits_gift", "도서관 빈자리": "library_books", "이번 주 행사": "event_festival",
+    "학원·수강료": "academy", "공연·축제": "event_festival", "도서관 행사": "book_open", "방학 모음": NX_VAC, "지금 문 연 소아과": "night_clinic", "약국": "pharmacy", "응급실": "emergency", "내일 학교 일정": "school_calendar" };
+  return `<div class="nx-sec">바로 가기</div><div class="nx-tiles">${c.map(([l, a]) => `<button class="nx-tile" onclick="trackEvent('NX-칩-${l}');${a}"><img src="${NXC(ic[l] || "map_pin")}" alt="" width="44" height="44" loading="lazy"><span>${l}</span></button>`).join("")}</div>`;
 }
 function viewHomeNX() {
   const md = nxMd(), M = NX_MODE[md], f = nxFocus(md);
@@ -1100,7 +1114,7 @@ function viewHomeNX() {
       ${nxStrip(md)}${nxChips(md)}
       <div id="askMiss">${askMissHtml()}</div>
       ${homeKeep()}${homeVac()}${homeNews()}${(() => { const sc = homeShare(); return sc + homeChannel(!!sc); })()}
-      <p class="nx-hint">질문창은 규칙에 따라 아이랑 자료를 찾아 드려요(AI 생성 답변 아님). 글로 쓴 질문은 아이랑이 저장하거나 보내지 않아요. 마이크로 말하면 휴대폰 음성 인식(안드로이드는 구글, 아이폰은 애플)이 소리를 글자로 바꿔요.</p>
+      <details class="nx-fold"><summary>질문창·개인정보 안내</summary><p>질문창은 규칙에 따라 아이랑 자료를 찾아 드려요(AI 생성 답변 아님). 글로 쓴 질문은 아이랑이 저장하거나 보내지 않아요. 마이크로 말하면 휴대폰 음성 인식(안드로이드는 구글, 아이폰은 애플)이 소리를 글자로 바꿔요.</p></details>
       ${footer()}</main>`;
   requestAnimationFrame(nxPins);
 }
@@ -1435,7 +1449,7 @@ const F3D = { "🛡️": ["Shield", "shield"], "💊": ["Pill", "pill"], "🎁":
   "🍚": ["Cooked rice", "cooked_rice"], "☀️": ["Sun", "sun"], "🌤️": ["Sun behind small cloud", "sun_behind_small_cloud"], "☁️": ["Cloud", "cloud"], "🌧️": ["Cloud with rain", "cloud_with_rain"],
   "🏊": ["Person swimming/Default", "", "person_swimming_3d_default.png"], "🧘": ["Person in lotus position/Default", "", "person_in_lotus_position_3d_default.png"],
   "🏋️": ["Person lifting weights/Default", "", "person_lifting_weights_3d_default.png"], "💃": ["Woman dancing/Default", "", "woman_dancing_3d_default.png"], "♨️": ["Hot springs", "hot_springs"], "🧩": ["Puzzle piece", "puzzle_piece"] };
-const NX_E3D = typeof NX !== "undefined" && NX ? { "☀️": "weather_sunny", "📊": "stats_chart", "🔔": "notification_bell", "🛍️": "deal_tag", "🧒": "child_backpack", "🩺": "hospital" } : {};
+const NX_E3D = typeof NX !== "undefined" && NX ? { "❄️": "snowflake_vacation", "⛄": "snowflake_vacation", "🏖️": "amusement", "☀️": "weather_sunny", "📊": "stats_chart", "🔔": "notification_bell", "🛍️": "deal_tag", "🧒": "child_backpack", "🩺": "hospital" } : {};
 function e3d(e, px) { if (NX_E3D[e]) return `<img src="assets/nx/${NX_E3D[e]}.webp" alt="" width="${px}" height="${px}" loading="lazy" decoding="async" style="width:${px}px;height:${px}px">`; const f = F3D[e]; if (!f) return e; return `<img src="${F3D_BASE}${f[0].split("/").map(encodeURIComponent).join("/")}/3D/${f[2] || f[1] + "_3d.png"}" alt="" width="${px}" height="${px}" loading="lazy" decoding="async" style="width:${px}px;height:${px}px" onerror="this.replaceWith(document.createTextNode('${e}'))">`; }
 function ico3d(e, box, px) { return `<span class="ic3d" style="width:${box}px;height:${box}px">${e3d(e, px)}</span>`; }
 
