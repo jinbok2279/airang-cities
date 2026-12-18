@@ -47,6 +47,7 @@ def brief(key, c, now):
     today = now.strftime("%Y-%m-%d")
     wd = now.weekday()
     items = []
+    nums = {}   # 홈 브리핑 4칸(새 홈)용 숫자 — 데이터에 있는 값만
 
     # 날씨 (기상청 단기예보 · 에어코리아)
     w = load(d, "weather.json") or {}
@@ -61,6 +62,10 @@ def brief(key, c, now):
         if lv:
             bad = [x for x in lv if x in ("나쁨", "매우나쁨")]
             t += " 미세먼지가 나빠요. 마스크를 챙겨 주세요." if bad else f" 미세먼지는 {lv[0]}이에요."
+        nums.update(sky=sky, icon=n.get("icon") or "", lo=n.get("lo"), hi=n.get("hi"), pop=n.get("pop"))
+        if lv:
+            order = ["좋음", "보통", "나쁨", "매우나쁨"]
+            nums["air"] = max(lv, key=lambda x: order.index(x) if x in order else 0)
         items.append({"k": "weather", "icon": n.get("icon") or "🌤️", "text": t, "go": "#home"})
 
     # 소아과 (건강보험심사평가원) — 오늘 요일 기준
@@ -83,6 +88,12 @@ def brief(key, c, now):
             t = f"오늘 일요일에 문 여는 소아과는 {len(sun)}곳이에요"
         if not late and not [x for x in peds if open_on(x, 6)]:
             t = f"소아과 {len(peds)}곳 가운데 밤·일요일 진료가 등록된 곳은 없어요. 급하면 가까운 응급실을 확인해 주세요"
+        if wd <= 4:
+            nums.update(pedsLabel="야간진료", peds=len(late), pedsNote="저녁 8시 이후")
+        elif wd == 5:
+            nums.update(pedsLabel="토요일 진료", peds=len([x for x in peds if open_on(x, 5)]), pedsNote="오늘 여는 곳")
+        else:
+            nums.update(pedsLabel="일요일 진료", peds=len([x for x in peds if open_on(x, 6)]), pedsNote="오늘 여는 곳")
         items.append({"k": "peds", "icon": "🩺", "text": t + ". 지금 진료 중인 곳은 앱에서 바로 볼 수 있어요.", "go": "#hospnow"})
 
     # 행사 (시청 문화행사 · 도서관 프로그램) — 이번 주 일요일까지
@@ -95,12 +106,13 @@ def brief(key, c, now):
         ex = ", ".join(short(e.get("title")) for e in wk[:2])
         when = "이번 주말까지" if wd <= 4 else "이번 주말"
         t = f"{when} 아이와 갈 만한 행사는 {len(wk)}개" + (f", 그중 무료가 {free}개" if free else "") + f"예요. {ex} 등이 있어요"
+        nums.update(ev=len(wk), free=free)
         items.append({"k": "events", "icon": "🎪", "text": t + ".", "go": "#events"})
 
     if not items:
         return None
     head = f"{md(today)} {c['name']} 아이 브리핑"
-    return {"date": today, "updated": now.strftime("%Y-%m-%d %H:%M"), "title": head, "items": items,
+    return {"date": today, "updated": now.strftime("%Y-%m-%d %H:%M"), "title": head, "items": items, "nums": nums,
             "text": head + " — " + " ".join(i["text"] for i in items),
             "source": "기상청·에어코리아·건강보험심사평가원·시청 문화행사·도서관 공지 (아이랑이 모은 공공데이터로 자동 작성)"}
 
