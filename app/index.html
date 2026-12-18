@@ -362,6 +362,10 @@ body.nx .scape-img{filter:brightness(.8) saturate(.9)}
 .nx-ib small{font-size:9.5px;font-weight:800;line-height:1}
 .nx-kch{background:#FEE500;border-color:#FEE500;color:#191919}
 .nx-label{display:none}
+/* V4.2 팝업(앱처럼 쓰기 안내·정보 가져오기·병원 조건 선택): 밝은 바탕 덮개 규칙에 걸려 투명해지던 문제 */
+body.nx .pop-sheet{z-index:95!important;background:rgba(2,8,7,.78)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+body.nx .pop-sheet.pop-sheet.pop-sheet.pop-sheet>div:first-child{background:#10241f!important;color:#eafaf2;border:1px solid #ffffff26;border-bottom:0;box-shadow:0 -18px 40px #000c!important}
+body.nx .pop-sheet .ptr{z-index:96}
 /* V4.2 검색 조건 띠 */
 .evf{margin-top:14px;padding:12px 14px;border-radius:16px;border:1px solid #c6ff7466;background:linear-gradient(165deg,#c6ff7418,#ffffff06)}
 .evf-h{font-size:13px;font-weight:900;color:#c6ff74}.evf-h span{color:#eafaf2;margin-left:6px}
@@ -1309,6 +1313,7 @@ function nxContrast(root) {
 const NX_COLS = {}; let nxColSheet = null;
 function nxColCls(c) { if (NX_COLS[c]) return NX_COLS[c]; if (!nxColSheet) { nxColSheet = document.createElement("style"); document.head.appendChild(nxColSheet); }
   const k = "nxc" + Object.keys(NX_COLS).length; NX_COLS[c] = k; nxColSheet.sheet.insertRule(`.${k}.${k}{color:rgb(${c})!important}`, nxColSheet.sheet.cssRules.length); return k; }
+if (NX) new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.classList && n.classList.contains("pop-sheet")) setTimeout(() => nxContrast(n), 30); }))).observe(document.body, { childList: true });
 let nxCq = 0;
 const nxContrastSoon = () => { clearTimeout(nxCq); nxCq = setTimeout(() => (window.requestIdleCallback || (f => f()))(() => nxContrast()), 60); };
 if (NX) { let q = false; new MutationObserver(() => { if (q) return; q = true; queueMicrotask(() => { q = false; nxSkin((location.hash || "#home").slice(1)); nxContrastSoon(); }); }).observe(document.getElementById("view"), { childList: true, subtree: true }); }
@@ -3924,7 +3929,7 @@ function hsSheet(k) {
   const sh = HS_SHEETS[k]; if (!sh) return;
   const cur = { dept: hsDept, of: hsOf, pf: hsPf, gu: hsGu }[k];
   const el = document.createElement("div");
-  el.style.cssText = "position:fixed;inset:0;z-index:80;background:rgba(15,20,35,.35);display:flex;align-items:flex-end;justify-content:center";
+  el.className = "pop-sheet"; el.style.cssText = "position:fixed;inset:0;z-index:80;background:rgba(15,20,35,.35);display:flex;align-items:flex-end;justify-content:center";
   el.innerHTML = `<div style="width:100%;max-width:520px;background:#fff;border-radius:22px 22px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));max-height:70vh;overflow:auto">
     <div style="width:40px;height:4px;border-radius:2px;background:#DDE0E7;margin:0 auto 12px"></div>
     <div style="font-size:17px;font-weight:800;margin-bottom:12px">${esc(sh.title)}</div>
@@ -4288,7 +4293,7 @@ function openInstall(auto) {
   const el = document.createElement("div");
   el.id = "installSheet";
   el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "앱처럼 쓰기");
-  el.style.cssText = "position:fixed;inset:0;z-index:50;background:rgba(20,26,46,.45);display:flex;align-items:flex-end;justify-content:center";
+  el.className = "pop-sheet"; el.style.cssText = "position:fixed;inset:0;z-index:50;background:rgba(20,26,46,.45);display:flex;align-items:flex-end;justify-content:center";
   el.innerHTML = `<div style="background:#fff;width:min(560px,100%);border-radius:26px 26px 0 0;padding:22px 20px calc(26px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(20,26,46,.25);max-height:88vh;overflow:auto">
       <div style="display:flex;align-items:center;gap:12px">
         <img src="icon-192.png?v=59" alt="" width="44" height="44" style="border-radius:12px;box-shadow:0 3px 10px rgba(30,40,90,.15)">
@@ -4320,6 +4325,7 @@ function closeInstall() {
 // 자동 권유: 휴대폰에서 여섯 번째 화면부터 크게 권함(12-16, 원래 20). '나중에'를 누르면 20화면 뒤에 다시 (막지는 않음)
 let autoLastRoute = null;
 function autoInstall(r) {
+  if (typeof NX !== "undefined" && NX) return;   // NEXT: 홈 화면 추가 안내를 저절로 띄우지 않음 (회장님 요청 2026-12-18). 버튼을 누를 때만 열림
   if (r === autoLastRoute) return; autoLastRoute = r;
   const d = devInfo();
   if (!d.mobile || d.standalone || r === "admin" || store("edu.admin") || store("edu.installDone") === "1") return;
@@ -4347,7 +4353,7 @@ function openMovePaste() {
   const el = document.createElement("div");
   el.id = "installSheet";
   el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "정보 가져오기");
-  el.style.cssText = "position:fixed;inset:0;z-index:50;background:rgba(20,26,46,.45);display:flex;align-items:flex-end;justify-content:center";
+  el.className = "pop-sheet"; el.style.cssText = "position:fixed;inset:0;z-index:50;background:rgba(20,26,46,.45);display:flex;align-items:flex-end;justify-content:center";
   el.innerHTML = `<div style="background:#fff;width:min(560px,100%);border-radius:26px 26px 0 0;padding:22px 20px calc(26px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(20,26,46,.25);max-height:88vh;overflow:auto">
     <div style="display:flex;align-items:center;gap:12px"><div style="flex:1;font-size:18px;font-weight:800">정보 가져오기</div>
       <button onclick="closeInstall()" aria-label="닫기" style="border:0;background:#EEF0F6;width:34px;height:34px;border-radius:17px;font-size:18px;color:var(--muted);cursor:pointer">×</button></div>
