@@ -757,8 +757,8 @@ const RC_IMG = "assets/hero-city-yongin.webp";
 const RC_PINS = [["학교", 30, 42, "edu"], ["병원", 64, 35, "hosp"], ["도서관", 83.5, 45, "library"], ["문화공간", 73, 61, "events"]];
 const rcI = (n, px, alt = "") => `<img src="assets/rc/${n}.webp" alt="${alt}" width="${px}" height="${px}" decoding="async" style="width:${px}px;height:${px}px;object-fit:contain">`;
 const RC_QM_ALL = [["meal", "급식", "school_meal"], ["hosp", "병원", "hospital"], ["bene", "혜택", "benefits_gift"], ["library", "도서관", "library_books"],
-  ["events", "행사", "weekend_calendar"], ["kinders", "유치원", "", "icon-kindergarten"], ["acas", "학원", "", "icon-acas"], ["sports", "운동교실", "", "icon-sports"],
-  ["deals", "동네 할인", "", "icon-discount"], ["jobs", "일자리", "", "icon-jobs"], ["books", "인기 도서", "", "icon-bestsellers"], ["schools", "학교 일정", "", "icon-school-calendar"]];
+  ["events", "행사", "weekend_calendar"], ["kinders", "유치원", "kindergarten"], ["acas", "학원", "academy"], ["sports", "운동교실", "sports_class"],
+  ["deals", "동네 할인", "", "icon-discount"], ["jobs", "일자리", "", "icon-jobs"], ["books", "인기 도서", "", "icon-bestsellers"], ["schools", "학교 일정", "school_calendar"]];
 let rcQmEdit = false, rcBriefOpen = false;
 function rcQm() { const v = (store("edu.qm") || "").split(",").filter(k => RC_QM_ALL.some(q => q[0] === k)); return v.length ? v : ["meal", "hosp", "bene", "library"]; }
 function rcQmIcon(q, px) { return q[2] ? rcI(q[2], px) : `<img src="assets/${q[3]}.webp" alt="" width="${px}" height="${px}" decoding="async" style="width:${px}px;height:${px}px;object-fit:contain">`; }
@@ -867,13 +867,13 @@ function viewEdu() {
   const k = ks.find(x => kidSchool(x)), sc = k && kidSchool(k);
   const big = (go, img, name) => `<button class="rc-et" onclick="${go}">${img}<b>${name}</b><span class="rc-ch">›</span></button>`;
   const ico = n => `<img src="assets/${n}.webp" alt="" width="54" height="54" decoding="async" style="width:54px;height:54px;object-fit:contain">`;
-  $view.innerHTML = `<section class="scape lift rc-scape"><img class="scape-img" src="assets/hero-rc-edu.webp" alt="" width="900" height="375" decoding="async" style="object-fit:cover;object-position:center 40%">
+  $view.innerHTML = `<section class="scape lift rc-scape"><img class="scape-img" src="assets/hero-rc-edu.webp" alt="" width="1000" height="598" decoding="async" style="object-fit:cover;object-position:center 55%">
       <div class="scape-body"><h1 style="font-size:26px;font-weight:800;margin:6px 0 2px">🎓 교육</h1><p style="margin:0;font-size:13px;color:var(--muted)">학교·급식·유치원·학원 정보를 모았어요</p></div></section>
     <section class="rc-panel" style="padding:16px 16px 12px;margin-top:12px"><div class="rc-head" style="margin:0 0 10px"><h2>${rcI("child_backpack", 34)}우리 아이</h2>${ks.length ? `<button class="rc-link" onclick="go('my')">아이 관리 ›</button>` : ""}</div>
-      ${sc ? `<div class="rc-edu3">${big(`go('school/${sc.code}')`, ico("icon-school-calendar"), "학교")}${big(`go('school/${sc.code}')`, rcI("school_meal", 54), "급식")}${big(`go('school/${sc.code}')`, rcI("weekend_calendar", 54), "학사일정")}</div>
+      ${sc ? `<div class="rc-edu3">${big(`go('school/${sc.code}')`, rcI("school", 54), "학교")}${big(`go('school/${sc.code}')`, rcI("school_meal", 54), "급식")}${big(`go('school/${sc.code}')`, rcI("school_calendar", 54), "학사일정")}</div>
         <p class="rc-note" style="margin:6px 2px 0">${esc(k.name)} · ${esc(sc.name)}</p>`
       : `<p class="rc-note">아이를 등록하면 학교 급식과 학사일정을 바로 볼 수 있어요.</p><button class="rc-btn" style="width:100%;height:44px" onclick="go('kid/new')">+ 우리 아이 추가</button>`}</section>
-    <div class="rc-edugrid">${big("go('kinders')", ico("icon-kindergarten"), "유치원")}${big("go('cares')", e3d("🧸", 54), "어린이집")}${big("go('acas')", ico("icon-acas"), "학원·수강료")}${big("go('elite')", ico("icon-special-schools"), "특목·자사고")}${big("go('schools')", ico("icon-school-calendar"), "학교 찾기")}${big("go('sports')", ico("icon-sports"), "운동교실")}</div>
+    <div class="rc-edugrid">${big("go('kinders')", rcI("kindergarten", 54), "유치원")}${big("go('cares')", rcI("daycare", 54), "어린이집")}${big("go('acas')", rcI("academy", 54), "학원·수강료")}${big("go('elite')", rcI("special_school", 54), "특목·자사고")}${big("go('schools')", rcI("school", 54), "학교 찾기")}${big("go('sports')", rcI("sports_class", 54), "운동교실")}</div>
     ${footer()}`;
 }
 {{/if}}
@@ -3543,7 +3543,7 @@ function render() {
   else viewHome();
 {{#if yongin}}
   if (RC) { const hi = /^hosp/.test(r) ? "hero-rc-health" : /^(events|vacation)/.test(r) ? "hero-rc-culture" : /^(library|books)/.test(r) ? "hero-rc-library" : /^(school|kinder|care|aca|elite|sports|edu)/.test(r) ? "hero-rc-edu" : "hero-city-{{key}}";
-    $view.querySelectorAll(".scape-img").forEach(im => { im.removeAttribute("srcset"); im.src = "assets/" + hi + ".webp"; im.style.objectFit = "cover"; });
+    $view.querySelectorAll(".scape-img").forEach(im => { im.removeAttribute("srcset"); im.src = "assets/" + hi + ".webp"; im.style.objectFit = "cover"; im.style.objectPosition = "center 55%"; });
     const ti = document.querySelector("#topscape img"); if (ti) { ti.removeAttribute("srcset"); ti.src = "assets/" + hi + ".webp"; } }
 {{/if}}
   { const ts = document.getElementById("topscape"); if (ts) ts.hidden = !!$view.querySelector(".scape"); }
