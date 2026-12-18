@@ -293,6 +293,48 @@ body.rc .navi.on{color:#1E8A55}
 body.rc .navi.on .ic{background:#DDF3E6;color:#1E8A55;box-shadow:none;transform:none}
 body.rc .navi svg{width:25px;height:25px}
 body.rc svg [stroke="#4B5BF0"],body.rc svg[stroke="#4B5BF0"]{stroke:#1E8A55}
+
+.rc-3dbtn{position:absolute;right:14px;bottom:24%;z-index:3;display:flex;flex-direction:column;align-items:center;gap:1px;width:64px;height:62px;border-radius:18px;border:1px solid #fff;background:rgba(255,255,255,.9);box-shadow:0 8px 18px -8px rgba(20,60,40,.45);font:inherit;cursor:pointer;justify-content:center}
+.rc-3dbtn b{font-size:11.5px;font-weight:800;color:#1E6A41}
+.rc3d{position:fixed;inset:0;z-index:60;background:#CFE6F3;display:flex;flex-direction:column}
+.rc3d-top{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:rgba(255,255,255,.88)}
+.rc3d-top b{font-size:17px;font-weight:800}.rc3d-top b span{font-size:11px;font-weight:800;color:#1E6A41;background:#DDF3E6;border-radius:8px;padding:2px 7px;vertical-align:2px}
+.rc3d-top button{width:44px;height:44px;border-radius:22px;border:0;background:#EEF3EF;font-size:18px;cursor:pointer}
+.rc3d-stage{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:none}
+.rc3d-stage canvas{display:block;width:100%;height:100%}
+.rc3d-load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px;color:#3A4A40}
+.rc3d-tag{position:absolute;left:0;top:0;z-index:2;min-height:40px;padding:6px 14px;border-radius:18px;border:0;background:rgba(255,255,255,.95);box-shadow:0 6px 14px -6px rgba(20,40,30,.5);font:inherit;font-size:14px;font-weight:800;color:#18241C;cursor:pointer;white-space:nowrap}
+.rc3d-tag::after{content:"";position:absolute;left:50%;bottom:-6px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#1E8A55;border:2px solid #fff}
+.rc3d-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.9);font-size:11.5px;color:#3A4A40;line-height:1.5}
+.rc3d-foot button{flex:0 0 auto;height:44px;padding:0 16px;border-radius:22px;border:0;background:linear-gradient(180deg,#2FA765,#1E8A55);color:#fff;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+/* ---- 새 디자인: 메뉴 안쪽 화면 (건강·문화·도서관·교육 등) 2026-12-18 ---- */
+body.rc .topscape div{height:220px;border-radius:26px}
+body.rc .topscape div::after{background:linear-gradient(180deg,rgba(255,255,255,0) 22%,rgba(241,247,242,.82) 52%,rgba(241,247,242,.96) 72%,var(--ground) 100%)}
+body.rc #view > p:first-of-type,body.rc #view > div:first-of-type + p{text-shadow:0 0 6px #fff,0 0 2px #fff}
+body.rc .topscape img{object-position:center 55%!important}
+body.rc #view > h1:first-child, body.rc #view > div:first-of-type > h1, body.rc #view h1.rc-h{display:flex;align-items:center;gap:8px;text-shadow:0 1px 0 #fff,0 0 10px rgba(255,255,255,.95)}
+body.rc h1 .rc-hi{width:38px;height:38px;object-fit:contain;flex:0 0 auto;filter:drop-shadow(0 4px 4px rgba(0,0,0,.15))}
+body.rc .back.glass{background:rgba(255,255,255,.9)}
+body.rc .seg{background:rgba(255,255,255,.62);box-shadow:inset 0 1px 2px rgba(20,60,40,.08);border:1px solid #fff;border-radius:22px;padding:5px}
+body.rc .seg button{border-radius:17px;height:42px;color:#3A4A40;font-weight:800}
+body.rc .seg button.on{background:linear-gradient(180deg,#2FA765,#1E8A55);color:#fff;box-shadow:0 3px 0 #17673F,0 8px 14px -8px rgba(30,138,85,.6)}
+body.rc button[onclick^="hsSet('tab'"]{border-radius:17px!important;font-weight:800!important;color:#3A4A40!important}
+body.rc button[onclick^="hsSet('tab'"].rc-on{background:linear-gradient(180deg,#2FA765,#1E8A55)!important;color:#fff!important;box-shadow:0 3px 0 #17673F!important}
+body.rc button[onclick^="hsSet('tab'"].rc-on span{color:rgba(255,255,255,.85)!important}
+body.rc .search,body.rc label.search{border-radius:25px!important;background:rgba(255,255,255,.92)!important;border:1px solid #fff!important;box-shadow:0 8px 18px -12px rgba(30,80,50,.35)!important}
+body.rc button[onclick^="hsSheet"],body.rc button[onclick^="hsLocate"]{border-radius:20px!important;background:rgba(255,255,255,.9)!important;border:1px solid #E1EDE5!important;color:#1C2B22!important}
+body.rc .btn-soft{background:linear-gradient(180deg,#F3FBF6,#E3F4EA);color:#1E6A41;box-shadow:inset 0 1px 0 #fff,0 3px 0 #CDE6D6,0 8px 14px -10px rgba(30,80,50,.35)}
+body.rc .lift{background:rgba(255,255,255,.84);border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 0 #fff,0 14px 28px -18px rgba(30,80,50,.32)}
+body.rc #view .lift:has(> div > a[href^="tel:"]){padding-left:88px!important;min-height:120px;background:url(assets/rc/hospital.webp) no-repeat 14px 16px/60px,rgba(255,255,255,.86)}
+body.rc .rc-pharm #view .lift:has(> div > a[href^="tel:"]){background-image:url(assets/rc/benefits_gift.webp)}
+body.rc .lib-card .tile{background:none!important;box-shadow:none!important;width:52px!important;height:52px!important}
+body.rc .lib-card .tile svg{display:none}
+body.rc .lib-card .tile::before{content:"";width:52px;height:52px;background:url(assets/rc/library_books.webp) center/contain no-repeat}
+body.rc .datebox{background:linear-gradient(180deg,#F3FBF6,#DDF3E6);box-shadow:inset 0 -3px 0 #C6E6D2,0 6px 12px -6px rgba(30,80,50,.3)}
+body.rc .datebox b,body.rc .datebox span{color:#1E6A41}
+body.rc .pill-indigo{background:#DDF3E6;color:#1E6A41}
+body.rc .ev-name{font-size:15.5px}
+body.rc .ev-sub{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 {{/if}}
 </style>
 <script data-goatcounter="https://{{key}}-edu-app.goatcounter.com/count" data-goatcounter-settings='{"no_onload": true}' async src="https://gc.zgo.at/count.js"></script>
@@ -842,8 +884,8 @@ function rcLocal() {
 }
 function rcHero() {
   const pins = RC_PINS.map(([n, x, y, r]) => `<button class="rc-pin" style="left:${x}%;top:${y}%" onclick="trackEvent('새홈-도시-${n}');go('${r}')" aria-label="${n} 메뉴로 가기"><span>${n}</span><i></i></button>`).join("");
-  return `<section class="rc-hero"><img class="rc-city" src="${RC_IMG}" alt="아이랑이 그린 용인 개념 도시 그림 — 건물을 누르면 메뉴로 이동" width="1170" height="877" fetchpriority="high" decoding="async">
-    <div class="rc-hero-t"><span>아이와 함께하는</span><b>{{name}}의 오늘</b></div>${pins}<span class="rc-ai">AI로 그린 개념 도시 · 실제 위치 아님</span></section>`;
+  return `<section class="rc-hero"><img class="rc-city" src="assets/hero-city-{{key}}-900.webp" srcset="assets/hero-city-{{key}}-900.webp 900w, ${RC_IMG} 1170w" sizes="(max-width:560px) 100vw, 560px" alt="아이랑이 그린 용인 개념 도시 그림 — 건물을 누르면 메뉴로 이동" width="1170" height="877" fetchpriority="high" decoding="async">
+    <div class="rc-hero-t"><span>아이와 함께하는</span><b>{{name}}의 오늘</b></div>${pins}<span class="rc-ai">AI로 그린 개념 도시 · 실제 위치 아님</span><button class="rc-3dbtn" onclick="rc3dOpen()" aria-label="3D로 도시 보기 (시험판)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1E8A55" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><b>3D 보기</b></button></section>`;
 }
 function viewHomeRC() {
   const ks = kids();
@@ -861,6 +903,32 @@ function viewHomeRC() {
       <button class="rc-lv" onclick="go('region')">${levelLabel()} ▾</button></div>
     ${rcHero()}${homeUpdated()}${rcBrief()}${rcSearch()}${rcKid(ks)}${rcQuick()}${rcLocal()}${homeVac()}${homeKeep()}${homeNews()}${shareCard}${homeChannel(!!shareCard)}${homeLibrary()}${footer()}`;
 }
+// 3D 도시 보기 (시험판): 누를 때만 불러옴 (약 130KB). 단순화한 개념 모형 — 실제 지형·건물 아님
+let RC3D = null;
+function rc3dOk() { try { const c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); } catch (e) { return false; } }
+async function rc3dOpen() {
+  if (RC3D) return;
+  if (!rc3dOk()) { toast("이 기기에서는 3D 보기를 쓸 수 없어요. 도시 그림의 이름표를 눌러 주세요"); return; }
+  trackEvent("새홈-3D보기");
+  const ov = document.createElement("div"); ov.className = "rc3d"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "3D 도시 보기");
+  ov.innerHTML = `<div class="rc3d-top"><b>3D 도시 보기 <span>시험판</span></b><button onclick="rc3dClose()" aria-label="닫기">✕</button></div><div class="rc3d-stage"><div class="rc3d-load">3D 도시를 불러오는 중…</div></div>
+    <div class="rc3d-foot"><span>한 손가락: 돌리기 · 두 손가락: 확대<br>단순화한 개념 모형이에요 (실제 위치 아님)</span><button onclick="RC3D&&RC3D.api&&RC3D.api.reset()">처음 시점</button></div>`;
+  document.body.appendChild(ov); document.body.style.overflow = "hidden";
+  RC3D = { ov }; history.pushState({ rc3d: 1 }, "");
+  try {
+    const m = await import("./assets/rc/rc3d.js?v=1");
+    if (!RC3D) return;
+    const stage = ov.querySelector(".rc3d-stage"); stage.innerHTML = "";
+    RC3D.api = m.start(stage, { reduced: matchMedia("(prefers-reduced-motion: reduce)").matches, onPick: r => { trackEvent("새홈-3D-" + r); rc3dClose(true); go(r); } });
+  } catch (e) { rc3dClose(); toast("3D 도시를 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요"); }
+}
+function rc3dClose(fromPick) {
+  if (!RC3D) return; const o = RC3D; RC3D = null;
+  try { o.api && o.api.dispose(); } catch (e) {}
+  o.ov.remove(); document.body.style.overflow = "";
+  if (!fromPick && history.state && history.state.rc3d) history.back();
+}
+window.addEventListener("popstate", () => { if (RC3D) rc3dClose(true); });
 // 교육 모음 화면 (하단바 '교육')
 function viewEdu() {
   const ks = kids();
@@ -3542,9 +3610,9 @@ function render() {
   else if (r === "my") viewMy();
   else viewHome();
 {{#if yongin}}
-  if (RC) { const hi = /^hosp/.test(r) ? "hero-rc-health" : /^(events|vacation)/.test(r) ? "hero-rc-culture" : /^(library|books)/.test(r) ? "hero-rc-library" : /^(school|kinder|care|aca|elite|sports|edu)/.test(r) ? "hero-rc-edu" : "hero-city-{{key}}";
+  if (RC) { const hi = /^hosp/.test(r) ? "hero-rc-health" : /^(events|vacation)/.test(r) ? "hero-rc-culture" : /^(library|books)/.test(r) ? "hero-rc-library" : /^(school|kinder|care|aca|elite|sports|edu)/.test(r) ? "hero-rc-edu" : "hero-city-{{key}}-900";
     $view.querySelectorAll(".scape-img").forEach(im => { im.removeAttribute("srcset"); im.src = "assets/" + hi + ".webp"; im.style.objectFit = "cover"; im.style.objectPosition = "center 55%"; });
-    const ti = document.querySelector("#topscape img"); if (ti) { ti.removeAttribute("srcset"); ti.src = "assets/" + hi + ".webp"; } }
+    const ti = document.querySelector("#topscape img"); if (ti && !$view.querySelector(".rc-hero")) { ti.removeAttribute("srcset"); ti.src = "assets/" + hi + ".webp"; } }
 {{/if}}
   { const ts = document.getElementById("topscape"); if (ts) ts.hidden = !!$view.querySelector(".scape"); }
   trackView(r);
@@ -3858,6 +3926,23 @@ window.addEventListener("appinstalled", () => { trackEvent("앱설치-완료"); 
 
 {{#if yongin}}
 if (RC) document.body.classList.add("rc");
+// 메뉴 안쪽 화면 꾸미기: 제목 옆 아이콘, 병원 탭 표시 (화면 내용은 그대로)
+const RC_HICON = [[/^hosp/, "hospital", "건강·병원"], [/^events|^vacation/, "weekend_calendar"], [/^library|^books/, "library_books"], [/^kinder/, "kindergarten"], [/^care/, "daycare"],
+  [/^aca/, "academy"], [/^elite/, "special_school"], [/^sports/, "sports_class"], [/^school/, "school"], [/^bene/, "benefits_gift"], [/^deals|^jobs|^news|^about/, ""]];
+function rcSkin() {
+  if (!RC) return;
+  const r = (location.hash || "#home").slice(1);
+  document.body.classList.toggle("rc-pharm", r === "hosp" && hsTab === "pharm");
+  const h = $view.querySelector("h1");
+  const m = RC_HICON.find(x => x[0].test(r));
+  if (h && m && !h.dataset.rc && !$view.querySelector(".rc-hero")) {
+    h.dataset.rc = "1"; h.classList.add("rc-h");
+    if (m[2] && h.textContent.trim() === "동네 병원") h.textContent = m[2];
+    if (m[1]) h.insertAdjacentHTML("afterbegin", `<img class="rc-hi" src="assets/rc/${m[1]}.webp" alt="" width="38" height="38">`);
+  }
+  $view.querySelectorAll(`button[onclick^="hsSet('tab'"]`).forEach(b => b.classList.toggle("rc-on", b.getAttribute("onclick").includes(`'${hsTab}'`)));
+}
+if (RC) { let q = false; new MutationObserver(() => { if (q) return; q = true; queueMicrotask(() => { q = false; rcSkin(); }); }).observe(document.getElementById("view"), { childList: true }); }
 {{/if}}
 document.querySelectorAll(".navi").forEach(b => b.addEventListener("click", () => go(b.dataset.tab)));
 window.addEventListener("hashchange", render);
