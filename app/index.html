@@ -871,7 +871,7 @@ function nxErRow() {
 }
 function nxNow() { const d = new Date(), wd = d.getDay(), h = d.getHours(); return { d, wd, h }; }
 function nxAutoMode() { const { wd, h } = nxNow(); if (wd === 6 || wd === 0 || (wd === 5 && h >= 17)) return "weekend"; if (h >= 5 && h < 11) return "morning"; if (h >= 11 && h < 17) return "day"; return "evening"; }
-function nxMd() { return nxMode === "auto" ? nxAutoMode() : nxMode; }
+function nxMd() { return nxAutoMode(); }   // 버튼 없이 시간·요일로 자동 (사용자 결정 2026-12-18)
 const NX_MODE = {
   morning: { label: "아침", title: "오늘, 무엇을<br>챙길까요?", sub: "등교 준비와 오늘 날씨부터 확인해요.", kicker: "지금 챙길 일" },
   day: { label: "낮", title: "오늘 오후,<br>어디 갈까요?", sub: "동네 행사와 도서관 빈자리를 모았어요.", kicker: "오늘 오후" },
@@ -943,7 +943,7 @@ function nxChips(md) {
 function viewHomeNX() {
   const md = nxMd(), M = NX_MODE[md], f = nxFocus(md);
   $view.innerHTML = `${nxHead("생활 공간")}${nxScene({ eye: `{{name}} · ${M.label}`, title: M.title, sub: M.sub, night: md === "evening" })}
-    <main class="nx-work">${nxModes()}
+    <main class="nx-work">
       <div class="nx-ph"><div class="nx-kicker">${M.kicker}</div><h2>${md === "evening" ? "내일을 미리 준비해요" : md === "weekend" ? "이번 주말, 어디 갈까요?" : md === "day" ? "오늘 오후를 알차게" : "오늘의 시작을 가볍게"}</h2></div>
       ${f.html}<p class="nx-why">왜 이 카드인가요? ${f.why}</p>
       ${nxChips(md)}${nxStrip()}
