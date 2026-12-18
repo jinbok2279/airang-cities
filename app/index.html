@@ -362,6 +362,24 @@ body.nx .scape-img{filter:brightness(.8) saturate(.9)}
 .nx-ib small{font-size:9.5px;font-weight:800;line-height:1}
 .nx-kch{background:#FEE500;border-color:#FEE500;color:#191919}
 .nx-label{display:none}
+/* ---- V4.1 P0 ---- */
+.nx-scene{background:#0b1a22}
+.nx-scene-img{opacity:0;transition:opacity .35s}.nx-scene-img.ok{opacity:1}.nx-scene-img.bad{display:none}
+@media (prefers-reduced-motion:reduce){.nx-scene-img{transition:none}}
+.nx-scene.tod-night::before{background:linear-gradient(180deg,#050b18d9 0%,#050b1866 24%,transparent 40%,transparent 72%,#050b18c0 100%)}
+.nx-scene.tod-dusk::before{background:linear-gradient(180deg,#160d1cd0 0%,#160d1c55 24%,transparent 40%,transparent 74%,#120f1eb0 100%)}
+.nx-scene h1,.nx-eye,.nx-note{text-shadow:0 1px 2px #000c,0 2px 14px #000a}
+.nx-note{background:#06120fcc!important;color:#e6f3ee!important}
+.nx-demo{position:absolute;left:12px;right:12px;bottom:62px;z-index:4;text-align:center;font-size:11.5px;font-weight:800;color:#191919;background:#ffe27a;border-radius:10px;padding:5px 8px}
+body.nx-still .nx-scene::after,body.nx-still .nx-pin.hot i{animation:none!important}
+body.nx-still .nx-fx{display:none}
+.nx-ib{width:44px!important;height:44px!important}
+@media (max-width:360px){.nx-ib small{display:none}}
+.nx-quick{min-height:44px}
+.nx-say{min-height:44px}
+.nx-chip{min-height:44px}
+.nx-mic{width:44px!important;height:44px!important}.nx-send{min-height:44px!important}.nx-nav button{min-height:44px}.nx-brand{min-height:44px}
+body.nx :is(button,a,[role=switch],input,summary):focus-visible{outline:3px solid #c6ff74;outline-offset:2px;border-radius:12px}
 /* ---- V4 살아 있는 도시 ---- */
 .nx-scene.tod-dusk::before{background:linear-gradient(180deg,#1a1020d0 0%,#2a183040 34%,transparent 55%,#120f1ec8 100%)}
 .nx-scene.tod-night::before{background:linear-gradient(180deg,#050b18e6 0%,#0a142650 34%,transparent 55%,#050b18d0 100%)}
@@ -965,8 +983,8 @@ function nxScene(opt = {}) {
     return `<button class="nx-pin ${ln.hot ? "hot" : ""}" data-x="${f.city[0]}" data-y="${f.city[1]}" onclick="nxOpen('${k}')" aria-label="${f.name}${ln.t ? " · " + esc(ln.t) : ""} — 공간으로 가기"><span><b>${f.name}</b>${ln.t ? `<em>${esc(ln.t)}</em>` : ""}</span><i></i></button>`; }).join("");
   if (wx === "rain" || wx === "snow") requestAnimationFrame(() => nxFx(wx));
   return `<section class="nx-scene tod-${tod} wx-${wx}">
-    <img class="nx-scene-img" src="${NXI(ci + "-900")}" srcset="${NXI(ci + "-900")} 900w, ${NXI(ci)} 1448w" sizes="(max-width:560px) 100vw, 560px" alt="{{name}} 예시 그림 (${{ day: "낮", dusk: "저녁", night: "밤" }[tod]})" width="1448" height="1086" fetchpriority="high" decoding="async" onload="nxPins()">${wx === "rain" || wx === "snow" ? `<canvas class="nx-fx" aria-hidden="true"></canvas>` : ""}
-    ${nxWx()}<div class="nx-scene-head"><div class="nx-eye"><span class="nx-dot"></span>${opt.eye || ""}</div><h1>${opt.title || ""}</h1><p class="nx-sub">${opt.sub || ""}</p></div>
+    <img class="nx-scene-img" src="${NXI(ci + "-900")}" srcset="${NXI(ci + "-900")} 900w, ${NXI(ci)} 1448w" sizes="(max-width:560px) 100vw, 560px" alt="{{name}} 예시 그림 (${{ day: "낮", dusk: "저녁", night: "밤" }[tod]})" width="1448" height="1086" fetchpriority="high" decoding="async" onload="this.classList.add('ok');nxPins()" onerror="this.classList.add('bad');nxPins()">${wx === "rain" || wx === "snow" ? `<canvas class="nx-fx" aria-hidden="true"></canvas>` : ""}
+    ${nxWx()}${nxTry("t", ["day", "dusk", "night"]) || nxTry("wx", ["clear", "cloud", "rain", "snow"]) ? `<div class="nx-demo">연출 미리보기: ${{ day: "낮", dusk: "저녁", night: "밤" }[tod]}·${{ clear: "맑음", cloud: "흐림", rain: "비", snow: "눈" }[wx]} / 실제 예보: ${esc((((nxBriefNums() || {}).nums) || {}).sky || "정보 없음")}</div>` : ""}<div class="nx-scene-head"><div class="nx-eye"><span class="nx-dot"></span>${opt.eye || ""}</div><h1>${opt.title || ""}</h1><p class="nx-sub">${opt.sub || ""}</p></div>
     <div class="nx-pins">${pins}</div>
     <div class="nx-scene-foot"><span class="nx-note">그림은 예시 · 정보는 실제 자료${wx !== "clear" ? " · 날씨 예보 기준" : ""}</span><button class="nx-launch" onclick="nxOpen()">공간 탐색</button></div></section>`;
 }
@@ -989,14 +1007,14 @@ function nxBldLine(k) {
 let nxFxStop = null;
 function nxFx(kind) {
   if (nxFxStop) nxFxStop(); const cv = document.querySelector(".nx-scene .nx-fx"); if (!cv) return;
-  if (nxReduce() || (navigator.connection && navigator.connection.saveData)) { cv.remove(); return; }
+  if (nxReduce() || nxFxOff() || (navigator.connection && navigator.connection.saveData)) { cv.remove(); return; }
   const ctx = cv.getContext("2d"), dpr = Math.min(2, window.devicePixelRatio || 1); let W = 0, H = 0, run = true, vis = true, last = 0, raf = 0;
   const size = () => { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
-  size(); const N = 70, P = Array.from({ length: N }, () => ({ x: Math.random() * W, y: Math.random() * H, v: kind === "rain" ? 7 + Math.random() * 5 : .6 + Math.random() * .9, r: kind === "rain" ? 9 + Math.random() * 8 : 1.2 + Math.random() * 1.8, d: Math.random() * 6 }));
+  size(); const N = 55, P = Array.from({ length: N }, () => ({ x: Math.random() * W, y: Math.random() * H, v: kind === "rain" ? 7 + Math.random() * 5 : .6 + Math.random() * .9, r: kind === "rain" ? 9 + Math.random() * 8 : 1.2 + Math.random() * 1.8, d: Math.random() * 6 }));
   const step = t => { if (!run) return; raf = requestAnimationFrame(step); if (!vis || document.hidden || t - last < 33) return; last = t;
     ctx.clearRect(0, 0, W, H);
-    if (kind === "rain") { ctx.strokeStyle = "rgba(200,225,255,.5)"; ctx.lineWidth = 1.2; ctx.beginPath(); P.forEach(p => { p.y += p.v; p.x -= p.v * .18; if (p.y > H) { p.y = -p.r; p.x = Math.random() * W * 1.2; } ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + p.r * .18, p.y - p.r); }); ctx.stroke(); }
-    else { ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.beginPath(); P.forEach(p => { p.y += p.v; p.d += .02; p.x += Math.sin(p.d) * .4; if (p.y > H) { p.y = -4; p.x = Math.random() * W; } ctx.moveTo(p.x + p.r, p.y); ctx.arc(p.x, p.y, p.r, 0, 7); }); ctx.fill(); } };
+    if (kind === "rain") { ctx.strokeStyle = "rgba(200,225,255,.32)"; ctx.lineWidth = 1; ctx.beginPath(); P.forEach(p => { p.y += p.v; p.x -= p.v * .18; if (p.y > H) { p.y = -p.r; p.x = Math.random() * W * 1.2; } ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + p.r * .18, p.y - p.r); }); ctx.stroke(); }
+    else { ctx.fillStyle = "rgba(255,255,255,.7)"; ctx.beginPath(); P.forEach(p => { p.y += p.v; p.d += .02; p.x += Math.sin(p.d) * .4; if (p.y > H) { p.y = -4; p.x = Math.random() * W; } ctx.moveTo(p.x + p.r, p.y); ctx.arc(p.x, p.y, p.r, 0, 7); }); ctx.fill(); } };
   const io = "IntersectionObserver" in window ? new IntersectionObserver(e => { vis = e[0].isIntersecting; }) : null; io && io.observe(cv);
   window.addEventListener("resize", size); raf = requestAnimationFrame(step);
   nxFxStop = () => { run = false; cancelAnimationFrame(raf); io && io.disconnect(); window.removeEventListener("resize", size); nxFxStop = null; };
@@ -1005,8 +1023,8 @@ function nxFx(kind) {
 function nxPins() {
   document.querySelectorAll(".nx-scene").forEach(sc => {
     const im = sc.querySelector(".nx-scene-img"), head = sc.querySelector(".nx-scene-head"), foot = sc.querySelector(".nx-scene-foot");
-    if (!im || !im.naturalWidth) return;
-    const w = sc.clientWidth, h = sc.clientHeight, iw = im.naturalWidth, ih = im.naturalHeight, s = Math.max(w / iw, h / ih), L = (w - iw * s) / 2, T = (h - ih * s) / 2;
+    if (!im) return;
+    const w = sc.clientWidth, h = sc.clientHeight, iw = im.naturalWidth || 1448, ih = im.naturalHeight || 1086, s = Math.max(w / iw, h / ih), L = (w - iw * s) / 2, T = (h - ih * s) / 2;
     const top = head ? head.offsetTop + head.offsetHeight + 18 : 60, bottom = foot ? foot.offsetTop - 34 : h - 60;
     const P = [...sc.querySelectorAll(".nx-pin")].map(p => {
       const x = L + Number(p.dataset.x) * iw * s, y = T + Number(p.dataset.y) * ih * s, lw = (p.querySelector("span") || p).offsetWidth || 64;
@@ -1038,13 +1056,17 @@ function nxWx() {
     <img src="${NXC(ic)}" alt="" width="40" height="40"><span><b>${esc(sky)}</b><em>${n.lo != null ? `${n.lo}° / ${n.hi}°` : ""}</em>${air ? `<i class="a${["좋음", "보통", "나쁨", "매우나쁨"].indexOf(air)}">미세먼지 ${air}</i>` : ""}</span></button>`;
 }
 function nxBriefNums() { if (BRIEF === null) loadBrief(); return BRIEF && BRIEF.date === isoToday() && BRIEF.nums ? BRIEF : null; }
-function nxStrip() {
+function nxStrip(md) {
   const b = nxBriefNums(), n = (b && b.nums) || {};
   const AIR = ["좋음", "보통", "나쁨", "매우나쁨"];
   const sky = n.sky || "", ic = /눈/.test(sky) && !/비/.test(sky) ? "weather_snow" : /비|소나기|눈/.test(sky) ? "weather_rain" : /흐림|구름/.test(sky) ? "weather_cloudy" : "weather_sunny";
   const t = (go, img, l, v, s) => `<button class="nx-st" onclick="${go}"><img src="${NXC(img)}" alt="" width="34" height="34"><span>${l}</span><b>${v}</b><small>${s}</small></button>`;
   const when = b ? `${b.updated.slice(11)} 기준` : "자료 준비 중";
-  return `<div class="nx-strip">${t("nxBriefOpen=!nxBriefOpen;render()", ic, "날씨", sky ? esc(sky) : "—", n.lo != null ? `${n.lo}° / ${n.hi}°` : when)}${t("nxBriefOpen=!nxBriefOpen;render()", "air_quality", "미세먼지", AIR.includes(n.air) ? n.air : "—", "에어코리아")}${t("go('hospnow')", "night_clinic", n.pedsLabel || "소아과", n.peds != null ? n.peds + "곳" : "보기", esc(n.pedsNote || "지금 진료 중"))}${t("evTab='city';go('events')", "weekend_calendar", "주말까지 행사", n.ev != null ? n.ev + "개" : "보기", n.free ? "무료 " + n.free + "개" : "행사 보기")}</div>
+  return `<div class="nx-strip">${t("nxBriefOpen=!nxBriefOpen;render()", ic, "날씨", sky ? esc(sky) : "—", n.lo != null ? `${n.lo}° / ${n.hi}°` : when)}${t("nxBriefOpen=!nxBriefOpen;render()", "air_quality", "미세먼지", AIR.includes(n.air) ? n.air : "—", "에어코리아")}${(() => { const topic = md === "evening" ? "peds" : md === "morning" ? "meal" : "ev", lib = nxBldLine("library").t, sd = SEATS && SEATS.updated_at ? SEATS.updated_at.slice(11, 16) + " 기준" : "용인시도서관";
+      const T = { peds: () => t("go('hospnow')", "night_clinic", n.pedsLabel || "소아과", n.peds != null ? n.peds + "곳" : "정보 없음", esc(n.pedsNote || "지금 진료 중")),
+        ev: () => t("evTab='city';go('events')", "weekend_calendar", "주말까지 행사", n.ev != null ? n.ev + "개" : "정보 없음", n.free ? "무료 " + n.free + "개" : "행사 보기"),
+        lib: () => t("go('library')", "library_books", "열람실", lib && /빈자리/.test(lib) ? lib.replace("빈자리 ", "") : lib || "정보 없음", lib ? sd : "도서관 보기") };
+      return ["peds", "ev", "lib"].filter(k => k !== topic).slice(0, 2).map(k => T[k]()).join(""); })()}</div>
     ${nxBriefOpen && b ? `<div class="nx-more">${b.items.map(i => `<p>${esc(i.icon)} ${esc(i.text)}</p>`).join("")}<small>${esc(b.source || "")} · ${when}</small></div>` : ""}`;
 }
 function nxFocus(md) {
@@ -1075,10 +1097,10 @@ function viewHomeNX() {
     <main class="nx-work">
       <div class="nx-ph"><button class="nx-say" id="nxSay" onclick="nxSay()" aria-label="오늘 소식 소리로 듣기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><span>읽어 주기</span></button><div class="nx-kicker">${M.kicker}</div><h2>${md === "evening" ? "내일을 미리 준비해요" : md === "weekend" ? "이번 주말, 어디 갈까요?" : md === "day" ? "오늘 오후를 알차게" : "오늘의 시작을 가볍게"}</h2></div>
       ${f.html}<p class="nx-why">왜 이 카드인가요? ${f.why}</p>
-      ${nxStrip()}${nxChips(md)}
+      ${nxStrip(md)}${nxChips(md)}
       <div id="askMiss">${askMissHtml()}</div>
       ${homeKeep()}${homeVac()}${homeNews()}${(() => { const sc = homeShare(); return sc + homeChannel(!!sc); })()}
-      <p class="nx-hint">질문창은 규칙에 따라 아이랑 자료를 찾아 드려요(AI 생성 답변 아님). 질문 내용은 저장하거나 보내지 않아요.</p>
+      <p class="nx-hint">질문창은 규칙에 따라 아이랑 자료를 찾아 드려요(AI 생성 답변 아님). 글로 쓴 질문은 아이랑이 저장하거나 보내지 않아요. 마이크로 말하면 휴대폰 음성 인식(안드로이드는 구글, 아이폰은 애플)이 소리를 글자로 바꿔요.</p>
       ${footer()}</main>`;
   requestAnimationFrame(nxPins);
 }
@@ -1124,7 +1146,10 @@ function viewMeNX() {
   if (g) { const p = g.nextElementSibling; if (p && p.tagName === "P") p.remove(); g.remove(); }
   if (h) h.remove();
   $view.insertAdjacentHTML("afterbegin", `${nxHead("내 정보")}<div class="nx-ph" style="margin:18px 0 6px"><div class="nx-kicker">이 휴대폰에만 저장</div><h2>내 정보</h2></div>`);
-  $view.insertAdjacentHTML("beforeend", `<section class="section"><div class="sec-head"><h2>내 기록</h2></div><div class="lift card-pad">
+  $view.insertAdjacentHTML("beforeend", `<section class="section"><div class="sec-head"><h2>화면</h2></div><div class="lift card-pad" style="display:flex;align-items:center;gap:12px">
+    <div style="flex:1;min-width:0"><b>움직이는 효과</b><p style="margin:4px 0 0;font-size:13px;line-height:1.5">비·눈·구름 움직임과 건물 반짝임. 꺼도 모든 기능은 그대로예요.</p></div>
+    <button class="btn ${nxFxOff() ? "btn-soft" : "btn-3d"}" style="height:44px;min-width:84px" role="switch" aria-checked="${!nxFxOff()}" onclick="nxFxToggle()">${nxFxOff() ? "꺼짐" : "켜짐"}</button></div></section>
+    <section class="section"><div class="sec-head"><h2>내 기록</h2></div><div class="lift card-pad">
     <p style="margin:0 0 10px;font-size:13px;line-height:1.6;color:var(--muted)">아이 별명·학교·학년·알레르기·내 일정·설정은 이 휴대폰 브라우저에만 있어요. 브라우저 기록을 지우면 함께 지워질 수 있어요.</p>
     <div style="display:flex;gap:8px"><button class="btn btn-soft" style="flex:1;height:44px" onclick="nxExport()">내 기록 내보내기</button><button class="btn btn-soft" style="flex:1;height:44px" id="nxDel" onclick="nxDelete(this)">모두 지우기</button></div></div></section>`);
 }
@@ -1151,6 +1176,8 @@ function nxOpen(fac) {
   W.root.querySelector(".nx-wclose").focus();
   if (fac) setTimeout(() => { if (W.root.classList.contains("open") && W.stage === "city") nxChange("exterior"); }, nxReduce() ? 0 : 230);
 }
+function nxFxOff() { return store("edu.fxOff") === "1"; }
+function nxFxToggle() { store("edu.fxOff", nxFxOff() ? "0" : "1"); document.body.classList.toggle("nx-still", nxFxOff()); toast(nxFxOff() ? "움직이는 효과를 껐어요" : "움직이는 효과를 켰어요"); render(); }
 function nxReduce() { return matchMedia("(prefers-reduced-motion: reduce)").matches; }
 function nxClose(fromPop) {
   const W = NXW; if (!W || !W.root.classList.contains("open")) return;
@@ -1227,7 +1254,43 @@ function nxSkin(r) {
   const ti = document.querySelector("#topscape img"); if (ti && !$view.querySelector(".nx-top")) { ti.removeAttribute("srcset"); ti.src = NXI(hi); ti.style.objectPosition = "center 50%"; }
   $view.querySelectorAll(`button[onclick^="hsSet('tab'"]`).forEach(b => b.classList.toggle("nx-on", b.getAttribute("onclick").includes(`'${hsTab}'`)));
 }
-if (NX) { let q = false; new MutationObserver(() => { if (q) return; q = true; queueMicrotask(() => { q = false; nxSkin((location.hash || "#home").slice(1)); }); }).observe(document.getElementById("view"), { childList: true }); }
+// V4.1 글자 대비: 화면을 그린 뒤 글자색과 실제 바탕색의 대비를 WCAG 공식으로 재고, 기준(일반 4.5:1, 큰 글자 3:1)에 못 미치면
+// 같은 색 계열에서 밝기만 바꿔 맞춤. 예전 밝은 화면용 글자색이 어두운 바탕에 남아 안 보이던 곳을 한 번에 고침. 그림 위 글자는 건드리지 않음.
+function nxContrast(root) {
+  const P = c => { const m = c.match(/[\d.]+/g); return m ? [+m[0], +m[1], +m[2], m[3] === undefined ? 1 : +m[3]] : null; };
+  const lin = v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); };
+  const L = c => .2126 * lin(c[0]) + .7152 * lin(c[1]) + .0722 * lin(c[2]);
+  const ov = (t, b) => [t[0] * t[3] + b[0] * (1 - t[3]), t[1] * t[3] + b[1] * (1 - t[3]), t[2] * t[3] + b[2] * (1 - t[3]), 1];
+  const cr = (a, b) => { const x = L(a), y = L(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+  const bgOf = e => { const st = []; for (let x = e; x && x !== document.body; x = x.parentElement) { const cs = getComputedStyle(x), bi = cs.backgroundImage;
+      if (x.classList && (x.classList.contains("nx-scene") || x.classList.contains("nx-wscene") || x.classList.contains("scape"))) return null;
+      if (bi && bi !== "none") { if (/url\(/.test(bi)) return null; const g = (bi.match(/rgba?\([^)]*\)/g) || []).map(P); if (g.length) { const a = g.reduce((s, c) => s.map((v, i) => v + c[i] / g.length), [0, 0, 0, 0]); st.push(a); if (a[3] >= .95) break; } }
+      const b = P(cs.backgroundColor); if (b && b[3] > 0) { st.push(b); if (b[3] >= .95) break; } }
+    let base = [11, 22, 22, 1]; for (let i = st.length - 1; i >= 0; i--) base = ov(st[i], base); return base; };
+  const hsl = ([r, g, b]) => { r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn; let h = 0, s2 = 0;
+    if (d) { s2 = d / (1 - Math.abs(2 * l - 1)); h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; if (h < 0) h += 360; } return [h, s2, l]; };
+  const rgb = (h, s2, l) => { const c = (1 - Math.abs(2 * l - 1)) * s2, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = l - c / 2; const [a, b, d] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x]; return [(a + m) * 255, (b + m) * 255, (d + m) * 255, 1]; };
+  (root || document.getElementById("view")).querySelectorAll("*").forEach(e => {
+    if (!e.firstChild || ![...e.childNodes].some(n => n.nodeType === 3 && /\S/.test(n.textContent))) return;
+    const cs = getComputedStyle(e); if (!e.offsetWidth && !e.offsetHeight) return;
+    const bg = bgOf(e); if (!bg) return; const fg0 = P(cs.color); if (!fg0) return; const fg = ov(fg0, bg);
+    const fs = parseFloat(cs.fontSize), big = fs >= 24 || (fs >= 18.66 && (+cs.fontWeight || 400) >= 700), need = big ? 3.05 : 4.55;
+    if (cr(fg, bg) >= need) return;
+    const [h, s2] = hsl(fg), up = L(bg) < .3;
+    let col = "";
+    for (const dir of up ? [1, -1] : [-1, 1]) {   // 먼저 원래 방향(어두운 바탕→밝게)으로, 안 되면 반대로
+      for (let l = dir > 0 ? .55 : .45; dir > 0 ? l <= .98 : l >= .04; l += dir * .04) { const c = rgb(h, Math.min(s2, .75), l); if (cr(c, bg) >= need) { col = c.map(Math.round).slice(0, 3).join(","); break; } }
+      if (col) break; }
+    if (!col) col = cr([16, 36, 31], bg) > cr([242, 255, 245], bg) ? "16,36,31" : "242,255,245";
+    e.classList.add(nxColCls(col));   // style 속성을 건드리면 브라우저가 글을 다시 써서 기존 어두운 바탕 규칙이 풀리므로, 클래스로 색을 줌
+  });
+}
+const NX_COLS = {}; let nxColSheet = null;
+function nxColCls(c) { if (NX_COLS[c]) return NX_COLS[c]; if (!nxColSheet) { nxColSheet = document.createElement("style"); document.head.appendChild(nxColSheet); }
+  const k = "nxc" + Object.keys(NX_COLS).length; NX_COLS[c] = k; nxColSheet.sheet.insertRule(`.${k}.${k}{color:rgb(${c})!important}`, nxColSheet.sheet.cssRules.length); return k; }
+let nxCq = 0;
+const nxContrastSoon = () => { clearTimeout(nxCq); nxCq = setTimeout(() => (window.requestIdleCallback || (f => f()))(() => nxContrast()), 60); };
+if (NX) { let q = false; new MutationObserver(() => { if (q) return; q = true; queueMicrotask(() => { q = false; nxSkin((location.hash || "#home").slice(1)); nxContrastSoon(); }); }).observe(document.getElementById("view"), { childList: true, subtree: true }); }
 
 // ---------- 음성 (2026-12-18) ----------
 // 말하기→글자: 휴대폰 브라우저의 음성 인식 기능(안드로이드 크롬=구글, 아이폰=애플)을 씀. 아이랑은 소리·글자를 저장하거나 보내지 않음.
@@ -1270,7 +1333,7 @@ function nxMic() {
   if (!store("edu.micOk")) {   // 처음 한 번만 안내
     const box = document.createElement("div"); box.className = "nx-sheet";
     box.innerHTML = `<div class="nx-sheet-in" role="dialog" aria-label="말로 물어보기 안내"><b>🎙 말로 물어보기</b>
-      <p>말한 내용은 휴대폰의 음성 인식 기능(안드로이드는 구글, 아이폰은 애플)이 글자로 바꿔 줘요. <b>아이랑은 목소리와 질문을 저장하거나 보내지 않아요.</b></p>
+      <p>말한 내용은 휴대폰의 음성 인식 기능(안드로이드는 구글, 아이폰은 애플)이 글자로 바꿔 줘요. 이때 소리가 구글·애플 음성 인식 서버로 갈 수 있어요. <b>아이랑은 목소리와 질문을 따로 저장하거나 받지 않아요.</b></p>
       <p>예) "지금 문 연 소아과", "일요일 약국", "이번 주말 행사"</p>
       <div><button class="nx-wa" onclick="this.closest('.nx-sheet').remove()">닫기</button><button class="nx-wa strong" onclick="store('edu.micOk','1');this.closest('.nx-sheet').remove();nxMic()">말하기 시작</button></div></div>`;
     box.onclick = e => { if (e.target === box) box.remove(); }; document.body.appendChild(box); return;
@@ -3119,7 +3182,7 @@ const NEWS = [
 ];
 function newsDate(d) { const [y, m, dd] = d.split("-").map(Number); return `${m}월 ${dd}일`; }
 // 새 버전으로 바뀐 걸 홈 맨 위에 한 번 알려 줌 (닫거나 소식을 보면 사라짐)
-const APP_VER = "1.0.91-next4";
+const APP_VER = "1.0.92-next41";
 let UPDATED_FROM = null;
 const IS_NEW_PHONE = !store("edu.appVer");   // 이 휴대폰에서 처음 열었는지 (예전에 쓴 적 있으면 앱 버전이 남아 있음)
 (function () { const last = store("edu.appVer"); if (last && last !== APP_VER) UPDATED_FROM = last; if (!last) store("edu.appVer", APP_VER); })();
@@ -4297,7 +4360,7 @@ async function doInstall() { if (!installEvt) return; closeInstall(); installEvt
 window.addEventListener("appinstalled", () => { trackEvent("앱설치-완료"); installEvt = null; store("edu.installDone", "1"); closeInstall(); render(); });
 
 {{#if yongin}}
-document.body.classList.add("nx");
+document.body.classList.add("nx"); if (store("edu.fxOff") === "1") document.body.classList.add("nx-still");
 {{/if}}
 document.querySelectorAll(".navi").forEach(b => b.addEventListener("click", () => go(b.dataset.tab)));
 window.addEventListener("hashchange", render);
