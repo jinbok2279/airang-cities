@@ -362,6 +362,17 @@ body.nx .scape-img{filter:brightness(.8) saturate(.9)}
 .nx-ib small{font-size:9.5px;font-weight:800;line-height:1}
 .nx-kch{background:#FEE500;border-color:#FEE500;color:#191919}
 .nx-label{display:none}
+.nx-mic{flex:none;width:42px;height:42px;border-radius:14px;border:1px solid #ffffff30;background:linear-gradient(180deg,#ffffff1c,#ffffff08);color:#dff8ec;display:grid;place-items:center;cursor:pointer;box-shadow:inset 0 1px 0 #ffffff2a,0 3px 0 #00000055}
+.nx-mic.on{background:#ff6b5a;border-color:#ff6b5a;color:#fff;animation:nxPulse 1.1s infinite}
+@keyframes nxPulse{0%{box-shadow:0 0 0 0 #ff6b5a99}70%{box-shadow:0 0 0 12px #ff6b5a00}100%{box-shadow:0 0 0 0 #ff6b5a00}}
+.nx-ph{position:relative}
+.nx-say{position:absolute;right:0;top:0;display:flex;align-items:center;gap:5px;padding:7px 11px;border-radius:14px;border:1px solid #ffffff2e;background:linear-gradient(180deg,#ffffff1c,#ffffff08);color:#dff8ec;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;box-shadow:inset 0 1px 0 #ffffff2a,0 3px 0 #00000055}
+.nx-say.on{background:var(--nx-accent);color:#153821;border-color:var(--nx-accent)}
+.nx-sheet{position:fixed;inset:0;z-index:90;background:#0009;display:flex;align-items:flex-end;justify-content:center}
+.nx-sheet-in{width:100%;max-width:520px;background:#10241f;border:1px solid #ffffff24;border-radius:22px 22px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));color:#eafaf2;box-shadow:0 -20px 40px #000a}
+.nx-sheet-in b{font-size:16px}.nx-sheet-in p{font-size:14px;line-height:1.6;color:#cfe8dc;margin:10px 0}.nx-sheet-in p b{font-size:14px;color:#c6ff74}
+.nx-sheet-in>div{display:flex;gap:8px;margin-top:14px}.nx-sheet-in .nx-wa{flex:1;height:46px;justify-content:center}.nx-sheet-in .nx-wa::before{display:none}
+.nx-ph h2{padding-right:4px}.nx-kicker{padding-right:100px}
 .nx-quick{white-space:nowrap;padding:10px 11px;font-size:12.5px}
 .nx-top-r{gap:6px}
 .nx-brand small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px}
@@ -401,7 +412,7 @@ if (!/^next\./.test(location.hostname)) { const g = document.createElement("scri
 <main class="wrap" id="view"><div class="loading">불러오는 중…</div></main>
 
 {{#if yongin}}
-<div class="nx-dock" role="navigation" aria-label="주 메뉴"><form class="nx-composer" onsubmit="nxAsk(event)"><span class="sp" aria-hidden="true">✦</span><input id="nxAskIn" placeholder="필요한 일을 말해 주세요 (예: 지금 문 연 약국)" aria-label="질문 입력" autocomplete="off" enterkeyhint="search"><button class="nx-send" type="submit">찾기</button></form>
+<div class="nx-dock" role="navigation" aria-label="주 메뉴"><form class="nx-composer" onsubmit="nxAsk(event)"><span class="sp" aria-hidden="true">✦</span><input id="nxAskIn" placeholder="말하거나 써 주세요 (예: 약국)" aria-label="질문 입력" autocomplete="off" enterkeyhint="search"><button class="nx-mic" type="button" id="nxMicBtn" onclick="nxMic()" aria-label="말로 물어보기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="nx-send" type="submit">찾기</button></form>
 <div class="nx-nav"><button data-t="home" onclick="go('home')"><span aria-hidden="true">◉</span>오늘</button><button data-t="town" onclick="go('town')"><span aria-hidden="true">⌖</span>동네</button><button data-t="me" onclick="go('me')"><span aria-hidden="true">◫</span>내 정보</button></div></div>
 {{#else}}
 <nav class="nav glass" aria-label="주요 메뉴">
@@ -985,7 +996,7 @@ function viewHomeNX() {
   const md = nxMd(), M = NX_MODE[md], f = nxFocus(md);
   $view.innerHTML = `${nxHead("생활 공간")}${nxScene({ eye: `{{name}} · ${M.label}`, title: M.title, sub: M.sub, night: md === "evening" })}
     <main class="nx-work">
-      <div class="nx-ph"><div class="nx-kicker">${M.kicker}</div><h2>${md === "evening" ? "내일을 미리 준비해요" : md === "weekend" ? "이번 주말, 어디 갈까요?" : md === "day" ? "오늘 오후를 알차게" : "오늘의 시작을 가볍게"}</h2></div>
+      <div class="nx-ph"><button class="nx-say" id="nxSay" onclick="nxSay()" aria-label="오늘 소식 소리로 듣기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><span>읽어 주기</span></button><div class="nx-kicker">${M.kicker}</div><h2>${md === "evening" ? "내일을 미리 준비해요" : md === "weekend" ? "이번 주말, 어디 갈까요?" : md === "day" ? "오늘 오후를 알차게" : "오늘의 시작을 가볍게"}</h2></div>
       ${f.html}<p class="nx-why">왜 이 카드인가요? ${f.why}</p>
       ${nxStrip()}${nxChips(md)}
       <div id="askMiss">${askMissHtml()}</div>
@@ -1139,6 +1150,58 @@ function nxSkin(r) {
   $view.querySelectorAll(`button[onclick^="hsSet('tab'"]`).forEach(b => b.classList.toggle("nx-on", b.getAttribute("onclick").includes(`'${hsTab}'`)));
 }
 if (NX) { let q = false; new MutationObserver(() => { if (q) return; q = true; queueMicrotask(() => { q = false; nxSkin((location.hash || "#home").slice(1)); }); }).observe(document.getElementById("view"), { childList: true }); }
+
+// ---------- 음성 (2026-12-18) ----------
+// 말하기→글자: 휴대폰 브라우저의 음성 인식 기능(안드로이드 크롬=구글, 아이폰=애플)을 씀. 아이랑은 소리·글자를 저장하거나 보내지 않음.
+// 글자→소리(읽어 주기): 휴대폰 안의 음성 합성(speechSynthesis)만 씀.
+let nxRec = null, nxVoiceQ = false;
+function nxTalk(t) {
+  try { if (!window.speechSynthesis) return false; speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(t); u.lang = "ko-KR"; u.rate = 1.02;
+    const v = speechSynthesis.getVoices().find(v => /^ko/i.test(v.lang)); if (v) u.voice = v;
+    u.onend = u.onerror = () => { const b = document.getElementById("nxSay"); b && b.classList.remove("on"); };
+    speechSynthesis.speak(u); return true; } catch (e) { return false; }
+}
+function nxSayText() {
+  const md = nxMd(), M = NX_MODE[md], n = ((nxBriefNums() || {}).nums) || {}, d = new Date(), L = [];
+  L.push(`${d.getMonth() + 1}월 ${d.getDate()}일 ${WD[d.getDay()]}요일, {{name}} 소식이에요.`);
+  if (n.sky) L.push(`오늘 날씨는 ${n.sky}${n.lo != null ? `, 최저 ${n.lo}도 최고 ${n.hi}도` : ""}${n.air ? `, 미세먼지 ${n.air}` : ""}입니다.`);
+  const h3 = document.querySelector(".nx-focus h3"), p = document.querySelector(".nx-focus p");
+  if (h3) L.push((h3.textContent.trim() + ". " + (p ? p.textContent.trim() : "")).replace(/ · /g, ", "));
+  if (n.peds != null && md !== "evening") L.push(`지금 진료 중인 소아과는 ${n.peds}곳이에요.`);
+  if (n.ev != null && md !== "day" && md !== "weekend") L.push(`이번 주 동네 행사는 ${n.ev}개${n.free ? `, 그중 무료 ${n.free}개` : ""}예요.`);
+  L.push("병원과 행사는 가기 전에 한 번 더 확인해 주세요.");
+  return L.join(" ");
+}
+function nxSay() {
+  const b = document.getElementById("nxSay");
+  if (window.speechSynthesis && speechSynthesis.speaking) { speechSynthesis.cancel(); b && b.classList.remove("on"); return; }
+  trackEvent("NX-읽어주기");
+  if (nxTalk(nxSayText())) b && b.classList.add("on"); else toast("이 브라우저는 소리로 읽기를 지원하지 않아요");
+}
+function nxMic() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition, btn = document.getElementById("nxMicBtn"), inp = document.getElementById("nxAskIn");
+  if (nxRec) { try { nxRec.stop(); } catch (e) {} return; }
+  if (!SR) { toast("이 브라우저는 음성 입력이 안 돼요. 키보드의 마이크 버튼을 눌러 말해 주세요"); inp && inp.focus(); return; }
+  if (!store("edu.micOk")) {   // 처음 한 번만 안내
+    const box = document.createElement("div"); box.className = "nx-sheet";
+    box.innerHTML = `<div class="nx-sheet-in" role="dialog" aria-label="말로 물어보기 안내"><b>🎙 말로 물어보기</b>
+      <p>말한 내용은 휴대폰의 음성 인식 기능(안드로이드는 구글, 아이폰은 애플)이 글자로 바꿔 줘요. <b>아이랑은 목소리와 질문을 저장하거나 보내지 않아요.</b></p>
+      <p>예) "지금 문 연 소아과", "일요일 약국", "이번 주말 행사"</p>
+      <div><button class="nx-wa" onclick="this.closest('.nx-sheet').remove()">닫기</button><button class="nx-wa strong" onclick="store('edu.micOk','1');this.closest('.nx-sheet').remove();nxMic()">말하기 시작</button></div></div>`;
+    box.onclick = e => { if (e.target === box) box.remove(); }; document.body.appendChild(box); return;
+  }
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  const r = new SR(); r.lang = "ko-KR"; r.interimResults = true; r.maxAlternatives = 1; nxRec = r;
+  const ph = inp.placeholder; let got = "";
+  btn.classList.add("on"); inp.placeholder = "듣고 있어요… 말씀해 주세요";
+  r.onresult = e => { got = Array.from(e.results).map(x => x[0].transcript).join(""); inp.value = got; };
+  r.onerror = e => { if (e.error === "not-allowed" || e.error === "service-not-allowed") toast("마이크 권한이 꺼져 있어요. 브라우저 설정에서 허용해 주세요"); else if (e.error === "no-speech") toast("소리가 들리지 않았어요. 다시 눌러 말해 주세요"); };
+  r.onend = () => { nxRec = null; btn.classList.remove("on"); inp.placeholder = ph;
+    const q = got.trim(); if (!q) return; trackEvent("NX-음성질문"); nxVoiceQ = true;
+    inp.value = ""; if ((location.hash || "#home") !== "#home" && askParse(q)) askGo(q); else if ((location.hash || "#home") !== "#home") { location.hash = "#home"; setTimeout(() => askGo(q), 120); } else askGo(q); };
+  try { r.start(); } catch (e) { nxRec = null; btn.classList.remove("on"); inp.placeholder = ph; }
+}
 // 하단 질문창
 function nxAsk(e) {
   e.preventDefault(); const inp = document.getElementById("nxAskIn"), q = inp.value.trim(); if (!q) return;
@@ -3468,8 +3531,9 @@ function askNav(route, view) { if (location.hash === "#" + route) view(); else g
 function askGo(q) {
   q = String(q || "").trim(); if (!q) return;
   const hit = askParse(q);
-  if (hit) { askMiss = ""; trackEvent("검색-" + hit.kind); hit.run(); return; }
-  askMiss = q; trackEvent("검색-못찾음");
+  const said = typeof nxVoiceQ !== "undefined" && nxVoiceQ; if (said) nxVoiceQ = false;
+  if (hit) { askMiss = ""; trackEvent("검색-" + hit.kind); hit.run(); if (said) nxTalk(`${hit.kind} 정보를 보여 드릴게요.`); return; }
+  askMiss = q; trackEvent("검색-못찾음"); if (said) nxTalk("아직 못 알아들었어요. 다른 말로 다시 물어봐 주세요.");
   const box = document.getElementById("askMiss"); if (box) box.innerHTML = askMissHtml(); else render();
 }
 function askPrompt(q) {   // AI 앱에 넘길 질문 — 동네·날짜와 아이랑에 있는 이번 주 행사만 붙임 (아이 이름·학교는 안 넣음)
