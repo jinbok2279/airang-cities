@@ -357,6 +357,37 @@ body.nx button[onclick^="hsSet('tab'"].nx-on.nx-on.nx-on.nx-on.nx-on span{color:
 body.nx :is(button[onclick^="hsSheet"],button[onclick^="hsLocate"]){color:var(--ink)!important;background:#ffffff0d!important;border-color:#ffffff26!important}
 body.nx .search input,body.nx label input{background:transparent}
 body.nx .scape-img{filter:brightness(.8) saturate(.9)}
+/* 입체감 (2026-12-18 사용자 의견): 위에서 빛 받는 판 + 아래 그림자 + 눌리는 버튼 */
+.nx-ib{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:42px;height:42px;border-radius:13px;border:1px solid #ffffff2e;background:linear-gradient(180deg,#ffffff1c,#ffffff08);color:#e8f6f0;cursor:pointer;padding:0;box-shadow:inset 0 1px 0 #ffffff2a,0 6px 14px -8px #000}
+.nx-ib small{font-size:9.5px;font-weight:800;line-height:1}
+.nx-kch{background:#FEE500;border-color:#FEE500;color:#191919}
+.nx-label{display:none}
+.nx-quick{white-space:nowrap;padding:10px 11px;font-size:12.5px}
+.nx-top-r{gap:6px}
+.nx-brand small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px}
+.nx-brand{min-width:0;flex:1}
+@media (max-width:360px){.nx-ib small{display:none}.nx-ib{width:38px;height:38px}}
+.nx-wx{position:absolute;top:12px;right:12px;z-index:3;display:flex;align-items:center;gap:6px;padding:5px 11px 5px 5px;border-radius:18px;border:1px solid #ffffff40;background:linear-gradient(180deg,#14322bee,#0b211ce6);color:#f2fff5;font:inherit;cursor:pointer;box-shadow:inset 0 1px 0 #ffffff26,0 10px 22px -10px #000}
+.nx-wx img{width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 4px 5px #0007)}
+.nx-wx span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2}
+.nx-wx b{font-size:14px}.nx-wx em{font-style:normal;font-size:12px;color:#cfe8dc}
+.nx-wx i{font-style:normal;font-size:10.5px;font-weight:800;margin-top:2px}.nx-wx i.a0{color:#7fe0ff}.nx-wx i.a1{color:#a9f0a0}.nx-wx i.a2{color:#ffc46b}.nx-wx i.a3{color:#ff8f7a}
+.nx-scene-head{padding-right:118px}
+.nx-focus,.nx-st,.nx-item,.nx-q,.nx-dest,.nx-chip,.nx-more{background:linear-gradient(165deg,#ffffff17,#ffffff06 60%,#00000014)!important;border:1px solid #ffffff24!important;box-shadow:inset 0 1px 0 #ffffff26,inset 0 -2px 0 #0000002e,0 14px 26px -14px #000c!important}
+.nx-focus{padding:14px;border-radius:20px}
+.nx-focus img,.nx-st img,.nx-item img,.nx-q img{filter:drop-shadow(0 6px 6px #0008)}
+.nx-focus img{width:62px;height:62px}
+.nx-st{padding:11px 2px 10px}.nx-st img{width:38px;height:38px}
+.nx-primary,.nx-launch,.nx-send{box-shadow:inset 0 1px 0 #ffffffa0,0 3px 0 #7fae43,0 10px 18px -8px #8fd24f88!important;transition:transform .08s}
+.nx-primary:active,.nx-launch:active,.nx-send:active,.nx-chip:active,.nx-st:active,.nx-item:active,.nx-q:active,.nx-dest:active,.nx-ib:active{transform:translateY(2px)}
+.nx-chip{transition:transform .08s}
+.nx-work{box-shadow:0 -14px 30px -6px #000a,inset 0 1px 0 #ffffff1f}
+.nx-wa{box-shadow:inset 0 1px 0 #ffffff22,0 10px 18px -12px #000c}
+.nx-wa.strong{box-shadow:inset 0 1px 0 #ffffffa0,0 3px 0 #7fae43}
+.nx-pin span,.nx-hot span{box-shadow:inset 0 1px 0 #ffffff30,0 8px 16px -6px #000c}
+body.nx .lift{background:linear-gradient(165deg,#ffffff14,#ffffff05 60%,#0000001a)!important;box-shadow:inset 0 1px 0 #ffffff22,0 16px 28px -16px #000d!important}
+body.nx .btn-3d{box-shadow:inset 0 1px 0 #ffffffa0,0 3px 0 #7fae43,0 10px 18px -8px #8fd24f66!important}
+body.nx .btn-soft{background:linear-gradient(180deg,#ffffff1a,#ffffff08)!important;box-shadow:inset 0 1px 0 #ffffff26,0 3px 0 #00000055!important}
 {{/if}}
 </style>
 <script>
@@ -880,13 +911,15 @@ const NX_MODE = {
 };
 function nxHead(sub) {
   return `<header class="nx-top"><button class="nx-brand" onclick="go('home')" aria-label="아이랑 오늘로"><span class="nx-mark">✦</span><span>아이랑 <b>NEXT</b><small>{{name}} · ${sub || "생활 공간"}</small></span></button>
-    <div class="nx-top-r"><span class="nx-label">미리보기</span><button class="nx-quick" onclick="go('my')">빠른 이용</button></div></header>`;
+    <div class="nx-top-r"><button class="nx-ib nx-kch" onclick="addChannel('NX-맨위')" aria-label="카톡 채널 친구 추가" title="카톡 채널 친구 추가"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 3.2C6.6 3.2 2.2 6.6 2.2 10.9c0 2.7 1.8 5.1 4.5 6.5l-1 3.6c-.1.3.3.6.6.4l4.3-2.8c.5.1.9.1 1.4.1 5.4 0 9.8-3.4 9.8-7.8S17.4 3.2 12 3.2z"/><path d="M12 7.6v6.6M8.7 10.9h6.6" stroke="#FEE500" stroke-width="2.2" stroke-linecap="round"/></svg><small>채널</small></button>
+      <button class="nx-ib" onclick="shareApp()" aria-label="지인에게 알려주기" title="지인에게 알려주기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><small>공유</small></button>
+      <button class="nx-quick" onclick="go('my')">빠른 이용</button></div></header>`;
 }
 function nxScene(opt = {}) {
   const pins = Object.entries(NX_FAC).map(([k, f]) => `<button class="nx-pin" data-x="${f.city[0]}" data-y="${f.city[1]}" onclick="nxOpen('${k}')" aria-label="${f.name} 공간으로 가기"><span>${f.name}</span><i></i></button>`).join("");
   return `<section class="nx-scene ${opt.night ? "night" : ""}">
     <img class="nx-scene-img" src="${NXI("city-900")}" srcset="${NXI("city-900")} 900w, ${NXI("city")} 1448w" sizes="(max-width:560px) 100vw, 560px" alt="{{name}} 개념 도시 그림" width="1448" height="1086" fetchpriority="high" decoding="async" onload="nxPins()">
-    <div class="nx-scene-head"><div class="nx-eye"><span class="nx-dot"></span>${opt.eye || ""}</div><h1>${opt.title || ""}</h1><p class="nx-sub">${opt.sub || ""}</p></div>
+    ${nxWx()}<div class="nx-scene-head"><div class="nx-eye"><span class="nx-dot"></span>${opt.eye || ""}</div><h1>${opt.title || ""}</h1><p class="nx-sub">${opt.sub || ""}</p></div>
     <div class="nx-pins">${pins}</div>
     <div class="nx-scene-foot"><span class="nx-note">개념 도시 · 실제 위치 아님</span><button class="nx-launch" onclick="nxOpen()">공간 탐색</button></div></section>`;
 }
@@ -907,6 +940,14 @@ window.addEventListener("resize", () => nxPins());
 function nxModes() {
   const md = nxMd(), b = (k, l) => `<button class="${(k === "auto" ? nxMode === "auto" : nxMode === k) ? "on" : ""}" onclick="nxMode='${k}';trackEvent('NX-모드-${l}');render()">${l}</button>`;
   return `<div class="nx-modes" role="group" aria-label="상황 고르기">${b("auto", "자동 · " + NX_MODE[nxAutoMode()].label)}${["morning", "day", "weekend", "evening"].map(k => b(k, NX_MODE[k].label)).join("")}</div>`;
+}
+// 도시 그림 위 날씨 표시 (기상청·에어코리아, 브리핑 숫자)
+function nxWx() {
+  const b = nxBriefNums(), n = (b && b.nums) || {}; if (!n.sky && n.lo == null) return "";
+  const sky = n.sky || "", ic = /눈/.test(sky) && !/비/.test(sky) ? "weather_snow" : /비|소나기|눈/.test(sky) ? "weather_rain" : /흐림|구름/.test(sky) ? "weather_cloudy" : "weather_sunny";
+  const air = ["좋음", "보통", "나쁨", "매우나쁨"].includes(n.air) ? n.air : "";
+  return `<button class="nx-wx" onclick="nxBriefOpen=true;go('home');setTimeout(()=>{const e=document.querySelector('.nx-strip');e&&e.scrollIntoView({behavior:'smooth',block:'center'})},80)" aria-label="오늘 날씨 ${esc(sky)} 최저 ${n.lo}도 최고 ${n.hi}도${air ? " 미세먼지 " + air : ""}">
+    <img src="${NXC(ic)}" alt="" width="40" height="40"><span><b>${esc(sky)}</b><em>${n.lo != null ? `${n.lo}° / ${n.hi}°` : ""}</em>${air ? `<i class="a${["좋음", "보통", "나쁨", "매우나쁨"].indexOf(air)}">미세먼지 ${air}</i>` : ""}</span></button>`;
 }
 function nxBriefNums() { if (BRIEF === null) loadBrief(); return BRIEF && BRIEF.date === isoToday() && BRIEF.nums ? BRIEF : null; }
 function nxStrip() {
@@ -946,9 +987,9 @@ function viewHomeNX() {
     <main class="nx-work">
       <div class="nx-ph"><div class="nx-kicker">${M.kicker}</div><h2>${md === "evening" ? "내일을 미리 준비해요" : md === "weekend" ? "이번 주말, 어디 갈까요?" : md === "day" ? "오늘 오후를 알차게" : "오늘의 시작을 가볍게"}</h2></div>
       ${f.html}<p class="nx-why">왜 이 카드인가요? ${f.why}</p>
-      ${nxChips(md)}${nxStrip()}
+      ${nxStrip()}${nxChips(md)}
       <div id="askMiss">${askMissHtml()}</div>
-      ${homeKeep()}${homeVac()}${homeNews()}
+      ${homeKeep()}${homeVac()}${homeNews()}${(() => { const sc = homeShare(); return sc + homeChannel(!!sc); })()}
       <p class="nx-hint">질문창은 규칙에 따라 아이랑 자료를 찾아 드려요(AI 생성 답변 아님). 질문 내용은 저장하거나 보내지 않아요.</p>
       ${footer()}</main>`;
   requestAnimationFrame(nxPins);
