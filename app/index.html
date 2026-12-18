@@ -229,7 +229,10 @@ const gcQ = []; let gcBusy = false;
 function gcRun() { if (gcBusy || !gcQ.length) return; gcBusy = true; const fn = gcQ.shift(); try { fn(window.goatcounter); } catch (e) {} setTimeout(() => { gcBusy = false; gcRun(); }, 600); }
 function gc(fn, tries = 0) { if (store("edu.admin") || NOCOUNT) return; if (window.goatcounter && window.goatcounter.count) { gcQ.push(fn); gcRun(); } else if (tries < 20) setTimeout(() => gc(fn, tries + 1), 500); }
 function trackView(route) {
-  const path = "/" + route.replace(/^kid\/(?!new).*/, "kid/edit").replace(/^kid\/new\/.*/, "kid/new");
+  // 개인정보 최소화 (2026-12-18): 학교·기관·일정·아이 ID가 붙는 주소는 종류만 보냄 (어느 학교·기관을 봤는지 남기지 않음)
+  const path = "/" + route.replace(/^kid\/(?!new).*/, "kid/edit").replace(/^kid\/new\/.*/, "kid/new")
+    .replace(/^myev\/(?!new).*/, "myev/edit").replace(/^myev\/new\/.*/, "myev/new")
+    .replace(/^(school|kinder|care|aca|library)\/.+/, "$1/view");
   if (path === lastTracked) return; lastTracked = path;
   gc(g => g.count({ path, title: document.title }));   // 화면 보기 신호 먼저 (바로 나가도 남게)
   trackUnique();
@@ -260,6 +263,9 @@ function trackEvent(name) { gc(g => g.count({ path: name, title: name, event: tr
 let arrived = false;
 function trackArrive() {
   if (store("edu.push") === "1") setTimeout(pushLocal, 2000);
+  // 알림 구독 365일 만료 (2026-12-18): 알림을 켠 채 앱을 쓰는 동안은 30일에 한 번 같은 정보(알림 주소·도시·종류)로 다시 등록해 기한을 늘림.
+  // 1년 넘게 앱을 안 열면 서버에서 자동으로 지워짐. 새로 보내는 정보는 없음.
+  if (store("edu.push") === "1" && pushState() === "on") { const last = Number(store("edu.pushTouch") || 0); if (Date.now() - last > 30 * 864e5) setTimeout(() => { pushSave(pushTopics()); store("edu.pushTouch", String(Date.now())); }, 4000); }
   if (arrived) return; arrived = true;
   const d = todayYmd(), ua = navigator.userAgent || "";
   let src = "";
@@ -284,7 +290,9 @@ function reportErr(msg, where) {
     const id = (h >>> 0).toString(36).slice(0, 6), d = todayYmd(), seen = (store("edu.errDay") || "").split(",");
     if (seen[0] !== d) seen.length = 0, seen.push(d);
     if (seen.includes(id) || seen.length > 6) return; seen.push(id); store("edu.errDay", seen.join(","));
-    gc(g => g.count({ path: "오류-" + id, title: (msg + " @" + where + " v" + (typeof APP_VER !== "undefined" ? APP_VER : "")).slice(0, 200), event: true }));
+    // 개인정보 최소화 (2026-12-18): 오류 문장은 보내지 않고 종류(TypeError 등)·위치·버전만
+    const kind = (/^(\w*Error|\w*Exception)\b/.exec(msg) || [])[1] || "Error";
+    gc(g => g.count({ path: "오류-" + id, title: (kind + " @" + where + " v" + (typeof APP_VER !== "undefined" ? APP_VER : "")).slice(0, 120), event: true }));
   } catch (e) {}
 }
 // 휴대폰 앱(네이버·카카오 등) 안의 브라우저가 몰래 넣은 스크립트 오류는 우리 코드가 아니라서 뺌 (예: navigation_performance_logger_android "Java object is gone")
@@ -2446,7 +2454,7 @@ const NEWS = [
 ];
 function newsDate(d) { const [y, m, dd] = d.split("-").map(Number); return `${m}월 ${dd}일`; }
 // 새 버전으로 바뀐 걸 홈 맨 위에 한 번 알려 줌 (닫거나 소식을 보면 사라짐)
-const APP_VER = "1.0.87";
+const APP_VER = "1.0.89";
 let UPDATED_FROM = null;
 const IS_NEW_PHONE = !store("edu.appVer");   // 이 휴대폰에서 처음 열었는지 (예전에 쓴 적 있으면 앱 버전이 남아 있음)
 (function () { const last = store("edu.appVer"); if (last && last !== APP_VER) UPDATED_FROM = last; if (!last) store("edu.appVer", APP_VER); })();
@@ -3036,7 +3044,7 @@ async function pushOn(where) {
     const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToU8(key) });
     const r = await fetch(PUSH + "/sub", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ c: "{{key}}", t: pushTopics(), s: sub.toJSON() }) });
     if (!r.ok) throw new Error(r.status);
-    store("edu.push", "1"); store("edu.pushT", pushTopics()); pushLocal(); trackEvent("알림-켜기"); if (where) trackEvent("알림-켜기-" + where);
+    store("edu.push", "1"); store("edu.pushT", pushTopics()); store("edu.pushTouch", String(Date.now())); pushLocal(); trackEvent("알림-켜기"); if (where) trackEvent("알림-켜기-" + where);
     toast("알림을 켰어요. 소식이 있을 때 가끔 알려 드릴게요");
   } catch (e) { toast("알림을 켜지 못했어요. 잠시 뒤 다시 눌러 주세요"); }
   render();
@@ -3334,8 +3342,10 @@ function kakaoLoad() {
   return kakaoP;
 }
 const kakaoOk = () => !!(window.Kakao && Kakao.isInitialized && Kakao.isInitialized() && Kakao.Share);
-// 누르는 순간 바로 열려야 해서(팝업 막힘 방지) 화면을 연 뒤 미리 불러 둠
-if (kakaoHost()) setTimeout(() => kakaoLoad(), 1500);
+// 개인정보 최소화 (2026-12-18): 앱을 열 때 자동으로 불러오지 않음. 카톡 공유 버튼에 손가락이 닿는 순간 불러오고,
+// 아직 준비 안 됐으면 최대 2초 기다린 뒤 안 되면 휴대폰 기본 공유로 보냄
+document.addEventListener("pointerdown", e => { if (kakaoHost() && e.target.closest && e.target.closest('[onclick*="shareApp"],[aria-label*="카카오"]')) kakaoLoad(); }, true);
+function kakaoReady(ms = 2000) { return kakaoHost() ? Promise.race([kakaoLoad(), new Promise(r => setTimeout(() => r(false), ms))]) : Promise.resolve(false); }
 // 홈 맨 위 '채널' 버튼 (공유 버튼 왼쪽). 한 번 추가하면 숨김.
 function chTopBtn() {
   if (store("edu.chAt")) return "";
@@ -3360,7 +3370,8 @@ function kakaoShare(title, desc, hash, kind) {
   store("edu.shareAt", String(Date.now()));
   return true;
 }
-function shareApp(from) {
+async function shareApp(from) {
+  if (!from && !kakaoOk()) await kakaoReady();
   if (!from && kakaoShare("아이랑 {{name}} — 학부모 무료 앱", "급식·학교 일정, 어린이집·유치원 빈자리, 지금 문 연 소아과, 도서관 열람실 자리까지 한 번에 (가입·설치 없이)", "", "앱")) return;
   shareThis("아이랑 {{name}}", "{{name}} 학부모라면 꼭! 급식·학교 일정, 어린이집·유치원 빈자리, 지금 문 연 소아과, 도서관 열람실 자리까지 한 번에 보는 무료 앱이에요 (가입·설치 없이)", "", from || "앱");
 }
