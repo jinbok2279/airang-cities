@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19 06:25:33",
+ "updated_at": "2026-12-20 06:28:05",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -200,35 +200,15 @@
  ],
  "lib": [
   {
-   "id": "RXML-3500",
-   "title": "[가족] 2026년 연말 가족문화체험 행사 '애니멀 판타지' 2차 12:30 (대기자 10명)",
-   "lib": "거점 1호 우리동네키움센터 (지하 1층 노리방)",
-   "target": "가족",
-   "place": "거점 1호 우리동네키움센터 (지하 1층 노리방)",
-   "start": "2026-12-19",
-   "end": "2026-12-19",
-   "period": "",
-   "applyStart": "2026-12-07",
-   "applyEnd": "2026-12-18",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": true,
-   "src": "yeyak",
-   "kind": "전시/관람",
-   "link": "https://umppa.seoul.go.kr/icare/user/chilProgrm/orgideaExprnCtzn/BD_selectOrgideaExprnCtzn.do?q_progrmCl=1000&q_placeCode=100&q_progrmSn=3500"
-  },
-  {
    "id": "RXML-NW240701",
    "title": "서울형 키즈카페 노원구 중평공원점",
    "lib": "서울특별시 노원구 동일로203길 73 중평공원 내 (하계동)",
    "target": "유아",
    "place": "서울특별시 노원구 동일로203길 73 중평공원 내 (하계동)",
-   "start": "2026-12-18",
+   "start": "2026-12-19",
    "end": "2026-12-28",
    "period": "",
-   "applyStart": "2026-12-18",
+   "applyStart": "2026-12-19",
    "applyEnd": "2026-12-28",
    "apply": "",
    "count": "",
@@ -245,10 +225,10 @@
    "lib": "서울특별시 노원구 상계로9나길 25 빛가온교회 드림센터 1층 (상계동)",
    "target": "유아",
    "place": "서울특별시 노원구 상계로9나길 25 빛가온교회 드림센터 1층 (상계동)",
-   "start": "2026-12-18",
+   "start": "2026-12-19",
    "end": "2026-12-28",
    "period": "",
-   "applyStart": "2026-12-18",
+   "applyStart": "2026-12-19",
    "applyEnd": "2026-12-28",
    "apply": "",
    "count": "",
@@ -540,6 +520,26 @@
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261112144700621229"
   },
   {
+   "id": "RS261124094217488897",
+   "title": "[개인예약]2027년 서울생활사박물관 어린이체험실 '옴팡' 관람 개인 예약",
+   "lib": "서울생활사박물관",
+   "target": "가족(이용자모두예약필수)",
+   "place": "서울생활사박물관",
+   "start": "2027-01-02",
+   "end": "2027-12-31",
+   "period": "",
+   "applyStart": "2026-12-19",
+   "applyEnd": "2027-12-31",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": true,
+   "src": "yeyak",
+   "kind": "전시/관람",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261124094217488897"
+  },
+  {
    "id": "RS250725083530695182",
    "title": "수락정 국궁장 체험프로그램",
    "lib": "수락정",
@@ -558,6 +558,26 @@
    "src": "yeyak",
    "kind": "산림여가",
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S250725083530695182"
+  },
+  {
+   "id": "RXML-3500",
+   "title": "[가족] 2026년 연말 가족문화체험 행사 '애니멀 판타지' 2차 12:30 (대기자 10명)",
+   "lib": "거점 1호 우리동네키움센터 (지하 1층 노리방)",
+   "target": "가족",
+   "place": "거점 1호 우리동네키움센터 (지하 1층 노리방)",
+   "start": "2026-12-19",
+   "end": "2026-12-19",
+   "period": "",
+   "applyStart": "2026-12-07",
+   "applyEnd": "2026-12-18",
+   "apply": "",
+   "count": "",
+   "status": "접수전",
+   "btn": "",
+   "free": true,
+   "src": "yeyak",
+   "kind": "전시/관람",
+   "link": "https://umppa.seoul.go.kr/icare/user/chilProgrm/orgideaExprnCtzn/BD_selectOrgideaExprnCtzn.do?q_progrmCl=1000&q_placeCode=100&q_progrmSn=3500"
   },
   {
    "id": "RXML-3499",
@@ -638,26 +658,6 @@
    "src": "yeyak",
    "kind": "문화행사",
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261212101631505458"
-  },
-  {
-   "id": "RS261124094217488897",
-   "title": "[개인예약]2027년 서울생활사박물관 어린이체험실 '옴팡' 관람 개인 예약",
-   "lib": "서울생활사박물관",
-   "target": "가족(이용자모두예약필수)",
-   "place": "서울생활사박물관",
-   "start": "2027-01-02",
-   "end": "2027-12-31",
-   "period": "",
-   "applyStart": "2026-12-19",
-   "applyEnd": "2027-12-31",
-   "apply": "",
-   "count": "",
-   "status": "접수전",
-   "btn": "",
-   "free": true,
-   "src": "yeyak",
-   "kind": "전시/관람",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261124094217488897"
   }
  ],
  "adult": [
@@ -722,6 +722,21 @@
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260508192502185748"
   },
   {
+   "id": "S5ca5bd8061",
+   "title": "[서울시립과학관] 과학교양 진로 북토크: 과학 공학과 애니메이션을 연결하다",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
+   "place": "서울시립과학관 3층 스타홀",
+   "time": "15:00",
+   "grade": "이공계 진학을 꿈꾸는 청소년 및 과학을 좋아하는 누구나",
+   "price": "",
+   "free": true,
+   "kind": "교육/체험",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160153&menuNo=200011",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=378fa6143c1242c1979f56ee5194729f&thumb=Y"
+  },
+  {
    "id": "RS260114180626282983",
    "title": "북부종합사회복지관 소나무학교 신입생 모집",
    "lib": "북부종합사회복지관",
@@ -740,21 +755,6 @@
    "src": "yeyak",
    "kind": "교양/어학",
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260114180626282983"
-  },
-  {
-   "id": "S5ca5bd8061",
-   "title": "[서울시립과학관] 과학교양 진로 북토크: 과학 공학과 애니메이션을 연결하다",
-   "start": "2026-12-20",
-   "end": "2026-12-20",
-   "place": "서울시립과학관 3층 스타홀",
-   "time": "15:00",
-   "grade": "이공계 진학을 꿈꾸는 청소년 및 과학을 좋아하는 누구나",
-   "price": "",
-   "free": true,
-   "kind": "교육/체험",
-   "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160153&menuNo=200011",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=378fa6143c1242c1979f56ee5194729f&thumb=Y"
   },
   {
    "id": "RS261209104519206355",
