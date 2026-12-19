@@ -1377,6 +1377,32 @@ function nxTalk(t) {
       if (nxVoiceSel) u.voice = nxVoiceSel; if (i === parts.length - 1) u.onend = done; u.onerror = done; speechSynthesis.speak(u); });
     return parts.length > 0; } catch (e) { return false; }
 }
+
+// 2026-12-20: 음성 인식 보정 — 후보 5개 중 아이랑이 알아듣는 말을 고르고, 자주 틀리는 말을 바로잡음 (기기 안에서만, 저장·전송 없음)
+let nxHeard = "";
+const NX_VFIX = [[/소화\s*과|소아\s*가(?=\s|$)|소아\s+과|쏘아과/g, "소아과"], [/약\s+국|약꾹|야꾹/g, "약국"], [/이비\s*인\s*후\s*과|이비인후\s+과|이빈후과/g, "이비인후과"],
+  [/피부\s+과/g, "피부과"], [/치\s+과/g, "치과"], [/내\s+과/g, "내과"], [/정형\s+외과/g, "정형외과"], [/응급\s+실/g, "응급실"], [/도서\s+관/g, "도서관"], [/어린이\s+집/g, "어린이집"],
+  [/유치\s+원/g, "유치원"], [/급\s+식/g, "급식"], [/행\s+사/g, "행사"], [/축\s+제/g, "축제"], [/이번\s*주\s*말/g, "이번 주말"], [/미세\s+먼지/g, "미세먼지"], [/열람\s+실/g, "열람실"],
+  [/문\s*연\s*(데|곳|대)/g, "문 연 곳"], [/해열\s+제/g, "해열제"], [/한\s+의원/g, "한의원"], [/공\s+휴일/g, "공휴일"]];
+function nxVoiceFix(q) {
+  let s = String(q || "").replace(/[.?!,。]+/g, " ").replace(/(^|\s)(음+|어+|아+|저기요?|그+|있잖아)(?=\s|$)/g, " ").replace(/\s+/g, " ").trim();
+  NX_VFIX.forEach(([re, to]) => { s = s.replace(re, to); });
+  if (typeof askArea === "function" && !askArea(s) && DATA && DATA.schools) {   // 동네 이름 한 글자 틀림 보정 (예: 포고 → 포곡)
+    if (!DONGS) askArea("");
+    const stems = (DONGS || []).map(d => d.replace(/[읍면동]$/, "")).filter(x => x.length >= 2);
+    s = s.split(" ").map(w => { const b = w.replace(/(읍|면|동|에|에서|쪽|근처|주변)$/, ""); if (b.length < 2 || b.length > 4) return w;
+      const cj = c => { const k = c.charCodeAt(0) - 0xAC00; return k < 0 || k > 11171 ? c : Math.floor(k / 28); };   // 받침만 다른지 (포고→포곡)
+      const tagged = /(읍|면|동)$/.test(w.replace(/(에|에서|쪽|근처|주변)$/, ""));
+      const near = stems.find(t => { if (t.length !== b.length || t[0] !== b[0]) return false; const d = [...t].map((c, i) => [c, b[i]]).filter(([x, y]) => x !== y);
+        return d.length === 1 && (tagged || cj(d[0][0]) === cj(d[0][1])); });
+      return near ? w.replace(b, near) : w; }).join(" ");
+  }
+  return s;
+}
+function nxVoicePickQ(list) {
+  const c = [...new Set(list.map(x => nxVoiceFix(x)).filter(Boolean))];
+  return c.find(x => askParse(x)) || c[0] || "";
+}
 function nxSayText() {
   const md = nxMd(), M = NX_MODE[md], n = ((nxBriefNums() || {}).nums) || {}, d = new Date(), L = [];
   L.push(`${d.getMonth() + 1}월 ${d.getDate()}일 ${WD[d.getDay()]}요일, {{name}} 소식이에요.`);
@@ -1413,13 +1439,14 @@ function nxMic() {
     box.onclick = e => { if (e.target === box) box.remove(); }; document.body.appendChild(box); return;
   }
   if (window.speechSynthesis) speechSynthesis.cancel();
-  const r = new SR(); r.lang = "ko-KR"; r.interimResults = true; r.maxAlternatives = 1; nxRec = r;
+  const r = new SR(); r.lang = "ko-KR"; r.interimResults = true; r.maxAlternatives = 5; nxRec = r; let alts = [];
   const ph = inp.placeholder; let got = "";
   btn.classList.add("on"); inp.placeholder = "듣고 있어요… 말씀해 주세요";
-  r.onresult = e => { got = Array.from(e.results).map(x => x[0].transcript).join(""); inp.value = got; };
+  r.onresult = e => { const R = Array.from(e.results); got = R.map(x => x[0].transcript).join(""); inp.value = got;
+    const last = R[R.length - 1]; if (last && last.isFinal) alts = Array.from(last).map(a => R.slice(0, -1).map(x => x[0].transcript).join("") + a.transcript); };
   r.onerror = e => { if (e.error === "not-allowed" || e.error === "service-not-allowed") toast("마이크 권한이 꺼져 있어요. 브라우저 설정에서 허용해 주세요"); else if (e.error === "no-speech") toast("소리가 들리지 않았어요. 다시 눌러 말해 주세요"); };
   r.onend = () => { nxRec = null; btn.classList.remove("on"); inp.placeholder = ph;
-    const q = got.trim(); if (!q) return; trackEvent("NX-음성질문"); nxVoiceQ = true;
+    if (!got.trim()) return; const q = nxVoicePickQ(alts.length ? alts : [got]); trackEvent("NX-음성질문"); nxVoiceQ = true; nxHeard = q;
     inp.value = ""; if ((location.hash || "#home") !== "#home" && askParse(q)) askGo(q); else if ((location.hash || "#home") !== "#home") { location.hash = "#home"; setTimeout(() => askGo(q), 120); } else askGo(q); };
   try { r.start(); } catch (e) { nxRec = null; btn.classList.remove("on"); inp.placeholder = ph; }
 }
@@ -3864,7 +3891,7 @@ function askGo(q) {
   const hit = askParse(q);
   const said = typeof nxVoiceQ !== "undefined" && nxVoiceQ; if (said) nxVoiceQ = false;
   if (hit) { askMiss = ""; trackEvent("검색-" + hit.kind); hit.run(); if (said) nxTalk(hit.say ? hit.say() : `${hit.kind} 정보를 보여 드릴게요.`); return; }
-  askMiss = q; trackEvent("검색-못찾음"); if (said) nxTalk("아직 못 알아들었어요. 다른 말로 다시 물어봐 주세요.");
+  askMiss = q; trackEvent("검색-못찾음"); if (said) { nxTalk("아직 못 알아들었어요. 다른 말로 다시 물어봐 주세요."); setTimeout(() => { const i = document.getElementById("nxAskIn"); if (i) { i.value = q; } toast(`"${q}"(이)라고 들었어요 · 고쳐서 다시 눌러 주세요`); }, 150); }
   const box = document.getElementById("askMiss"); if (box) box.innerHTML = askMissHtml(); else render();
 }
 function askPrompt(q) {   // AI 앱에 넘길 질문 — 동네·날짜와 아이랑에 있는 이번 주 행사만 붙임 (아이 이름·학교는 안 넣음)
