@@ -1,0 +1,21 @@
+name: tts-sample
+on: { push: { branches: [tts-sample] } }
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.10" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: |
+          pip install -q torch==2.2.2 torchaudio==2.2.2 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q git+https://github.com/myshell-ai/MeloTTS.git
+          python -m unidic download || true
+      - run: cd tts && python sample.py
+      - run: cd tts/out && for f in *.wav; do ffmpeg -loglevel error -y -i "$f" -b:a 96k "${f%.wav}.mp3"; done && ls -la
+      - uses: actions/upload-artifact@v4
+        with: { name: tts-sample, path: |
+            tts/out/*.mp3
+            tts/out/time.txt }
