@@ -1,5 +1,6 @@
 name: tts-sample
 on: { push: { branches: [tts-sample] } }
+permissions: { contents: write }
 jobs:
   tts:
     runs-on: ubuntu-latest
@@ -21,3 +22,7 @@ jobs:
           path: |
             tts/out/*.mp3
             tts/out/time.txt
+      - run: |
+          mkdir -p tts/result && cp tts/out/*.mp3 tts/out/time.txt tts/result/
+          git config user.name "airang-bot" && git config user.email "bot@songgollab.co.kr"
+          git add tts/result && git commit -qm "음성 샘플 결과 [skip ci]" && git push
