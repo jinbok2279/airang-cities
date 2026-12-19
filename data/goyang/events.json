@@ -1,22 +1,7 @@
 {
- "updated_at": "2026-12-18 06:12:51",
+ "updated_at": "2026-12-19 06:11:11",
  "source": "공연예술통합전산망·한국관광공사·문화포털",
  "city": [
-  {
-   "id": "KPF302776",
-   "title": "산타클로스와 브레멘음악대 [고양]",
-   "start": "2026-12-18",
-   "end": "2026-12-20",
-   "place": "현대백화점 문화홀 [킨텍스]",
-   "time": "",
-   "grade": "아동공연",
-   "price": "",
-   "free": false,
-   "kind": "뮤지컬",
-   "src": "kopis",
-   "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF302776",
-   "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF302776_261008_103617.png"
-  },
   {
    "id": "Cbe07e260d8",
    "title": "2026 고양월드클래식, 고양-몽펠리에 페스티벌 오케스트라 with 백건우",
@@ -59,6 +44,21 @@
    "src": "kopis",
    "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF301733",
    "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF301733_260928_110400.png"
+  },
+  {
+   "id": "KPF302776",
+   "title": "산타클로스와 브레멘음악대 [고양]",
+   "start": "2026-12-18",
+   "end": "2026-12-20",
+   "place": "현대백화점 문화홀 [킨텍스]",
+   "time": "",
+   "grade": "아동공연",
+   "price": "",
+   "free": false,
+   "kind": "뮤지컬",
+   "src": "kopis",
+   "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF302776",
+   "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF302776_261008_103617.png"
   },
   {
    "id": "KPF301502",
@@ -121,6 +121,21 @@
    "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF305023_261102_112233.gif"
   },
   {
+   "id": "T3352452",
+   "title": "코믹월드 341 일산",
+   "start": "2027-01-09",
+   "end": "2027-01-10",
+   "place": "고양시 일산서구 킨텍스로 217-60 (대화동)",
+   "time": "",
+   "grade": "",
+   "price": "",
+   "free": false,
+   "kind": "축제",
+   "src": "tour",
+   "img": "https://tong.visitkorea.or.kr/cms/resource/56/4279056_image2_1.jpg",
+   "link": "https://search.naver.com/search.naver?query=%EC%BD%94%EB%AF%B9%EC%9B%94%EB%93%9C%20341%20%EC%9D%BC%EC%82%B0"
+  },
+  {
    "id": "KPF307155",
    "title": "우주매직쇼 [고양]",
    "start": "2027-01-30",
@@ -137,6 +152,25 @@
   }
  ],
  "lib": [
+  {
+   "id": "L529695",
+   "title": "(2027년 기준 2~3학년) 2027 초등 겨울방학 독서교실",
+   "lib": "신원도서관",
+   "target": "초등2",
+   "place": "신원도서관 3층 교양교실",
+   "start": "2027-01-15",
+   "end": "2027-01-15",
+   "period": "2027.01.15 (1일)",
+   "applyStart": "2026-12-23",
+   "applyEnd": "2027-01-07",
+   "apply": "2026.12.23 10:00 ~ 2027.01.07 18:00",
+   "count": "0/18",
+   "status": "접수전",
+   "btn": "",
+   "free": true,
+   "src": "lib",
+   "link": "https://www.goyanglib.or.kr/center/menu/10045/program/30013/lectureDetail.do?lectureIdx=529695"
+  },
   {
    "id": "L528210",
    "title": "2027년 겨울방학 책이랑 놀자",
