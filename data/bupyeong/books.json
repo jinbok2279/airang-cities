@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16 19:23:40",
+  "updated_at": "2026-12-20 07:27:05",
   "source": "도서관 정보나루 (국립중앙도서관)",
   "lists": [
     {
@@ -8,14 +8,47 @@
       "desc": "부평구 공공도서관 · 초등(8~13세) 대출 · 최근 1달",
       "books": [
         {
+          "title": "슈뻘맨의 슈퍼 상식 월드컵",
+          "author": "원작: 슈뻘맨, 이혜림",
+          "publisher": "김영사",
+          "cover": "https://image.aladin.co.kr/product/37824/13/cover200/k082033594_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7182530",
+          "isbn": "9791173324161",
+          "loans": 7,
+          "rank": 1,
+          "series": 1
+        },
+        {
           "title": "물리박사 김상욱의 수상한 연구실 :어린이를 위한 세상의 모든 과학",
           "author": "김하연, 정순규",
           "publisher": "아울북(북이십일 아울북)",
           "cover": "https://image.aladin.co.kr/product/39876/95/cover200/k002130415_2.jpg",
           "link": "https://data4library.kr/bookV?seq=7302008",
           "isbn": "9791176610858",
-          "loans": 8,
-          "rank": 1,
+          "loans": 7,
+          "rank": 2,
+          "series": 1
+        },
+        {
+          "title": "설민석의 한국사 대모험",
+          "author": "설민석,정현희",
+          "publisher": "Dankkum i(단꿈아이)",
+          "cover": "https://image.aladin.co.kr/product/37835/13/cover200/k542033694_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7183467",
+          "isbn": "9791194616047",
+          "loans": 7,
+          "rank": 3,
+          "series": 1
+        },
+        {
+          "title": "의자 게임 :비밀 서바이벌",
+          "author": "유소정 글, 오삼이 그림",
+          "publisher": "비룡소",
+          "cover": "https://shopping-phinf.pstatic.net/main_6059838/60598388984.20260626071214.jpg",
+          "link": "https://data4library.kr/bookV?seq=7290967",
+          "isbn": "9788949136059",
+          "loans": 6,
+          "rank": 4,
           "series": 1
         },
         {
@@ -25,8 +58,19 @@
           "cover": "https://image.aladin.co.kr/product/38388/91/cover200/8950983516_1.jpg",
           "link": "https://data4library.kr/bookV?seq=7205136",
           "isbn": "9788950983512",
-          "loans": 7,
-          "rank": 2,
+          "loans": 6,
+          "rank": 5,
+          "series": 1
+        },
+        {
+          "title": "5번 레인",
+          "author": "은소홀 글, 노인경 그림",
+          "publisher": "문학동네",
+          "cover": "https://image.aladin.co.kr/product/25151/14/cover/8954674631_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=5769270",
+          "isbn": "9788954674638",
+          "loans": 6,
+          "rank": 6,
           "series": 1
         },
         {
@@ -36,50 +80,6 @@
           "cover": "https://image.aladin.co.kr/product/4799/28/cover/8965912490_1.jpg",
           "link": "https://data4library.kr/bookV?seq=2430940",
           "isbn": "9788965912491",
-          "loans": 7,
-          "rank": 3,
-          "series": 1
-        },
-        {
-          "title": "(읽으면서 바로 써먹는) 어린이 감정 표현",
-          "author": "글·한날",
-          "publisher": "파란정원",
-          "cover": "https://image.aladin.co.kr/product/33850/81/cover200/k902930106_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6867932",
-          "isbn": "9791158682842",
-          "loans": 7,
-          "rank": 4,
-          "series": 1
-        },
-        {
-          "title": "슈뻘맨의 슈퍼 상식 월드컵",
-          "author": "원작: 슈뻘맨, 이혜림",
-          "publisher": "김영사",
-          "cover": "https://image.aladin.co.kr/product/37824/13/cover200/k082033594_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7182530",
-          "isbn": "9791173324161",
-          "loans": 7,
-          "rank": 5,
-          "series": 1
-        },
-        {
-          "title": "빨간내복야코 안 읽으면 완전 위험한 과학책",
-          "author": "빨간내복야코 원작, 이영아 그림",
-          "publisher": "위즈덤하우스",
-          "cover": "https://image.aladin.co.kr/product/39443/93/cover200/k492139499_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7276295",
-          "isbn": "9791175910874",
-          "loans": 7,
-          "rank": 6,
-          "series": 1
-        },
-        {
-          "title": "여름을 한 입 베어 물었더니 :이꽃님 장편소설",
-          "author": "글쓴이: 이꽃님",
-          "publisher": "문학동네",
-          "cover": "https://image.aladin.co.kr/product/32294/5/cover/8954694578_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6749899",
-          "isbn": "9788954694575",
           "loans": 6,
           "rank": 7,
           "series": 1
@@ -96,17 +96,6 @@
           "series": 1
         },
         {
-          "title": "(마음을 이어 주는) 다잇소 잡화점",
-          "author": "박현숙 동화, 박혜림 그림",
-          "publisher": "창비교육",
-          "cover": "https://image.aladin.co.kr/product/39409/87/cover200/k142139091_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7275015",
-          "isbn": "9791165704230",
-          "loans": 6,
-          "rank": 9,
-          "series": 1
-        },
-        {
           "title": "당연하게도 나는 너를 :이꽃님 장편소설",
           "author": "이꽃님",
           "publisher": "우리학교",
@@ -114,7 +103,7 @@
           "link": "https://data4library.kr/bookV?seq=6650932",
           "isbn": "9791167550972",
           "loans": 6,
-          "rank": 10,
+          "rank": 9,
           "series": 1
         },
         {
@@ -125,18 +114,7 @@
           "link": "https://data4library.kr/bookV?seq=7317911",
           "isbn": "9791167743213",
           "loans": 6,
-          "rank": 11,
-          "series": 1
-        },
-        {
-          "title": "Go go 카카오프렌즈 :세계 역사 문화 체험 학습만화",
-          "author": "김미영, 정보최은하",
-          "publisher": "아울북(북이십일 아울북)",
-          "cover": "https://image.aladin.co.kr/product/35740/43/cover200/k942036631_2.jpg",
-          "link": "https://data4library.kr/bookV?seq=7012187",
-          "isbn": "9791171179954",
-          "loans": 6,
-          "rank": 12,
+          "rank": 10,
           "series": 1
         },
         {
@@ -147,19 +125,19 @@
           "link": "https://data4library.kr/bookV?seq=7237597",
           "isbn": "9791175487444",
           "loans": 6,
-          "rank": 13,
+          "rank": 11,
           "series": 1
         },
         {
-          "title": "설민석의 한국사 대모험",
-          "author": "설민석,정현희",
-          "publisher": "Dankkum i(단꿈아이)",
-          "cover": "https://image.aladin.co.kr/product/37835/13/cover200/k542033694_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7183467",
-          "isbn": "9791194616047",
+          "title": "빨간내복야코 안 읽으면 완전 위험한 과학책",
+          "author": "빨간내복야코 원작, 이영아 그림",
+          "publisher": "위즈덤하우스",
+          "cover": "https://image.aladin.co.kr/product/39443/93/cover200/k492139499_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7276295",
+          "isbn": "9791175910874",
           "loans": 6,
-          "rank": 14,
-          "series": 3
+          "rank": 12,
+          "series": 1
         },
         {
           "title": "(정승제의) 수학 대모험",
@@ -169,7 +147,7 @@
           "link": "https://data4library.kr/bookV?seq=7227763",
           "isbn": "9791194616696",
           "loans": 6,
-          "rank": 15,
+          "rank": 13,
           "series": 1
         },
         {
@@ -180,18 +158,7 @@
           "link": "https://data4library.kr/bookV?seq=7302798",
           "isbn": "9788901300153",
           "loans": 5,
-          "rank": 16,
-          "series": 1
-        },
-        {
-          "title": "흔한남매 과학 탐험대",
-          "author": "원작: 흔한남매, 임혜영",
-          "publisher": "김영사",
-          "cover": "https://image.aladin.co.kr/product/32890/49/cover/8934946628_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6793070",
-          "isbn": "9788934946625",
-          "loans": 5,
-          "rank": 17,
+          "rank": 14,
           "series": 1
         },
         {
@@ -202,7 +169,7 @@
           "link": "https://data4library.kr/bookV?seq=2372130",
           "isbn": "9788949121277",
           "loans": 5,
-          "rank": 18,
+          "rank": 15,
           "series": 1
         },
         {
@@ -213,16 +180,49 @@
           "link": "https://data4library.kr/bookV?seq=5941926",
           "isbn": "9788949123493",
           "loans": 5,
+          "rank": 16,
+          "series": 1
+        },
+        {
+          "title": "그리스 로마 신화",
+          "author": "글쓴이: 러셀 펀터,양혜진",
+          "publisher": "비룡소",
+          "cover": "https://image.aladin.co.kr/product/40092/8/cover200/8949142015_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7077130",
+          "isbn": "9788949142012",
+          "loans": 5,
+          "rank": 17,
+          "series": 1
+        },
+        {
+          "title": "여름을 한 입 베어 물었더니 :이꽃님 장편소설",
+          "author": "글쓴이: 이꽃님",
+          "publisher": "문학동네",
+          "cover": "https://image.aladin.co.kr/product/32294/5/cover/8954694578_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6749899",
+          "isbn": "9788954694575",
+          "loans": 5,
+          "rank": 18,
+          "series": 1
+        },
+        {
+          "title": "우리들의 재판을 시작하겠습니다",
+          "author": "율리 체, 엘리사 호벤 (지은이), KATH(권민지) (그림), 배명자 (옮긴이)",
+          "publisher": "다산어린이",
+          "cover": "https://image.aladin.co.kr/product/34278/58/cover200/k012932269_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6901670",
+          "isbn": "9791130654546",
+          "loans": 5,
           "rank": 19,
           "series": 1
         },
         {
-          "title": "의자 게임 :비밀 서바이벌",
-          "author": "유소정 글, 오삼이 그림",
-          "publisher": "비룡소",
-          "cover": "https://shopping-phinf.pstatic.net/main_6059838/60598388984.20260626071214.jpg",
-          "link": "https://data4library.kr/bookV?seq=7290967",
-          "isbn": "9788949136059",
+          "title": "낭만 강아지 봉봉",
+          "author": "홍민정 글, 김무연 그림",
+          "publisher": "다산북스",
+          "cover": "https://image.aladin.co.kr/product/40091/21/cover200/k492130441_2.jpg",
+          "link": "https://data4library.kr/bookV?seq=7317916",
+          "isbn": "9791130682532",
           "loans": 5,
           "rank": 20,
           "series": 1
@@ -257,36 +257,14 @@
           "series": 1
         },
         {
-          "title": "긴키 지방의 어느 장소에 대하여 :세스지 장편소설",
-          "author": "세스지, 전선영",
-          "publisher": "오팬하우스",
-          "cover": "https://image.aladin.co.kr/product/36160/30/cover200/k472038888_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7040759",
-          "isbn": "9791194654063",
+          "title": "당연하게도 나는 너를 :이꽃님 장편소설",
+          "author": "이꽃님",
+          "publisher": "우리학교",
+          "cover": "https://image.aladin.co.kr/product/31269/43/cover/k872832466_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6650932",
+          "isbn": "9791167550972",
           "loans": 4,
           "rank": 3,
-          "series": 1
-        },
-        {
-          "title": "The Yellow Yacht (Paperback)",
-          "author": "Roy",
-          "publisher": "RANDOM",
-          "cover": "https://bookthumb-phinf.pstatic.net/cover/015/396/01539620.jpg?type=m1&udate=20161025",
-          "link": "https://data4library.kr/bookV?seq=2403897",
-          "isbn": "9780375824821",
-          "loans": 3,
-          "rank": 4,
-          "series": 1
-        },
-        {
-          "title": "(The) zombie zone",
-          "author": "by Ron Roy, illustrated by John Steven Gurney",
-          "publisher": "RANDOMHOUSE",
-          "cover": "https://bookthumb-phinf.pstatic.net/cover/015/799/01579999.jpg?type=m1&udate=20170920",
-          "link": "https://data4library.kr/bookV?seq=2403898",
-          "isbn": "9780375824838",
-          "loans": 3,
-          "rank": 5,
           "series": 1
         },
         {
@@ -297,51 +275,40 @@
           "link": "https://data4library.kr/bookV?seq=3027835",
           "isbn": "9788934972464",
           "loans": 3,
+          "rank": 4,
+          "series": 1
+        },
+        {
+          "title": "긴긴밤",
+          "author": "루리 글·그림",
+          "publisher": "문학동네",
+          "cover": "https://image.aladin.co.kr/product/26302/71/cover/8954677150_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=5857188",
+          "isbn": "9788954677158",
+          "loans": 3,
+          "rank": 5,
+          "series": 1
+        },
+        {
+          "title": "1984 :조지 오웰 장편소설",
+          "author": "조지 오웰, 김기혁",
+          "publisher": "문학동네",
+          "cover": "https://image.aladin.co.kr/product/31909/34/cover/8954693695_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6713671",
+          "isbn": "9788954693691",
+          "loans": 3,
           "rank": 6,
           "series": 1
         },
         {
-          "title": "수학 언어로 건축을 읽다",
-          "author": "오혜정 지음",
-          "publisher": "지브레인",
-          "cover": "https://image.aladin.co.kr/product/24367/64/cover/8959796468_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=5699477",
-          "isbn": "9788959796465",
+          "title": "역사 논쟁",
+          "author": "최영민 글, 오성봉 그림",
+          "publisher": "풀빛",
+          "cover": "https://bookthumb-phinf.pstatic.net/cover/064/024/06402483.jpg?type=m1&udate=20150726",
+          "link": "https://data4library.kr/bookV?seq=2374264",
+          "isbn": "9788974746551",
           "loans": 3,
           "rank": 7,
-          "series": 1
-        },
-        {
-          "title": "당연하게도 나는 너를 :이꽃님 장편소설",
-          "author": "이꽃님",
-          "publisher": "우리학교",
-          "cover": "https://image.aladin.co.kr/product/31269/43/cover/k872832466_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6650932",
-          "isbn": "9791167550972",
-          "loans": 3,
-          "rank": 8,
-          "series": 1
-        },
-        {
-          "title": "멜론은 어쩌다 :아밀 소설집",
-          "author": "아밀",
-          "publisher": "김영사",
-          "cover": "https://image.aladin.co.kr/product/37093/31/cover200/k282030157_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7145612",
-          "isbn": "9791173323188",
-          "loans": 3,
-          "rank": 9,
-          "series": 1
-        },
-        {
-          "title": "이끼숲 :천선란 연작소설",
-          "author": "천선란, 일러스트: 점선면",
-          "publisher": "자이언트북스",
-          "cover": "https://image.aladin.co.kr/product/31568/81/cover/k672832652_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6682814",
-          "isbn": "9791191824216",
-          "loans": 3,
-          "rank": 10,
           "series": 1
         },
         {
@@ -352,7 +319,18 @@
           "link": "https://data4library.kr/bookV?seq=6753693",
           "isbn": "9791193078068",
           "loans": 3,
-          "rank": 11,
+          "rank": 8,
+          "series": 1
+        },
+        {
+          "title": "긴키 지방의 어느 장소에 대하여 :세스지 장편소설",
+          "author": "세스지, 전선영",
+          "publisher": "오팬하우스",
+          "cover": "https://image.aladin.co.kr/product/36160/30/cover200/k472038888_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7040759",
+          "isbn": "9791194654063",
+          "loans": 3,
+          "rank": 9,
           "series": 1
         },
         {
@@ -363,7 +341,7 @@
           "link": "https://data4library.kr/bookV?seq=2543578",
           "isbn": "9780198482574",
           "loans": 2,
-          "rank": 12,
+          "rank": 10,
           "series": 1
         },
         {
@@ -374,7 +352,7 @@
           "link": "https://data4library.kr/bookV?seq=2533466",
           "isbn": "9780547577098",
           "loans": 2,
-          "rank": 13,
+          "rank": 11,
           "series": 1
         },
         {
@@ -385,18 +363,7 @@
           "link": "https://data4library.kr/bookV?seq=6486156",
           "isbn": "9788901260679",
           "loans": 2,
-          "rank": 14,
-          "series": 1
-        },
-        {
-          "title": "나는 오래된 거리처럼 너를 사랑하고 :진은영 시집",
-          "author": "진은영",
-          "publisher": "문학과지성사",
-          "cover": "https://image.aladin.co.kr/product/30036/43/cover/8932040443_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6551114",
-          "isbn": "9788932040448",
-          "loans": 2,
-          "rank": 15,
+          "rank": 12,
           "series": 1
         },
         {
@@ -407,7 +374,7 @@
           "link": "https://data4library.kr/bookV?seq=1089663",
           "isbn": "9788932471631",
           "loans": 2,
-          "rank": 16,
+          "rank": 13,
           "series": 1
         },
         {
@@ -418,7 +385,18 @@
           "link": "https://data4library.kr/bookV?seq=1959802",
           "isbn": "9788932916194",
           "loans": 2,
-          "rank": 17,
+          "rank": 14,
+          "series": 1
+        },
+        {
+          "title": "채식주의자:한강 연작소설",
+          "author": "한강",
+          "publisher": "창비",
+          "cover": "https://bookthumb-phinf.pstatic.net/cover/033/094/03309417.jpg?type=m1&udate=20180609",
+          "link": "https://data4library.kr/bookV?seq=2155671",
+          "isbn": "9788936433598",
+          "loans": 2,
+          "rank": 15,
           "series": 1
         },
         {
@@ -429,18 +407,7 @@
           "link": "https://data4library.kr/bookV?seq=2037399",
           "isbn": "9788936434120",
           "loans": 2,
-          "rank": 18,
-          "series": 1
-        },
-        {
-          "title": "채식주의자 :한강 장편소설",
-          "author": "한강",
-          "publisher": "창비",
-          "cover": "https://image.aladin.co.kr/product/29137/2/cover/8936434594_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6428779",
-          "isbn": "9788936434595",
-          "loans": 2,
-          "rank": 19,
+          "rank": 16,
           "series": 1
         },
         {
@@ -450,6 +417,39 @@
           "cover": "https://image.aladin.co.kr/product/34712/24/cover200/8936439650_2.jpg",
           "link": "https://data4library.kr/bookV?seq=6950753",
           "isbn": "9788936439651",
+          "loans": 2,
+          "rank": 17,
+          "series": 1
+        },
+        {
+          "title": "선량한 차별주의자",
+          "author": "김지혜 지음",
+          "publisher": "창비",
+          "cover": "https://image.aladin.co.kr/product/19874/76/cover/8936477196_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=5448422",
+          "isbn": "9788936477196",
+          "loans": 2,
+          "rank": 18,
+          "series": 1
+        },
+        {
+          "title": "파리대왕",
+          "author": "윌리엄 골딩 지음, 유종호 옮김",
+          "publisher": "민음사",
+          "cover": "https://bookthumb-phinf.pstatic.net/cover/000/006/00000613.jpg?type=m1&udate=20140108",
+          "link": "https://data4library.kr/bookV?seq=2376337",
+          "isbn": "9788937460197",
+          "loans": 2,
+          "rank": 19,
+          "series": 1
+        },
+        {
+          "title": "위대한 개츠비",
+          "author": "F. 스콧 피츠제럴드, 김욱동",
+          "publisher": "민음사",
+          "cover": "https://image.aladin.co.kr/product/41/79/cover/8937460750_3.jpg",
+          "link": "https://data4library.kr/bookV?seq=2404476",
+          "isbn": "9788937460753",
           "loans": 2,
           "rank": 20,
           "series": 1
@@ -462,14 +462,25 @@
       "desc": "부평구 공공도서관 · 전 연령 · 최근 1달",
       "books": [
         {
+          "title": "모순 :양귀자 장편소설",
+          "author": "양귀자",
+          "publisher": "쓰다",
+          "cover": "https://bookthumb-phinf.pstatic.net/cover/071/902/07190270.jpg?type=m1&udate=20170801",
+          "link": "https://data4library.kr/bookV?seq=1938053",
+          "isbn": "9788998441012",
+          "loans": 28,
+          "rank": 1,
+          "series": 1
+        },
+        {
           "title": "소년이 온다 :한강 장편소설",
           "author": "한강",
           "publisher": "창비",
           "cover": "https://image.aladin.co.kr/product/4086/97/cover/8936434128_2.jpg",
           "link": "https://data4library.kr/bookV?seq=2037399",
           "isbn": "9788936434120",
-          "loans": 29,
-          "rank": 1,
+          "loans": 27,
+          "rank": 2,
           "series": 1
         },
         {
@@ -479,30 +490,8 @@
           "cover": "https://image.aladin.co.kr/product/26302/71/cover/8954677150_1.jpg",
           "link": "https://data4library.kr/bookV?seq=5857188",
           "isbn": "9788954677158",
-          "loans": 29,
-          "rank": 2,
-          "series": 1
-        },
-        {
-          "title": "모순 :양귀자 장편소설",
-          "author": "양귀자",
-          "publisher": "쓰다",
-          "cover": "https://bookthumb-phinf.pstatic.net/cover/071/902/07190270.jpg?type=m1&udate=20170801",
-          "link": "https://data4library.kr/bookV?seq=1938053",
-          "isbn": "9788998441012",
-          "loans": 28,
-          "rank": 3,
-          "series": 1
-        },
-        {
-          "title": "혼모노 :성해나 소설집",
-          "author": "성해나",
-          "publisher": "창비",
-          "cover": "https://image.aladin.co.kr/product/36101/66/cover200/893643974x_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7035395",
-          "isbn": "9788936439743",
           "loans": 26,
-          "rank": 4,
+          "rank": 3,
           "series": 1
         },
         {
@@ -512,7 +501,18 @@
           "cover": "https://image.aladin.co.kr/product/40019/36/cover200/k742130236_1.jpg",
           "link": "https://data4library.kr/bookV?seq=7312549",
           "isbn": "9791141618575",
-          "loans": 25,
+          "loans": 26,
+          "rank": 4,
+          "series": 1
+        },
+        {
+          "title": "혼모노 :성해나 소설집",
+          "author": "성해나",
+          "publisher": "창비",
+          "cover": "https://image.aladin.co.kr/product/36101/66/cover200/893643974x_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7035395",
+          "isbn": "9788936439743",
+          "loans": 24,
           "rank": 5,
           "series": 1
         },
@@ -523,8 +523,19 @@
           "cover": "https://image.aladin.co.kr/product/27877/5/cover/8954682154_1.jpg",
           "link": "https://data4library.kr/bookV?seq=6086446",
           "isbn": "9788954682152",
-          "loans": 23,
+          "loans": 24,
           "rank": 6,
+          "series": 1
+        },
+        {
+          "title": "안녕이라 그랬어 :김애란 소설",
+          "author": "김애란",
+          "publisher": "문학동네",
+          "cover": "https://image.aladin.co.kr/product/36566/52/cover200/k462039240_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7073819",
+          "isbn": "9791141602376",
+          "loans": 22,
+          "rank": 7,
           "series": 1
         },
         {
@@ -534,29 +545,18 @@
           "cover": "https://image.aladin.co.kr/product/26942/84/cover/k582730818_1.jpg",
           "link": "https://data4library.kr/bookV?seq=5962217",
           "isbn": "9791161571188",
-          "loans": 23,
-          "rank": 7,
-          "series": 1
-        },
-        {
-          "title": "비스킷",
-          "author": "김선미",
-          "publisher": "위즈덤하우스",
-          "cover": "https://image.aladin.co.kr/product/32443/92/cover/k002935195_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6759494",
-          "isbn": "9791168127630",
-          "loans": 23,
+          "loans": 22,
           "rank": 8,
           "series": 1
         },
         {
-          "title": "빵충 사육 준수 사항 :김혜영 장편소설",
-          "author": "김혜영",
-          "publisher": "안전가옥",
-          "cover": "https://image.aladin.co.kr/product/39872/66/cover200/k242130313_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7301611",
-          "isbn": "9791194891178",
-          "loans": 23,
+          "title": "찌니주의보 :정지아 장편소설",
+          "author": "정지아",
+          "publisher": "창비",
+          "cover": "https://image.aladin.co.kr/product/40013/75/cover200/8936439995_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7312107",
+          "isbn": "9788936439996",
+          "loans": 21,
           "rank": 9,
           "series": 1
         },
@@ -567,18 +567,18 @@
           "cover": "https://image.aladin.co.kr/product/27587/94/cover/8954681158_1.jpg",
           "link": "https://data4library.kr/bookV?seq=6050062",
           "isbn": "9788954681155",
-          "loans": 22,
+          "loans": 21,
           "rank": 10,
           "series": 1
         },
         {
-          "title": "당연하게도 나는 너를 :이꽃님 장편소설",
-          "author": "이꽃님",
-          "publisher": "우리학교",
-          "cover": "https://image.aladin.co.kr/product/31269/43/cover/k872832466_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6650932",
-          "isbn": "9791167550972",
-          "loans": 22,
+          "title": "빵충 사육 준수 사항 :김혜영 장편소설",
+          "author": "김혜영",
+          "publisher": "안전가옥",
+          "cover": "https://image.aladin.co.kr/product/39872/66/cover200/k242130313_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7301611",
+          "isbn": "9791194891178",
+          "loans": 21,
           "rank": 11,
           "series": 1
         },
@@ -589,28 +589,28 @@
           "cover": "https://image.aladin.co.kr/product/26674/56/cover/8949123495_1.jpg",
           "link": "https://data4library.kr/bookV?seq=5941926",
           "isbn": "9788949123493",
-          "loans": 21,
+          "loans": 20,
           "rank": 12,
           "series": 1
         },
         {
-          "title": "아코디언 :천명관 장편소설",
-          "author": "천명관",
-          "publisher": "창비",
-          "cover": "https://shopping-phinf.pstatic.net/main_6041993/60419931459.20260612143521.jpg",
-          "link": "https://data4library.kr/bookV?seq=7282009",
-          "isbn": "9788936439965",
+          "title": "한국사 이상현상 연구원 :최인서 소설",
+          "author": "최인서",
+          "publisher": "빅피시",
+          "cover": "https://image.aladin.co.kr/product/40090/97/cover200/k962130440_2.jpg",
+          "link": "https://data4library.kr/bookV?seq=7316990",
+          "isbn": "9791124137635",
           "loans": 20,
           "rank": 13,
           "series": 1
         },
         {
-          "title": "자몽살구클럽",
-          "author": "한로로 (HANRORO) (지은이)",
-          "publisher": "어센틱",
-          "cover": "https://image.aladin.co.kr/product/36808/37/cover200/k082030009_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7095794",
-          "isbn": "9791199305304",
+          "title": "당연하게도 나는 너를 :이꽃님 장편소설",
+          "author": "이꽃님",
+          "publisher": "우리학교",
+          "cover": "https://image.aladin.co.kr/product/31269/43/cover/k872832466_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6650932",
+          "isbn": "9791167550972",
           "loans": 20,
           "rank": 14,
           "series": 1
@@ -619,34 +619,12 @@
           "title": "고양이 해결사 깜냥",
           "author": "홍민정 동화, 김재희 그림",
           "publisher": "창비",
-          "cover": "https://image.aladin.co.kr/product/24790/61/cover/8936447866_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=5784086",
-          "isbn": "9788936447861",
+          "cover": "https://image.aladin.co.kr/product/23651/80/cover/8936447696_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=5642562",
+          "isbn": "9788936447694",
           "loans": 19,
           "rank": 15,
-          "series": 1
-        },
-        {
-          "title": "페인트 :이희영 장편소설",
-          "author": "이희영",
-          "publisher": "창비",
-          "cover": "https://image.aladin.co.kr/product/18958/95/cover/893645689x_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=5397461",
-          "isbn": "9788936456894",
-          "loans": 19,
-          "rank": 16,
-          "series": 1
-        },
-        {
-          "title": "안녕이라 그랬어 :김애란 소설",
-          "author": "김애란",
-          "publisher": "문학동네",
-          "cover": "https://image.aladin.co.kr/product/36566/52/cover200/k462039240_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7073819",
-          "isbn": "9791141602376",
-          "loans": 19,
-          "rank": 17,
-          "series": 1
+          "series": 2
         },
         {
           "title": "절창 :구병모 장편소설",
@@ -656,17 +634,39 @@
           "link": "https://data4library.kr/bookV?seq=7149374",
           "isbn": "9791141602451",
           "loans": 19,
+          "rank": 16,
+          "series": 1
+        },
+        {
+          "title": "비스킷",
+          "author": "김선미",
+          "publisher": "위즈덤하우스",
+          "cover": "https://image.aladin.co.kr/product/32443/92/cover/k002935195_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6759494",
+          "isbn": "9791168127630",
+          "loans": 19,
+          "rank": 17,
+          "series": 1
+        },
+        {
+          "title": "프로젝트 헤일메리",
+          "author": "앤디 위어 지음, 강동혁 옮김",
+          "publisher": "RHK(알에이치코리아)",
+          "cover": "https://image.aladin.co.kr/product/27045/43/cover/8925588730_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=5969086",
+          "isbn": "9788925588735",
+          "loans": 18,
           "rank": 18,
           "series": 1
         },
         {
-          "title": "서성이다 :장강명 소설",
-          "author": "장강명",
-          "publisher": "H(현대문학)",
-          "cover": "https://image.aladin.co.kr/product/39984/93/cover200/k362130735_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7310118",
-          "isbn": "9791167903792",
-          "loans": 19,
+          "title": "서리꽃 :조정래 장편소설",
+          "author": "조정래",
+          "publisher": "해냄(해냄출판사)",
+          "cover": "https://image.aladin.co.kr/product/40064/80/cover200/k062130041_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7316383",
+          "isbn": "9791167141644",
+          "loans": 18,
           "rank": 19,
           "series": 1
         },
@@ -677,7 +677,7 @@
           "cover": "https://image.aladin.co.kr/product/37676/59/cover200/k212032349_1.jpg",
           "link": "https://data4library.kr/bookV?seq=7177757",
           "isbn": "9791194530701",
-          "loans": 19,
+          "loans": 18,
           "rank": 20,
           "series": 1
         }
