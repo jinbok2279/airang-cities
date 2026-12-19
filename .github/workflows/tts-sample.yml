@@ -16,6 +16,8 @@ jobs:
       - run: cd tts && python sample.py
       - run: cd tts/out && for f in *.wav; do ffmpeg -loglevel error -y -i "$f" -b:a 96k "${f%.wav}.mp3"; done && ls -la
       - uses: actions/upload-artifact@v4
-        with: { name: tts-sample, path: |
+        with:
+          name: tts-sample
+          path: |
             tts/out/*.mp3
-            tts/out/time.txt }
+            tts/out/time.txt
