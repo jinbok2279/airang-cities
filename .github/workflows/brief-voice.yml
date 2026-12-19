@@ -1,0 +1,35 @@
+name: 브리핑 음성
+# 오늘의 아이 브리핑(brief.json)이 새로 만들어지면, 무료 공개 음성(MeloTTS, MIT)으로 mp3를 만들어 'voice' 가지에 덮어씀
+on:
+  workflow_run: { workflows: ["오늘의 아이 브리핑"], types: [completed] }
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: brief-voice, cancel-in-progress: false }
+env: { VOICE_CITIES: "yongin" }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.10", cache: pip, cache-dependency-path: tts/requirements.txt }
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/huggingface, key: hf-melo-kr-v1 }
+      - name: 설치
+        run: |
+          sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q -r tts/requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+          python -m unidic download >/dev/null 2>&1 || true
+      - name: 이전 음성 가져오기
+        run: |
+          mkdir -p voice_out
+          git fetch -q origin voice 2>/dev/null && git --work-tree=voice_out checkout origin/voice -- . 2>/dev/null && git reset -q || true
+      - name: 만들기
+        run: python tts/brief_voice.py voice_out "$VOICE_CITIES"
+      - name: 저장 (voice 가지 한 커밋으로 덮어쓰기)
+        run: |
+          cd voice_out && rm -rf .git && git init -q -b voice && git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "브리핑 음성 $(date -u +%F' '%H:%M)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" voice

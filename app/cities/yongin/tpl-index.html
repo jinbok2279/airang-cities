@@ -1414,11 +1414,25 @@ function nxSayText() {
   L.push("병원과 행사는 가기 전에 한 번 더 확인해 주세요.");
   return L.join(" ");
 }
-function nxSay() {
+// 2026-12-20: 오늘 브리핑은 미리 만든 자연스러운 음성(MeloTTS)으로 틀고, 없거나 안 되면 기기 음성으로 읽음
+const VOICE_RAW = "https://raw.githubusercontent.com/" + REPO + "/voice/{{key}}/";
+let nxAudio = null;
+function nxSayDevice(b) { if (nxTalk(nxSayText())) b && b.classList.add("on"); else toast("이 브라우저는 소리로 읽기를 지원하지 않아요"); }
+async function nxSay() {
   const b = document.getElementById("nxSay");
+  if (nxAudio && !nxAudio.paused) { nxAudio.pause(); nxAudio = null; b && b.classList.remove("on"); return; }
   if (window.speechSynthesis && speechSynthesis.speaking) { speechSynthesis.cancel(); b && b.classList.remove("on"); return; }
-  trackEvent("NX-읽어주기");
-  if (nxTalk(nxSayText())) b && b.classList.add("on"); else toast("이 브라우저는 소리로 읽기를 지원하지 않아요");
+  b && b.classList.add("on");
+  try {
+    const r = await fetch(VOICE_RAW + "brief_voice.json?t=" + Math.floor(Date.now() / 6e5), { cache: "no-store" });
+    const v = r.ok ? await r.json() : null, br = typeof BRIEF !== "undefined" ? BRIEF : null;
+    if (v && v.date === isoToday() && (!br || !br.updated || v.updated === br.updated)) {
+      const a = new Audio(VOICE_RAW + "brief.mp3?v=" + v.hash); nxAudio = a;
+      a.onended = a.onerror = () => { if (nxAudio === a) nxAudio = null; b && b.classList.remove("on"); };
+      await a.play(); trackEvent("NX-읽어주기-자연음성"); return;
+    }
+  } catch (e) { nxAudio = null; }
+  trackEvent("NX-읽어주기"); nxSayDevice(b);
 }
 function nxMic() {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition, btn = document.getElementById("nxMicBtn"), inp = document.getElementById("nxAskIn");
