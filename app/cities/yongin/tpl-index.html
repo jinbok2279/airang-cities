@@ -1348,12 +1348,34 @@ if (NX) { let q = false; new MutationObserver(() => { if (q) return; q = true; q
 // 말하기→글자: 휴대폰 브라우저의 음성 인식 기능(안드로이드 크롬=구글, 아이폰=애플)을 씀. 아이랑은 소리·글자를 저장하거나 보내지 않음.
 // 글자→소리(읽어 주기): 휴대폰 안의 음성 합성(speechSynthesis)만 씀.
 let nxRec = null, nxVoiceQ = false;
+// 2026-12-19: 기기 안 한국어 음성 중 가장 자연스러운 것을 골라 씀 (Natural·향상됨·Google 우선) + 읽기 좋게 문장 다듬기
+let nxVoiceSel = null;
+function nxVoicePick() {
+  const vs = (window.speechSynthesis ? speechSynthesis.getVoices() : []).filter(v => /^ko/i.test(v.lang));
+  if (!vs.length) return null;
+  const sc = v => { const n = v.name || ""; let x = 0;
+    if (/natural|neural|online/i.test(n)) x += 60; if (/향상|enhanced|premium/i.test(n)) x += 55; if (/siri/i.test(n)) x += 40; if (/google/i.test(n)) x += 35;
+    if (/sunhi|선희|yuna|유나|injoon|인준|hyunsu|seoyeon/i.test(n)) x += 6; if (/heami|해미|compact|eloquence|grandpa|grandma|rocko|shelley|sandy|reed|flo/i.test(n)) x -= 30;
+    if (/ko-KR/i.test(v.lang)) x += 3; return x; };
+  return vs.slice().sort((a, b) => sc(b) - sc(a))[0];
+}
+if (window.speechSynthesis) { try { nxVoiceSel = nxVoicePick(); speechSynthesis.addEventListener("voiceschanged", () => { nxVoiceSel = nxVoicePick(); }); } catch (e) {} }
+function nxSpeakable(t) {
+  return String(t).replace(/(\d),(?=\d{3}\b)/g, "$1")
+    .replace(/[\u{1F000}-\u{1FFFF}\u2600-\u27BF\uFE0F★☆▶▷◀●○■□◆◇※✓✔→←↗↘·•]/gu, m => (m === "·" || m === "•") ? ", " : " ")
+    .replace(/\b0?(\d{1,2}):00\b/g, "$1시").replace(/\b0?(\d{1,2}):30\b/g, "$1시 반").replace(/\b0?(\d{1,2}):(\d{2})\b/g, "$1시 $2분")
+    .replace(/(^|[^\d])-(\d+(?:\.\d)?)\s*도/g, "$1영하 $2도").replace(/\b0?(\d{1,2})\s*~\s*0?(\d{1,2})\s*시/g, "$1시부터 $2시")
+    .replace(/([\d도시분원])\s*~\s*(?=[\d영])/g, "$1에서 ").replace(/~/g, " ").replace(/(\d)\s*%/g, "$1퍼센트").replace(/(\d)\s*㎍/g, "$1마이크로그램")
+    .replace(/[()[\]{}「」『』"“”]/g, ", ").replace(/\s*,\s*(,\s*)*/g, ", ").replace(/,\s*([.!?])/g, "$1").replace(/\s{2,}/g, " ").trim();
+}
 function nxTalk(t) {
   try { if (!window.speechSynthesis) return false; speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(t); u.lang = "ko-KR"; u.rate = 1.02;
-    const v = speechSynthesis.getVoices().find(v => /^ko/i.test(v.lang)); if (v) u.voice = v;
-    u.onend = u.onerror = () => { const b = document.getElementById("nxSay"); b && b.classList.remove("on"); };
-    speechSynthesis.speak(u); return true; } catch (e) { return false; }
+    if (!nxVoiceSel) nxVoiceSel = nxVoicePick();
+    const parts = nxSpeakable(t).split(/(?<=[.!?。요다죠])\s+/).map(x => x.trim()).filter(Boolean);
+    const done = () => { const b = document.getElementById("nxSay"); b && b.classList.remove("on"); };
+    parts.forEach((x, i) => { const u = new SpeechSynthesisUtterance(x); u.lang = "ko-KR"; u.rate = 0.97; u.pitch = 1.03;
+      if (nxVoiceSel) u.voice = nxVoiceSel; if (i === parts.length - 1) u.onend = done; u.onerror = done; speechSynthesis.speak(u); });
+    return parts.length > 0; } catch (e) { return false; }
 }
 function nxSayText() {
   const md = nxMd(), M = NX_MODE[md], n = ((nxBriefNums() || {}).nums) || {}, d = new Date(), L = [];
