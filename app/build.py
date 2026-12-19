@@ -90,8 +90,10 @@ def build(city, out):
     d = os.path.join(out, city)
     if os.path.exists(d): shutil.rmtree(d)
     os.makedirs(d)
+    own = os.path.join(HERE, "cities", city)
     for f in TEMPLATES:
-        src = os.path.join(HERE, f)
+        src = os.path.join(own, "tpl-" + f)                                              # 도시 전용 코드가 있으면 그것으로 (2026-12-19 용인 NEXT만 먼저 배포)
+        if not os.path.exists(src): src = os.path.join(HERE, f)
         if not os.path.exists(src): continue
         if f == "404.html" and not CFG["cities"][city].get("has404"): continue
         txt = render(open(src, encoding="utf-8", newline="").read(), city)
@@ -99,8 +101,9 @@ def build(city, out):
             txt = txt.replace('<meta charset="utf-8">', f'<meta charset="utf-8">\n<meta name="naver-site-verification" content="{NAVER[city]}" />', 1)
         open(os.path.join(d, f), "w", encoding="utf-8", newline="").write(txt)
     shutil.copytree(os.path.join(HERE, "assets"), os.path.join(d, "assets"))          # 모든 도시 같은 그림
-    own = os.path.join(HERE, "cities", city)                                             # 도시 그림·아이콘
-    for f in os.listdir(own):
+    if os.path.isdir(os.path.join(own, "_assets")): shutil.copytree(os.path.join(own, "_assets"), os.path.join(d, "assets"), dirs_exist_ok=True)   # 도시 전용 그림 폴더
+    for f in os.listdir(own):                                                            # 도시 그림·아이콘
+        if f.startswith("tpl-") or f == "_assets": continue
         dst = os.path.join(d, "assets", f) if f.startswith("hero-") else os.path.join(d, f)
         shutil.copy(os.path.join(own, f), dst)
     return d
