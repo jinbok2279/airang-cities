@@ -408,6 +408,7 @@
     },
     "uijeongbu": {
       "name": "의정부",
+      "next": {"tods": ["day", "dusk", "night"], "pins": {"school": [0.17, 0.42], "hospital": [0.62, 0.28], "library": [0.86, 0.43], "culture": [0.83, 0.68]}, "art": "GPT 생성 예시 그림 2026-12-20"},
       "colors": {
         "city": "#8E5BB5",
         "ink": "#6B4589",
@@ -1044,6 +1045,7 @@
     },
     "guri": {
       "name": "구리",
+      "next": {"tods": ["day", "dusk", "night"], "pins": {"school": [0.18, 0.43], "hospital": [0.47, 0.27], "library": [0.84, 0.46], "culture": [0.8, 0.68]}, "art": "GPT 생성 예시 그림 2026-12-20"},
       "colors": {
         "city": "#D6336C",
         "ink": "#A32752",
