@@ -5,11 +5,11 @@ on:
   workflow_dispatch:
 permissions: { contents: write }
 concurrency: { group: brief-voice, cancel-in-progress: false }
-env: { VOICE_CITIES: "yongin,goyang,seongnam,hwaseong,anyang,bucheon,ansan,pyeongtaek,hanam,gimpo,gwangmyeong,paju,gwacheon,namyangju,siheung,uiwang,suwon,osan,gunpo,yangju,guri,uijeongbu" }
+env: { VOICE_CITIES: "yongin,goyang,seongnam,hwaseong,anyang,bucheon,ansan,pyeongtaek,hanam,gimpo,gwangmyeong,paju,gwacheon,namyangju,siheung,uiwang,suwon,osan,gunpo,yangju,guri,uijeongbu,anseong,icheon,yeoju" }
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }

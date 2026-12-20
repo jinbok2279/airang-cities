@@ -1024,6 +1024,7 @@
     },
     "icheon": {
       "name": "이천",
+      "next": {"tods": ["day", "dusk", "night"], "pins": {"school": [0.18, 0.42], "hospital": [0.47, 0.29], "library": [0.8, 0.45], "culture": [0.8, 0.69]}, "art": "GPT 생성 예시 그림 2026-12-20"},
       "colors": {
         "city": "#E67700",
         "ink": "#AF5A00",
@@ -1067,6 +1068,7 @@
     },
     "anseong": {
       "name": "안성",
+      "next": {"tods": ["day", "dusk", "night"], "pins": {"school": [0.18, 0.36], "hospital": [0.6, 0.25], "library": [0.8, 0.42], "culture": [0.82, 0.64]}, "art": "GPT 생성 예시 그림 2026-12-20"},
       "colors": {
         "city": "#5C940D",
         "ink": "#46700A",
@@ -1174,6 +1176,7 @@
     },
     "yeoju": {
       "name": "여주",
+      "next": {"tods": ["day", "dusk"], "pins": {"school": [0.22, 0.45], "hospital": [0.48, 0.31], "library": [0.83, 0.48], "culture": [0.73, 0.67]}, "art": "GPT 생성 예시 그림 2026-12-20"},
       "colors": {
         "city": "#0B7285",
         "ink": "#085765",
