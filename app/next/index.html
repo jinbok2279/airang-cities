@@ -194,7 +194,7 @@ a.ev{color:inherit;text-decoration:none}
 .topscape:not([hidden]) + .wrap > h1:first-child{margin-top:98px !important}
 .topscape:not([hidden]) + .wrap > .back:first-child + h1,.topscape:not([hidden]) + .wrap > h1:first-child{text-shadow:0 1px 0 #fff,0 0 14px rgba(255,255,255,.95),0 0 4px rgba(255,255,255,.9)}
 @media (max-width:350px){.topscape div{height:150px}.topscape:not([hidden]) + .wrap > .back:first-child + h1{margin-top:40px !important}.topscape:not([hidden]) + .wrap > h1:first-child{margin-top:84px !important}}
-{{#if yongin}}
+{{#if next}}
 /* ===== 아이랑 NEXT V3 (용인 미리보기) — 다크 포레스트 #0b1616 #0d1b19, 라임 #c6ff74, 민트 #75e5bc ===== */
 body.nx{--ink:#e8f6f0;--muted:#a7bdb5;--line:#ffffff1f;--ground:#0d1b19;--indigo:#c6ff74;--indigo-ink:#c6ff74;--coral-ink:#ff9a80;--coral-bg:#ff7a5924;--mint-ink:#75e5bc;--mint-bg:#75e5bc1f;--sun-ink:#ffd36e;
   --nx-accent:#c6ff74;--nx-mint:#75e5bc;--nx-dim:#a7bdb5;--nx-panel:#ffffff09;--nx-bd:#ffffff22;color-scheme:dark}
@@ -412,7 +412,10 @@ body.nx .pop-sheet .ptr{z-index:96}
 .nx-fold p{margin:0 0 6px;line-height:1.6}
 /* ---- V4.1 P0 ---- */
 .nx-scene{background:#0b1a22}
-.nx-scene-img{opacity:0;transition:opacity .35s}.nx-scene-img.ok{opacity:1}.nx-scene-img.bad{display:none}
+.nx-scene-img{opacity:0;transition:opacity .35s}
+/* 저녁·밤 그림이 아직 없는 도시: 낮 그림에 조명만 입힘 (진짜 그림이 오면 자동으로 그쪽 사용) */
+.nx-scene.tf-dusk .nx-scene-img{filter:brightness(.74) saturate(1.2) sepia(.28) hue-rotate(-14deg)}
+.nx-scene.tf-night .nx-scene-img{filter:brightness(.4) saturate(.7) contrast(1.08) hue-rotate(8deg)}.nx-scene-img.ok{opacity:1}.nx-scene-img.bad{display:none}
 @media (prefers-reduced-motion:reduce){.nx-scene-img{transition:none}}
 .nx-scene.tod-night::before{background:linear-gradient(180deg,#050b18d9 0%,#050b1866 24%,transparent 40%,transparent 72%,#050b18c0 100%)}
 .nx-scene.tod-dusk::before{background:linear-gradient(180deg,#160d1cd0 0%,#160d1c55 24%,transparent 40%,transparent 74%,#120f1eb0 100%)}
@@ -503,7 +506,7 @@ if (!/^next\d*\./.test(location.hostname)) { const g = document.createElement("s
 <div class="topscape" id="topscape" hidden><div><img src="assets/hero-{{key}}-800.webp" srcset="assets/hero-{{key}}-800.webp 800w, assets/hero-{{key}}.webp 1200w" sizes="(max-width:560px) 100vw, 524px" width="1200" height="500" alt="" decoding="async"></div></div>
 <main class="wrap" id="view"><div class="loading">불러오는 중…</div></main>
 
-{{#if yongin}}
+{{#if next}}
 <div class="nx-dock" role="navigation" aria-label="주 메뉴"><form class="nx-composer" onsubmit="nxAsk(event)"><span class="sp" aria-hidden="true">✦</span><input id="nxAskIn" placeholder="말하거나 써 주세요 (예: 약국)" aria-label="질문 입력" autocomplete="off" enterkeyhint="search"><button class="nx-mic" type="button" id="nxMicBtn" onclick="nxMic()" aria-label="말로 물어보기"><img src="assets/nx/microphone.webp" alt="" width="30" height="30"></button><button class="nx-send" type="submit">찾기</button></form>
 <div class="nx-nav"><button data-t="home" onclick="go('home')"><span aria-hidden="true">◉</span>오늘</button><button data-t="town" onclick="go('town')"><span aria-hidden="true">⌖</span>동네</button><button data-t="me" onclick="go('me')"><span aria-hidden="true">◫</span>내 정보</button></div></div>
 {{#else}}
@@ -896,7 +899,7 @@ function footer() {
 
 // ---------- 화면: 홈 ----------
 function viewHome() {
-{{#if yongin}}
+{{#if next}}
   if (NX) return viewHomeNX();
 {{/if}}
   const ks = kids();
@@ -954,7 +957,7 @@ function viewHome() {
     ${addrNote}${homeUpdated()}${hero}${homeBrief()}${homeAsk()}${homeVac()}${homeOpenKids()}${homeKeep()}${homeToday(ks)}${ks.length ? homeMeals(homeKid === "all" ? ks : ks.filter(k => k.id === homeKid)) : ""}${mine}${notice}${homeEvents()}${homeLibrary()}${homeBooks()}${homeAd()}${footer()}`;
 }
 
-{{#if yongin}}
+{{#if next}}
 // ===================== 아이랑 NEXT V3 (용인 미리보기 · next-v3 브랜치) =====================
 // 디자인 원본: GPT NEXT V3 체험판(01_preview). 기능·데이터는 기존 앱 것을 그대로 쓰고 화면 배치만 바꾼다.
 // 도시·시설 그림은 AI로 그린 개념 그림 — 핀은 '그 메뉴로 가는 입구'이고 실제 위치·외형이 아님.
@@ -1010,7 +1013,11 @@ function nxTry(k, ok) { if (!/^next\d*\./.test(location.hostname)) return ""; co
 function nxTod() { const t = nxTry("t", ["day", "dusk", "night"]); if (t) return t; const h = new Date().getHours(); return h >= 6 && h < 17 ? "day" : h >= 17 && h < 19 ? "dusk" : "night"; }
 function nxWxKind() { const t = nxTry("wx", ["clear", "cloud", "rain", "snow"]); if (t) return t; const sky = (((nxBriefNums() || {}).nums) || {}).sky || "";
   return /눈/.test(sky) && !/비/.test(sky) ? "snow" : /비|소나기|눈/.test(sky) ? "rain" : /흐림|구름/.test(sky) ? "cloud" : "clear"; }
-const nxCityImg = () => ({ day: "city", dusk: "city-dusk", night: "city-night" })[nxTod()];
+// 도시마다 다른 것: 풍경 그림이 있는 시간대, 핀 위치 (app/cities.json 의 "next") — 2026-12-20
+const NX_CITY = {{f.nx}};
+Object.entries(NX_CITY.pins || {}).forEach(([k, v]) => { if (NX_FAC[k]) NX_FAC[k].city = v; });
+const nxHasTod = t => (NX_CITY.tods || ["day", "dusk", "night"]).includes(t);
+const nxCityImg = () => { const t = nxTod(); return nxHasTod(t) ? ({ day: "city", dusk: "city-dusk", night: "city-night" })[t] : "city"; };
 function nxAutoMode() { const { wd, h } = nxNow(); if (wd === 6 || wd === 0 || (wd === 5 && h >= 17)) return "weekend"; if (h >= 5 && h < 11) return "morning"; if (h >= 11 && h < 17) return "day"; return "evening"; }
 function nxMd() { return nxAutoMode(); }   // 버튼 없이 시간·요일로 자동 (사용자 결정 2026-12-18)
 const NX_MODE = {
@@ -1030,7 +1037,7 @@ function nxScene(opt = {}) {
   const pins = Object.entries(NX_FAC).map(([k, f]) => { const ln = nxBldLine(k);
     return `<button class="nx-pin ${ln.hot ? "hot" : ""}" data-x="${f.city[0]}" data-y="${f.city[1]}" onclick="nxOpen('${k}')" aria-label="${f.name}${ln.t ? " · " + esc(ln.t) : ""} — 공간으로 가기"><span><b>${f.name}</b>${ln.t ? `<em>${esc(ln.t)}</em>` : ""}</span><i></i></button>`; }).join("");
   if (wx === "rain" || wx === "snow") requestAnimationFrame(() => nxFx(wx));
-  return `<section class="nx-scene tod-${tod} wx-${wx}">
+  return `<section class="nx-scene tod-${tod} wx-${wx}${nxHasTod(tod) ? "" : " tf-" + tod}">
     <img class="nx-scene-img" src="${NXI(ci + "-900")}" srcset="${NXI(ci + "-900")} 900w, ${NXI(ci)} 1448w" sizes="(max-width:560px) 100vw, 560px" alt="{{name}} 예시 그림 (${{ day: "낮", dusk: "저녁", night: "밤" }[tod]})" width="1448" height="1086" fetchpriority="high" decoding="async" onload="this.classList.add('ok');nxPins()" onerror="this.classList.add('bad');nxPins()">${wx === "rain" || wx === "snow" ? `<canvas class="nx-fx" aria-hidden="true"></canvas>` : ""}
     ${nxWx()}${nxTry("t", ["day", "dusk", "night"]) || nxTry("wx", ["clear", "cloud", "rain", "snow"]) ? `<div class="nx-demo">연출 미리보기: ${{ day: "낮", dusk: "저녁", night: "밤" }[tod]}·${{ clear: "맑음", cloud: "흐림", rain: "비", snow: "눈" }[wx]} / 실제 예보: ${esc((((nxBriefNums() || {}).nums) || {}).sky || "정보 없음")}</div>` : ""}<div class="nx-scene-head"><div class="nx-eye"><span class="nx-dot"></span>${opt.eye || ""}</div><h1>${opt.title || ""}</h1><p class="nx-sub">${opt.sub || ""}</p></div>
     <div class="nx-pins">${pins}</div>
@@ -1516,7 +1523,7 @@ function nxVacProg() {
   const md = d => `${+d.slice(5, 7)}/${+d.slice(8, 10)}`, st = e => t < e.applyStart ? `${md(e.applyStart)}부터 신청` : e.applyEnd && t <= e.applyEnd ? `신청 중 · ${md(e.applyEnd)}까지` : "신청 마감";
   return `<section class="nx-mag">${nxSecH("방학 시즌 도서관 프로그램", "방학 모음", "go('vacation')")}<div class="nx-card">
     ${L.map(e => nxRow(NX_VAC, `${esc(e.lib || "도서관")} · ${esc(st(e))}`, esc(e.title.replace(/^.*?도서관\s*\d+월\s*특성화\s*프로그램\s*/, "")), `${md(e.start)}~${md(e.end || e.start)} · ${esc((e.target || "").slice(0, 18))}${e.free === true ? " · 무료" : ""}`, `window.open('${esc(e.link)}','_blank','noopener')`)).join("")}</div>
-    <p class="nx-src">방학 날짜는 학교마다 달라요 · 용인시도서관 강좌 자료</p></section>`;
+    <p class="nx-src">방학 날짜는 학교마다 달라요 · {{name}} 도서관 강좌 자료</p></section>`;
 }
 function nxShortcuts() {
   const T = [["유치원", "go('kinders')", "kindergarten"], ["어린이집", "go('cares')", "daycare"], ["학원", "go('acas')", "academy"], ["약국", "NX_ACT.pharm()", "pharmacy"],
@@ -2359,7 +2366,7 @@ function viewEvents() {
       || `<div class="lift empty">지금 접수 중인 어린이·가족 체험·교육이 없어요.</div>`;
 {{/if}}
   }
-{{#if yongin}}
+{{#if next}}
   $view.innerHTML = back + fb + seg + body + `<div class="foot">누르면 {{f.sgg}}청·{{f.sgg}}도서관 페이지에서 자세한 내용과 신청 방법을 볼 수 있어요.<br>데이터 · {{f.sgg}}청 문화달력 · {{f.sgg}}도서관 문화행사 (하루 한 번 갱신${EVENTS.updated_at ? " · " + esc(EVENTS.updated_at.slice(0, 10)) + " 기준" : ""})</div>`;
 {{#elif suwon}}
   $view.innerHTML = back + seg + body + `<div class="foot">누르면 {{name}}문화재단 페이지나 예약 페이지에서 자세한 내용과 신청 방법을 볼 수 있어요.<br>데이터 · {{name}}문화재단 행사·교육정보 · 경기아트센터 · 한국관광공사 · 출처: (재)예술경영지원센터 공연예술통합전산망(www.kopis.or.kr) (하루 한 번 갱신${EVENTS.updated_at ? " · " + esc(EVENTS.updated_at.slice(0, 10)) + " 기준" : ""})</div>`;
@@ -4203,7 +4210,7 @@ function render() {
   const r = (location.hash || "#home").slice(1);
   const tab = r.startsWith("school") ? "home" : r === "events" ? "events" : r === "bene" ? "bene" : r === "hosp" ? "hosp" : /^(kinders|kinder\/|cares|care\/)/.test(r) ? "kinders" : r === "home" || r === "" ? "home" : r.startsWith("myev/") ? "home" : "my";
   document.querySelectorAll(".navi").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
-{{#if yongin}}
+{{#if next}}
   { const t = nxTab(r); document.querySelectorAll(".nx-nav button").forEach(b => { b.classList.toggle("on", b.dataset.t === t); b.setAttribute("aria-current", b.dataset.t === t ? "page" : "false"); }); }
 {{/if}}
 {{#if yongin}}
@@ -4248,7 +4255,7 @@ function render() {
   else if (r === "ad") viewAdInfo();
   else if (r.startsWith("myev/")) viewMyEv(r.slice(5));
   else if (r.startsWith("library/")) viewLibraryDetail(r.slice(8));
-{{#if yongin}}
+{{#if next}}
   else if (r === "my") viewQuickNX();
   else if (r === "town") viewTownNX();
   else if (r === "me") viewMeNX();
@@ -4570,7 +4577,7 @@ function homeInstall() {
 async function doInstall() { if (!installEvt) return; closeInstall(); installEvt.prompt(); const ch = await installEvt.userChoice; if (ch && ch.outcome === "accepted") { trackEvent("앱-설치"); toast("홈 화면에 추가했어요"); } installEvt = null; render(); }
 window.addEventListener("appinstalled", () => { trackEvent("앱설치-완료"); installEvt = null; store("edu.installDone", "1"); closeInstall(); render(); });
 
-{{#if yongin}}
+{{#if next}}
 document.body.classList.add("nx"); if (store("edu.fxOff") === "1") document.body.classList.add("nx-still");
 {{/if}}
 document.querySelectorAll(".navi").forEach(b => b.addEventListener("click", () => go(b.dataset.tab)));
