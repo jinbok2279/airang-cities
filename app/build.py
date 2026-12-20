@@ -36,6 +36,7 @@ def tokens(city):
     tiles = ["t-mint", "t-indigo", "t-coral", "t-sun", "t-lilac"]
     t["f.tileCls"] = "{ " + ", ".join(f'"{x}": "{tiles[i % len(tiles)]}"' for i, x in enumerate(g)) + " }"
     t["f.searchEx"] = c.get("searchEx", "")
+    t["f.nx"] = json.dumps(c.get("next") or {}, ensure_ascii=False)          # NEXT 도시 설정 (풍경 시간대·핀 위치)
     # 시도 (경기 / 서울): 서울은 구 하나가 앱 하나 → 시군구 이름이 '강남구'
     sido = c.get("sido", "경기")
     t["f.sidoShort"] = sido
@@ -54,6 +55,7 @@ def tags(city):
     sido = CFG["cities"][city].get("sido", "경기")
     t = {city, SIDOS[sido][1]}
     if sido != "경기": t.add("nojobs")
+    if CFG["cities"][city].get("next"): t.add("next")                         # 아이랑 NEXT 화면 켠 도시
     return t
 
 
@@ -93,6 +95,7 @@ def build(city, out):
     own = os.path.join(HERE, "cities", city)
     for f in TEMPLATES:
         src = os.path.join(own, "tpl-" + f)                                              # 도시 전용 코드가 있으면 그것으로 (2026-12-19 용인 NEXT만 먼저 배포)
+        if not os.path.exists(src) and CFG["cities"][city].get("next"): src = os.path.join(HERE, "next", f)   # NEXT 켠 도시는 공통 NEXT 원본 (2026-12-20)
         if not os.path.exists(src): src = os.path.join(HERE, f)
         if not os.path.exists(src): continue
         if f == "404.html" and not CFG["cities"][city].get("has404"): continue
@@ -101,6 +104,7 @@ def build(city, out):
             txt = txt.replace('<meta charset="utf-8">', f'<meta charset="utf-8">\n<meta name="naver-site-verification" content="{NAVER[city]}" />', 1)
         open(os.path.join(d, f), "w", encoding="utf-8", newline="").write(txt)
     shutil.copytree(os.path.join(HERE, "assets"), os.path.join(d, "assets"))          # 모든 도시 같은 그림
+    if CFG["cities"][city].get("next"): shutil.copytree(os.path.join(HERE, "next", "assets"), os.path.join(d, "assets"), dirs_exist_ok=True)   # NEXT 공통 그림 (3D 아이콘·건물)
     if os.path.isdir(os.path.join(own, "_assets")): shutil.copytree(os.path.join(own, "_assets"), os.path.join(d, "assets"), dirs_exist_ok=True)   # 도시 전용 그림 폴더
     for f in os.listdir(own):                                                            # 도시 그림·아이콘
         if f.startswith("tpl-") or f == "_assets": continue
