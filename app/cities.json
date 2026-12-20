@@ -251,6 +251,7 @@
     },
     "yangcheon": {
       "name": "양천",
+      "next": {"tods": ["day", "dusk", "night"], "pins": {"school": [0.2, 0.42], "hospital": [0.48, 0.27], "library": [0.8, 0.4], "culture": [0.78, 0.62]}, "art": "GPT 생성 예시 그림 2026-12-20"},
       "colors": {
         "city": "#7A9A2E",
         "ink": "#5E7722",
@@ -273,6 +274,7 @@
     },
     "nowon": {
       "name": "노원",
+      "next": {"tods": ["day", "dusk", "night"], "pins": {"school": [0.22, 0.43], "hospital": [0.58, 0.27], "library": [0.84, 0.45], "culture": [0.85, 0.66]}, "art": "GPT 생성 예시 그림 2026-12-20"},
       "colors": {
         "city": "#B5651D",
         "ink": "#8C4E16",
@@ -563,6 +565,7 @@
     },
     "mapo": {
       "name": "마포",
+      "next": {"tods": ["day", "dusk"], "pins": {"school": [0.18, 0.41], "hospital": [0.5, 0.26], "library": [0.8, 0.47], "culture": [0.78, 0.66]}, "art": "GPT 생성 예시 그림 2026-12-20"},
       "colors": {
         "city": "#E64980",
         "ink": "#AE3761",
@@ -719,6 +722,7 @@
     },
     "dobong": {
       "name": "도봉",
+      "next": {"tods": ["day", "dusk", "night"], "pins": {"school": [0.22, 0.45], "hospital": [0.48, 0.28], "library": [0.84, 0.4], "culture": [0.8, 0.65]}, "art": "GPT 생성 예시 그림 2026-12-20"},
       "colors": {
         "city": "#66A80F",
         "ink": "#4E800B",
@@ -786,6 +790,7 @@
     },
     "seodaemun": {
       "name": "서대문",
+      "next": {"tods": ["day", "dusk", "night"], "pins": {"school": [0.2, 0.39], "hospital": [0.5, 0.25], "library": [0.84, 0.42], "culture": [0.82, 0.6]}, "art": "GPT 생성 예시 그림 2026-12-20"},
       "colors": {
         "city": "#A61E4D",
         "ink": "#7E173B",
@@ -876,6 +881,7 @@
     },
     "eunpyeong": {
       "name": "은평",
+      "next": {"tods": ["day", "dusk", "night"], "pins": {"school": [0.18, 0.42], "hospital": [0.52, 0.27], "library": [0.85, 0.4], "culture": [0.8, 0.63]}, "art": "GPT 생성 예시 그림 2026-12-20"},
       "colors": {
         "city": "#74B816",
         "ink": "#588C11",

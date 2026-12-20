@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
 permissions: { contents: write }
 concurrency: { group: brief-voice, cancel-in-progress: false }
-env: { VOICE_CITIES: "yongin,goyang,seongnam,hwaseong,anyang,bucheon,ansan,pyeongtaek,hanam,gimpo,gwangmyeong,paju,gwacheon,namyangju,siheung,uiwang,suwon,osan,gunpo,yangju,guri,uijeongbu,anseong,icheon,yeoju,pocheon,yeoncheon,dongducheon,gwangju,gapyeong,yangpyeong,jongno,jung,yongsan,dongdaemun,gangbuk,gwangjin,jungnang,seongbuk,seongdong" }
+env: { VOICE_CITIES: "yongin,goyang,seongnam,hwaseong,anyang,bucheon,ansan,pyeongtaek,hanam,gimpo,gwangmyeong,paju,gwacheon,namyangju,siheung,uiwang,suwon,osan,gunpo,yangju,guri,uijeongbu,anseong,icheon,yeoju,pocheon,yeoncheon,dongducheon,gwangju,gapyeong,yangpyeong,jongno,jung,yongsan,dongdaemun,gangbuk,gwangjin,jungnang,seongbuk,seongdong,dobong,eunpyeong,nowon,seodaemun,yangcheon,mapo" }
 jobs:
   run:
     runs-on: ubuntu-latest
