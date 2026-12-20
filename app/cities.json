@@ -340,7 +340,7 @@
     },
     "siheung": {
       "name": "시흥",
-      "next": {"tods": ["day"], "pins": {"school": [0.2, 0.39], "hospital": [0.5, 0.27], "library": [0.73, 0.43], "culture": [0.84, 0.57]}, "art": "GPT 생성 예시 그림 2026-12-20"},
+      "next": {"tods": ["day", "dusk", "night"], "pins": {"school": [0.2, 0.39], "hospital": [0.5, 0.27], "library": [0.73, 0.43], "culture": [0.84, 0.57]}, "art": "GPT 생성 예시 그림 2026-12-20"},
       "colors": {
         "city": "#3BA0C8",
         "ink": "#2C7998",
@@ -362,7 +362,7 @@
     },
     "paju": {
       "name": "파주",
-      "next": {"tods": ["day"], "pins": {"school": [0.32, 0.42], "hospital": [0.52, 0.26], "library": [0.81, 0.44], "culture": [0.86, 0.57]}, "art": "GPT 생성 예시 그림 2026-12-20"},
+      "next": {"tods": ["day", "dusk", "night"], "pins": {"school": [0.32, 0.42], "hospital": [0.52, 0.26], "library": [0.81, 0.44], "culture": [0.86, 0.57]}, "art": "GPT 생성 예시 그림 2026-12-20"},
       "colors": {
         "city": "#5C7CFA",
         "ink": "#455EBE",
@@ -955,7 +955,7 @@
     },
     "gwangmyeong": {
       "name": "광명",
-      "next": {"tods": ["day"], "pins": {"school": [0.24, 0.4], "hospital": [0.47, 0.25], "library": [0.7, 0.42], "culture": [0.78, 0.63]}, "art": "GPT 생성 예시 그림 2026-12-20"},
+      "next": {"tods": ["day", "dusk", "night"], "pins": {"school": [0.24, 0.4], "hospital": [0.47, 0.25], "library": [0.7, 0.42], "culture": [0.78, 0.63]}, "art": "GPT 생성 예시 그림 2026-12-20"},
       "colors": {
         "city": "#0CA678",
         "ink": "#097E5B",
@@ -1103,7 +1103,7 @@
     },
     "uiwang": {
       "name": "의왕",
-      "next": {"tods": ["day"], "pins": {"school": [0.24, 0.4], "hospital": [0.43, 0.24], "library": [0.75, 0.45], "culture": [0.85, 0.63]}, "art": "GPT 생성 예시 그림 2026-12-20"},
+      "next": {"tods": ["day", "dusk"], "pins": {"school": [0.24, 0.4], "hospital": [0.43, 0.24], "library": [0.75, 0.45], "culture": [0.85, 0.63]}, "art": "GPT 생성 예시 그림 2026-12-20"},
       "colors": {
         "city": "#C92A2A",
         "ink": "#992020",
