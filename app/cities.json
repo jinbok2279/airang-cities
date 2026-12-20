@@ -1090,6 +1090,7 @@
     },
     "pocheon": {
       "name": "포천",
+      "next": {"tods": ["day", "dusk", "night"], "pins": {"school": [0.18, 0.42], "hospital": [0.52, 0.29], "library": [0.84, 0.43], "culture": [0.75, 0.63]}, "art": "GPT 생성 예시 그림 2026-12-20"},
       "colors": {
         "city": "#1864AB",
         "ink": "#124C82",
@@ -1155,6 +1156,7 @@
     },
     "dongducheon": {
       "name": "동두천",
+      "next": {"tods": ["day", "dusk", "night"], "pins": {"school": [0.18, 0.42], "hospital": [0.46, 0.31], "library": [0.82, 0.47], "culture": [0.72, 0.67]}, "art": "GPT 생성 예시 그림 2026-12-20"},
       "colors": {
         "city": "#B7791F",
         "ink": "#8B5C18",
@@ -1176,7 +1178,7 @@
     },
     "yeoju": {
       "name": "여주",
-      "next": {"tods": ["day", "dusk"], "pins": {"school": [0.22, 0.45], "hospital": [0.48, 0.31], "library": [0.83, 0.48], "culture": [0.73, 0.67]}, "art": "GPT 생성 예시 그림 2026-12-20"},
+      "next": {"tods": ["day", "dusk", "night"], "pins": {"school": [0.22, 0.45], "hospital": [0.48, 0.31], "library": [0.83, 0.48], "culture": [0.73, 0.67]}, "art": "GPT 생성 예시 그림 2026-12-20"},
       "colors": {
         "city": "#0B7285",
         "ink": "#085765",
@@ -1242,6 +1244,7 @@
     },
     "yeoncheon": {
       "name": "연천",
+      "next": {"tods": ["day", "dusk", "night"], "pins": {"school": [0.18, 0.4], "hospital": [0.49, 0.29], "library": [0.82, 0.45], "culture": [0.78, 0.68]}, "art": "GPT 생성 예시 그림 2026-12-20"},
       "colors": {
         "city": "#A0522D",
         "ink": "#7A3E22",
