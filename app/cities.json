@@ -28,6 +28,7 @@
     },
     "suwon": {
       "name": "수원",
+      "next": {"tods": ["day", "dusk", "night"], "pins": {"school": [0.14, 0.4], "hospital": [0.5, 0.24], "library": [0.84, 0.47], "culture": [0.73, 0.7]}, "art": "GPT 생성 예시 그림 2026-12-20"},
       "colors": {
         "city": "#D2643A",
         "ink": "#A84A24",
@@ -206,6 +207,7 @@
     },
     "osan": {
       "name": "오산",
+      "next": {"tods": ["day", "dusk", "night"], "pins": {"school": [0.18, 0.39], "hospital": [0.52, 0.27], "library": [0.85, 0.42], "culture": [0.83, 0.66]}, "art": "GPT 생성 예시 그림 2026-12-20"},
       "colors": {
         "city": "#C9932A",
         "ink": "#94701C",
