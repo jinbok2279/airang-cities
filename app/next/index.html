@@ -412,6 +412,7 @@ body.nx .pop-sheet .ptr{z-index:96}
 .nx-fold p{margin:0 0 6px;line-height:1.6}
 /* ---- V4.1 P0 ---- */
 .nx-scene{background:#0b1a22}
+.hs-safe .hs-call,body.nx .hs-safe .hs-call{background:#e5484d!important;color:#fff!important;border:0!important}
 .nx-scene-img{opacity:0;transition:opacity .35s}
 /* 저녁·밤 그림이 아직 없는 도시: 낮 그림에 조명만 입힘 (진짜 그림이 오면 자동으로 그쪽 사용) */
 .nx-scene.tf-dusk .nx-scene-img{filter:brightness(.74) saturate(1.2) sepia(.28) hue-rotate(-14deg)}
@@ -538,6 +539,7 @@ const gcQ = []; let gcBusy = false;
 function gcRun() { if (gcBusy || !gcQ.length) return; gcBusy = true; const fn = gcQ.shift(); try { fn(window.goatcounter); } catch (e) {} setTimeout(() => { gcBusy = false; gcRun(); }, 600); }
 function gc(fn, tries = 0) { if (store("edu.admin") || NOCOUNT) return; if (window.goatcounter && window.goatcounter.count) { gcQ.push(fn); gcRun(); } else if (tries < 20) setTimeout(() => gc(fn, tries + 1), 500); }
 function trackView(route) {
+  flowFirst(route);
   // 개인정보 최소화 (2026-12-18): 학교·기관·일정·아이 ID가 붙는 주소는 종류만 보냄 (어느 학교·기관을 봤는지 남기지 않음)
   const path = "/" + route.replace(/^kid\/(?!new).*/, "kid/edit").replace(/^kid\/new\/.*/, "kid/new")
     .replace(/^myev\/(?!new).*/, "myev/edit").replace(/^myev\/new\/.*/, "myev/new")
@@ -567,7 +569,37 @@ function trackOpen() {
 }
 // 다시 화면에 나올 때도 날이 바뀌었으면 '하루 방문'을 셈 (밤새 켜 둔 앱을 아침에 다시 볼 때). trackUnique 가 trackOpen 도 부름
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && lastTracked) trackUnique(); });
-function trackEvent(name) { gc(g => g.count({ path: name, title: name, event: true })); }
+function trackEvent(name) { flowNote(name); gc(g => g.count({ path: name, title: name, event: true })); }
+// 방문 흐름 (2026-12-20): 방문 한 번에 "들어온 곳-첫 화면-결과" 이벤트 1개만 보냄 → 관리자 '이용 여정 흐름'을 실측으로.
+// 아이디·쿠키·검색어·학교 이름 없음. 종류 이름만.
+const FLOW = { src: "", first: "", res: "", sent: false };
+function flowSrcOf(src) {
+  if (/kakao|카톡|threads|스레드|insta|인스타|daangn|당근|band|밴드|facebook/i.test(src)) return "SNS";
+  if (/naver|네이버/i.test(src)) return "검색";
+  if (src) return "링크";
+  const r = (document.referrer || "").toLowerCase(); let h = ""; try { h = r ? new URL(r).hostname : ""; } catch (e) {}
+  if (!h || h === location.hostname) return "직접";
+  if (/chatgpt|openai|perplexity|gemini|claude\.ai|copilot|wrtn|liner/.test(h)) return "AI";
+  if (/naver|google|daum|bing|zum|yahoo|duckduckgo/.test(h)) return "검색";
+  if (/kakao|instagram|threads|band|daangn|facebook|youtube|t\.co|x\.com/.test(h)) return "SNS";
+  return "링크";
+}
+function flowFirst(route) {
+  if (FLOW.first) return; const r = route || "home";
+  FLOW.first = /^(home|)$/.test(r) ? "홈" : /^events/.test(r) ? "행사" : /^hosp/.test(r) ? "병원" : /^(schools|school\/|elite)/.test(r) ? "학교"
+    : /^(library|books)/.test(r) ? "도서관" : /^(kinders|cares|acas|aca\/|kinder\/|care\/|sports|premium)/.test(r) ? "교육" : /^(bene|deals|jobs)/.test(r) ? "혜택" : /^vacation/.test(r) ? "방학" : "기타";
+}
+function flowNote(name) {
+  if (/^흐름-/.test(name)) return;
+  if (/전화|길찾기|자세히|원문|신청|열기|클릭|NX-주말행사|행사-|혜택-|병원-|약국-|할인-|운동-|119|EGEN/.test(name)) FLOW.res = "상세";
+  else if (name === "검색-못찾음" && FLOW.res !== "상세") FLOW.res = "못찾음";
+}
+function flowSend() {
+  if (FLOW.sent || !FLOW.first) return; FLOW.sent = true;
+  trackEvent(`흐름-${FLOW.src || flowSrcOf("")}-${FLOW.first}-${FLOW.res || "둘러봄"}`);
+}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flowSend(); });
+window.addEventListener("pagehide", flowSend);
 // 어디서 들어왔는지 (기기·출처별 하루 한 번): 링크의 ?from=… 이 먼저, 없으면 앱 안 브라우저(카톡·당근·인스타·스레드·네이버·밴드)로 판단 (2026-12-09)
 let arrived = false;
 function trackArrive() {
@@ -583,6 +615,7 @@ function trackArrive() {
     if (f) { src = f; u.searchParams.delete("from"); history.replaceState(history.state, "", u.pathname + (u.search || "") + u.hash); }
   } catch (e) {}
   if (!src) src = /KAKAOTALK/i.test(ua) ? "카톡앱" : /Karrot|Daangn/i.test(ua) ? "당근앱" : /Barcelona/i.test(ua) ? "스레드앱" : /Instagram/i.test(ua) ? "인스타앱" : /NAVER\(inapp/i.test(ua) ? "네이버앱" : /BAND\//i.test(ua) ? "밴드앱" : "";
+  FLOW.src = flowSrcOf(src);
   if (src && store("edu.src." + src) !== d) { store("edu.src." + src, d); trackEvent("유입-" + src); }
   // 홈 화면에 설치한 앱으로 연 날 (하루 한 번) + 설치하고 처음 연 때 (아이폰은 설치 신호가 없어 이걸로 셈)
   const sa = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
@@ -3803,7 +3836,7 @@ function viewDeals() {
 }
 // ---------- 화면: 동네 병원 (의원 / 병원 / 응급실) ----------
 const HS_HINT = { "소아청소년과": "소아", "이비인후과": "이비인후", "내과": "내과", "피부과": "피부", "안과": "안과", "가정의학과": "가정의학|가정의원", "산부인과": "산부인|여성", "정형외과": "정형", "치과": "치과" };
-let hsAreaNote = false;
+let hsAreaNote = false, hsSafeAt = 0;
 let HOSP = null, hsLoading = null, hsTab = "clinic", hsDept = "전체", hsGu = "전체", hsQ = "", hsNear = null, hsMore = 40, hsPf = "전체", hsOf = "전체";
 function loadHosp() { if (!hsLoading) hsLoading = dataFetch("hospitals.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => { HOSP = j; if (location.hash === "#hosp") render(); }).catch(() => { HOSP = { clinics: [], hospitals: [], er: [], err: 1 }; if (location.hash === "#hosp") render(); }); return hsLoading; }
 function hsSet(k, v) { if (k === "tab") { hsTab = v; hsMore = 40; } if (k === "dept") { hsDept = v; hsMore = 40; } if (k === "gu") { hsGu = v; hsMore = 40; } if (k === "pf") { hsPf = v; hsMore = 40; } if (k === "of") { hsOf = v; hsMore = 40; } if (k === "more") hsMore += 40; viewHosp(); }
@@ -3871,7 +3904,7 @@ function askArea(s) {   // 학교 자료의 읍·면·동 이름으로 동네를
 function askParse(q) {
   const s = q.replace(/\s+/g, " ").trim(); if (!s) return null;
   const gu = (s.match(/([가-힣]{1,4}구)(?![가-힣])/) || [])[1] || "전체";
-  const now = /지금|열린|열려|문\s*연|여는|하는\s*곳|진료\s*중|영업/.test(s), sun = /일요일|일욜|주말/.test(s), hol = /공휴일|휴일|명절|연휴/.test(s), night = /밤|야간|저녁|늦게|새벽/.test(s);
+  let now = /지금|열린|열려|문\s*연|여는|하는\s*곳|진료\s*중|영업/.test(s); const sun = /일요일|일욜|주말/.test(s), hol = /공휴일|휴일|명절|연휴/.test(s), night = /밤|야간|저녁|늦게|새벽/.test(s);
   const nxa = typeof NX_ACT !== "undefined" ? NX_ACT : null, kid0 = () => { const k = (typeof kids === "function" ? kids() : [])[0]; return k ? kidSchool(k) : null; };
   if (/날씨|미세\s*먼지|기온|춥|더워|덥|우산|비\s*와|비\s*오|눈\s*와|눈\s*오/.test(s) && !/실내|놀|갈\s*데|갈\s*곳/.test(s)) return { kind: "날씨", run: () => { if (typeof nxBriefOpen !== "undefined") nxBriefOpen = true; if (location.hash === "#home" || !location.hash) render(); else go("home"); setTimeout(() => { const e = document.querySelector(".nx-strip"); e && e.scrollIntoView({ behavior: "smooth", block: "center" }); }, 150); },
     say: () => { const n = (typeof nxBriefNums === "function" && (nxBriefNums() || {}).nums) || {}; return n.sky ? `오늘은 ${n.sky}${n.lo != null ? `, 최저 ${n.lo}도 최고 ${n.hi}도` : ""}${n.air ? `, 미세먼지 ${n.air}` : ""}예요.` : "날씨 정보를 보여 드릴게요."; } };
@@ -3880,8 +3913,9 @@ function askParse(q) {
   if (/응급|응급실|119|위급|급해|다쳤|다쳐|피\s*가?\s*나|화상|데었|삼켰|숨\s*을?\s*못|경련/.test(s)) return { kind: "병원", run: () => { hsTab = "er"; hsGu = gu; hsQ = ""; hsMore = 40; askNav("hosp", viewHosp); } };
   const area = askArea(s);
   if (/약국|해열제|약\s*(사|살|파)/.test(s)) return { kind: "약국", run: () => { hsTab = "pharm"; hsPf = sun ? "일요일" : hol ? "공휴일" : night ? "밤 9시 이후" : now ? "지금 영업" : "전체"; hsGu = gu; hsQ = area ? area.stem : ""; hsAreaNote = !!area; hsMore = 40; askNav("hosp", viewHosp); } };
-  const dept = (ASK_DEPT.find(([re]) => re.test(s)) || [])[1];
-  if (dept || /병원|의원|진료|아파|아픈/.test(s)) return { kind: "병원", run: () => {
+  const fever = /열\s*나|열이|고열|열\s*\d{2}|체온|미열/.test(s) || /(아이|애|아기|우리|열|체온)[^.?!]{0,12}(3[89]|4[0-2])(\.\d)?\s*도|(3[89]|4[0-2])(\.\d)?\s*도[^.?!]{0,6}(열|넘|이에요|예요|야|라)/.test(s);   // 2026-12-20 열 → 소아과 + 안전 안내
+  const dept = fever ? "소아청소년과" : (ASK_DEPT.find(([re]) => re.test(s)) || [])[1];
+  if (dept || /병원|의원|진료|아파|아픈/.test(s)) return { kind: "병원", run: () => { hsSafeAt = fever ? Date.now() : 0; if (fever && !sun && !hol && !night) now = true;
     hsTab = "clinic"; hsDept = dept && dept !== "한의원" ? dept : "전체"; hsQ = dept === "한의원" ? "한의원" : area ? area.stem : ""; hsAreaNote = !!area && dept !== "한의원";
     hsOf = sun ? "📅 일요일" : hol ? "🎌 공휴일" : night ? "🌙 밤 8시 이후" : now ? "🟢 지금 진료 중" : "전체"; hsGu = gu; hsMore = 40; askNav("hosp", viewHosp); } };
   if (/방학|캠프|돌봄/.test(s)) return { kind: "방학", run: () => go("vacation") };
@@ -4083,13 +4117,23 @@ function hsSheet(k) {
   el.onclick = e => { const b = e.target.closest("button[data-v]"); if (b) { el.remove(); hsSet(k, b.dataset.v); } else if (e.target === el) el.remove(); };
   document.body.appendChild(el);
 }
+// 열이 난다는 질문: 소아과 목록 위에 안전 안내 (진단·처방 아님, 공식 창구만 안내) — 2026-12-20
+function hsSafeBox() {
+  return `<div class="hs-safe" role="note" style="margin-top:12px;padding:13px 14px;border-radius:14px;background:#3a1d1d;border:1px solid #c45a5a;color:#ffe3e3">
+    <b style="display:block;font-size:15px">🚨 이럴 땐 기다리지 말고 바로 119</b>
+    <span style="display:block;font-size:13.5px;margin-top:4px;line-height:1.55">아이가 축 처지거나 깨워도 잘 안 깰 때 · 숨쉬기 힘들어할 때 · 경련할 때</span>
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><a class="hs-call" href="tel:119" onclick="trackEvent('병원-119-열')" style="flex:1;min-width:110px;text-align:center;padding:10px;border-radius:10px;background:#e5484d !important;color:#fff !important;font-weight:800;text-decoration:none">119 전화</a>
+      <button onclick="hsTab='er';hsSafeAt=0;trackEvent('병원-응급실-열');viewHosp()" style="flex:1;min-width:110px;padding:10px;border-radius:10px;border:1px solid #c45a5a;background:transparent;color:#ffe3e3;font:inherit;font-weight:700">응급실 보기</button>
+      <a href="https://www.e-gen.or.kr" target="_blank" rel="noopener" onclick="trackEvent('병원-EGEN')" style="flex:1;min-width:110px;text-align:center;padding:10px;border-radius:10px;border:1px solid #c45a5a;color:#ffe3e3;font-weight:700;text-decoration:none">응급의료포털</a></div>
+    <span style="display:block;font-size:12px;margin-top:8px;opacity:.85">아래는 지금 진료 중인 소아과예요. 진료시간은 등록된 정보 기준이라 가기 전에 전화해 보세요. 밤·휴일 진료하는 곳은 응급의료포털에서도 찾을 수 있어요. 이 안내는 진단이 아니에요.</span></div>`;
+}
 function viewHosp(keepFocus) {
   const city = (HOSP && HOSP.city) || document.title.replace("아이랑 ", "");
   const sosBig = `<a href="tel:119" onclick="trackEvent('병원-119')" style="display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#FF6B5A,#E0402E);color:#fff;text-decoration:none;font-weight:800;font-size:14px;box-shadow:0 6px 16px rgba(224,64,46,.28)">${ico3d("🚑", 34, 28)}<span style="flex:1">위급하면 바로 119에 전화하세요</span><span style="background:rgba(255,255,255,.22);padding:6px 12px;border-radius:10px">📞 119</span></a>`;
   const sos = hsTab === "er" ? sosBig : `<a href="tel:119" onclick="trackEvent('병원-119')" style="display:flex;align-items:center;gap:8px;margin-top:12px;padding:9px 12px;border-radius:12px;background:#FFF1EE;color:#C2321F;text-decoration:none;font-weight:700;font-size:13px">🚑 위급하면 바로 119<span style="margin-left:auto;font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:9px;background:#fff;color:#C2321F">📞 전화</span></a>`;
   const head = `<button class="back glass" onclick="history.back()" aria-label="뒤로">${icon.back}</button>
     <div style="display:flex;align-items:center;gap:10px;margin-top:14px"><h1 style="font-size:25px;font-weight:800;flex:1">동네 병원</h1><button class="btn btn-soft" style="height:36px;font-size:13px;padding:0 12px;color:var(--indigo)" onclick="shareThis('{{name}} 지금 문 연 병원 · 아이랑', '[아이랑 {{name}}] 밤·주말에 문 연 소아과·약국·응급실 한 번에 찾기', 'hosp', '병원')">💬 알려주기</button></div>
-    <p style="font-size:13px;color:var(--muted);margin-top:4px">${esc(city)}의 의원·병원·약국·응급실을 모았어요. 일주일마다 새로 받아 와요.</p>${sos}`;
+    <p style="font-size:13px;color:var(--muted);margin-top:4px">${esc(city)}의 의원·병원·약국·응급실을 모았어요. 일주일마다 새로 받아 와요.</p>${hsSafeAt && Date.now() - hsSafeAt < 6e5 && hsTab !== "er" ? hsSafeBox() : sos}`;
   if (!HOSP) { loadHosp(); $view.innerHTML = head + `<div class="lift empty" style="margin-top:16px">병원 정보를 불러오는 중이에요…</div>`; return; }
   const all = { clinic: HOSP.clinics || [], hosp: HOSP.hospitals || [], pharm: HOSP.pharm || [], er: HOSP.er || [] };
   if (!all.clinic.length && !all.hosp.length && !all.pharm.length && !all.er.length) { $view.innerHTML = head + `<div class="lift empty" style="margin-top:16px">병원 정보를 준비하고 있어요. 곧 볼 수 있어요.</div>`; return; }

@@ -54,7 +54,7 @@
     },
     "seongnam": {
       "name": "성남",
-      "next": {"tods": ["day"], "pins": {"school": [0.15, 0.52], "hospital": [0.55, 0.32], "library": [0.77, 0.53], "culture": [0.86, 0.7]}, "art": "GPT 생성 예시 그림 2026-12-20"},
+      "next": {"tods": ["day", "dusk", "night"], "pins": {"school": [0.15, 0.52], "hospital": [0.55, 0.32], "library": [0.77, 0.53], "culture": [0.86, 0.7]}, "art": "GPT 생성 예시 그림 2026-12-20"},
       "colors": {
         "city": "#1E97AE",
         "ink": "#127184",
@@ -80,7 +80,7 @@
     },
     "anyang": {
       "name": "안양",
-      "next": {"tods": ["day"], "pins": {"school": [0.36, 0.45], "hospital": [0.56, 0.34], "library": [0.86, 0.48], "culture": [0.88, 0.66]}, "art": "GPT 생성 예시 그림 2026-12-20"},
+      "next": {"tods": ["day", "dusk"], "pins": {"school": [0.36, 0.45], "hospital": [0.56, 0.34], "library": [0.86, 0.48], "culture": [0.88, 0.66]}, "art": "GPT 생성 예시 그림 2026-12-20"},
       "colors": {
         "city": "#11908A",
         "ink": "#0A6A65",
@@ -105,7 +105,7 @@
     },
     "goyang": {
       "name": "고양",
-      "next": {"tods": ["day"], "pins": {"school": [0.24, 0.42], "hospital": [0.65, 0.33], "library": [0.86, 0.47], "culture": [0.84, 0.66]}, "art": "GPT 생성 예시 그림 2026-12-20"},
+      "next": {"tods": ["day", "dusk", "night"], "pins": {"school": [0.24, 0.42], "hospital": [0.65, 0.33], "library": [0.86, 0.47], "culture": [0.84, 0.66]}, "art": "GPT 생성 예시 그림 2026-12-20"},
       "colors": {
         "city": "#8C6BD1",
         "ink": "#6A4BB3",
@@ -131,7 +131,7 @@
     },
     "hwaseong": {
       "name": "화성",
-      "next": {"tods": ["day"], "pins": {"school": [0.25, 0.46], "hospital": [0.57, 0.34], "library": [0.75, 0.47], "culture": [0.88, 0.63]}, "art": "GPT 생성 예시 그림 2026-12-20"},
+      "next": {"tods": ["day", "dusk", "night"], "pins": {"school": [0.25, 0.46], "hospital": [0.57, 0.34], "library": [0.75, 0.47], "culture": [0.88, 0.63]}, "art": "GPT 생성 예시 그림 2026-12-20"},
       "colors": {
         "city": "#EA6A3A",
         "ink": "#BF4C1F",
@@ -1103,6 +1103,7 @@
     },
     "uiwang": {
       "name": "의왕",
+      "next": {"tods": ["day"], "pins": {"school": [0.24, 0.4], "hospital": [0.43, 0.24], "library": [0.75, 0.45], "culture": [0.85, 0.63]}, "art": "GPT 생성 예시 그림 2026-12-20"},
       "colors": {
         "city": "#C92A2A",
         "ink": "#992020",
