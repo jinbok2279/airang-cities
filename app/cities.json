@@ -979,6 +979,7 @@
     },
     "gunpo": {
       "name": "군포",
+      "next": {"tods": ["day", "dusk", "night"], "pins": {"school": [0.18, 0.42], "hospital": [0.58, 0.27], "library": [0.83, 0.44], "culture": [0.83, 0.66]}, "art": "GPT 생성 예시 그림 2026-12-20"},
       "colors": {
         "city": "#AE3EC9",
         "ink": "#842F99",
@@ -1000,6 +1001,7 @@
     },
     "yangju": {
       "name": "양주",
+      "next": {"tods": ["day", "dusk", "night"], "pins": {"school": [0.18, 0.45], "hospital": [0.52, 0.3], "library": [0.82, 0.45], "culture": [0.79, 0.68]}, "art": "GPT 생성 예시 그림 2026-12-20"},
       "colors": {
         "city": "#4263EB",
         "ink": "#324BB3",
