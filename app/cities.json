@@ -80,7 +80,7 @@
     },
     "anyang": {
       "name": "안양",
-      "next": {"tods": ["day", "dusk"], "pins": {"school": [0.36, 0.45], "hospital": [0.56, 0.34], "library": [0.86, 0.48], "culture": [0.88, 0.66]}, "art": "GPT 생성 예시 그림 2026-12-20"},
+      "next": {"tods": ["day", "dusk", "night"], "pins": {"school": [0.36, 0.45], "hospital": [0.56, 0.34], "library": [0.86, 0.48], "culture": [0.88, 0.66]}, "art": "GPT 생성 예시 그림 2026-12-20"},
       "colors": {
         "city": "#11908A",
         "ink": "#0A6A65",
@@ -158,7 +158,7 @@
     },
     "bucheon": {
       "name": "부천",
-      "next": {"tods": ["day"], "pins": {"school": [0.25, 0.5], "hospital": [0.58, 0.42], "library": [0.82, 0.53], "culture": [0.88, 0.69]}, "art": "GPT 생성 예시 그림 2026-12-20"},
+      "next": {"tods": ["day", "dusk", "night"], "pins": {"school": [0.25, 0.5], "hospital": [0.58, 0.42], "library": [0.82, 0.53], "culture": [0.88, 0.69]}, "art": "GPT 생성 예시 그림 2026-12-20"},
       "colors": {
         "city": "#6A4BC4",
         "ink": "#5236A8",
@@ -184,7 +184,7 @@
     },
     "pyeongtaek": {
       "name": "평택",
-      "next": {"tods": ["day"], "pins": {"school": [0.26, 0.52], "hospital": [0.57, 0.42], "library": [0.82, 0.55], "culture": [0.86, 0.7]}, "art": "GPT 생성 예시 그림 2026-12-20"},
+      "next": {"tods": ["day", "dusk", "night"], "pins": {"school": [0.26, 0.52], "hospital": [0.57, 0.42], "library": [0.82, 0.55], "culture": [0.86, 0.7]}, "art": "GPT 생성 예시 그림 2026-12-20"},
       "colors": {
         "city": "#2F74C8",
         "ink": "#1F57A0",
@@ -315,7 +315,7 @@
     },
     "ansan": {
       "name": "안산",
-      "next": {"tods": ["day"], "pins": {"school": [0.22, 0.55], "hospital": [0.55, 0.45], "library": [0.83, 0.55], "culture": [0.84, 0.71]}, "art": "GPT 생성 예시 그림 2026-12-20"},
+      "next": {"tods": ["day", "dusk", "night"], "pins": {"school": [0.22, 0.55], "hospital": [0.55, 0.45], "library": [0.83, 0.55], "culture": [0.84, 0.71]}, "art": "GPT 생성 예시 그림 2026-12-20"},
       "colors": {
         "city": "#E05A47",
         "ink": "#AA4435",
@@ -384,7 +384,7 @@
     },
     "gimpo": {
       "name": "김포",
-      "next": {"tods": ["day"], "pins": {"school": [0.24, 0.49], "hospital": [0.5, 0.35], "library": [0.86, 0.48], "culture": [0.85, 0.66]}, "art": "GPT 생성 예시 그림 2026-12-20"},
+      "next": {"tods": ["day", "dusk", "night"], "pins": {"school": [0.24, 0.49], "hospital": [0.5, 0.35], "library": [0.86, 0.48], "culture": [0.85, 0.66]}, "art": "GPT 생성 예시 그림 2026-12-20"},
       "colors": {
         "city": "#D9A21B",
         "ink": "#A47B14",
@@ -448,7 +448,7 @@
     },
     "hanam": {
       "name": "하남",
-      "next": {"tods": ["day"], "pins": {"school": [0.33, 0.52], "hospital": [0.6, 0.38], "library": [0.8, 0.53], "culture": [0.82, 0.67]}, "art": "GPT 생성 예시 그림 2026-12-20"},
+      "next": {"tods": ["day", "dusk", "night"], "pins": {"school": [0.33, 0.52], "hospital": [0.6, 0.38], "library": [0.8, 0.53], "culture": [0.82, 0.67]}, "art": "GPT 생성 예시 그림 2026-12-20"},
       "colors": {
         "city": "#E86E9A",
         "ink": "#B05375",
