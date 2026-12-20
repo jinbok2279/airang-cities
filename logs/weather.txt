@@ -1,21 +1,3 @@
-성남 격자 nx=62 ny=124
-  응답 오류: <urlopen error timed out>
-  응답 오류: <urlopen error timed out>
-  응답 오류: <urlopen error timed out>
-  단기예보 20261220 0500: 0건
-  응답 오류: <urlopen error timed out>
-  단기예보 20261220 0200: 0건
-날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
-수원 격자 nx=61 ny=120
-  응답 오류: <urlopen error timed out>
-  응답 오류: <urlopen error timed out>
-  응답 오류: <urlopen error timed out>
-  단기예보 20261220 0500: 0건
-  응답 오류: <urlopen error timed out>
-  단기예보 20261220 0200: 0건
-날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
-::warning::성남 날씨 실패
-::warning::수원 날씨 실패
 증평 격자 nx=71 ny=110
   응답 오류: <urlopen error timed out>
   응답 오류: <urlopen error timed out>
@@ -25,7 +7,7 @@
   단기예보 20261220 0200: 0건
 날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
 ::warning::증평 날씨 실패
-고양 격자 nx=57 ny=129
+수원 격자 nx=61 ny=120
   응답 오류: <urlopen error timed out>
   응답 오류: <urlopen error timed out>
   응답 오류: <urlopen error timed out>
@@ -33,7 +15,16 @@
   응답 오류: <urlopen error timed out>
   단기예보 20261220 0200: 0건
 날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
-::warning::고양 날씨 실패
+::warning::수원 날씨 실패
+성남 격자 nx=62 ny=124
+  응답 오류: <urlopen error timed out>
+  응답 오류: <urlopen error timed out>
+  응답 오류: <urlopen error timed out>
+  단기예보 20261220 0500: 0건
+  응답 오류: <urlopen error timed out>
+  단기예보 20261220 0200: 0건
+날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
+::warning::성남 날씨 실패
 부천 격자 nx=56 ny=125
   응답 오류: <urlopen error timed out>
   응답 오류: <urlopen error timed out>
@@ -43,6 +34,15 @@
   단기예보 20261220 0200: 0건
 날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
 ::warning::부천 날씨 실패
+고양 격자 nx=57 ny=129
+  응답 오류: <urlopen error timed out>
+  응답 오류: <urlopen error timed out>
+  응답 오류: <urlopen error timed out>
+  단기예보 20261220 0500: 0건
+  응답 오류: <urlopen error timed out>
+  단기예보 20261220 0200: 0건
+날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
+::warning::고양 날씨 실패
 평택 격자 nx=62 ny=114
   응답 오류: <urlopen error timed out>
   응답 오류: <urlopen error timed out>
@@ -52,6 +52,24 @@
   단기예보 20261220 0200: 0건
 날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
 ::warning::평택 날씨 실패
+강남 격자 nx=61 ny=126
+  응답 오류: <urlopen error timed out>
+  응답 오류: <urlopen error timed out>
+  응답 오류: <urlopen error timed out>
+  단기예보 20261220 0500: 0건
+  응답 오류: <urlopen error timed out>
+  단기예보 20261220 0200: 0건
+날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
+남양주 격자 nx=64 ny=128
+  응답 오류: <urlopen error timed out>
+  응답 오류: <urlopen error timed out>
+  응답 오류: <urlopen error timed out>
+  단기예보 20261220 0500: 0건
+  응답 오류: <urlopen error timed out>
+  단기예보 20261220 0200: 0건
+날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
+::warning::강남 날씨 실패
+::warning::남양주 날씨 실패
 노원 격자 nx=61 ny=129
   응답 오류: <urlopen error timed out>
   응답 오류: <urlopen error timed out>
@@ -61,42 +79,6 @@
   단기예보 20261220 0200: 0건
 날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
 ::warning::노원 날씨 실패
-강남 격자 nx=61 ny=126
-  응답 오류: <urlopen error timed out>
-  응답 오류: <urlopen error timed out>
-  응답 오류: <urlopen error timed out>
-  단기예보 20261220 0500: 0건
-  응답 오류: <urlopen error timed out>
-  단기예보 20261220 0200: 0건
-날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
-::warning::강남 날씨 실패
-남양주 격자 nx=64 ny=128
-  응답 오류: <urlopen error timed out>
-  응답 오류: <urlopen error timed out>
-  응답 오류: <urlopen error timed out>
-  단기예보 20261220 0500: 0건
-  응답 오류: <urlopen error timed out>
-  단기예보 20261220 0200: 0건
-날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
-::warning::남양주 날씨 실패
-파주 격자 nx=56 ny=131
-  응답 오류: <urlopen error timed out>
-  응답 오류: <urlopen error timed out>
-  응답 오류: <urlopen error timed out>
-  단기예보 20261220 0500: 0건
-  응답 오류: <urlopen error timed out>
-  단기예보 20261220 0200: 0건
-날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
-::warning::파주 날씨 실패
-김포 격자 nx=55 ny=128
-  응답 오류: <urlopen error timed out>
-  응답 오류: <urlopen error timed out>
-  응답 오류: <urlopen error timed out>
-  단기예보 20261220 0500: 0건
-  응답 오류: <urlopen error timed out>
-  단기예보 20261220 0200: 0건
-날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
-::warning::김포 날씨 실패
 하남 격자 nx=64 ny=126
   응답 오류: <urlopen error timed out>
   응답 오류: <urlopen error timed out>
@@ -106,6 +88,24 @@
   단기예보 20261220 0200: 0건
 날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
 ::warning::하남 날씨 실패
+김포 격자 nx=55 ny=128
+  응답 오류: <urlopen error timed out>
+  응답 오류: <urlopen error timed out>
+  응답 오류: <urlopen error timed out>
+  단기예보 20261220 0500: 0건
+  응답 오류: <urlopen error timed out>
+  단기예보 20261220 0200: 0건
+날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
+::warning::김포 날씨 실패
+파주 격자 nx=56 ny=131
+  응답 오류: <urlopen error timed out>
+  응답 오류: <urlopen error timed out>
+  응답 오류: <urlopen error timed out>
+  단기예보 20261220 0500: 0건
+  응답 오류: <urlopen error timed out>
+  단기예보 20261220 0200: 0건
+날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
+::warning::파주 날씨 실패
 광진 격자 nx=62 ny=126
   응답 오류: <urlopen error timed out>
   응답 오류: <urlopen error timed out>
@@ -160,15 +160,6 @@
   단기예보 20261220 0200: 0건
 날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
 ::warning::과천 날씨 실패
-서산 격자 nx=51 ny=110
-  응답 오류: <urlopen error timed out>
-  응답 오류: <urlopen error timed out>
-  응답 오류: <urlopen error timed out>
-  단기예보 20261220 0500: 0건
-  응답 오류: <urlopen error timed out>
-  단기예보 20261220 0200: 0건
-날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
-::warning::서산 날씨 실패
 태안 격자 nx=48 ny=109
   응답 오류: <urlopen error timed out>
   응답 오류: <urlopen error timed out>
@@ -178,6 +169,14 @@
   단기예보 20261220 0200: 0건
 날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
 ::warning::태안 날씨 실패
+서산 격자 nx=51 ny=110
+  응답 오류: <urlopen error timed out>
+  응답 오류: <urlopen error timed out>
+  응답 오류: <urlopen error timed out>
+  단기예보 20261220 0500: 0건
+  응답 오류: <urlopen error timed out>
+  단기예보 20261220 0200: 0건
+날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
 진천 격자 nx=68 ny=111
   응답 오류: <urlopen error timed out>
   응답 오류: <urlopen error timed out>
@@ -186,16 +185,8 @@
   응답 오류: <urlopen error timed out>
   단기예보 20261220 0200: 0건
 날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
+::warning::서산 날씨 실패
 ::warning::진천 날씨 실패
-괴산 격자 nx=74 ny=111
-  응답 오류: <urlopen error timed out>
-  응답 오류: <urlopen error timed out>
-  응답 오류: <urlopen error timed out>
-  단기예보 20261220 0500: 0건
-  응답 오류: <urlopen error timed out>
-  단기예보 20261220 0200: 0건
-날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
-::warning::괴산 날씨 실패
 마포 격자 nx=59 ny=127
   응답 오류: <urlopen error timed out>
   응답 오류: <urlopen error timed out>
@@ -205,6 +196,14 @@
   단기예보 20261220 0200: 0건
 날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
 ::warning::마포 날씨 실패
+괴산 격자 nx=74 ny=111
+  응답 오류: <urlopen error timed out>
+  응답 오류: <urlopen error timed out>
+  응답 오류: <urlopen error timed out>
+  단기예보 20261220 0500: 0건
+  응답 오류: <urlopen error timed out>
+  단기예보 20261220 0200: 0건
+날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
 서초 격자 nx=61 ny=125
   응답 오류: <urlopen error timed out>
   응답 오류: <urlopen error timed out>
@@ -213,6 +212,7 @@
   응답 오류: <urlopen error timed out>
   단기예보 20261220 0200: 0건
 날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
+::warning::괴산 날씨 실패
 ::warning::서초 날씨 실패
 구리 격자 nx=62 ny=127
   응답 오류: <urlopen error timed out>
@@ -223,15 +223,6 @@
   단기예보 20261220 0200: 0건
 날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
 ::warning::구리 날씨 실패
-안성 격자 nx=65 ny=115
-  응답 오류: <urlopen error timed out>
-  응답 오류: <urlopen error timed out>
-  응답 오류: <urlopen error timed out>
-  단기예보 20261220 0500: 0건
-  응답 오류: <urlopen error timed out>
-  단기예보 20261220 0200: 0건
-날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
-::warning::안성 날씨 실패
 강서 격자 nx=58 ny=126
   응답 오류: <urlopen error timed out>
   응답 오류: <urlopen error timed out>
@@ -241,6 +232,24 @@
   단기예보 20261220 0200: 0건
 날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
 ::warning::강서 날씨 실패
+안성 격자 nx=65 ny=115
+  응답 오류: <urlopen error timed out>
+  응답 오류: <urlopen error timed out>
+  응답 오류: <urlopen error timed out>
+  단기예보 20261220 0500: 0건
+  응답 오류: <urlopen error timed out>
+  단기예보 20261220 0200: 0건
+날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
+::warning::안성 날씨 실패
+강동 격자 nx=62 ny=126
+  응답 오류: <urlopen error timed out>
+  응답 오류: <urlopen error timed out>
+  응답 오류: <urlopen error timed out>
+  단기예보 20261220 0500: 0건
+  응답 오류: <urlopen error timed out>
+  단기예보 20261220 0200: 0건
+날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
+::warning::강동 날씨 실패
 송파 격자 nx=62 ny=126
   응답 오류: <urlopen error timed out>
   응답 오류: <urlopen error timed out>
@@ -257,14 +266,5 @@
   응답 오류: <urlopen error timed out>
   단기예보 20261220 0200: 0건
 날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
-::warning::송파 날씨 실패
 ::warning::양평 날씨 실패
-강동 격자 nx=62 ny=126
-  응답 오류: <urlopen error timed out>
-  응답 오류: <urlopen error timed out>
-  응답 오류: <urlopen error timed out>
-  단기예보 20261220 0500: 0건
-  응답 오류: <urlopen error timed out>
-  단기예보 20261220 0200: 0건
-날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.
-::warning::강동 날씨 실패
+::warning::송파 날씨 실패
