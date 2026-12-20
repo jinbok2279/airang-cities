@@ -496,6 +496,7 @@ body.nx .lift{background:linear-gradient(165deg,#ffffff14,#ffffff05 60%,#0000001
 body.nx .btn-3d{box-shadow:inset 0 1px 0 #ffffffa0,0 3px 0 #7fae43,0 10px 18px -8px #8fd24f66!important}
 body.nx .btn-soft{background:linear-gradient(180deg,#ffffff1a,#ffffff08)!important;box-shadow:inset 0 1px 0 #ffffff26,0 3px 0 #00000055!important}
 {{/if}}
+#nxAns{position:fixed;left:50%;bottom:calc(138px + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);width:min(calc(100% - 28px),560px);z-index:60;display:flex;gap:10px;align-items:flex-start;padding:13px 15px;border-radius:18px;background:rgba(14,30,24,.94);border:1px solid rgba(190,255,120,.35);color:#eaf7e4;font-size:14.5px;line-height:1.55;box-shadow:0 12px 32px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}#nxAns.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}#nxAns .nx-ans-ic{color:#c4f56a;font-weight:800;flex:0 0 auto}
 </style>
 <script>
 // 방문 통계(GoatCounter): NEXT 미리보기(next.airang-all.pages.dev)에서는 끔 — GPT·사용자 결정 2026-12-18. 운영·기존 미리보기는 그대로.
@@ -1441,7 +1442,7 @@ function nxVoiceFix(q) {
 }
 function nxVoicePickQ(list) {
   const c = [...new Set(list.map(x => nxVoiceFix(x)).filter(Boolean))];
-  return c.find(x => askParse(x)) || c[0] || "";
+  return c.find(x => askUnderstand(x)) || c[0] || "";
 }
 function nxSayText() {
   const md = nxMd(), M = NX_MODE[md], n = ((nxBriefNums() || {}).nums) || {}, d = new Date(), L = [];
@@ -1501,7 +1502,7 @@ function nxMic() {
   r.onerror = e => { if (e.error === "not-allowed" || e.error === "service-not-allowed") toast("마이크 권한이 꺼져 있어요. 브라우저 설정에서 허용해 주세요"); else if (e.error === "no-speech") toast("소리가 들리지 않았어요. 다시 눌러 말해 주세요"); };
   r.onend = () => { nxRec = null; btn.classList.remove("on"); inp.placeholder = ph;
     if (!got.trim()) return; const q = nxVoicePickQ(alts.length ? alts : [got]); trackEvent("NX-음성질문"); nxVoiceQ = true; nxHeard = q;
-    inp.value = ""; if ((location.hash || "#home") !== "#home" && askParse(q)) askGo(q); else if ((location.hash || "#home") !== "#home") { location.hash = "#home"; setTimeout(() => askGo(q), 120); } else askGo(q); };
+    inp.value = ""; if ((location.hash || "#home") !== "#home" && askUnderstand(q)) askGo(q); else if ((location.hash || "#home") !== "#home") { location.hash = "#home"; setTimeout(() => askGo(q), 120); } else askGo(q); };
   try { r.start(); } catch (e) { nxRec = null; btn.classList.remove("on"); inp.placeholder = ph; }
 }
 
@@ -3871,7 +3872,7 @@ function hsRow(x, er) {
 // ---------- 물어보기 검색창 (홈) — 쓴 말에서 낱말을 알아듣고 맞는 화면·필터로 바로 이동. 못 알아들으면 AI 앱으로 넘김 ----------
 // 쓴 문장은 어디에도 저장·전송하지 않음. 통계는 '검색-병원' 같은 분류 이름만 셈 (2026-12-11)
 const ASK_EX = ["지금 문 연 소아과", "일요일 약국", "이번 주말 행사", "도서관 빈자리", "아동 지원금"];
-const ASK_DEPT = [[/소아|열\s*나|열이|고열|열\s*\d{2}|기침|감기|장염|토해|토했|토하|구토|설사|배\s*아|배가\s*아|열꽃|수족구|독감|코로나|아기.*아파|아이.*아파|애.*아파/, "소아청소년과"], [/이비인후|콧물|비염|중이염|귀\s*아|목\s*아|편도/, "이비인후과"], [/피부|아토피|두드러기/, "피부과"], [/안과|눈병|결막|다래끼/, "안과"], [/치과|이빨|치아|충치/, "치과"], [/정형|골절|뼈|삐었/, "정형외과"], [/내과/, "내과"], [/한의/, "한의원"]];
+const ASK_DEPT = [[/소아|열\s*나|열이|고열|열\s*\d{2}|기침|감기|장염|토해|토했|토하|구토|설사|배\s*아|배가\s*아|열꽃|수족구|독감|코로나|아기.*아파|아이.*아파|애.*아파/, "소아청소년과"], [/이비인후|콧물|비염|중이염|귀[가]?\s*아|목[이]?\s*(아|부)|편도|코피|코[가]?\s*막/, "이비인후과"], [/피부|아토피|두드러기|발진|땀띠/, "피부과"], [/안과|눈병|결막|다래끼|눈[이가]?\s*(빨개|빨갛|충혈|아프|아파|가려|부었)/, "안과"], [/치과|이빨|치아|충치|잇몸|이[가]?\s*(아프|아파|흔들|빠졌)/, "치과"], [/정형|골절|뼈|삐었|삐끗|부었|부은|넘어져|넘어졌|(팔|다리|발목|손목)[이가]?\s*(아프|아파)/, "정형외과"], [/산부인과|임신\s*(확인|검사)|산전\s*검사/, "산부인과"], [/예방\s*(접종|주사)|접종|영유아\s*검진|건강\s*검진|발달\s*검사/, "소아청소년과"], [/내과/, "내과"], [/한의/, "한의원"]];
 let askMiss = "";
 // V4.2 조건 읽기 — 날짜는 한국(Asia/Seoul) 달력 기준. 읽은 조건만 실제 필터로 적용하고, 적용 못 한 조건은 화면에 그렇다고 표시
 function krToday() { const p = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()).split("-").map(Number); return new Date(p[0], p[1] - 1, p[2]); }
@@ -3906,24 +3907,27 @@ function askParse(q) {
   const gu = (s.match(/([가-힣]{1,4}구)(?![가-힣])/) || [])[1] || "전체";
   let now = /지금|열린|열려|문\s*연|여는|하는\s*곳|진료\s*중|영업/.test(s); const sun = /일요일|일욜|주말/.test(s), hol = /공휴일|휴일|명절|연휴/.test(s), night = /밤|야간|저녁|늦게|새벽/.test(s);
   const nxa = typeof NX_ACT !== "undefined" ? NX_ACT : null, kid0 = () => { const k = (typeof kids === "function" ? kids() : [])[0]; return k ? kidSchool(k) : null; };
-  if (/날씨|미세\s*먼지|기온|춥|더워|덥|우산|비\s*와|비\s*오|눈\s*와|눈\s*오/.test(s) && !/실내|놀|갈\s*데|갈\s*곳/.test(s)) return { kind: "날씨", run: () => { if (typeof nxBriefOpen !== "undefined") nxBriefOpen = true; if (location.hash === "#home" || !location.hash) render(); else go("home"); setTimeout(() => { const e = document.querySelector(".nx-strip"); e && e.scrollIntoView({ behavior: "smooth", block: "center" }); }, 150); },
-    say: () => { const n = (typeof nxBriefNums === "function" && (nxBriefNums() || {}).nums) || {}; return n.sky ? `오늘은 ${n.sky}${n.lo != null ? `, 최저 ${n.lo}도 최고 ${n.hi}도` : ""}${n.air ? `, 미세먼지 ${n.air}` : ""}예요.` : "날씨 정보를 보여 드릴게요."; } };
-  if (/급식|점심\s*메뉴|식단/.test(s)) return { kind: "급식", run: () => { if (nxa) nxa.meal(); else { const sc = kid0(); go(sc ? "school/" + sc.code : "schools"); } } };
-  if (/학교\s*일정|학사|개학|방학식|졸업식|방학\s*(언제|며칠)|시험\s*(언제|기간)|재량\s*휴업/.test(s)) return { kind: "학사", run: () => { if (nxa) nxa.cal(); else { const sc = kid0(); go(sc ? "school/" + sc.code : "schools"); } } };
+  if (/날씨|미세\s*먼지|기온|춥|추워|추운|쌀쌀|따뜻|더워|덥|우산|비\s*와|비\s*오|눈\s*와|눈\s*오|패딩|옷\s*(뭐|어떻게)/.test(s) && !/눈썰매|눈\s*(이|가)?\s*(빨|아프|아파|충혈|가려)/.test(s) && !/실내|놀|갈\s*데|갈\s*곳/.test(s)) return { kind: "날씨", run: () => { if (typeof nxBriefOpen !== "undefined") nxBriefOpen = true; if (location.hash === "#home" || !location.hash) render(); else go("home"); setTimeout(() => { const e = document.querySelector(".nx-strip"); e && e.scrollIntoView({ behavior: "smooth", block: "center" }); }, 150); },
+    say: () => { const n = (typeof nxBriefNums === "function" && (nxBriefNums() || {}).nums) || {}; const air = { 좋음: "좋아요", 보통: "보통이에요", 나쁨: "나빠요", 매우나쁨: "매우 나빠요", "매우 나쁨": "매우 나빠요" }; return n.sky ? `오늘은 ${n.sky}이고${n.lo != null ? `, 최저 ${n.lo}도 최고 ${n.hi}도예요` : "요"}.${n.air ? ` 미세먼지는 ${air[n.air] || askJo(n.air, "이에요", "예요")}.` : ""}${n.lo != null && n.lo <= 0 ? " 아침저녁엔 영하라 아이 옷을 따뜻하게 입혀 주세요." : ""}` : "날씨 정보를 보여 드릴게요."; } };
+  if (/급식|점심\s*(메뉴|뭐|반찬)|식단/.test(s)) return { kind: "급식", run: () => { if (nxa) nxa.meal(); else { const sc = kid0(); go(sc ? "school/" + sc.code : "schools"); } } };
+  if (/학교\s*일정|학사|개학|방학식|졸업식|방학\s*(언제|며칠)|시험\s*(언제|기간)|재량\s*휴업|학교\s*(언제\s*)?(쉬|안\s*가|노는)|쉬는\s*날|휴업일|등교/.test(s)) return { kind: "학사", run: () => { if (nxa) nxa.cal(); else { const sc = kid0(); go(sc ? "school/" + sc.code : "schools"); } } };
   if (/응급|응급실|119|위급|급해|다쳤|다쳐|피\s*가?\s*나|화상|데었|삼켰|숨\s*을?\s*못|경련/.test(s)) return { kind: "병원", run: () => { hsTab = "er"; hsGu = gu; hsQ = ""; hsMore = 40; askNav("hosp", viewHosp); } };
   const area = askArea(s);
-  if (/약국|해열제|약\s*(사|살|파)/.test(s)) return { kind: "약국", run: () => { hsTab = "pharm"; hsPf = sun ? "일요일" : hol ? "공휴일" : night ? "밤 9시 이후" : now ? "지금 영업" : "전체"; hsGu = gu; hsQ = area ? area.stem : ""; hsAreaNote = !!area; hsMore = 40; askNav("hosp", viewHosp); } };
+  if (/약국|해열제|타이레놀|챔프|부루펜|맥시부펜|감기약|소화제|연고|밴드|약\s*(사|살|파)/.test(s) && !/소아과|소아청소년과|병원|의원/.test(s)) return { kind: "약국", run: () => { hsTab = "pharm"; hsPf = sun ? "일요일" : hol ? "공휴일" : night ? "밤 9시 이후" : now ? "지금 영업" : "전체"; hsGu = gu; hsQ = area ? area.stem : ""; hsAreaNote = !!area; hsMore = 40; askNav("hosp", viewHosp); } };
   const fever = /열\s*나|열이|고열|열\s*\d{2}|체온|미열/.test(s) || /(아이|애|아기|우리|열|체온)[^.?!]{0,12}(3[89]|4[0-2])(\.\d)?\s*도|(3[89]|4[0-2])(\.\d)?\s*도[^.?!]{0,6}(열|넘|이에요|예요|야|라)/.test(s);   // 2026-12-20 열 → 소아과 + 안전 안내
   const dept = fever ? "소아청소년과" : (ASK_DEPT.find(([re]) => re.test(s)) || [])[1];
-  if (dept || /병원|의원|진료|아파|아픈/.test(s)) return { kind: "병원", run: () => { hsSafeAt = fever ? Date.now() : 0; if (fever && !sun && !hol && !night) now = true;
+  if (dept || /병원|의원|진료|아파|아픈|아프|아퍼|코피|피가\s*(나|안)|주사|어지러|두통|열\s*올라|몸살|다쳤/.test(s)) return { kind: "병원", run: () => { hsSafeAt = fever ? Date.now() : 0; if (fever && !sun && !hol && !night) now = true;
     hsTab = "clinic"; hsDept = dept && dept !== "한의원" ? dept : "전체"; hsQ = dept === "한의원" ? "한의원" : area ? area.stem : ""; hsAreaNote = !!area && dept !== "한의원";
     hsOf = sun ? "📅 일요일" : hol ? "🎌 공휴일" : night ? "🌙 밤 8시 이후" : now ? "🟢 지금 진료 중" : "전체"; hsGu = gu; hsMore = 40; askNav("hosp", viewHosp); } };
+  if (/일자리|알바|아르바이트|채용|부업|구인|구직|모집\s*공고|교사\s*(모집|구)|선생님\s*(모집|구)|강사\s*(모집|구)/.test(s)) return { kind: "일자리", run: () => go("jobs") };
+  if (/유치원/.test(s)) return { kind: "유치원", run: () => go("kinders") };
+  if (/어린이집|보육/.test(s)) return { kind: "어린이집", run: () => go("cares") };
   if (/방학|캠프|돌봄/.test(s)) return { kind: "방학", run: () => go("vacation") };
   const evCond = () => { const r = askRange(s), f = { range: r, free: /무료|공짜|공짜로/.test(s), paid: /유료/.test(s) && !/무료/.test(s), indoor: /실내|실내에서|안에서\s*놀/.test(s) }; return r || f.free || f.paid || f.indoor ? f : null; };
   if (/도서관/.test(s) && /프로그램|강좌|행사|체험|수업|교실/.test(s)) return { kind: "행사", run: () => { evTab = "lib"; evGo(evCond()); } };
-  if (/도서관|열람실|빈자리|좌석|(?<!일)자리|책\s*빌리|대출/.test(s) && !/일자리|알바|채용/.test(s)) return { kind: "도서관", run: () => go("library") };
-  if (/책|그림책|추천\s*도서/.test(s)) return { kind: "책", run: () => go("books") };
-  if (/행사|축제|공연|전시|체험|놀\s*곳|갈\s*곳|갈\s*데|갈만|갈\s*만|놀러|나들이|주말|놀이|실내|데리고|뭐\s*하지|프로그램|강좌|교육|크리스마스|성탄|어린이날/.test(s)) return { kind: "행사", run: () => { evTab = /프로그램|강좌|교육|도서관/.test(s) ? "lib" : "city"; evGo(evCond()); } };
+  if (/도서관|열람실|빈자리|좌석|(?<!일)자리|책\s*빌리|대출/.test(s) && !/일자리|알바|채용|산책/.test(s)) return { kind: "도서관", run: () => go("library") };
+  if (/(?<!산)책|그림책|추천\s*도서|동화/.test(s)) return { kind: "책", run: () => go("books") };
+  if (/행사|축제|공연|전시|체험|놀\s*곳|갈\s*곳|갈\s*데|갈만|갈\s*만|놀러|나들이|주말|놀이|실내|데리고|뭐\s*하지|뭐\s*할까|프로그램|강좌|교육|크리스마스|성탄|어린이날|뮤지컬|연극|인형극|마술|콘서트|썰매|스케이트장|키즈\s*카페|박물관|미술관|과학관|체험관|동물원|수목원|식물원|놀이터|공원|산책|나들이/.test(s)) return { kind: "행사", run: () => { evTab = /프로그램|강좌|교육|도서관/.test(s) ? "lib" : "city"; evGo(evCond()); } };
   if (/유치원/.test(s)) return { kind: "유치원", run: () => go("kinders") };
   if (/어린이집|보육/.test(s)) return { kind: "어린이집", run: () => go("cares") };
   if (/혜택|지원금|수당|지원|바우처|출산|임신|이용권|첫만남|부모\s*급여|양육/.test(s)) return { kind: "혜택", run: () => go("bene") };
@@ -3931,6 +3935,94 @@ function askParse(q) {
   if (/일자리|알바|채용|부업/.test(s)) return { kind: "일자리", run: () => go("jobs") };
   if (/운동|체육|수영|태권도|축구|스포츠|줄넘기|발레|체조|농구|배드민턴|인라인|스케이트|클라이밍|합기도|검도/.test(s)) return { kind: "운동", run: () => go("sports") };
   return null;
+}
+// 2026-12-20 자연스러운 검색 1단계 — 오타·음성 인식 보정(규칙으로 못 찾을 때만), 인사, 실제 자료로 한두 문장 대답 (모두 기기 안에서, 저장·전송 없음)
+const ASK_VOCAB = ["급식", "빈자리", "도서관", "소아과", "유치원", "어린이집", "약국", "주말", "행사", "응급실", "열람실", "미세먼지", "날씨", "일자리", "학원", "축제", "공연", "지원금", "병원", "피부과", "이비인후과", "소아청소년과", "체험", "방학", "수영", "태권도", "해열제", "예방접종", "점심", "학교", "어린이", "놀이"];
+function askJamo(c) { const k = c.charCodeAt(0) - 0xAC00; return k < 0 || k > 11171 ? null : [Math.floor(k / 588), Math.floor(k % 588 / 28), k % 28]; }
+function askNear(w, v) {   // 같은 길이에서 한 글자만 다르고, 그 글자도 초성·중성·종성 중 둘이 같을 때 (급씩→급식, 비자리→빈자리, 도서간→도서관)
+  if (w.length !== v.length || w === v) return false;
+  const d = [...w].map((c, i) => [c, v[i]]).filter(([x, y]) => x !== y); if (d.length !== 1) return false;
+  const a = askJamo(d[0][0]), b = askJamo(d[0][1]); return !!(a && b) && a.filter((x, i) => x === b[i]).length >= 2;
+}
+function askNorm(q) {
+  let s = String(q || "").replace(/[ㅠㅜㅋㅎ]+/g, " ").replace(/([가-힣])여(?=[\s?!.]|$)/g, "$1요").replace(/[?!.~]+/g, " ").replace(/\s+/g, " ").trim();
+  if (typeof nxVoiceFix === "function") s = nxVoiceFix(s);
+  return s.split(" ").map(w => { const m = w.match(/^(.+?)(에서|으로|은|는|이|가|을|를|에|도|요|로|좀)?$/); const b = m[1], tail = m[2] || "";
+    if (b.length < 2 || b.length > 6 || ASK_VOCAB.includes(b)) return w; const v = ASK_VOCAB.find(x => askNear(b, x)); return v ? v + tail : w; }).join(" ");
+}
+const ASK_TALK = [[/^(안녕|안녕하세요|하이|반가워|헬로)/, () => "안녕하세요, {{name}} 아이랑이에요. 병원, 약국, 행사, 급식처럼 궁금한 걸 편하게 물어보세요."],
+  [/고마워|고맙|감사/, () => "천만에요. 또 궁금한 게 있으면 언제든 물어보세요."],
+  [/(너|넌|당신)\s*(는|은)?\s*(누구|뭐야|뭐니)|이름이?\s*뭐/, () => "저는 {{name}} 아이랑이에요. 동네 병원·약국·행사·학교 정보를 실제 기관 자료로 찾아 드려요."],
+  [/뭐\s*(할\s*수|물어볼\s*수)|어떻게\s*써|사용법|도움말/, () => "예를 들어 '일요일에 여는 소아과', '이번 주말 무료 행사', '내일 급식 뭐야'처럼 물어보세요."]];
+function askUnderstand(q) {
+  const raw = String(q || "").replace(/\s+/g, " ").trim(); if (!raw) return null;
+  const hit = askParse(raw); if (hit) return hit;
+  const t = ASK_TALK.find(([re]) => re.test(raw)); if (t && raw.length <= 20) return { kind: "대화", run: () => {}, say: t[1] };
+  const n = askNorm(raw); return n !== raw ? askParse(n) : null;
+}
+function askJo(w, a, b) { const c = String(w || "").trim().slice(-1), k = c.charCodeAt(0) - 0xAC00; return w + (k >= 0 && k <= 11171 && k % 28 ? a : b); }
+function askHm(t) {   // "2230" → "밤 10시 반", "2500" → "새벽 1시"
+  let h = +String(t).slice(0, 2), m = +String(t).slice(2, 4); const nx = h >= 24; if (nx) h -= 24;
+  const ap = nx || h < 5 ? "새벽" : h < 12 ? "오전" : h < 18 ? "오후" : "밤", hh = h % 12 === 0 ? 12 : h % 12;
+  return `${ap} ${hh}시${m === 30 ? " 반" : m ? ` ${m}분` : ""}`;
+}
+function askSpan(v) { if (!v || v.length < 8) return ""; const a = v.slice(0, 4), b = v.slice(4, 8); return (a === "0000" && (b === "2400" || b === "2359")) ? "24시간" : `${askHm(a)}부터 ${askHm(b)}까지`; }
+function askOpenLineX(x) { const v = x.h && x.h[(new Date().getDay() + 6) % 7]; return v && v.length >= 8 ? "오늘 " + askSpan(v) : ""; }
+function askOpenLine(x) { const t = hsToday(x); return t && t.text ? t.text.replace("오늘 ", "오늘 ").replace(/~/, "부터 ") + "까지" : ""; }
+function askPick(list) { return list.slice().sort((a, b) => { const c = x => { const v = x.h && x.h[(new Date().getDay() + 6) % 7]; return v && v.length >= 8 ? +v.slice(4, 8) : 0; }; return c(b) - c(a); })[0]; }
+async function askSay(kind, q) {
+  const s = q || "";
+  if (kind === "병원" || kind === "약국") {
+    if (!HOSP) { try { await loadHosp(); } catch (e) {} } if (!HOSP || HOSP.err) return `${kind} 목록을 열었어요.`;
+    if (hsTab === "er") { const L = (HOSP.er || []).filter(x => hsGu === "전체" || x.g === hsGu);
+      return `위급하면 망설이지 말고 119에 먼저 전화하세요. {{name}} 응급실은 ${L.length}곳이에요${L[0] ? `. 목록 맨 위는 ${L[0].n}이에요` : ""}.`; }
+    const ph = hsTab === "pharm", wi = (new Date().getDay() + 6) % 7;
+    let L = (ph ? HOSP.pharm : HOSP.clinics) || [];
+    if (!ph && hsDept !== "전체") L = L.filter(x => (x.d || []).includes(hsDept));
+    if (hsQ) L = L.filter(x => (x.n + " " + (x.a || "")).includes(hsQ));
+    if (hsGu !== "전체") L = L.filter(x => x.g === hsGu);
+    const late = (t, h) => t && t.length >= 8 && (+t.slice(4) >= h || +t.slice(4) < +t.slice(0, 4));
+    const f = ph ? hsPf : hsOf.replace(/^\S+\s/, "");
+    const F = { "지금 진료 중": x => (hsToday(x) || {}).open, "지금 영업": x => (hsToday(x) || {}).open, "일요일": x => x.h && !!x.h[6], "공휴일": x => x.h && !!x.h[7],
+      "밤 8시 이후": x => x.h && x.h.slice(0, 5).some(t => late(t, 2000)), "밤 9시 이후": x => x.h && x.h.slice(0, 5).some(t => late(t, 2100)) };
+    if (F[f]) L = L.filter(F[f]);
+    const what = ph ? "약국" : hsDept !== "전체" ? (hsDept === "소아청소년과" ? "소아과" : hsDept) : "병원";
+    const when = { "지금 진료 중": "지금 진료 중인", "지금 영업": "지금 문 연", "일요일": "일요일에 여는", "공휴일": "공휴일에 여는", "밤 8시 이후": "밤 8시 넘어서도 하는", "밤 9시 이후": "밤 9시 넘어서도 하는" }[f] || "";
+    const where = hsQ && hsAreaNote ? `${hsQ} 근처 ` : hsGu !== "전체" ? `${hsGu} ` : "";
+    const safe = typeof hsSafeAt !== "undefined" && hsSafeAt && Date.now() - hsSafeAt < 5000 ? "열이 아주 높거나 아이가 축 처지고 숨쉬기 힘들어하면 바로 119나 응급실로 가세요. " : "";
+    if (!L.length) return `${safe}${askJo(`${where}${when ? when + " " : ""}${what}`, "은", "는")} 지금 자료로는 찾지 못했어요.${f !== "전체" ? " 조건을 풀어서 전체 목록을 보시거나, 응급실 정보를 확인해 보세요." : ""}`;
+    const sun = f === "일요일" || f === "공휴일", di = f === "공휴일" ? 7 : 6;
+    const top = sun ? L.slice().sort((a, b) => (+(b.h[di] || "0000").slice(4, 8)) - (+(a.h[di] || "0000").slice(4, 8)))[0] : askPick(L);
+    const hrs = sun ? `${f} ${askSpan(top.h[di])}` : askOpenLineX(top), most = L.length > 1 && hrs && !/24시간/.test(hrs);
+    const label = askJo(`${where}${when ? when + " " : ""}${what}`, "은", "는"), kind2 = ph ? "영업시간" : "진료시간";
+    const ex = !top ? "" : most ? `그중 제일 늦게까지 하는 곳은 ${top.n}, ${hrs}예요.` : hrs ? `예를 들면 ${top.n}, ${/24시간/.test(hrs) ? hrs.replace("24시간", "24시간 열어") + "요" : hrs + "예요"}.` : `예를 들면 ${top.n}이 있어요.`;
+    return `${safe}${label} ${L.length}곳이에요. ${ex} ${kind2}은 바뀔 수 있으니 가기 전에 전화로 확인해 주세요.`.replace(/\s+/g, " ");
+  }
+  if (kind === "행사") {
+    const f = typeof evCur === "function" ? evCur() : null, lib = typeof evTab !== "undefined" && evTab === "lib";
+    const base = lib ? ((EVENTS && EVENTS.lib) || []).filter(e => (e.end || e.start) >= isoToday()) : cityEvents();
+    const L = typeof evApply === "function" ? evApply(base, f) : base;
+    const place = (s.match(/키즈\s*카페|박물관|미술관|과학관|동물원|수목원|식물원|놀이터|공원|체험관|썰매장|스케이트장/) || [])[0];
+    const pre = place ? `${place} 같은 장소 목록은 아직 없어서, 대신 아이랑 갈 만한 행사를 찾아봤어요. ` : "";
+    const t0 = isoToday(), md = d => `${+d.slice(5, 7)}월 ${+d.slice(8, 10)}일`, dd = d => d === t0 ? "오늘" : md(d);
+    const span = f && f.range ? (f.range.from === f.range.to ? dd(f.range.from) : /주말/.test(f.range.label) && f.range.from === t0 ? "오늘(주말)" : `${dd(f.range.from)}부터 ${md(f.range.to)}까지`) + " " : "";
+    const what = `${f && f.free ? "무료 " : ""}${lib ? "도서관 프로그램" : f && f.free ? "행사" : "아이랑 갈 만한 행사"}`;
+    if (!L.length) return `${pre}${span}${askJo(what, "은", "는")} 지금 자료에 없어요. 조건을 풀면 전체 행사를 볼 수 있어요.`;
+    const nm = e => e.title.replace(/^\[[^\]]*\]\s*/, "").split(/\s*[<〈(]/)[0].trim().slice(0, 24);
+    const names = [...new Set(L.map(nm).filter(Boolean))].slice(0, 2), fr = L.filter(e => e.free === true).length;
+    return `${pre}${span}${askJo(what, "은", "는")} ${L.length}개${fr && !(f && f.free) ? `, 그중 무료가 ${fr}개` : ""}예요. ${names.join(", ")} 같은 게 있어요.`;
+  }
+  if ((kind === "급식" || kind === "학사") && /^#kid\/new/.test(location.hash)) return `우리 아이 학교를 먼저 골라 주시면 ${kind === "급식" ? "급식표" : "학교 일정"}를 바로 보여 드릴게요.`;
+  const M = { 급식: "우리 아이 급식표를 열었어요.", 학사: "학교 일정을 열었어요.", 도서관: "도서관 열람실 빈자리를 열었어요. 좌석은 1시간마다 갱신돼요.", 책: "아이들이 많이 빌리는 책을 열었어요.",
+    방학: "방학 때 갈 만한 프로그램을 모아 놨어요.", 유치원: "유치원 목록을 열었어요. 빈자리와 원비를 볼 수 있어요.", 어린이집: "어린이집 목록을 열었어요.", 혜택: "받을 수 있는 지원 혜택을 열었어요.",
+    학원: "학원과 수강료를 볼 수 있게 열었어요.", 일자리: "채용 공고를 열었어요.", 운동: "아이 운동 교실을 열었어요." };
+  return M[kind] || `${kind} 정보를 열었어요.`;
+}
+let askShowT = 0;
+function askShow(t) {
+  let b = document.getElementById("nxAns");
+  if (!b) { b = document.createElement("div"); b.id = "nxAns"; b.setAttribute("role", "status"); b.onclick = () => b.classList.remove("on"); document.body.appendChild(b); }
+  b.innerHTML = `<span class="nx-ans-ic">✦</span><span>${esc(t)}</span>`; b.classList.add("on"); clearTimeout(askShowT); askShowT = setTimeout(() => b.classList.remove("on"), Math.min(14000, 4000 + t.length * 70));
 }
 function askNav(route, view) { if (location.hash === "#" + route) view(); else go(route); }
 // 행사 조건은 그 화면 기록(history.state)에 붙여 둠 → 뒤로·앞으로 가도 조건이 유지되고, 다른 길로 들어오면 조건 없이 보임
@@ -3943,9 +4035,11 @@ function evApply(list, f) {
 }
 function askGo(q) {
   q = String(q || "").trim(); if (!q) return;
-  const hit = askParse(q);
+  const hit = askUnderstand(q);
   const said = typeof nxVoiceQ !== "undefined" && nxVoiceQ; if (said) nxVoiceQ = false;
-  if (hit) { askMiss = ""; trackEvent("검색-" + hit.kind); hit.run(); if (said) nxTalk(hit.say ? hit.say() : `${hit.kind} 정보를 보여 드릴게요.`); return; }
+  if (hit) { askMiss = ""; trackEvent("검색-" + hit.kind); hit.run();
+    setTimeout(() => Promise.resolve(hit.say ? hit.say() : askSay(hit.kind, q)).then(t => { if (!t) return; askShow(t); if (said) nxTalk(t); })
+      .catch(() => { if (said) nxTalk(`${hit.kind} 정보를 보여 드릴게요.`); }), 60); return; }
   askMiss = q; trackEvent("검색-못찾음"); if (said) { nxTalk("아직 못 알아들었어요. 다른 말로 다시 물어봐 주세요."); setTimeout(() => { const i = document.getElementById("nxAskIn"); if (i) { i.value = q; } toast(`"${q}"(이)라고 들었어요 · 고쳐서 다시 눌러 주세요`); }, 150); }
   const box = document.getElementById("askMiss"); if (box) box.innerHTML = askMissHtml(); else render();
 }
