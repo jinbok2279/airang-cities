@@ -496,7 +496,7 @@ body.nx .lift{background:linear-gradient(165deg,#ffffff14,#ffffff05 60%,#0000001
 body.nx .btn-3d{box-shadow:inset 0 1px 0 #ffffffa0,0 3px 0 #7fae43,0 10px 18px -8px #8fd24f66!important}
 body.nx .btn-soft{background:linear-gradient(180deg,#ffffff1a,#ffffff08)!important;box-shadow:inset 0 1px 0 #ffffff26,0 3px 0 #00000055!important}
 {{/if}}
-#nxAns{position:fixed;left:50%;bottom:calc(138px + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);width:min(calc(100% - 28px),560px);z-index:60;display:flex;gap:10px;align-items:flex-start;padding:13px 15px;border-radius:18px;background:rgba(14,30,24,.94);border:1px solid rgba(190,255,120,.35);color:#eaf7e4;font-size:14.5px;line-height:1.55;box-shadow:0 12px 32px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}#nxAns.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}#nxAns .nx-ans-ic{color:#c4f56a;font-weight:800;flex:0 0 auto}
+#nxAns{position:fixed;left:50%;bottom:calc(138px + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);width:min(calc(100% - 28px),560px);z-index:60;display:flex;gap:10px;align-items:flex-start;padding:13px 15px;border-radius:18px;background:rgba(14,30,24,.94);border:1px solid rgba(190,255,120,.35);color:#eaf7e4;font-size:14.5px;line-height:1.55;box-shadow:0 12px 32px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}#nxAns.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}#nxAns .nx-ans-heard{display:block;color:#9fd8a8;font-size:12.5px;margin-bottom:3px}#nxAns .nx-ans-ic{color:#c4f56a;font-weight:800;flex:0 0 auto}
 </style>
 <script>
 // 방문 통계(GoatCounter): NEXT 미리보기(next.airang-all.pages.dev)에서는 끔 — GPT·사용자 결정 2026-12-18. 운영·기존 미리보기는 그대로.
@@ -1477,7 +1477,7 @@ async function nxSay() {
 }
 function nxMic() {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition, btn = document.getElementById("nxMicBtn"), inp = document.getElementById("nxAskIn");
-  if (nxRec) { try { nxRec.stop(); } catch (e) {} return; }
+  if (nxRec) { if (nxRec._live && nxRec._finish) { nxRec._finish(); return; } try { nxRec.abort ? nxRec.abort() : nxRec.stop(); } catch (e) {} nxRec = null; }   // 듣는 중이면 멈춤, 남은 찌꺼기면 정리하고 새로 시작
   if (!SR || devInfo().inApp) {
     const d = devInfo(), box = document.createElement("div"); box.className = "nx-sheet";
     box.innerHTML = `<div class="nx-sheet-in" role="dialog" aria-label="음성 입력 안내"><b>🎙 여기서는 말로 묻기가 안 돼요</b>
@@ -1493,17 +1493,38 @@ function nxMic() {
       <div><button class="nx-wa" onclick="this.closest('.nx-sheet').remove()">닫기</button><button class="nx-wa strong" onclick="store('edu.micOk','1');this.closest('.nx-sheet').remove();nxMic()">말하기 시작</button></div></div>`;
     box.onclick = e => { if (e.target === box) box.remove(); }; document.body.appendChild(box); return;
   }
-  if (window.speechSynthesis) speechSynthesis.cancel();
-  const r = new SR(); r.lang = "ko-KR"; r.interimResults = true; r.maxAlternatives = 5; nxRec = r; let alts = [];
-  const ph = inp.placeholder; let got = "";
-  btn.classList.add("on"); inp.placeholder = "듣고 있어요… 말씀해 주세요";
-  r.onresult = e => { const R = Array.from(e.results); got = R.map(x => x[0].transcript).join(""); inp.value = got;
-    const last = R[R.length - 1]; if (last && last.isFinal) alts = Array.from(last).map(a => R.slice(0, -1).map(x => x[0].transcript).join("") + a.transcript); };
-  r.onerror = e => { if (e.error === "not-allowed" || e.error === "service-not-allowed") toast("마이크 권한이 꺼져 있어요. 브라우저 설정에서 허용해 주세요"); else if (e.error === "no-speech") toast("소리가 들리지 않았어요. 다시 눌러 말해 주세요"); };
-  r.onend = () => { nxRec = null; btn.classList.remove("on"); inp.placeholder = ph;
-    if (!got.trim()) return; const q = nxVoicePickQ(alts.length ? alts : [got]); trackEvent("NX-음성질문"); nxVoiceQ = true; nxHeard = q;
-    inp.value = ""; if ((location.hash || "#home") !== "#home" && askUnderstand(q)) askGo(q); else if ((location.hash || "#home") !== "#home") { location.hash = "#home"; setTimeout(() => askGo(q), 120); } else askGo(q); };
-  try { r.start(); } catch (e) { nxRec = null; btn.classList.remove("on"); inp.placeholder = ph; }
+  // 2026-12-21: 두 번째부터 안 들리던 문제 — 안드로이드는 '끝' 신호(onend)가 안 올 때가 있어, 끝 신호 없이도 앱이 스스로 마무리하고
+  // 이전 듣기가 남아 있으면 정리한 뒤 새로 시작. 대답 소리가 나오는 중이면 끊고 잠깐 뒤에 마이크를 켬
+  const talking = (window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending)) || (nxAudio && !nxAudio.paused);
+  if (window.speechSynthesis) speechSynthesis.cancel(); if (nxAudio) { try { nxAudio.pause(); } catch (e) {} nxAudio = null; }
+  const ph = inp.dataset.ph || (inp.dataset.ph = inp.placeholder);
+  btn.classList.add("on"); inp.placeholder = "듣고 있어요… 말씀해 주세요"; inp.value = "";
+  const go1 = tries => {
+    const r = new SR(); r.lang = "ko-KR"; r.interimResults = true; r.maxAlternatives = 5; nxRec = r; r._live = true; let alts = [], got = "", done = false, heardAny = false;
+    const merge = list => { const P = []; list.forEach(t => { t = String(t || "").trim(); if (!t) return; const k = P.length - 1;
+        if (k >= 0 && t.replace(/\s/g, "").startsWith(P[k].replace(/\s/g, ""))) P[k] = t; else if (!P.some(x => x.replace(/\s/g, "").includes(t.replace(/\s/g, "")))) P.push(t); });
+      return P.join(" "); };
+    const finish = () => { if (done) return; done = true; r._live = false; clearTimeout(quiet); clearTimeout(hardStop);
+      try { r.abort ? r.abort() : r.stop(); } catch (e) {}
+      if (nxRec === r) nxRec = null; btn.classList.remove("on"); inp.placeholder = ph;
+      if (!got.trim()) return; const q = nxVoicePickQ(alts.length ? alts : [got]); trackEvent("NX-음성질문"); nxVoiceQ = true; nxHeard = q;
+      inp.value = ""; if ((location.hash || "#home") !== "#home" && askUnderstand(q)) askGo(q); else if ((location.hash || "#home") !== "#home") { location.hash = "#home"; setTimeout(() => askGo(q), 120); } else askGo(q); };
+    const soft = () => { try { r.stop(); } catch (e) {} setTimeout(finish, 450); };   // 멈춤 요청 뒤 끝 신호가 안 와도 0.45초 뒤 마무리
+    let quiet = 0, hardStop = setTimeout(soft, 12000);
+    r._finish = soft;
+    r.onresult = e => { heardAny = true; const R = Array.from(e.results); got = merge(R.map(x => x[0].transcript)); inp.value = got;
+      const last = R[R.length - 1]; if (last && last.isFinal) alts = Array.from(last).map(a => merge(R.slice(0, -1).map(x => x[0].transcript).concat(a.transcript)));
+      clearTimeout(quiet); quiet = setTimeout(soft, last && last.isFinal ? 700 : 1600); };
+    r.onerror = e => {
+      if (!heardAny && tries < 1 && (e.error === "aborted" || e.error === "audio-capture" || e.error === "network")) { done = true; clearTimeout(quiet); clearTimeout(hardStop); if (nxRec === r) nxRec = null; setTimeout(() => go1(tries + 1), 500); return; }   // 마이크가 아직 안 풀렸으면 한 번 더
+      const m = { "not-allowed": "마이크 권한이 꺼져 있어요. 브라우저 설정에서 마이크를 허용해 주세요", "service-not-allowed": "마이크 권한이 꺼져 있어요. 브라우저 설정에서 마이크를 허용해 주세요",
+        "no-speech": "소리가 들리지 않았어요. 마이크 버튼을 누르고 바로 말해 주세요", "audio-capture": "마이크를 찾지 못했어요. 다른 앱이 마이크를 쓰고 있지 않은지 확인해 주세요",
+        network: "음성 인식이 인터넷 연결 때문에 멈췄어요. 잠시 뒤 다시 해 보시거나 글로 써 주세요", "language-not-supported": "이 기기에서 한국어 음성 인식이 안 돼요. 키보드의 마이크 버튼을 써 주세요" }[e.error];
+      if (m) toast(m); trackEvent("NX-음성오류-" + e.error); finish(); };
+    r.onend = () => finish();
+    try { r.start(); } catch (e) { if (tries < 1) { done = true; clearTimeout(hardStop); if (nxRec === r) nxRec = null; setTimeout(() => go1(tries + 1), 500); } else { toast("마이크를 켜지 못했어요. 다시 눌러 주세요"); finish(); } }
+  };
+  setTimeout(() => go1(0), talking ? 350 : 0);
 }
 
 // 카톡·네이버 등 앱 안 브라우저: 음성·알림·홈 화면 추가가 안 되므로 크롬(아이폰은 사파리)으로 넘기는 띠
@@ -4019,10 +4040,10 @@ async function askSay(kind, q) {
   return M[kind] || `${kind} 정보를 열었어요.`;
 }
 let askShowT = 0;
-function askShow(t) {
+function askShow(t, heard) {
   let b = document.getElementById("nxAns");
   if (!b) { b = document.createElement("div"); b.id = "nxAns"; b.setAttribute("role", "status"); b.onclick = () => b.classList.remove("on"); document.body.appendChild(b); }
-  b.innerHTML = `<span class="nx-ans-ic">✦</span><span>${esc(t)}</span>`; b.classList.add("on"); clearTimeout(askShowT); askShowT = setTimeout(() => b.classList.remove("on"), Math.min(14000, 4000 + t.length * 70));
+  b.innerHTML = `<span class="nx-ans-ic">✦</span><span>${heard ? `<small class="nx-ans-heard">🎙 들은 말: “${esc(heard)}”</small>` : ""}${esc(t)}</span>`; b.classList.add("on"); clearTimeout(askShowT); askShowT = setTimeout(() => b.classList.remove("on"), Math.min(14000, 4000 + t.length * 70));
 }
 function askNav(route, view) { if (location.hash === "#" + route) view(); else go(route); }
 // 행사 조건은 그 화면 기록(history.state)에 붙여 둠 → 뒤로·앞으로 가도 조건이 유지되고, 다른 길로 들어오면 조건 없이 보임
@@ -4038,7 +4059,7 @@ function askGo(q) {
   const hit = askUnderstand(q);
   const said = typeof nxVoiceQ !== "undefined" && nxVoiceQ; if (said) nxVoiceQ = false;
   if (hit) { askMiss = ""; trackEvent("검색-" + hit.kind); hit.run();
-    setTimeout(() => Promise.resolve(hit.say ? hit.say() : askSay(hit.kind, q)).then(t => { if (!t) return; askShow(t); if (said) nxTalk(t); })
+    setTimeout(() => Promise.resolve(hit.say ? hit.say() : askSay(hit.kind, q)).then(t => { if (!t) return; askShow(t, said ? q : ""); if (said) nxTalk(t); })
       .catch(() => { if (said) nxTalk(`${hit.kind} 정보를 보여 드릴게요.`); }), 60); return; }
   askMiss = q; trackEvent("검색-못찾음"); if (said) { nxTalk("아직 못 알아들었어요. 다른 말로 다시 물어봐 주세요."); setTimeout(() => { const i = document.getElementById("nxAskIn"); if (i) { i.value = q; } toast(`"${q}"(이)라고 들었어요 · 고쳐서 다시 눌러 주세요`); }, 150); }
   const box = document.getElementById("askMiss"); if (box) box.innerHTML = askMissHtml(); else render();
