@@ -294,6 +294,14 @@ def main():
 
 def finish(now, place, w, src):
     ymd = now.strftime("%Y-%m-%d")
+    if src != "kma":   # 오늘 기상청 날씨를 이미 받아 뒀으면 그게 더 정확하니 그대로 둠 (Open-Meteo는 오늘 날씨가 없을 때만)
+        try:
+            prev = json.load(open(os.environ.get("PREV", ""), encoding="utf-8"))
+            if prev.get("date") == ymd and not prev.get("src"):
+                print("  오늘 기상청 날씨가 이미 있어 그대로 둡니다 (Open-Meteo 안 씀)")
+                return 0
+        except (OSError, ValueError):
+            pass
     air = air_forecast(ymd, place["region"])
     if not air.get("pm10"):
         air = {**air_now(place["stations"]), **air}

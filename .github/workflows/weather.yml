@@ -47,7 +47,7 @@ jobs:
           print(' '.join(n+':'+d for n,d in sorted(ps,key=lambda x:age(x[1]))))")
           one() {   # 도시 하나: 자기 폴더에서 돌려서 output 이 섞이지 않게
             c=${1%%:*}; d=${1##*:}; w=$(mktemp -d); ln -s "$PWD"/*.py "$w"/; mkdir -p "$w/output"
-            (cd "$w" && CITY=$c python -u weather.py > log.txt 2>&1); cat "$w/log.txt"
+            (cd "$w" && CITY=$c PREV="$PWD/data/$d/weather.json" python -u weather.py > log.txt 2>&1); cat "$w/log.txt"
             [ -f "$w/output/weather.json" ] && mkdir -p data/$d && cp "$w/output/weather.json" data/$d/ || echo "::warning::$c 날씨 실패"
             rm -rf "$w"
           }
