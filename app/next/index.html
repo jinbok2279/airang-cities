@@ -1198,7 +1198,7 @@ function viewHomeNX() {
 }
 function viewTownNX() {
   const card = (k, f) => `<button class="nx-dest" onclick="nxOpen('${k}')"><img src="${NXI(f.ext)}" alt="" loading="lazy" decoding="async" width="900" height="538"><b>${f.name}</b><small>${f.rooms.map(r => r[0]).join(" · ")}</small></button>`;
-  const life = [["지원 혜택", "go('bene')", "benefits_gift"], ["일자리", "go('jobs')", "job_briefcase"], ["동네 할인", "go('deals')", "deal_tag"], ["운동교실", "go('sports')", "sports_class"], ["방학 모음", "go('vacation')", NX_VAC]];
+  const life = [["지원 혜택", "go('bene')", "benefits_gift"], ["일자리", "go('jobs')", "job_briefcase"], ["동네 할인", "go('deals')", "deal_tag"], ["운동교실", "go('sports')", "sports_class"], ["방학 모음", "go('vacation')", NX_VAC], ["인기 도서 순위", "go('books')", "book_open"], ["도서관 찾기", "go('library')", "library_books"]];
   const row = ([l, a, ic]) => `<button class="nx-item" onclick="trackEvent('NX-동네-${l}');${a}">${ic ? `<img src="${NXC(ic)}" alt="" width="36" height="36">` : `<span class="nx-ic">${l[0]}</span>`}<b>${l}</b><span class="nx-go">›</span></button>`;
   $view.innerHTML = `${nxHead("동네")}${nxScene({ eye: "{{name}} · 동네", title: "우리 동네<br>생활 공간", sub: "건물을 눌러 공간으로 들어가 보세요." })}
     <main class="nx-work"><div class="nx-ph"><div class="nx-kicker">공간 탐색</div><h2>어느 공간으로 갈까요?</h2></div>
@@ -1621,7 +1621,7 @@ function nxFamily() {
   if (!ks.length) return `<section class="nx-mag">${nxSecH("우리 가족의 하루")}<div class="nx-card">
       ${nxRow("child_backpack", "급식·학교 일정", "아이 학교를 고르면 여기에 떠요", "아이 정보는 이 휴대폰에만 저장돼요 · 안 해도 돼요", "go('kid/new')")}
       ${nxRow("night_clinic", "지금", "진료 중인 소아과 보기", "등록 진료시간 기준", "go('hospnow')")}
-      ${nxRow("library_books", "도서관", (nxBldLine("library").t || "열람실 좌석 보기"), SEATS && (SEATS.updated_at || "").slice(0, 10) === isoToday() ? SEATS.updated_at.slice(11, 16) + " 기준 · 용인시도서관" : "좌석은 09~22시에 1시간마다 갱신돼요", "go('library')")}</div></section>`;
+      ${nxLibRow()}</div></section>`;
   const i = Math.min(+store("edu.nxKid") || 0, ks.length - 1), k = ks[i], sc = kidSchool(k);
   const pills = ks.length > 1 ? `<div class="nx-kids">${ks.map((x, j) => `<button class="${j === i ? "on" : ""}" onclick="nxPickKid(${j})" aria-pressed="${j === i}">${esc(x.name)}</button>`).join("")}</div>` : "";
   const nl = nextLunch(sc.code), dish = nl ? nl.meal[2].slice(0, 3).map(d => d[0].replace(/\([^)]*\)|[0-9.*]+$/g, "").trim()).join(" · ") : "";
@@ -1655,6 +1655,13 @@ function nxVacProg() {
   return `<section class="nx-mag">${nxSecH("방학 시즌 도서관 프로그램", "방학 모음", "go('vacation')")}<div class="nx-card">
     ${L.map(e => nxRow(NX_VAC, `${esc(e.lib || "도서관")} · ${esc(st(e))}`, esc(e.title.replace(/^.*?도서관\s*\d+월\s*특성화\s*프로그램\s*/, "")), `${md(e.start)}~${md(e.end || e.start)} · ${esc((e.target || "").slice(0, 18))}${e.free === true ? " · 무료" : ""}`, `window.open('${esc(e.link)}','_blank','noopener')`)).join("")}</div>
     <p class="nx-src">방학 날짜는 학교마다 달라요 · {{name}} 도서관 강좌 자료</p></section>`;
+}
+// 2026-12-21: 홈 '도서관' 줄 — 좌석 자료가 있으면 빈자리, 없으면 '오늘 여는 도서관 N곳'(운영시간·휴관일 기준). 인기 도서로 가는 길도 함께
+function nxLibRow() {
+  const seat = nxBldLine("library").t, fresh = SEATS && (SEATS.updated_at || "").slice(0, 10) === isoToday();
+  if (seat && fresh) return nxRow("library_books", "도서관", seat, SEATS.updated_at.slice(11, 16) + " 기준 · 인기 도서 순위도 있어요", "go('library')");
+  const L = allLibs(), open = L.filter(l => !closedToday(l)).length;
+  return nxRow("library_books", "오늘 여는 도서관", L.length ? (open ? `${open}곳 · 전체 ${L.length}곳` : "오늘은 모두 쉬어요") : "도서관 찾기", "운영시간·휴관일 · 초등·청소년 인기 도서 순위", "go('library')");
 }
 function nxShortcuts() {
   const T = [["유치원", "go('kinders')", "kindergarten"], ["어린이집", "go('cares')", "daycare"], ["학원", "go('acas')", "academy"], ["약국", "NX_ACT.pharm()", "pharmacy"],
