@@ -1409,8 +1409,9 @@ function nxSpeakable(t) {
     .replace(/([\d도시분원])\s*~\s*(?=[\d영])/g, "$1에서 ").replace(/~/g, " ").replace(/(\d)\s*%/g, "$1퍼센트").replace(/(\d)\s*㎍/g, "$1마이크로그램")
     .replace(/[()[\]{}「」『』"“”]/g, ", ").replace(/\s*,\s*(,\s*)*/g, ", ").replace(/,\s*([.!?])/g, "$1").replace(/\s{2,}/g, " ").trim();
 }
+let nxTalkAt = 0;
 function nxTalk(t) {
-  try { if (!window.speechSynthesis) return false; speechSynthesis.cancel();
+  try { if (!window.speechSynthesis) return false; speechSynthesis.cancel(); nxTalkAt = Date.now();
     if (!nxVoiceSel) nxVoiceSel = nxVoicePick();
     const parts = nxSpeakable(t).split(/(?<=[.!?。요다죠])\s+/).map(x => x.trim()).filter(Boolean);
     const done = () => { const b = document.getElementById("nxSay"); b && b.classList.remove("on"); };
@@ -1475,6 +1476,11 @@ async function nxSay() {
   } catch (e) { nxAudio = null; }
   trackEvent("NX-읽어주기"); nxSayDevice(b);
 }
+// 2026-12-21: 음성 진단 — 주소에 ?vdebug=1 을 붙이면 마이크 단계 기록을 화면 아래에 보여 줌 (기기 안에서만, 저장·전송 없음)
+const NX_VDBG = /[?&]vdebug=1/.test(location.search); let nxVlog = [];
+function nxV(ev) { nxVlog.push(((performance.now() / 1000) | 0) + "s " + ev); nxVlog = nxVlog.slice(-14);
+  if (!NX_VDBG) return; let b = document.getElementById("nxVdbg"); if (!b) { b = document.createElement("div"); b.id = "nxVdbg"; b.style.cssText = "position:fixed;left:6px;right:6px;bottom:calc(150px + env(safe-area-inset-bottom,0px));z-index:70;background:rgba(0,0,0,.82);color:#bff;font:11px/1.45 monospace;padding:6px 8px;border-radius:8px;white-space:pre-wrap;pointer-events:none"; document.body.appendChild(b); }
+  b.textContent = "음성 진단\n" + nxVlog.join("\n"); }
 function nxMic() {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition, btn = document.getElementById("nxMicBtn"), inp = document.getElementById("nxAskIn");
   if (nxRec) { if (nxRec._live && nxRec._finish) { nxRec._finish(); return; } try { nxRec.abort ? nxRec.abort() : nxRec.stop(); } catch (e) {} nxRec = null; }   // 듣는 중이면 멈춤, 남은 찌꺼기면 정리하고 새로 시작
@@ -1496,6 +1502,7 @@ function nxMic() {
   // 2026-12-21: 두 번째부터 안 들리던 문제 — 안드로이드는 '끝' 신호(onend)가 안 올 때가 있어, 끝 신호 없이도 앱이 스스로 마무리하고
   // 이전 듣기가 남아 있으면 정리한 뒤 새로 시작. 대답 소리가 나오는 중이면 끊고 잠깐 뒤에 마이크를 켬
   const talking = (window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending)) || (nxAudio && !nxAudio.paused);
+  const recentTalk = typeof nxTalkAt !== "undefined" && Date.now() - nxTalkAt < 20000; nxV("버튼 누름" + (talking ? " (읽어주기 중)" : "") + (recentTalk ? " (방금 읽어줌)" : ""));
   if (window.speechSynthesis) speechSynthesis.cancel(); if (nxAudio) { try { nxAudio.pause(); } catch (e) {} nxAudio = null; }
   const ph = inp.dataset.ph || (inp.dataset.ph = inp.placeholder);
   btn.classList.add("on"); inp.placeholder = "듣고 있어요… 말씀해 주세요"; inp.value = "";
@@ -1504,27 +1511,33 @@ function nxMic() {
     const merge = list => { const P = []; list.forEach(t => { t = String(t || "").trim(); if (!t) return; const k = P.length - 1;
         if (k >= 0 && t.replace(/\s/g, "").startsWith(P[k].replace(/\s/g, ""))) P[k] = t; else if (!P.some(x => x.replace(/\s/g, "").includes(t.replace(/\s/g, "")))) P.push(t); });
       return P.join(" "); };
-    const finish = () => { if (done) return; done = true; r._live = false; clearTimeout(quiet); clearTimeout(hardStop);
+    const finish = () => { if (done) return; done = true; r._live = false; clearTimeout(watch); nxV("마무리: " + (got ? "“" + got + "”" : "글자 없음")); clearTimeout(quiet); clearTimeout(hardStop);
       try { r.abort ? r.abort() : r.stop(); } catch (e) {}
       if (nxRec === r) nxRec = null; btn.classList.remove("on"); inp.placeholder = ph;
       if (!got.trim()) return; const q = nxVoicePickQ(alts.length ? alts : [got]); trackEvent("NX-음성질문"); nxVoiceQ = true; nxHeard = q;
       inp.value = ""; if ((location.hash || "#home") !== "#home" && askUnderstand(q)) askGo(q); else if ((location.hash || "#home") !== "#home") { location.hash = "#home"; setTimeout(() => askGo(q), 120); } else askGo(q); };
     const soft = () => { try { r.stop(); } catch (e) {} setTimeout(finish, 450); };   // 멈춤 요청 뒤 끝 신호가 안 와도 0.45초 뒤 마무리
     let quiet = 0, hardStop = setTimeout(soft, 12000);
-    r._finish = soft;
-    r.onresult = e => { heardAny = true; const R = Array.from(e.results); got = merge(R.map(x => x[0].transcript)); inp.value = got;
+    r._finish = soft; let audioOn = false;
+    r.onstart = () => nxV("마이크 켜짐(start)"); r.onaudiostart = () => { audioOn = true; nxV("소리 받기 시작(audiostart)"); };
+    r.onspeechstart = () => nxV("말소리 감지(speechstart)"); r.onnomatch = () => nxV("알아듣지 못함(nomatch)");
+    const watch = setTimeout(() => { if (audioOn || done || heardAny || devInfo().ios) return;   // 아이폰은 소리 시작 신호를 안 줄 수 있어 감시하지 않음
+      nxV("1.5초 동안 소리 안 들어옴");
+      if (tries < 2) { done = true; clearTimeout(quiet); clearTimeout(hardStop); try { r.abort(); } catch (e) {} if (nxRec === r) nxRec = null; nxV("마이크 다시 켜기 " + (tries + 1)); setTimeout(() => go1(tries + 1), 600); }
+      else { toast("마이크가 소리를 받지 못하고 있어요. 화면을 새로고침한 뒤 다시 눌러 주세요"); trackEvent("NX-음성-소리없음"); finish(); } }, 1500);
+    r.onresult = e => { heardAny = true; clearTimeout(watch); const R = Array.from(e.results); got = merge(R.map(x => x[0].transcript)); inp.value = got;
       const last = R[R.length - 1]; if (last && last.isFinal) alts = Array.from(last).map(a => merge(R.slice(0, -1).map(x => x[0].transcript).concat(a.transcript)));
       clearTimeout(quiet); quiet = setTimeout(soft, last && last.isFinal ? 700 : 1600); };
-    r.onerror = e => {
+    r.onerror = e => { nxV("오류: " + e.error);
       if (!heardAny && tries < 1 && (e.error === "aborted" || e.error === "audio-capture" || e.error === "network")) { done = true; clearTimeout(quiet); clearTimeout(hardStop); if (nxRec === r) nxRec = null; setTimeout(() => go1(tries + 1), 500); return; }   // 마이크가 아직 안 풀렸으면 한 번 더
       const m = { "not-allowed": "마이크 권한이 꺼져 있어요. 브라우저 설정에서 마이크를 허용해 주세요", "service-not-allowed": "마이크 권한이 꺼져 있어요. 브라우저 설정에서 마이크를 허용해 주세요",
         "no-speech": "소리가 들리지 않았어요. 마이크 버튼을 누르고 바로 말해 주세요", "audio-capture": "마이크를 찾지 못했어요. 다른 앱이 마이크를 쓰고 있지 않은지 확인해 주세요",
         network: "음성 인식이 인터넷 연결 때문에 멈췄어요. 잠시 뒤 다시 해 보시거나 글로 써 주세요", "language-not-supported": "이 기기에서 한국어 음성 인식이 안 돼요. 키보드의 마이크 버튼을 써 주세요" }[e.error];
       if (m) toast(m); trackEvent("NX-음성오류-" + e.error); finish(); };
-    r.onend = () => finish();
-    try { r.start(); } catch (e) { if (tries < 1) { done = true; clearTimeout(hardStop); if (nxRec === r) nxRec = null; setTimeout(() => go1(tries + 1), 500); } else { toast("마이크를 켜지 못했어요. 다시 눌러 주세요"); finish(); } }
+    r.onend = () => { nxV("끝(end)"); finish(); };
+    nxV("시작 시도 " + (tries + 1)); try { r.start(); } catch (e) { nxV("시작 실패: " + e.message); if (tries < 1) { done = true; clearTimeout(hardStop); if (nxRec === r) nxRec = null; setTimeout(() => go1(tries + 1), 500); } else { toast("마이크를 켜지 못했어요. 다시 눌러 주세요"); finish(); } }
   };
-  setTimeout(() => go1(0), talking ? 350 : 0);
+  setTimeout(() => go1(0), talking ? 500 : recentTalk ? 250 : 0);
 }
 
 // 카톡·네이버 등 앱 안 브라우저: 음성·알림·홈 화면 추가가 안 되므로 크롬(아이폰은 사파리)으로 넘기는 띠
@@ -3984,6 +3997,7 @@ function askUnderstand(q) {
 function askJo(w, a, b) { const c = String(w || "").trim().slice(-1), k = c.charCodeAt(0) - 0xAC00; return w + (k >= 0 && k <= 11171 && k % 28 ? a : b); }
 function askHm(t) {   // "2230" → "밤 10시 반", "2500" → "새벽 1시"
   let h = +String(t).slice(0, 2), m = +String(t).slice(2, 4); const nx = h >= 24; if (nx) h -= 24;
+  if (nx && h === 0 && !m) return "밤 12시";
   const ap = nx || h < 5 ? "새벽" : h < 12 ? "오전" : h < 18 ? "오후" : "밤", hh = h % 12 === 0 ? 12 : h % 12;
   return `${ap} ${hh}시${m === 30 ? " 반" : m ? ` ${m}분` : ""}`;
 }
@@ -4029,7 +4043,7 @@ async function askSay(kind, q) {
     const span = f && f.range ? (f.range.from === f.range.to ? dd(f.range.from) : /주말/.test(f.range.label) && f.range.from === t0 ? "오늘(주말)" : `${dd(f.range.from)}부터 ${md(f.range.to)}까지`) + " " : "";
     const what = `${f && f.free ? "무료 " : ""}${lib ? "도서관 프로그램" : f && f.free ? "행사" : "아이랑 갈 만한 행사"}`;
     if (!L.length) return `${pre}${span}${askJo(what, "은", "는")} 지금 자료에 없어요. 조건을 풀면 전체 행사를 볼 수 있어요.`;
-    const nm = e => e.title.replace(/^\[[^\]]*\]\s*/, "").split(/\s*[<〈(]/)[0].trim().slice(0, 24);
+    const nm = e => e.title.replace(/^\[[^\]]*\]\s*/, "").split(/\s*[<〈(\[]/)[0].trim().slice(0, 24);
     const names = [...new Set(L.map(nm).filter(Boolean))].slice(0, 2), fr = L.filter(e => e.free === true).length;
     return `${pre}${span}${askJo(what, "은", "는")} ${L.length}개${fr && !(f && f.free) ? `, 그중 무료가 ${fr}개` : ""}예요. ${names.join(", ")} 같은 게 있어요.`;
   }
