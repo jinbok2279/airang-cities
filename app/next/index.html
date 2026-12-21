@@ -496,7 +496,7 @@ body.nx .lift{background:linear-gradient(165deg,#ffffff14,#ffffff05 60%,#0000001
 body.nx .btn-3d{box-shadow:inset 0 1px 0 #ffffffa0,0 3px 0 #7fae43,0 10px 18px -8px #8fd24f66!important}
 body.nx .btn-soft{background:linear-gradient(180deg,#ffffff1a,#ffffff08)!important;box-shadow:inset 0 1px 0 #ffffff26,0 3px 0 #00000055!important}
 {{/if}}
-#nxAns{position:fixed;left:50%;bottom:calc(138px + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);width:min(calc(100% - 28px),560px);z-index:60;display:flex;gap:10px;align-items:flex-start;padding:13px 15px;border-radius:18px;background:rgba(14,30,24,.94);border:1px solid rgba(190,255,120,.35);color:#eaf7e4;font-size:14.5px;line-height:1.55;box-shadow:0 12px 32px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}#nxAns.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}#nxAns .nx-ans-heard{display:block;color:#9fd8a8;font-size:12.5px;margin-bottom:3px}#nxAns .nx-ans-ic{color:#c4f56a;font-weight:800;flex:0 0 auto}
+#nxAns{position:fixed;left:50%;bottom:calc(138px + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);width:min(calc(100% - 28px),560px);z-index:60;display:flex;gap:10px;align-items:flex-start;padding:13px 15px;border-radius:18px;background:rgba(14,30,24,.94);border:1px solid rgba(190,255,120,.35);color:#eaf7e4;font-size:14.5px;line-height:1.55;box-shadow:0 12px 32px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}#nxAns.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}#nxAns .nx-ans-heard{display:block;color:#9fd8a8;font-size:12.5px;margin-bottom:3px}#nxAns .nx-ans-say{display:inline-block;margin:6px 0 0 6px;padding:3px 10px;border-radius:999px;border:1px solid rgba(190,255,120,.45);background:rgba(190,255,120,.12);color:#d8ff9a;font:inherit;font-size:12.5px}#nxAns .nx-ans-ic{color:#c4f56a;font-weight:800;flex:0 0 auto}
 </style>
 <script>
 // 방문 통계(GoatCounter): NEXT 미리보기(next.airang-all.pages.dev)에서는 끔 — GPT·사용자 결정 2026-12-18. 운영·기존 미리보기는 그대로.
@@ -1481,10 +1481,59 @@ const NX_VDBG = /[?&]vdebug=1/.test(location.search); let nxVlog = [];
 function nxV(ev) { nxVlog.push(((performance.now() / 1000) | 0) + "s " + ev); nxVlog = nxVlog.slice(-14);
   if (!NX_VDBG) return; let b = document.getElementById("nxVdbg"); if (!b) { b = document.createElement("div"); b.id = "nxVdbg"; b.style.cssText = "position:fixed;left:6px;right:6px;bottom:calc(150px + env(safe-area-inset-bottom,0px));z-index:70;background:rgba(0,0,0,.82);color:#bff;font:11px/1.45 monospace;padding:6px 8px;border-radius:8px;white-space:pre-wrap;pointer-events:none"; document.body.appendChild(b); }
   b.textContent = "음성 진단\n" + nxVlog.join("\n"); }
+let nxIosRec = null;
+// 2026-12-21: 말로 묻기 서버 인식 — 아이폰 사파리는 한 화면에서 두 번째부터 음성 인식이 소리를 못 받음.
+// 그래서 아이랑이 직접 짧게 녹음(말 끝나면 자동 멈춤)해서 /api/stt(Cloudflare Whisper)로 글자로 바꿈. 소리는 저장하지 않음.
+const NX_STT = { ok: null, ctx: null };
+const nxSttWanted = () => { const d = devInfo(); return d.ios || d.inApp || !(window.SpeechRecognition || window.webkitSpeechRecognition); };
+const nxSttCan = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && (window.AudioContext || window.webkitAudioContext));
+function nxSttCheck() { if (!nxSttWanted() || !nxSttCan()) return; if (NX_STT.ok === true || (NX_STT.at && Date.now() - NX_STT.at < 30000)) return; NX_STT.at = Date.now();
+  fetch("/api/stt?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(j => { NX_STT.ok = !!(j && j.ok); nxV("서버 인식 " + (NX_STT.ok ? "가능" : "꺼짐")); }).catch(() => { NX_STT.ok = false; }); }
+function nxWav(chunks, rate) {   // Float32 묶음 → 16kHz 16비트 모노 WAV
+  let n = 0; chunks.forEach(c => n += c.length); const all = new Float32Array(n); let o = 0; chunks.forEach(c => { all.set(c, o); o += c.length; });
+  const ratio = rate / 16000, m = Math.floor(all.length / ratio), pcm = new DataView(new ArrayBuffer(44 + m * 2));
+  const w = (i, t) => { for (let k = 0; k < t.length; k++) pcm.setUint8(i + k, t.charCodeAt(k)); };
+  w(0, "RIFF"); pcm.setUint32(4, 36 + m * 2, true); w(8, "WAVE"); w(12, "fmt "); pcm.setUint32(16, 16, true); pcm.setUint16(20, 1, true); pcm.setUint16(22, 1, true);
+  pcm.setUint32(24, 16000, true); pcm.setUint32(28, 32000, true); pcm.setUint16(32, 2, true); pcm.setUint16(34, 16, true); w(36, "data"); pcm.setUint32(40, m * 2, true);
+  for (let i = 0; i < m; i++) { const a = Math.floor(i * ratio), b = Math.min(all.length, Math.floor((i + 1) * ratio)); let v = 0; for (let k = a; k < b; k++) v += all[k]; v /= Math.max(1, b - a);
+    v = Math.max(-1, Math.min(1, v)); pcm.setInt16(44 + i * 2, v < 0 ? v * 0x8000 : v * 0x7fff, true); }
+  return new Blob([pcm], { type: "audio/wav" });
+}
+function nxSttRun(btn, inp, ph, fallback) {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  const ctx = NX_STT.ctx || (NX_STT.ctx = new AC()); try { ctx.resume(); } catch (e) {}   // 버튼 누른 순간에 깨워야 아이폰이 소리를 줌
+  let done = false, stream = null, node = null, src = null; const chunks = []; let floor = 0, nf = 0, spoke = false, lastLoud = 0, t0 = performance.now();
+  const stopAll = () => { try { node && node.disconnect(); src && src.disconnect(); } catch (e) {} if (stream) stream.getTracks().forEach(t => t.stop()); };
+  const end = async why => { if (done) return; done = true; stopAll(); nxRec = null; nxV("녹음 끝: " + why + " " + ((performance.now() - t0) / 1000).toFixed(1) + "초");
+    if (!spoke || why === "취소") { btn.classList.remove("on"); inp.placeholder = ph; if (why !== "취소") toast("소리가 들리지 않았어요. 마이크 버튼을 누르고 바로 말해 주세요"); return; }
+    inp.placeholder = "글자로 바꾸는 중…";
+    try { const r = await fetch("/api/stt", { method: "POST", body: nxWav(chunks, ctx.sampleRate), headers: { "content-type": "audio/wav" } });
+      const j = r.ok ? await r.json() : null; btn.classList.remove("on"); inp.placeholder = ph;
+      if (!j) { nxV("서버 인식 실패 " + r.status); if (r.status === 503) NX_STT.ok = false; toast("음성 인식이 잠시 안 돼요. 글로 써 주시거나 다시 눌러 주세요"); trackEvent("NX-음성서버-실패"); return; }
+      const q0 = (j.text || "").trim(); nxV("서버 인식: " + (q0 ? "“" + q0 + "”" : "글자 없음"));
+      if (!q0) { toast("잘 못 알아들었어요. 조금 더 또박또박 다시 말해 주세요"); return; }
+      const q = nxVoicePickQ([q0]); trackEvent("NX-음성질문"); trackEvent("NX-음성서버"); nxVoiceQ = true; nxHeard = q; inp.value = "";
+      if ((location.hash || "#home") !== "#home" && askUnderstand(q)) askGo(q); else if ((location.hash || "#home") !== "#home") { location.hash = "#home"; setTimeout(() => askGo(q), 120); } else askGo(q);
+    } catch (e) { btn.classList.remove("on"); inp.placeholder = ph; toast("인터넷 연결을 확인해 주세요"); } };
+  nxRec = { _live: true, _finish: () => end(spoke ? "직접 멈춤" : "취소") };
+  btn.classList.add("on"); inp.placeholder = "듣고 있어요… 말씀해 주세요"; inp.value = ""; nxV("녹음 시작");
+  navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }).then(st => {
+    if (done) { st.getTracks().forEach(t => t.stop()); return; } stream = st; src = ctx.createMediaStreamSource(st); node = ctx.createScriptProcessor(4096, 1, 1);
+    node.onaudioprocess = e => { if (done) return; const d = new Float32Array(e.inputBuffer.getChannelData(0)); chunks.push(d);
+      let sum = 0; for (let i = 0; i < d.length; i++) sum += d[i] * d[i]; const rms = Math.sqrt(sum / d.length), now = performance.now() - t0;
+      if (now < 350) { floor += rms; nf++; return; } const base = nf ? floor / nf : 0.005, loud = rms > Math.max(0.012, base * 3);
+      if (loud) { lastLoud = now; if (!spoke) { spoke = true; nxV("말소리 감지"); inp.placeholder = "듣고 있어요…"; } }
+      if (spoke && now - lastLoud > 1000) end("말 끝남"); else if (!spoke && now > 6000) end("말소리 없음"); else if (now > 12000) end("12초"); };
+    src.connect(node); node.connect(ctx.destination); })
+  .catch(err => { done = true; nxRec = null; btn.classList.remove("on"); inp.placeholder = ph; nxV("마이크 거부: " + (err && err.name));
+    if (err && /NotAllowed|Security/.test(err.name)) toast("마이크 권한이 꺼져 있어요. 설정 › 사파리 › 마이크에서 허용해 주세요"); else fallback(); });
+}
+setTimeout(nxSttCheck, 1200);
 function nxMic() {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition, btn = document.getElementById("nxMicBtn"), inp = document.getElementById("nxAskIn");
   if (nxRec) { if (nxRec._live && nxRec._finish) { nxRec._finish(); return; } try { nxRec.abort ? nxRec.abort() : nxRec.stop(); } catch (e) {} nxRec = null; }   // 듣는 중이면 멈춤, 남은 찌꺼기면 정리하고 새로 시작
-  if (!SR || devInfo().inApp) {
+  nxSttCheck();
+  if ((!SR || devInfo().inApp) && !(nxSttCan() && NX_STT.ok === true)) {
     const d = devInfo(), box = document.createElement("div"); box.className = "nx-sheet";
     box.innerHTML = `<div class="nx-sheet-in" role="dialog" aria-label="음성 입력 안내"><b>🎙 여기서는 말로 묻기가 안 돼요</b>
       <p>${d.inApp ? `${d.kakao ? "카톡" : "앱"} 안 화면에서는 음성 인식을 쓸 수 없어요. <b>${d.ios ? "사파리" : "크롬"}로 열면 바로 돼요.</b>` : "이 브라우저는 음성 인식을 지원하지 않아요."}</p>
@@ -1494,33 +1543,38 @@ function nxMic() {
   if (!store("edu.micOk")) {   // 처음 한 번만 안내
     const box = document.createElement("div"); box.className = "nx-sheet";
     box.innerHTML = `<div class="nx-sheet-in" role="dialog" aria-label="말로 물어보기 안내"><b>🎙 말로 물어보기</b>
-      <p>말한 내용은 휴대폰의 음성 인식 기능(안드로이드는 구글, 아이폰은 애플)이 글자로 바꿔 줘요. 이때 소리가 구글·애플 음성 인식 서버로 갈 수 있어요. <b>아이랑은 목소리와 질문을 따로 저장하거나 받지 않아요.</b></p>
+      <p>${nxSttWanted() && nxSttCan() && NX_STT.ok !== false ? "말한 소리는 아이랑이 짧게 녹음해 Cloudflare 음성 인식으로 글자로 바꿔요. <b>소리와 질문은 글자로 바꾸는 데만 쓰고 저장하지 않아요.</b>" : "말한 내용은 휴대폰의 음성 인식 기능(안드로이드는 구글, 아이폰은 애플)이 글자로 바꿔 줘요. 이때 소리가 구글·애플 음성 인식 서버로 갈 수 있어요. <b>아이랑은 목소리와 질문을 따로 저장하거나 받지 않아요.</b>"}</p>
       <p>예) "지금 문 연 소아과", "일요일 약국", "이번 주말 행사"</p>
       <div><button class="nx-wa" onclick="this.closest('.nx-sheet').remove()">닫기</button><button class="nx-wa strong" onclick="store('edu.micOk','1');this.closest('.nx-sheet').remove();nxMic()">말하기 시작</button></div></div>`;
     box.onclick = e => { if (e.target === box) box.remove(); }; document.body.appendChild(box); return;
   }
   // 2026-12-21: 두 번째부터 안 들리던 문제 — 안드로이드는 '끝' 신호(onend)가 안 올 때가 있어, 끝 신호 없이도 앱이 스스로 마무리하고
   // 이전 듣기가 남아 있으면 정리한 뒤 새로 시작. 대답 소리가 나오는 중이면 끊고 잠깐 뒤에 마이크를 켬
+  if (nxSttWanted() && nxSttCan() && NX_STT.ok !== false) {   // 아이폰·카톡 화면: 아이랑이 직접 녹음해서 서버로 글자 바꾸기
+    if (window.speechSynthesis) speechSynthesis.cancel(); if (nxAudio) { try { nxAudio.pause(); } catch (e) {} nxAudio = null; }
+    const ph0 = inp.dataset.ph || (inp.dataset.ph = inp.placeholder); nxV("버튼 누름 (서버 인식)"); nxSttRun(btn, inp, ph0, () => { NX_STT.ok = false; nxMic(); }); return; }
   const talking = (window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending)) || (nxAudio && !nxAudio.paused);
   const recentTalk = typeof nxTalkAt !== "undefined" && Date.now() - nxTalkAt < 20000; nxV("버튼 누름" + (talking ? " (읽어주기 중)" : "") + (recentTalk ? " (방금 읽어줌)" : ""));
   if (window.speechSynthesis) speechSynthesis.cancel(); if (nxAudio) { try { nxAudio.pause(); } catch (e) {} nxAudio = null; }
   const ph = inp.dataset.ph || (inp.dataset.ph = inp.placeholder);
   btn.classList.add("on"); inp.placeholder = "듣고 있어요… 말씀해 주세요"; inp.value = "";
   const go1 = tries => {
-    const r = new SR(); r.lang = "ko-KR"; r.interimResults = true; r.maxAlternatives = 5; nxRec = r; r._live = true; let alts = [], got = "", done = false, heardAny = false;
+    const ios = devInfo().ios, reuse = ios && nxIosRec;   // 아이폰 사파리: 한 화면에서 인식기를 새로 만들면 두 번째부터 소리를 안 줌 → 처음 것을 다시 씀
+    const r = reuse ? nxIosRec : new SR(); if (ios) nxIosRec = r; r._user = false; if (reuse) nxV("인식기 다시 씀"); r.lang = "ko-KR"; r.interimResults = true; r.maxAlternatives = 5; nxRec = r; r._live = true; let alts = [], got = "", done = false, heardAny = false;
     const merge = list => { const P = []; list.forEach(t => { t = String(t || "").trim(); if (!t) return; const k = P.length - 1;
         if (k >= 0 && t.replace(/\s/g, "").startsWith(P[k].replace(/\s/g, ""))) P[k] = t; else if (!P.some(x => x.replace(/\s/g, "").includes(t.replace(/\s/g, "")))) P.push(t); });
       return P.join(" "); };
-    const finish = () => { if (done) return; done = true; r._live = false; clearTimeout(watch); nxV("마무리: " + (got ? "“" + got + "”" : "글자 없음")); clearTimeout(quiet); clearTimeout(hardStop);
-      try { r.abort ? r.abort() : r.stop(); } catch (e) {}
+    const finish = () => { if (done) return; done = true; r._live = false; clearTimeout(watch); clearTimeout(iosWait); nxV("마무리: " + (got ? "“" + got + "”" : "글자 없음")); clearTimeout(quiet); clearTimeout(hardStop);
+      if (!ios) { try { r.abort ? r.abort() : r.stop(); } catch (e) {} } else if (r._running) { try { r.stop(); } catch (e) {} }
       if (nxRec === r) nxRec = null; btn.classList.remove("on"); inp.placeholder = ph;
-      if (!got.trim()) return; const q = nxVoicePickQ(alts.length ? alts : [got]); trackEvent("NX-음성질문"); nxVoiceQ = true; nxHeard = q;
+      if (!got.trim()) { if (devInfo().ios && !r._user) nxKbMic(); return; } const q = nxVoicePickQ(alts.length ? alts : [got]); trackEvent("NX-음성질문"); nxVoiceQ = true; nxHeard = q;
       inp.value = ""; if ((location.hash || "#home") !== "#home" && askUnderstand(q)) askGo(q); else if ((location.hash || "#home") !== "#home") { location.hash = "#home"; setTimeout(() => askGo(q), 120); } else askGo(q); };
     const soft = () => { try { r.stop(); } catch (e) {} setTimeout(finish, 450); };   // 멈춤 요청 뒤 끝 신호가 안 와도 0.45초 뒤 마무리
     let quiet = 0, hardStop = setTimeout(soft, 12000);
-    r._finish = soft; let audioOn = false;
-    r.onstart = () => nxV("마이크 켜짐(start)"); r.onaudiostart = () => { audioOn = true; nxV("소리 받기 시작(audiostart)"); };
-    r.onspeechstart = () => nxV("말소리 감지(speechstart)"); r.onnomatch = () => nxV("알아듣지 못함(nomatch)");
+    r._finish = () => { r._user = true; soft(); }; let audioOn = false;
+    let spoke = false; const iosWait = ios ? setTimeout(() => { if (!spoke && !heardAny && !done) { nxV("7초 동안 말소리 없음"); soft(); } }, 7000) : 0;
+    r.onstart = () => { r._running = true; nxV("마이크 켜짐(start)"); }; r.onaudiostart = () => { audioOn = true; nxV("소리 받기 시작(audiostart)"); };
+    r.onspeechstart = () => { spoke = true; nxV("말소리 감지(speechstart)"); }; r.onnomatch = () => nxV("알아듣지 못함(nomatch)");
     const watch = setTimeout(() => { if (audioOn || done || heardAny || devInfo().ios) return;   // 아이폰은 소리 시작 신호를 안 줄 수 있어 감시하지 않음
       nxV("1.5초 동안 소리 안 들어옴");
       if (tries < 2) { done = true; clearTimeout(quiet); clearTimeout(hardStop); try { r.abort(); } catch (e) {} if (nxRec === r) nxRec = null; nxV("마이크 다시 켜기 " + (tries + 1)); setTimeout(() => go1(tries + 1), 600); }
@@ -1529,16 +1583,25 @@ function nxMic() {
       const last = R[R.length - 1]; if (last && last.isFinal) alts = Array.from(last).map(a => merge(R.slice(0, -1).map(x => x[0].transcript).concat(a.transcript)));
       clearTimeout(quiet); quiet = setTimeout(soft, last && last.isFinal ? 700 : 1600); };
     r.onerror = e => { nxV("오류: " + e.error);
-      if (!heardAny && tries < 1 && (e.error === "aborted" || e.error === "audio-capture" || e.error === "network")) { done = true; clearTimeout(quiet); clearTimeout(hardStop); if (nxRec === r) nxRec = null; setTimeout(() => go1(tries + 1), 500); return; }   // 마이크가 아직 안 풀렸으면 한 번 더
+      if (!heardAny && tries < 1 && !devInfo().ios && (e.error === "aborted" || e.error === "audio-capture" || e.error === "network")) { done = true; clearTimeout(quiet); clearTimeout(hardStop); if (nxRec === r) nxRec = null; setTimeout(() => go1(tries + 1), 500); return; }   // 마이크가 아직 안 풀렸으면 한 번 더
       const m = { "not-allowed": "마이크 권한이 꺼져 있어요. 브라우저 설정에서 마이크를 허용해 주세요", "service-not-allowed": "마이크 권한이 꺼져 있어요. 브라우저 설정에서 마이크를 허용해 주세요",
         "no-speech": "소리가 들리지 않았어요. 마이크 버튼을 누르고 바로 말해 주세요", "audio-capture": "마이크를 찾지 못했어요. 다른 앱이 마이크를 쓰고 있지 않은지 확인해 주세요",
         network: "음성 인식이 인터넷 연결 때문에 멈췄어요. 잠시 뒤 다시 해 보시거나 글로 써 주세요", "language-not-supported": "이 기기에서 한국어 음성 인식이 안 돼요. 키보드의 마이크 버튼을 써 주세요" }[e.error];
       if (m) toast(m); trackEvent("NX-음성오류-" + e.error); finish(); };
-    r.onend = () => { nxV("끝(end)"); finish(); };
-    nxV("시작 시도 " + (tries + 1)); try { r.start(); } catch (e) { nxV("시작 실패: " + e.message); if (tries < 1) { done = true; clearTimeout(hardStop); if (nxRec === r) nxRec = null; setTimeout(() => go1(tries + 1), 500); } else { toast("마이크를 켜지 못했어요. 다시 눌러 주세요"); finish(); } }
+    r.onend = () => { r._running = false; nxV("끝(end)"); finish(); };
+    nxV("시작 시도 " + (tries + 1)); try { r.start(); } catch (e) { nxV("시작 실패: " + e.message); if (ios) nxIosRec = null; if (tries < 1) { done = true; clearTimeout(hardStop); if (nxRec === r) nxRec = null; setTimeout(() => go1(tries + 1), 500); } else { toast("마이크를 켜지 못했어요. 다시 눌러 주세요"); finish(); } }
   };
-  setTimeout(() => go1(0), talking ? 500 : recentTalk ? 250 : 0);
+  if (devInfo().ios && !talking) go1(0);   // 아이폰: 누른 그 순간에 바로 켜야 사파리가 마이크를 열어 줌
+  else setTimeout(() => go1(0), talking ? 500 : recentTalk ? 250 : 0);
 }
+
+// 아이폰에서 말소리를 못 받았을 때: 키보드의 🎤(받아쓰기)로 바로 넘김 — 사용자가 눌러야 키보드가 열리므로 버튼으로 안내
+function nxKbMic() { trackEvent("NX-음성-키보드안내"); document.querySelectorAll(".nx-sheet.kb").forEach(x => x.remove());
+  const box = document.createElement("div"); box.className = "nx-sheet kb";
+  box.innerHTML = `<div class="nx-sheet-in" role="dialog" aria-label="키보드로 말하기"><b>🎙 말소리가 안 들어왔어요</b>
+    <p>아이폰은 가끔 소리를 읽어 준 뒤 마이크가 잠겨요. <b>아래 버튼을 누르고, 키보드의 🎤 버튼</b>으로 말하면 바로 돼요.</p>
+    <div><button class="nx-wa" onclick="this.closest('.nx-sheet').remove()">닫기</button><button class="nx-wa strong" onclick="this.closest('.nx-sheet').remove();document.getElementById('nxAskIn').focus()">키보드로 말하기</button></div></div>`;
+  box.onclick = e => { if (e.target === box) box.remove(); }; document.body.appendChild(box); }
 
 // 카톡·네이버 등 앱 안 브라우저: 음성·알림·홈 화면 추가가 안 되므로 크롬(아이폰은 사파리)으로 넘기는 띠
 function nxInApp() {
@@ -3938,7 +4001,9 @@ function askArea(s) {   // 학교 자료의 읍·면·동 이름으로 동네를
 }
 function askParse(q) {
   const s = q.replace(/\s+/g, " ").trim(); if (!s) return null;
-  const gu = (s.match(/([가-힣]{1,4}구)(?![가-힣])/) || [])[1] || "전체";
+  // 구 이름: "기흥구"뿐 아니라 "기흥", "수지"처럼 '구'를 빼고 말해도 알아들음 (2026-12-21)
+  const GUS = (DATA && DATA.schools) ? [...new Set(DATA.schools.map(x => x.gu).filter(g => g && /구$/.test(g)))] : [];
+  const gu = (s.match(/([가-힣]{1,4}구)(?![가-힣])/) || [])[1] || GUS.find(g => { const st = g.slice(0, -1); return st.length >= 2 && new RegExp(st + "(?!동|읍|면|[가-힣]{2})").test(s); }) || "전체";
   let now = /지금|열린|열려|문\s*연|여는|하는\s*곳|진료\s*중|영업/.test(s); const sun = /일요일|일욜|주말/.test(s), hol = /공휴일|휴일|명절|연휴/.test(s), night = /밤|야간|저녁|늦게|새벽/.test(s);
   const nxa = typeof NX_ACT !== "undefined" ? NX_ACT : null, kid0 = () => { const k = (typeof kids === "function" ? kids() : [])[0]; return k ? kidSchool(k) : null; };
   if (/날씨|미세\s*먼지|기온|춥|추워|추운|쌀쌀|따뜻|더워|덥|우산|비\s*와|비\s*오|눈\s*와|눈\s*오|패딩|옷\s*(뭐|어떻게)/.test(s) && !/눈썰매|눈\s*(이|가)?\s*(빨|아프|아파|충혈|가려)/.test(s) && !/실내|놀|갈\s*데|갈\s*곳/.test(s)) return { kind: "날씨", run: () => { if (typeof nxBriefOpen !== "undefined") nxBriefOpen = true; if (location.hash === "#home" || !location.hash) render(); else go("home"); setTimeout(() => { const e = document.querySelector(".nx-strip"); e && e.scrollIntoView({ behavior: "smooth", block: "center" }); }, 150); },
@@ -4054,10 +4119,13 @@ async function askSay(kind, q) {
   return M[kind] || `${kind} 정보를 열었어요.`;
 }
 let askShowT = 0;
-function askShow(t, heard) {
+// 2026-12-21: 아이폰 사파리는 대답을 소리로 읽은 뒤 마이크에 소리가 안 들어옴 → 아이폰은 자동으로 읽지 않고 🔊 버튼으로 듣기
+let askLastT = ""; const nxIosVoice = () => false;   // 읽어 주기가 원인이 아니었음(12-21 진단) → 아이폰도 다시 자동으로 읽음
+function askListen(ev) { ev && ev.stopPropagation(); if (askLastT) nxTalk(askLastT); }
+function askShow(t, heard, listen) { askLastT = t;
   let b = document.getElementById("nxAns");
   if (!b) { b = document.createElement("div"); b.id = "nxAns"; b.setAttribute("role", "status"); b.onclick = () => b.classList.remove("on"); document.body.appendChild(b); }
-  b.innerHTML = `<span class="nx-ans-ic">✦</span><span>${heard ? `<small class="nx-ans-heard">🎙 들은 말: “${esc(heard)}”</small>` : ""}${esc(t)}</span>`; b.classList.add("on"); clearTimeout(askShowT); askShowT = setTimeout(() => b.classList.remove("on"), Math.min(14000, 4000 + t.length * 70));
+  b.innerHTML = `<span class="nx-ans-ic">✦</span><span>${heard ? `<small class="nx-ans-heard">🎙 들은 말: “${esc(heard)}”</small>` : ""}${esc(t)}${listen ? `<button class="nx-ans-say" onclick="askListen(event)" aria-label="대답 소리로 듣기">🔊 듣기</button>` : ""}</span>`; b.classList.add("on"); clearTimeout(askShowT); askShowT = setTimeout(() => b.classList.remove("on"), Math.min(14000, 4000 + t.length * 70));
 }
 function askNav(route, view) { if (location.hash === "#" + route) view(); else go(route); }
 // 행사 조건은 그 화면 기록(history.state)에 붙여 둠 → 뒤로·앞으로 가도 조건이 유지되고, 다른 길로 들어오면 조건 없이 보임
@@ -4073,9 +4141,9 @@ function askGo(q) {
   const hit = askUnderstand(q);
   const said = typeof nxVoiceQ !== "undefined" && nxVoiceQ; if (said) nxVoiceQ = false;
   if (hit) { askMiss = ""; trackEvent("검색-" + hit.kind); hit.run();
-    setTimeout(() => Promise.resolve(hit.say ? hit.say() : askSay(hit.kind, q)).then(t => { if (!t) return; askShow(t, said ? q : ""); if (said) nxTalk(t); })
-      .catch(() => { if (said) nxTalk(`${hit.kind} 정보를 보여 드릴게요.`); }), 60); return; }
-  askMiss = q; trackEvent("검색-못찾음"); if (said) { nxTalk("아직 못 알아들었어요. 다른 말로 다시 물어봐 주세요."); setTimeout(() => { const i = document.getElementById("nxAskIn"); if (i) { i.value = q; } toast(`"${q}"(이)라고 들었어요 · 고쳐서 다시 눌러 주세요`); }, 150); }
+    setTimeout(() => Promise.resolve(hit.say ? hit.say() : askSay(hit.kind, q)).then(t => { if (!t) return; const quietIos = said && nxIosVoice(); askShow(t, said ? q : "", quietIos); if (said && !quietIos) nxTalk(t); })
+      .catch(() => { if (said && !nxIosVoice()) nxTalk(`${hit.kind} 정보를 보여 드릴게요.`); }), 60); return; }
+  askMiss = q; trackEvent("검색-못찾음"); if (said) { if (!nxIosVoice()) nxTalk("아직 못 알아들었어요. 다른 말로 다시 물어봐 주세요."); setTimeout(() => { const i = document.getElementById("nxAskIn"); if (i) { i.value = q; } toast(`"${q}"(이)라고 들었어요 · 고쳐서 다시 눌러 주세요`); }, 150); }
   const box = document.getElementById("askMiss"); if (box) box.innerHTML = askMissHtml(); else render();
 }
 function askPrompt(q) {   // AI 앱에 넘길 질문 — 동네·날짜와 아이랑에 있는 이번 주 행사만 붙임 (아이 이름·학교는 안 넣음)

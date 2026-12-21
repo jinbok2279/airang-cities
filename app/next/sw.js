@@ -1,6 +1,6 @@
 // 아이랑 {{name}} - 오프라인 지원
 {{#if yongin}}
-const CACHE = "edu-app-v89";
+const CACHE = "edu-app-v90";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest"];
 {{#elif suwon}}
 const CACHE = "{{key}}-app-v52";
@@ -35,6 +35,7 @@ function networkFirst(req) {
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET") return;
+  if (url.origin === self.location.origin && url.pathname.startsWith("/api/")) return;   // 음성 인식 등 서버 답은 저장하지 않음 (2026-12-21)
   if (url.pathname.endsWith(".mp3")) return;   // 브리핑 음성은 저장하지 않고 바로 받음 (용인, 2026-12-20)
   // 수집 데이터 (이 사이트 data/ 폴더 또는 GitHub 원본)
 {{#if yongin}}
