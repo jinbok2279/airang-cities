@@ -1540,7 +1540,8 @@ function nxMic() {
     r.onend = () => { r._running = false; nxV("끝(end)"); finish(); };
     nxV("시작 시도 " + (tries + 1)); try { r.start(); } catch (e) { nxV("시작 실패: " + e.message); if (ios) nxIosRec = null; if (tries < 1) { done = true; clearTimeout(hardStop); if (nxRec === r) nxRec = null; setTimeout(() => go1(tries + 1), 500); } else { toast("마이크를 켜지 못했어요. 다시 눌러 주세요"); finish(); } }
   };
-  setTimeout(() => go1(0), talking ? 500 : recentTalk ? 250 : 0);
+  if (devInfo().ios && !talking) go1(0);   // 아이폰: 누른 그 순간에 바로 켜야 사파리가 마이크를 열어 줌
+  else setTimeout(() => go1(0), talking ? 500 : recentTalk ? 250 : 0);
 }
 
 // 아이폰에서 말소리를 못 받았을 때: 키보드의 🎤(받아쓰기)로 바로 넘김 — 사용자가 눌러야 키보드가 열리므로 버튼으로 안내
