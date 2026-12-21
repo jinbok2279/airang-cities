@@ -22,7 +22,9 @@ print("운영 중", len(live)); print("설치장소 전체:", collections.Counte
 print("실내외:", collections.Counter(r.get("idrodrCdNm") for r in live).most_common())
 def where(r):
     a = (r.get("rgnCdNm") or r.get("ronaAddr") or "").split()
-    return (a[0][:2] if a else "", a[1] if len(a) > 1 else "")
+    full = {"서울특별시": "서울", "경기도": "경기", "인천광역시": "인천", "충청남도": "충남", "충청북도": "충북"}
+    sd = full.get(a[0], a[0][:2]) if a else ""
+    return (sd, a[1] if len(a) > 1 else "")
 KEEP = None
 out = {}
 for nm, c in city.CITIES.items():
@@ -31,5 +33,6 @@ for nm, c in city.CITIES.items():
     cnt = collections.Counter(r["instlPlaceCdNm"] for r in mine)
     out[nm] = cnt
     print(nm, sum(cnt.values()), "| 키즈카페류:", cnt.get("놀이제공영업소", 0), "식당:", cnt.get("식품접객업소", 0), "도시공원:", cnt.get("도시공원", 0), "실내:", sum(1 for r in mine if r.get("idrodrCdNm") == "실내"))
+print("충청 지역 이름 예:", collections.Counter(r.get("rgnCdNm", "").split()[0] for r in live if "충" in (r.get("rgnCdNm") or "")[:3]).most_common(4))
 samp = [r for r in live if r["instlPlaceCdNm"] == "놀이제공영업소" and where(r)[1] == "용인시"][:8]
 print("용인 놀이제공영업소 예:", [(r["pfctNm"], r["ronaAddr"]) for r in samp])
