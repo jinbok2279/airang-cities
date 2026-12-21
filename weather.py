@@ -211,6 +211,37 @@ def air_now(stations):
     return out
 
 
+# 2026-12-21: 기상청 단기예보가 해외(GitHub) 서버에서 몇 시간씩 응답하지 않는 날이 있음 (12-20 저녁, 12-21 오후).
+# 한 도시에서 기상청이 시간 초과로 실패하면 표시 파일을 남겨 이번 실행의 다음 도시들은 기상청을 기다리지 않고,
+# 공개 예보 Open-Meteo(키 없음)로 오늘 최저·최고·하늘·강수확률을 만든다. 파일에 src를 남겨 어디서 왔는지 구분.
+KMA_DOWN = os.path.join(os.environ.get("AIR_CACHE", "/tmp/airang-air"), "kma_down")
+WMO = {0: ("맑음", "☀️"), 1: ("맑음", "☀️"), 2: ("구름 많음", "⛅"), 3: ("흐림", "☁️"), 45: ("흐림", "☁️"), 48: ("흐림", "☁️")}
+def wmo_label(c):
+    c = int(c)
+    if c in WMO: return WMO[c]
+    if 71 <= c <= 77 or c in (85, 86): return ("눈", "❄️")
+    if c in (80, 81, 82): return ("소나기", "🌦️")
+    if 51 <= c <= 67 or c >= 95: return ("비", "🌧️")
+    return ("흐림", "☁️")
+def open_meteo(lat, lon):
+    u = ("https://api.open-meteo.com/v1/forecast?" + urllib.parse.urlencode({"latitude": lat, "longitude": lon, "timezone": "Asia/Seoul", "forecast_days": 1,
+         "daily": "temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code", "hourly": "weather_code"}))
+    for i in range(2):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "airang-weather/1.0"}), timeout=20) as r:
+                j = json.loads(r.read().decode("utf-8"))
+            d = j["daily"]; hi, lo = d["temperature_2m_max"][0], d["temperature_2m_min"][0]
+            if hi is None or lo is None: return None
+            hc = [c for t, c in zip(j["hourly"]["time"], j["hourly"]["weather_code"]) if c is not None and "T07" <= t[10:13] <= "T19"]
+            code = max(set(hc), key=hc.count) if hc else d["weather_code"][0]   # 낮(7~19시)에 가장 많은 날씨
+            if any(c >= 51 for c in hc): code = max(c for c in hc if c >= 51)   # 낮에 비·눈이 한 번이라도 있으면 그걸 보여 줌 (기상청 요약과 같은 기준)
+            label, icon = wmo_label(code)
+            return {"sky": label, "icon": icon, "lo": round(lo), "hi": round(hi), "pop": int(d["precipitation_probability_max"][0] or 0)}
+        except Exception as e:
+            print("  Open-Meteo 오류:", str(e)[:120]); time.sleep(3)
+    return None
+
+
 def main():
     if not KEY:
         print("WEATHER_KEY 없음: 날씨 수집 건너뜀 (GitHub Secrets에 공공데이터포털 인증키를 WEATHER_KEY로 넣어 주세요)")
@@ -232,6 +263,14 @@ def main():
     print(f"{CITY} 격자 nx={nx} ny={ny}")
 
     bd, bt = latest_base(now)
+    src = "kma"
+    if os.path.exists(KMA_DOWN) or os.environ.get("WEATHER_FALLBACK") == "1":
+        print("  기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦")
+        w = open_meteo(place["lat"], place["lon"]); src = "open-meteo"
+        if not w:
+            print("날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.")
+            return 0
+        return finish(now, place, w, src)
     latest = forecast(nx, ny, bd, bt)
     if not latest:   # 가끔 한 구만 NO_DATA가 옴 (2026-12-07 관악) → 잠깐 쉬었다 한 번 더, 그래도 없으면 바로 앞 발표
         time.sleep(3); latest = forecast(nx, ny, bd, bt)
@@ -244,16 +283,32 @@ def main():
         print(f"  단기예보 {today} 0200: {len(early)}건")
     w = summarize(today, latest, early)
     if not w:
-        print("날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.")
-        return 0
+        if not latest:   # 기상청이 아예 응답하지 않음 → 다음 도시는 기다리지 않게 표시하고, 이 도시는 Open-Meteo로
+            os.makedirs(os.path.dirname(KMA_DOWN), exist_ok=True); open(KMA_DOWN, "w").close()
+            w = open_meteo(place["lat"], place["lon"]); src = "open-meteo"
+        if not w:
+            print("날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.")
+            return 0
+    return finish(now, place, w, src)
 
+
+def finish(now, place, w, src):
     ymd = now.strftime("%Y-%m-%d")
+    if src != "kma":   # 오늘 기상청 날씨를 이미 받아 뒀으면 그게 더 정확하니 그대로 둠 (Open-Meteo는 오늘 날씨가 없을 때만)
+        try:
+            prev = json.load(open(os.environ.get("PREV", ""), encoding="utf-8"))
+            if prev.get("date") == ymd and not prev.get("src"):
+                print("  오늘 기상청 날씨가 이미 있어 그대로 둡니다 (Open-Meteo 안 씀)")
+                return 0
+        except (OSError, ValueError):
+            pass
     air = air_forecast(ymd, place["region"])
     if not air.get("pm10"):
         air = {**air_now(place["stations"]), **air}
     print("  날씨:", w, "미세먼지:", air)
 
     out = {"city": CITY, "date": ymd, "updated": now.strftime("%Y-%m-%d %H:%M"), "now": w}
+    if src != "kma": out["src"] = src
     if air.get("pm10") or air.get("pm25"):
         out["air"] = {"pm10": air.get("pm10", air.get("pm25")), "pm25": air.get("pm25", "")}
     os.makedirs("output", exist_ok=True)
