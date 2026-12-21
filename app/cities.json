@@ -20,7 +20,7 @@
         "기흥구",
         "처인구"
       ],
-      "searchEx": "마성, 수지중", "next": {"tods": ["day", "dusk", "night"]},
+      "searchEx": "마성, 수지중", "next": {"tods": ["day", "dusk", "night"], "pins": {"school": [0.21, 0.38], "hospital": [0.52, 0.24], "library": [0.83, 0.39], "culture": [0.76, 0.59]}, "art": "GPT 생성 예시 그림 2026-12-21"},
       "fields": {
         "start": "2026-10-16",
         "startVer": "1.0.45"
