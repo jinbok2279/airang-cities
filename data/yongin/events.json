@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21 06:18:51",
+ "updated_at": "2026-12-22 06:20:45",
  "source": "용인시청 문화달력 · 용인시도서관 문화행사",
  "city": [
   {
@@ -14,20 +14,6 @@
    "free": false,
    "src": "city",
    "link": "https://www.yongin.go.kr/partInfo/cultureArt/BD_selectCultureArt.do?q_showIdx=16941"
-  },
-  {
-   "id": "Ca30ed7c2bc",
-   "title": "[용인] 매직컬 스크루지",
-   "start": "2026-11-25",
-   "end": "2026-12-27",
-   "place": "용인어린이상상의숲 공연놀이터",
-   "time": "20261125 ~ 20261227",
-   "grade": "",
-   "price": "",
-   "free": false,
-   "src": "culture",
-   "link": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=78775",
-   "img": "http://www.culture.go.kr/upload/rdf/26/11/rdf_2026110621194983322.gif"
   },
   {
    "id": "17027",
@@ -132,6 +118,19 @@
    "free": false,
    "src": "city",
    "link": "https://www.yongin.go.kr/partInfo/cultureArt/BD_selectCultureArt.do?q_showIdx=17033"
+  },
+  {
+   "id": "17024",
+   "title": "2027 키즈인비또",
+   "start": "2027-02-20",
+   "end": "2027-12-11",
+   "place": "마루홀",
+   "time": "토요일 11:00 / 15:00",
+   "grade": "만 36개월 이상",
+   "price": "상세페이지 참조",
+   "free": false,
+   "src": "city",
+   "link": "https://www.yongin.go.kr/partInfo/cultureArt/BD_selectCultureArt.do?q_showIdx=17024"
   }
  ],
  "lib": [
@@ -153,6 +152,25 @@
    "free": true,
    "src": "lib",
    "link": "https://lib.yongin.go.kr/yongin/menu/10264/program/30027/lectureDetail.do?lectureIdx=138261"
+  },
+  {
+   "id": "L138341",
+   "title": "[포곡_특성화] 나만의 쿠키 만들기",
+   "lib": "포곡도서관",
+   "target": "가족 (10팀(1팀(2인) = 초등 1-3학년(2026년 기준) 1인 + 부모 1인))",
+   "place": "포곡도서관 B1층 시청각실",
+   "start": "2027-01-23",
+   "end": "2027-01-23",
+   "period": "2027.01.23(토) 14:00 ~ 16:00 1회",
+   "applyStart": "2026-12-24",
+   "applyEnd": "2027-01-08",
+   "apply": "2026.12.24(목) 10:00 ~ 2027.01.08(금) 18:00",
+   "count": "0/10",
+   "status": "접수전",
+   "btn": "",
+   "free": true,
+   "src": "lib",
+   "link": "https://lib.yongin.go.kr/yongin/menu/10264/program/30027/lectureDetail.do?lectureIdx=138341"
   },
   {
    "id": "L138201",
@@ -191,6 +209,44 @@
    "free": true,
    "src": "lib",
    "link": "https://lib.yongin.go.kr/yongin/menu/10264/program/30027/lectureDetail.do?lectureIdx=138202"
+  },
+  {
+   "id": "L138361",
+   "title": "2027년 어린이 천 권 읽기 챌린지 「천권로드」 ★2단계★ 신청 (9~10세)",
+   "lib": "동백도서관",
+   "target": "유아 초등 (9~10세(2018~2019년생))",
+   "place": "동백도서관 어린이자료실",
+   "start": "2027-02-15",
+   "end": "2027-12-12",
+   "period": "2027.02.15(월) ~ 2027.12.12(일) 00:00 ~ 00:00 1회",
+   "applyStart": "2027-01-04",
+   "applyEnd": "2027-01-31",
+   "apply": "2027.01.04(월) 10:00 ~ 2027.01.31(일) 18:00",
+   "count": "0/80",
+   "status": "접수전",
+   "btn": "",
+   "free": true,
+   "src": "lib",
+   "link": "https://lib.yongin.go.kr/yongin/menu/10264/program/30027/lectureDetail.do?lectureIdx=138361"
+  },
+  {
+   "id": "L138362",
+   "title": "2027년 어린이 천 권 읽기 챌린지 「천권로드」 ★1단계★ 신청 (7~8세)",
+   "lib": "동백도서관",
+   "target": "유아 초등 (7~8세(2020~2021년생))",
+   "place": "동백도서관 어린이자료실",
+   "start": "2027-02-15",
+   "end": "2027-12-12",
+   "period": "2027.02.15(월) ~ 2027.12.12(일) 00:00 ~ 00:00 1회",
+   "applyStart": "2027-01-04",
+   "applyEnd": "2027-01-31",
+   "apply": "2027.01.04(월) 10:00 ~ 2027.01.31(일) 18:00",
+   "count": "0/80",
+   "status": "접수전",
+   "btn": "",
+   "free": true,
+   "src": "lib",
+   "link": "https://lib.yongin.go.kr/yongin/menu/10264/program/30027/lectureDetail.do?lectureIdx=138362"
   }
  ]
 }
