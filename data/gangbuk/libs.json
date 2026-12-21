@@ -6,9 +6,17 @@
     {
       "name": "강북문화정보도서관",
       "gu": "",
-      "status": "none",
+      "status": "open",
       "message": "",
-      "rooms": [],
+      "rooms": [
+        {
+          "name": "일반열람실 Ⅱ",
+          "total": 144,
+          "used": 0,
+          "left": 144,
+          "wait": 0
+        }
+      ],
       "link": "",
       "home": "https://www.gblib.or.kr/gangbuk/",
       "code": "111037",
@@ -24,9 +32,17 @@
     {
       "name": "강북청소년문화정보도서관",
       "gu": "",
-      "status": "none",
+      "status": "open",
       "message": "",
-      "rooms": [],
+      "rooms": [
+        {
+          "name": "일반열람실",
+          "total": 104,
+          "used": 34,
+          "left": 70,
+          "wait": 0
+        }
+      ],
       "link": "",
       "home": "https://www.gblib.or.kr/youth/",
       "code": "111038",
@@ -93,9 +109,24 @@
     {
       "name": "송중문화정보도서관",
       "gu": "",
-      "status": "none",
+      "status": "open",
       "message": "",
-      "rooms": [],
+      "rooms": [
+        {
+          "name": "일반열람실 Ⅰ",
+          "total": 37,
+          "used": 4,
+          "left": 33,
+          "wait": 0
+        },
+        {
+          "name": "일반열람실 Ⅱ",
+          "total": 24,
+          "used": 1,
+          "left": 23,
+          "wait": 0
+        }
+      ],
       "link": "",
       "home": "https://www.gblib.or.kr/songjung/",
       "code": "111174",
@@ -126,5 +157,5 @@
       "lng": "127.017532"
     }
   ],
-  "seats_at": "2026-12-21 15:10:14"
+  "seats_at": "2026-12-21 16:26:33"
 }
