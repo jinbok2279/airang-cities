@@ -595,7 +595,7 @@ function flowSrcOf(src) {
 function flowFirst(route) {
   if (FLOW.first) return; const r = route || "home";
   FLOW.first = /^(home|)$/.test(r) ? "홈" : /^events/.test(r) ? "행사" : /^hosp/.test(r) ? "병원" : /^(schools|school\/|elite)/.test(r) ? "학교"
-    : /^(library|books)/.test(r) ? "도서관" : /^(kinders|cares|acas|aca\/|kinder\/|care\/|sports|premium)/.test(r) ? "교육" : /^(bene|deals|jobs)/.test(r) ? "혜택" : /^vacation/.test(r) ? "방학" : "기타";
+    : /^(library|books)/.test(r) ? "도서관" : /^(kinders|cares|acas|aca\/|kinder\/|care\/|sports|premium)/.test(r) ? "교육" : /^(bene|deals|jobs)/.test(r) ? "혜택" : /^vacation/.test(r) ? "방학" : /^play/.test(r) ? "놀 곳" : "기타";
 }
 function flowNote(name) {
   if (/^흐름-/.test(name)) return;
@@ -861,6 +861,57 @@ let SPORTS = null, spLoading = null, spTab = "kid", spCat = "전체", spOpen = f
 function loadSports() { if (!spLoading) spLoading = dataFetch("sports.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => { SPORTS = j; if (location.hash === "#sports") render(); }).catch(() => { SPORTS = { centers: [], programs: [], err: 1 }; if (location.hash === "#sports") render(); }); return spLoading; }
 const SP_ICON = { "수영": "🏊", "헬스": "🏋️", "요가·필라테스": "🧘", "댄스·에어로빅": "💃", "사우나": "♨️" };
 function pickSp(t, c) { if (t) { spTab = t; spCat = "전체"; } if (c === "open") spOpen = !spOpen; else if (c) spCat = c; render(); }
+// ---------- 아이랑 놀 곳 (2026-12-22) — 행정안전부 어린이놀이시설 안전관리시스템 자료 (play.json, 매주) ----------
+// 키즈카페(놀이제공영업소) · 놀이방 식당(식품접객업소) · 실내 공공(육아종합지원센터·도서관·박물관 등) · 공원 놀이터. 운영시간·요금은 자료에 없음
+let PLAY = null, plLoading = null, plTab = "kc", plGu = "전체", plQ = "", plMore = 40, plNear = null;
+const PL_TABS = [["kc", "🧸", "키즈카페"], ["food", "🍽️", "놀이방 식당"], ["pub", "🏛️", "실내 공공"], ["park", "🌳", "공원 놀이터"]];
+function loadPlay() { if (!plLoading) plLoading = dataFetch("play.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => { PLAY = j; if (location.hash === "#play") render(); return j; }).catch(() => { PLAY = { items: [], err: 1 }; if (location.hash === "#play") render(); return PLAY; }); return plLoading; }
+function plKm(x) { if (!plNear || x.y == null) return null; const R = 6371, r = Math.PI / 180, dy = (x.y - plNear.y) * r, dx = (x.x - plNear.x) * r * Math.cos(plNear.y * r); return R * Math.sqrt(dx * dx + dy * dy); }
+function plSet(k, v) { if (k === "tab") { plTab = v; plMore = 40; } if (k === "gu") { plGu = v; plMore = 40; } if (k === "more") plMore += 40; if (k === "q") { plQ = v; plMore = 40; } render(); }
+function plLocate() {
+  if (plNear) { plNear = null; return render(); }
+  if (!navigator.geolocation) return toast("이 휴대폰에서는 위치를 쓸 수 없어요");
+  toast("내 위치를 확인하는 중이에요…");
+  navigator.geolocation.getCurrentPosition(p => { plNear = { y: p.coords.latitude, x: p.coords.longitude }; plMore = 40; trackEvent("놀곳-가까운순"); render(); },
+    () => toast("위치를 허용하면 가까운 순으로 볼 수 있어요"), { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 });
+}
+function plList(tab = plTab, gu = plGu, q = plQ) {
+  const L = ((PLAY && PLAY.items) || []).filter(x => x.k === tab && (gu === "전체" || x.g === gu));
+  const qq = (q || "").replace(/\s+/g, "");
+  return qq ? L.filter(x => (x.n + x.a + x.d + x.g).replace(/\s+/g, "").includes(qq)) : L;
+}
+function viewPlay() {
+  const back = `<button class="back glass" onclick="history.back()" aria-label="뒤로">${icon.back}</button>
+    <h1 style="font-size:25px;font-weight:800;margin-top:14px">아이랑 놀 곳</h1>
+    <p style="font-size:13px;color:var(--muted);margin-top:4px;line-height:1.55">{{name}}의 키즈카페·놀이방 식당·실내 놀이 공간·공원 놀이터예요.</p>`;
+  if (!PLAY) { loadPlay(); $view.innerHTML = back + `<div class="lift empty" style="margin-top:16px">놀 곳을 불러오는 중이에요…</div>`; return; }
+  const all = PLAY.items || [], cnt = k => all.filter(x => x.k === k).length;
+  const seg = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px">${PL_TABS.map(([k, e, t]) => `<button class="btn ${plTab === k ? "btn-3d" : "btn-soft"}" style="height:46px;font-size:13.5px" onclick="trackEvent('놀곳-${t}');plSet('tab','${k}')" aria-pressed="${plTab === k}">${e} ${t} <span style="opacity:.75;font-weight:700">${cnt(k)}</span></button>`).join("")}</div>`;
+  const gus = ["전체", ...[...new Set(all.filter(x => x.k === plTab).map(x => x.g).filter(Boolean))].sort()];
+  if (!gus.includes(plGu)) plGu = "전체";
+  const chip = (on, label, act) => `<button onclick="${act}" style="flex:0 0 auto;height:34px;padding:0 12px;border-radius:17px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;border:1px solid ${on ? "transparent" : "#E1E4EC"};background:${on ? "var(--city-soft)" : "#fff"};color:${on ? "var(--city-ink)" : "#3A4256"}">${label}</button>`;
+  const chips = `<div style="display:flex;gap:6px;overflow-x:auto;padding:10px 2px 2px;scrollbar-width:none">${gus.length > 2 ? gus.map(g => chip(plGu === g, g === "전체" ? "전체 지역" : esc(g), `plSet('gu','${g}')`)).join("") : ""}${chip(!!plNear, "📍 가까운 순" + (plNear ? " ✕" : ""), "plLocate()")}</div>`;
+  const search = `<label class="search" style="margin-top:10px;background:#fff;border:1px solid #E6E8EF;box-shadow:none">${icon.search}<input id="plq" placeholder="이름·동네로 찾기 (예: 동백)" value="${esc(plQ)}" aria-label="놀 곳 이름·동네 검색"></label>`;
+  let list = plList();
+  if (plNear) list = [...list].sort((a, b) => (plKm(a) ?? 1e9) - (plKm(b) ?? 1e9));
+  const km = x => { const d = plKm(x); return d == null ? "" : d < 1 ? ` · ${Math.round(d * 1000)}m` : ` · ${d.toFixed(1)}km`; };
+  const tag = t => `<span style="font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:10px;background:#EEF0F6;color:var(--ink)">${t}</span>`;
+  const card = x => `<div class="lift" style="padding:14px 16px;margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline"><b style="font-size:15.5px">${esc(x.n)}</b><span style="font-size:12px;color:var(--muted);flex:0 0 auto">${esc(x.d || x.g || "")}${km(x)}</span></div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px">${x.k === "pub" || x.k === "park" ? tag(esc(x.t)) : ""}${tag(x.i ? "실내" : "실외")}${x.w ? tag("💦 물놀이") : ""}${x.c > 1 ? tag(`놀이터 ${x.c}곳`) : ""}</div>
+      <div style="font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.6">${esc(x.a || `{{name}} ${x.g || ""} ${x.d || ""}`.replace(/\s+/g, " "))}</div>
+      <div style="display:flex;gap:8px;margin-top:10px"><a class="btn btn-soft" style="flex:1;height:38px;font-size:12.5px" href="https://map.naver.com/p/search/${encodeURIComponent((x.a || `{{name}} ${x.d || ""}`) + " " + x.n)}" target="_blank" rel="noopener" onclick="trackEvent('놀곳-길찾기')">📍 지도·길찾기</a></div></div>`;
+  const note = { kc: "놀이기구를 안전 등록한 키즈카페예요. 운영시간·요금·예약은 가게에 확인해 주세요.", food: "식당 안에 놀이 공간(놀이방)이 있는 곳이에요. 영업시간은 가게에 확인해 주세요.",
+    pub: "육아종합지원센터·도서관·박물관 같은 공공시설 안 놀이 공간이에요. 무료인 곳이 많아요. 운영시간은 기관에 확인해 주세요.", park: "공원·하천·휴양림의 어린이 놀이터예요." }[plTab];
+  const empty = `<div class="lift empty" style="line-height:1.7">${PLAY.err ? "자료를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요." : plQ ? `“${esc(plQ)}”(으)로 찾은 곳이 없어요.` : "{{name}}에는 아직 등록된 곳이 없어요."}${!PLAY.err && plTab === "kc" && cnt("pub") ? `<br><button class="btn btn-soft" style="height:38px;font-size:13px;margin-top:10px;padding:0 14px" onclick="plSet('tab','pub')">🏛️ 실내 공공 놀이 공간 ${cnt("pub")}곳 보기</button>` : ""}</div>`;
+  $view.innerHTML = back + seg + search + chips +
+    `<div style="font-size:12.5px;color:var(--muted);margin:14px 2px 8px;line-height:1.55"><b style="color:var(--ink,#1B2233);font-size:13.5px">${list.length}곳</b>${plNear ? " · 가까운 순" : ""} · ${note}</div>` +
+    (plNear ? `<div style="font-size:11.5px;color:var(--muted);margin:-2px 2px 8px">내 위치는 이 휴대폰 안에서 거리 계산에만 쓰고, 어디에도 보내지 않아요.</div>` : "") +
+    (list.length ? list.slice(0, plMore).map(card).join("") + (list.length > plMore ? `<button class="btn btn-soft" style="width:100%;height:44px;font-size:14px" onclick="plSet('more')">더 보기 (${list.length - plMore}곳 더)</button>` : "") : empty) +
+    `<div class="foot">정보 · 행정안전부 어린이놀이시설 안전관리시스템 (공공데이터포털, ${esc(PLAY.updated || "")} 기준). 운영 중으로 등록된 곳만 보여 드려요.</div>`;
+  const qi = document.getElementById("plq");
+  if (qi) { let tm; qi.oninput = () => { clearTimeout(tm); tm = setTimeout(() => { plQ = qi.value.trim(); plMore = 40; const pos = qi.selectionStart; render(); const n = document.getElementById("plq"); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} } }, 350); }; }
+}
 function viewSports() {
   const back = `<button class="back glass" onclick="history.back()" aria-label="뒤로">${icon.back}</button>
     <h1 style="font-size:25px;font-weight:800;margin-top:14px">아이랑 운동교실</h1>
@@ -1213,7 +1264,7 @@ function viewHomeNX() {
 }
 function viewTownNX() {
   const card = (k, f) => `<button class="nx-dest" onclick="nxOpen('${k}')"><img src="${NXI(f.ext)}" alt="" loading="lazy" decoding="async" width="900" height="538"><b>${f.name}</b><small>${f.rooms.map(r => r[0]).join(" · ")}</small></button>`;
-  const life = [["지원 혜택", "go('bene')", "benefits_gift"], ["일자리", "go('jobs')", "job_briefcase"], ["동네 할인", "go('deals')", "deal_tag"], ["운동교실", "go('sports')", "sports_class"], ["방학 모음", "go('vacation')", NX_VAC], ["인기 도서 순위", "go('books')", "book_open"], ["도서관 찾기", "go('library')", "library_books"]];
+  const life = [["지원 혜택", "go('bene')", "benefits_gift"], ["일자리", "go('jobs')", "job_briefcase"], ["동네 할인", "go('deals')", "deal_tag"], ["운동교실", "go('sports')", "sports_class"], ["아이랑 놀 곳", "go('play')", "toy_play"], ["방학 모음", "go('vacation')", NX_VAC], ["인기 도서 순위", "go('books')", "book_open"], ["도서관 찾기", "go('library')", "library_books"]];
   const row = ([l, a, ic]) => `<button class="nx-item" onclick="trackEvent('NX-동네-${l}');${a}">${ic ? `<img src="${NXC(ic)}" alt="" width="36" height="36">` : `<span class="nx-ic">${l[0]}</span>`}<b>${l}</b><span class="nx-go">›</span></button>`;
   $view.innerHTML = `${nxHead("동네")}${nxScene({ eye: "{{name}} · 동네", title: "우리 동네<br>생활 공간", sub: "건물을 눌러 공간으로 들어가 보세요." })}
     <main class="nx-work"><div class="nx-ph"><div class="nx-kicker">공간 탐색</div><h2>어느 공간으로 갈까요?</h2></div>
@@ -1356,7 +1407,7 @@ function nxChange(next) {
 }
 // 상세 화면 꾸미기: 위쪽 그림을 NEXT 시설 그림으로, 병원 탭 선택 표시 (내용·배치는 그대로)
 function nxSkin(r) {
-  const hi = /^hosp/.test(r) ? "health_hospital" : /^(events|vacation)/.test(r) ? "culture_hall" : /^(library|books)/.test(r) ? "library_building" : /^(school|kinder|care|aca|elite|sports|premium)/.test(r) ? "edu_school" : "city-900";
+  const hi = /^hosp/.test(r) ? "health_hospital" : /^(events|vacation|play)/.test(r) ? "culture_hall" : /^(library|books)/.test(r) ? "library_building" : /^(school|kinder|care|aca|elite|sports|premium)/.test(r) ? "edu_school" : "city-900";
   $view.querySelectorAll(".scape-img").forEach(im => { im.removeAttribute("srcset"); im.src = NXI(hi); im.style.objectFit = "cover"; im.style.objectPosition = "center 50%"; });
   const ti = document.querySelector("#topscape img"); if (ti && !$view.querySelector(".nx-top")) { ti.removeAttribute("srcset"); ti.src = NXI(hi); ti.style.objectPosition = "center 50%"; }
   $view.querySelectorAll(`button[onclick^="hsSet('tab'"]`).forEach(b => b.classList.toggle("nx-on", b.getAttribute("onclick").includes(`'${hsTab}'`)));
@@ -1692,7 +1743,7 @@ function nxAsk(e) {
 // 하단 탭 표시: 각 화면이 어느 탭에 속하는지
 function nxTab(r) {
   if (r === "home" || r === "") return "home";
-  if (/^(town|schools|school\/|elite|kinder|care|aca|premium|sports|hosp|library|books|events|vacation|bene|jobs|deals|ad)/.test(r)) return "town";
+  if (/^(town|schools|school\/|elite|kinder|care|aca|premium|sports|hosp|library|books|events|vacation|bene|jobs|deals|ad|play)/.test(r)) return "town";
   if (/^(me|kid|myev|region|news|about)/.test(r)) return "me";
   return "";
 }
@@ -4048,6 +4099,16 @@ function askParse(q) {
   if (/도서관/.test(s) && /프로그램|강좌|행사|체험|수업|교실/.test(s)) return { kind: "행사", run: () => { evTab = "lib"; evGo(evCond()); } };
   if (/도서관|열람실|빈자리|좌석|(?<!일)자리|책\s*빌리|대출/.test(s) && !/일자리|알바|채용|산책/.test(s)) return { kind: "도서관", run: () => go("library") };
   if (/(?<!산)책|그림책|추천\s*도서|동화/.test(s)) return { kind: "책", run: () => go("books") };
+  // 2026-12-22: 키즈카페·놀이터·놀이방 식당 → '아이랑 놀 곳' (행사·공연을 묻는 말은 아래 행사로)
+  if (/키즈\s*카페|키즈\s*룸|놀이\s*터|놀이방|실내\s*놀이\s*(터|공간|시설)|놀이\s*시설|육아\s*종합\s*지원\s*센터|장난감\s*도서관/.test(s) && !/행사|공연|축제|뮤지컬|프로그램|강좌/.test(s)) {
+    const tab = /식당|밥|외식|레스토랑|고깃집|맛집/.test(s) ? "food" : /키즈\s*카페|키즈\s*룸/.test(s) ? "kc" : /실내|육아\s*종합|장난감\s*도서관|무료/.test(s) ? "pub" : /놀이\s*터|공원/.test(s) ? "park" : "kc";
+    const gu0 = gu !== "전체" ? gu : "전체", q0 = area ? area.stem : "";
+    return { kind: "놀 곳", run: () => { plTab = tab; plGu = gu0; plQ = q0; plMore = 40; askNav("play", viewPlay); },
+      say: () => loadPlay().then(() => { const L = plList(tab, gu0, q0), nm = { kc: "키즈카페", food: "놀이방 있는 식당", pub: "실내 공공 놀이 공간", park: "공원 놀이터" }[tab], where = q0 ? `${q0} 근처 ` : gu0 !== "전체" ? `${gu0} ` : "";
+        if (!L.length) { const pub = plList("pub", gu0, q0).length; return `${where}${nm}는 등록된 곳이 없어요.${tab !== "pub" && pub ? ` 대신 실내 공공 놀이 공간이 ${pub}곳 있어요.` : ""}`; }
+        const ex = L.slice(0, 2).map(x => x.n).join(", ");
+        return `${where}${askJo(nm, "은", "는")} ${L.length}곳이에요. 예를 들면 ${L.length > 2 ? ex + " 등이" : askJo(ex, "이", "가")} 있어요.${tab === "kc" || tab === "food" ? " 운영시간과 요금은 가기 전에 전화로 확인해 주세요." : ""}`; }) };
+  }
   if (/행사|축제|공연|전시|체험|놀\s*곳|갈\s*곳|갈\s*데|갈만|갈\s*만|놀러|나들이|주말|놀이|실내|데리고|뭐\s*하지|뭐\s*할까|프로그램|강좌|교육|크리스마스|성탄|어린이날|뮤지컬|연극|인형극|마술|콘서트|썰매|스케이트장|키즈\s*카페|박물관|미술관|과학관|체험관|동물원|수목원|식물원|놀이터|공원|산책|나들이/.test(s)) return { kind: "행사", run: () => { evTab = /프로그램|강좌|교육|도서관/.test(s) ? "lib" : "city"; evGo(evCond()); } };
   if (/유치원/.test(s)) return { kind: "유치원", run: () => go("kinders") };
   if (/어린이집|보육/.test(s)) return { kind: "어린이집", run: () => go("cares") };
@@ -4058,7 +4119,7 @@ function askParse(q) {
   return null;
 }
 // 2026-12-20 자연스러운 검색 1단계 — 오타·음성 인식 보정(규칙으로 못 찾을 때만), 인사, 실제 자료로 한두 문장 대답 (모두 기기 안에서, 저장·전송 없음)
-const ASK_VOCAB = ["급식", "빈자리", "도서관", "소아과", "유치원", "어린이집", "약국", "주말", "행사", "응급실", "열람실", "미세먼지", "날씨", "일자리", "학원", "축제", "공연", "지원금", "병원", "피부과", "이비인후과", "소아청소년과", "체험", "방학", "수영", "태권도", "해열제", "예방접종", "점심", "학교", "어린이", "놀이"];
+const ASK_VOCAB = ["급식", "빈자리", "도서관", "소아과", "유치원", "어린이집", "약국", "주말", "행사", "응급실", "열람실", "미세먼지", "날씨", "일자리", "학원", "축제", "공연", "지원금", "병원", "피부과", "이비인후과", "소아청소년과", "체험", "방학", "수영", "태권도", "해열제", "예방접종", "점심", "학교", "어린이", "놀이", "키즈카페", "놀이터"];
 function askJamo(c) { const k = c.charCodeAt(0) - 0xAC00; return k < 0 || k > 11171 ? null : [Math.floor(k / 588), Math.floor(k % 588 / 28), k % 28]; }
 function askNear(w, v) {   // 같은 길이에서 한 글자만 다르고, 그 글자도 초성·중성·종성 중 둘이 같을 때 (급씩→급식, 비자리→빈자리, 도서간→도서관)
   if (w.length !== v.length || w === v) return false;
@@ -4124,7 +4185,7 @@ async function askSay(kind, q) {
     const f = typeof evCur === "function" ? evCur() : null, lib = typeof evTab !== "undefined" && evTab === "lib";
     const base = lib ? ((EVENTS && EVENTS.lib) || []).filter(e => (e.end || e.start) >= isoToday()) : cityEvents();
     const L = typeof evApply === "function" ? evApply(base, f) : base;
-    const place = (s.match(/키즈\s*카페|박물관|미술관|과학관|동물원|수목원|식물원|놀이터|공원|체험관|썰매장|스케이트장/) || [])[0];
+    const place = (s.match(/박물관|미술관|과학관|동물원|수목원|식물원|공원|체험관|썰매장|스케이트장/) || [])[0];
     const pre = place ? `${place} 같은 장소 목록은 아직 없어서, 대신 아이랑 갈 만한 행사를 찾아봤어요. ` : "";
     const t0 = isoToday(), md = d => `${+d.slice(5, 7)}월 ${+d.slice(8, 10)}일`, dd = d => d === t0 ? "오늘" : md(d);
     const span = f && f.range ? (f.range.from === f.range.to ? dd(f.range.from) : /주말/.test(f.range.label) && f.range.from === t0 ? "오늘(주말)" : `${dd(f.range.from)}부터 ${md(f.range.to)}까지`) + " " : "";
@@ -4508,6 +4569,7 @@ function render() {
   else if (r === "books") viewBooks();
   else if (r === "events") viewEvents();
   else if (r === "sports") viewSports();
+  else if (r === "play") viewPlay();
   else if (r === "deals") viewDeals();
   else if (r === "hosp") viewHosp();
   else if (r === "bene") viewBene();
