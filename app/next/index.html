@@ -1660,7 +1660,7 @@ function nxVacProg() {
 function nxLibRow() {
   const seat = nxBldLine("library").t, fresh = SEATS && (SEATS.updated_at || "").slice(0, 10) === isoToday();
   if (seat && fresh) return nxRow("library_books", "도서관", seat, SEATS.updated_at.slice(11, 16) + " 기준 · 인기 도서 순위도 있어요", "go('library')");
-  const L = allLibs(), open = L.filter(l => !closedToday(l)).length;
+  const L = allLibs(), open = L.filter(l => typeof closedToday === "function" ? !closedToday(l) : l.status === "open").length;   // 용인은 closedToday가 없음(좌석 자료의 status로) — 12-22 홈 멈춤 수정
   return nxRow("library_books", "오늘 여는 도서관", L.length ? (open ? `${open}곳 · 전체 ${L.length}곳` : "오늘은 모두 쉬어요") : "도서관 찾기", "운영시간·휴관일 · 초등·청소년 인기 도서 순위", "go('library')");
 }
 function nxShortcuts() {
