@@ -1487,8 +1487,8 @@ let nxIosRec = null;
 const NX_STT = { ok: null, ctx: null };
 const nxSttWanted = () => { const d = devInfo(); return d.ios || d.inApp || !(window.SpeechRecognition || window.webkitSpeechRecognition); };
 const nxSttCan = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && (window.AudioContext || window.webkitAudioContext));
-function nxSttCheck() { if (NX_STT.ok !== null || !nxSttWanted() || !nxSttCan()) return;
-  fetch("/api/stt", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(j => { NX_STT.ok = !!(j && j.ok); nxV("서버 인식 " + (NX_STT.ok ? "가능" : "꺼짐")); }).catch(() => { NX_STT.ok = false; }); }
+function nxSttCheck() { if (!nxSttWanted() || !nxSttCan()) return; if (NX_STT.ok === true || (NX_STT.at && Date.now() - NX_STT.at < 30000)) return; NX_STT.at = Date.now();
+  fetch("/api/stt?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(j => { NX_STT.ok = !!(j && j.ok); nxV("서버 인식 " + (NX_STT.ok ? "가능" : "꺼짐")); }).catch(() => { NX_STT.ok = false; }); }
 function nxWav(chunks, rate) {   // Float32 묶음 → 16kHz 16비트 모노 WAV
   let n = 0; chunks.forEach(c => n += c.length); const all = new Float32Array(n); let o = 0; chunks.forEach(c => { all.set(c, o); o += c.length; });
   const ratio = rate / 16000, m = Math.floor(all.length / ratio), pcm = new DataView(new ArrayBuffer(44 + m * 2));
@@ -4001,7 +4001,9 @@ function askArea(s) {   // 학교 자료의 읍·면·동 이름으로 동네를
 }
 function askParse(q) {
   const s = q.replace(/\s+/g, " ").trim(); if (!s) return null;
-  const gu = (s.match(/([가-힣]{1,4}구)(?![가-힣])/) || [])[1] || "전체";
+  // 구 이름: "기흥구"뿐 아니라 "기흥", "수지"처럼 '구'를 빼고 말해도 알아들음 (2026-12-21)
+  const GUS = (DATA && DATA.schools) ? [...new Set(DATA.schools.map(x => x.gu).filter(g => g && /구$/.test(g)))] : [];
+  const gu = (s.match(/([가-힣]{1,4}구)(?![가-힣])/) || [])[1] || GUS.find(g => { const st = g.slice(0, -1); return st.length >= 2 && new RegExp(st + "(?!동|읍|면|[가-힣]{2})").test(s); }) || "전체";
   let now = /지금|열린|열려|문\s*연|여는|하는\s*곳|진료\s*중|영업/.test(s); const sun = /일요일|일욜|주말/.test(s), hol = /공휴일|휴일|명절|연휴/.test(s), night = /밤|야간|저녁|늦게|새벽/.test(s);
   const nxa = typeof NX_ACT !== "undefined" ? NX_ACT : null, kid0 = () => { const k = (typeof kids === "function" ? kids() : [])[0]; return k ? kidSchool(k) : null; };
   if (/날씨|미세\s*먼지|기온|춥|추워|추운|쌀쌀|따뜻|더워|덥|우산|비\s*와|비\s*오|눈\s*와|눈\s*오|패딩|옷\s*(뭐|어떻게)/.test(s) && !/눈썰매|눈\s*(이|가)?\s*(빨|아프|아파|충혈|가려)/.test(s) && !/실내|놀|갈\s*데|갈\s*곳/.test(s)) return { kind: "날씨", run: () => { if (typeof nxBriefOpen !== "undefined") nxBriefOpen = true; if (location.hash === "#home" || !location.hash) render(); else go("home"); setTimeout(() => { const e = document.querySelector(".nx-strip"); e && e.scrollIntoView({ behavior: "smooth", block: "center" }); }, 150); },
