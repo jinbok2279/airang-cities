@@ -7,7 +7,7 @@ window.__n=0;window.__log=[];
 class FakeSR{constructor(){this.id=++window.__n;}
  start(){const id=this.id,self=this;window.__log.push('start'+id);
   if(window.__busy){window.__log.push('busy'+id);setTimeout(()=>{self.onerror&&self.onerror({error:'aborted'});if(!window.__noend)self.onend&&self.onend();},30);return;}
-  window.__busy=true;const seq=(window.__seqs||[])[id-1]||[];let i=0;const R=[];
+  window.__busy=true;setTimeout(()=>self.onstart&&self.onstart(),10);if(window.__deaf&&id===2){window.__log.push('deaf'+id);return;}setTimeout(()=>self.onaudiostart&&self.onaudiostart(),20);const seq=(window.__seqs||[])[id-1]||[];let i=0;const R=[];
   const step=()=>{if(i>=seq.length){window.__busy=false;if(!(window.__noend&&id===1))setTimeout(()=>self.onend&&self.onend(),30);else window.__log.push('noend'+id);return;}
    const [t,f]=seq[i++];const r=[{transcript:t}];r.isFinal=!!f;R.push(r);self.onresult&&self.onresult({results:R.slice()});setTimeout(step,60);};
   setTimeout(step,40);}
@@ -29,19 +29,19 @@ async def main():
     await ctx.route(re.compile(r"raw\.githubusercontent\.com/.*"),data)
     await ctx.route(re.compile(r"^(?!https://airang\.test)(?!.*raw\.githubusercontent).*"),lambda r: r.abort())
     ok=0
-    for noend in [False,True]:
+    for noend,deaf in [(False,False),(True,False),(False,True)]:
       pg=await ctx.new_page()
       await pg.goto(f"https://{HOST}/{C}/#home");await pg.wait_for_timeout(1500)
-      await pg.evaluate("n=>{store('edu.micOk','1');window.__noend=n;window.__seqs=[[['일요일',0],['일요일 약국',1]],[['이번',0],['이번 주말 행사',1]]]}",noend)
+      await pg.evaluate("n=>{store('edu.micOk','1');window.__noend=n[0];window.__deaf=n[1];window.__seqs=[[['일요일',0],['일요일 약국',1]],[['이번',0],['이번 주말 행사',1]],[['이번',0],['이번 주말 행사',1]]]}",[noend,deaf])
       await pg.click("#nxMicBtn");await pg.wait_for_timeout(1500)
       h1=await pg.evaluate("nxHeard")
       await pg.goto(f"https://{HOST}/{C}/#home");await pg.wait_for_timeout(200)
-      await pg.click("#nxMicBtn");await pg.wait_for_timeout(2600)
+      await pg.click("#nxMicBtn");await pg.wait_for_timeout(4200)
       h2=await pg.evaluate("nxHeard")
       log=await pg.evaluate("window.__log.join(' ')")
       good=h1=="일요일 약국" and h2=="이번 주말 행사"; ok+=good
-      print(f"{'끝신호 안 옴' if noend else '정상'}: 1번째='{h1}' 2번째='{h2}' {'OK' if good else 'FAIL'}  [{log}]")
+      print(f"{'두번째 소리 못받음' if deaf else '끝신호 안 옴' if noend else '정상'}: 1번째='{h1}' 2번째='{h2}' {'OK' if good else 'FAIL'}  [{log}]")
       await pg.close()
     await b.close()
-  print(f"결과 {ok}/2")
+  print(f"결과 {ok}/3")
 asyncio.run(main())
