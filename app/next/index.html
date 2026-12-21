@@ -1477,7 +1477,7 @@ async function nxSay() {
 }
 function nxMic() {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition, btn = document.getElementById("nxMicBtn"), inp = document.getElementById("nxAskIn");
-  if (nxRec) { try { nxRec.stop(); } catch (e) {} return; }
+  if (nxRec) { if (nxRec._live && nxRec._finish) { nxRec._finish(); return; } try { nxRec.abort ? nxRec.abort() : nxRec.stop(); } catch (e) {} nxRec = null; }   // 듣는 중이면 멈춤, 남은 찌꺼기면 정리하고 새로 시작
   if (!SR || devInfo().inApp) {
     const d = devInfo(), box = document.createElement("div"); box.className = "nx-sheet";
     box.innerHTML = `<div class="nx-sheet-in" role="dialog" aria-label="음성 입력 안내"><b>🎙 여기서는 말로 묻기가 안 돼요</b>
@@ -1493,26 +1493,38 @@ function nxMic() {
       <div><button class="nx-wa" onclick="this.closest('.nx-sheet').remove()">닫기</button><button class="nx-wa strong" onclick="store('edu.micOk','1');this.closest('.nx-sheet').remove();nxMic()">말하기 시작</button></div></div>`;
     box.onclick = e => { if (e.target === box) box.remove(); }; document.body.appendChild(box); return;
   }
-  if (window.speechSynthesis) speechSynthesis.cancel();
-  const r = new SR(); r.lang = "ko-KR"; r.interimResults = true; r.maxAlternatives = 5; nxRec = r; let alts = [];
-  const ph = inp.placeholder; let got = "";
-  btn.classList.add("on"); inp.placeholder = "듣고 있어요… 말씀해 주세요";
-  // 2026-12-21: 안드로이드 크롬은 중간 결과가 "지금 / 지금 문 / 지금 문 연…"처럼 누적돼 들어와 그대로 이으면 말이 겹침 → 앞 결과를 포함하는 결과는 하나로 합침
-  const merge = list => { const P = []; list.forEach(t => { t = String(t || "").trim(); if (!t) return; const k = P.length - 1;
-      if (k >= 0 && t.replace(/\s/g, "").startsWith(P[k].replace(/\s/g, ""))) P[k] = t; else if (!P.some(x => x.replace(/\s/g, "").includes(t.replace(/\s/g, "")))) P.push(t); });
-    return P.join(" "); };
-  let quiet = 0, hardStop = setTimeout(() => { try { r.stop(); } catch (e) {} }, 12000);
-  r.onresult = e => { const R = Array.from(e.results); got = merge(R.map(x => x[0].transcript)); inp.value = got;
-    const last = R[R.length - 1]; if (last && last.isFinal) alts = Array.from(last).map(a => merge(R.slice(0, -1).map(x => x[0].transcript).concat(a.transcript)));
-    clearTimeout(quiet); quiet = setTimeout(() => { try { r.stop(); } catch (e) {} }, last && last.isFinal ? 700 : 1600); };   // 아이폰: 말이 끊겨도 안 멈추는 경우 대비
-  r.onerror = e => { const m = { "not-allowed": "마이크 권한이 꺼져 있어요. 브라우저 설정에서 마이크를 허용해 주세요", "service-not-allowed": "마이크 권한이 꺼져 있어요. 브라우저 설정에서 마이크를 허용해 주세요",
-      "no-speech": "소리가 들리지 않았어요. 마이크 버튼을 누르고 바로 말해 주세요", "audio-capture": "마이크를 찾지 못했어요. 다른 앱이 마이크를 쓰고 있지 않은지 확인해 주세요",
-      network: "음성 인식이 인터넷 연결 때문에 멈췄어요. 잠시 뒤 다시 해 보시거나 글로 써 주세요", "language-not-supported": "이 기기에서 한국어 음성 인식이 안 돼요. 키보드의 마이크 버튼을 써 주세요" }[e.error];
-    if (m) toast(m); trackEvent("NX-음성오류-" + e.error); };
-  r.onend = () => { nxRec = null; btn.classList.remove("on"); inp.placeholder = ph; clearTimeout(quiet); clearTimeout(hardStop);
-    if (!got.trim()) return; const q = nxVoicePickQ(alts.length ? alts : [got]); trackEvent("NX-음성질문"); nxVoiceQ = true; nxHeard = q;
-    inp.value = ""; if ((location.hash || "#home") !== "#home" && askUnderstand(q)) askGo(q); else if ((location.hash || "#home") !== "#home") { location.hash = "#home"; setTimeout(() => askGo(q), 120); } else askGo(q); };
-  try { r.start(); } catch (e) { nxRec = null; btn.classList.remove("on"); inp.placeholder = ph; }
+  // 2026-12-21: 두 번째부터 안 들리던 문제 — 안드로이드는 '끝' 신호(onend)가 안 올 때가 있어, 끝 신호 없이도 앱이 스스로 마무리하고
+  // 이전 듣기가 남아 있으면 정리한 뒤 새로 시작. 대답 소리가 나오는 중이면 끊고 잠깐 뒤에 마이크를 켬
+  const talking = (window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending)) || (nxAudio && !nxAudio.paused);
+  if (window.speechSynthesis) speechSynthesis.cancel(); if (nxAudio) { try { nxAudio.pause(); } catch (e) {} nxAudio = null; }
+  const ph = inp.dataset.ph || (inp.dataset.ph = inp.placeholder);
+  btn.classList.add("on"); inp.placeholder = "듣고 있어요… 말씀해 주세요"; inp.value = "";
+  const go1 = tries => {
+    const r = new SR(); r.lang = "ko-KR"; r.interimResults = true; r.maxAlternatives = 5; nxRec = r; r._live = true; let alts = [], got = "", done = false, heardAny = false;
+    const merge = list => { const P = []; list.forEach(t => { t = String(t || "").trim(); if (!t) return; const k = P.length - 1;
+        if (k >= 0 && t.replace(/\s/g, "").startsWith(P[k].replace(/\s/g, ""))) P[k] = t; else if (!P.some(x => x.replace(/\s/g, "").includes(t.replace(/\s/g, "")))) P.push(t); });
+      return P.join(" "); };
+    const finish = () => { if (done) return; done = true; r._live = false; clearTimeout(quiet); clearTimeout(hardStop);
+      try { r.abort ? r.abort() : r.stop(); } catch (e) {}
+      if (nxRec === r) nxRec = null; btn.classList.remove("on"); inp.placeholder = ph;
+      if (!got.trim()) return; const q = nxVoicePickQ(alts.length ? alts : [got]); trackEvent("NX-음성질문"); nxVoiceQ = true; nxHeard = q;
+      inp.value = ""; if ((location.hash || "#home") !== "#home" && askUnderstand(q)) askGo(q); else if ((location.hash || "#home") !== "#home") { location.hash = "#home"; setTimeout(() => askGo(q), 120); } else askGo(q); };
+    const soft = () => { try { r.stop(); } catch (e) {} setTimeout(finish, 450); };   // 멈춤 요청 뒤 끝 신호가 안 와도 0.45초 뒤 마무리
+    let quiet = 0, hardStop = setTimeout(soft, 12000);
+    r._finish = soft;
+    r.onresult = e => { heardAny = true; const R = Array.from(e.results); got = merge(R.map(x => x[0].transcript)); inp.value = got;
+      const last = R[R.length - 1]; if (last && last.isFinal) alts = Array.from(last).map(a => merge(R.slice(0, -1).map(x => x[0].transcript).concat(a.transcript)));
+      clearTimeout(quiet); quiet = setTimeout(soft, last && last.isFinal ? 700 : 1600); };
+    r.onerror = e => {
+      if (!heardAny && tries < 1 && (e.error === "aborted" || e.error === "audio-capture" || e.error === "network")) { done = true; clearTimeout(quiet); clearTimeout(hardStop); if (nxRec === r) nxRec = null; setTimeout(() => go1(tries + 1), 500); return; }   // 마이크가 아직 안 풀렸으면 한 번 더
+      const m = { "not-allowed": "마이크 권한이 꺼져 있어요. 브라우저 설정에서 마이크를 허용해 주세요", "service-not-allowed": "마이크 권한이 꺼져 있어요. 브라우저 설정에서 마이크를 허용해 주세요",
+        "no-speech": "소리가 들리지 않았어요. 마이크 버튼을 누르고 바로 말해 주세요", "audio-capture": "마이크를 찾지 못했어요. 다른 앱이 마이크를 쓰고 있지 않은지 확인해 주세요",
+        network: "음성 인식이 인터넷 연결 때문에 멈췄어요. 잠시 뒤 다시 해 보시거나 글로 써 주세요", "language-not-supported": "이 기기에서 한국어 음성 인식이 안 돼요. 키보드의 마이크 버튼을 써 주세요" }[e.error];
+      if (m) toast(m); trackEvent("NX-음성오류-" + e.error); finish(); };
+    r.onend = () => finish();
+    try { r.start(); } catch (e) { if (tries < 1) { done = true; clearTimeout(hardStop); if (nxRec === r) nxRec = null; setTimeout(() => go1(tries + 1), 500); } else { toast("마이크를 켜지 못했어요. 다시 눌러 주세요"); finish(); } }
+  };
+  setTimeout(() => go1(0), talking ? 350 : 0);
 }
 
 // 카톡·네이버 등 앱 안 브라우저: 음성·알림·홈 화면 추가가 안 되므로 크롬(아이폰은 사파리)으로 넘기는 띠
