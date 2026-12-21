@@ -3997,6 +3997,7 @@ function askUnderstand(q) {
 function askJo(w, a, b) { const c = String(w || "").trim().slice(-1), k = c.charCodeAt(0) - 0xAC00; return w + (k >= 0 && k <= 11171 && k % 28 ? a : b); }
 function askHm(t) {   // "2230" → "밤 10시 반", "2500" → "새벽 1시"
   let h = +String(t).slice(0, 2), m = +String(t).slice(2, 4); const nx = h >= 24; if (nx) h -= 24;
+  if (nx && h === 0 && !m) return "밤 12시";
   const ap = nx || h < 5 ? "새벽" : h < 12 ? "오전" : h < 18 ? "오후" : "밤", hh = h % 12 === 0 ? 12 : h % 12;
   return `${ap} ${hh}시${m === 30 ? " 반" : m ? ` ${m}분` : ""}`;
 }
@@ -4042,7 +4043,7 @@ async function askSay(kind, q) {
     const span = f && f.range ? (f.range.from === f.range.to ? dd(f.range.from) : /주말/.test(f.range.label) && f.range.from === t0 ? "오늘(주말)" : `${dd(f.range.from)}부터 ${md(f.range.to)}까지`) + " " : "";
     const what = `${f && f.free ? "무료 " : ""}${lib ? "도서관 프로그램" : f && f.free ? "행사" : "아이랑 갈 만한 행사"}`;
     if (!L.length) return `${pre}${span}${askJo(what, "은", "는")} 지금 자료에 없어요. 조건을 풀면 전체 행사를 볼 수 있어요.`;
-    const nm = e => e.title.replace(/^\[[^\]]*\]\s*/, "").split(/\s*[<〈(]/)[0].trim().slice(0, 24);
+    const nm = e => e.title.replace(/^\[[^\]]*\]\s*/, "").split(/\s*[<〈(\[]/)[0].trim().slice(0, 24);
     const names = [...new Set(L.map(nm).filter(Boolean))].slice(0, 2), fr = L.filter(e => e.free === true).length;
     return `${pre}${span}${askJo(what, "은", "는")} ${L.length}개${fr && !(f && f.free) ? `, 그중 무료가 ${fr}개` : ""}예요. ${names.join(", ")} 같은 게 있어요.`;
   }
