@@ -1,6 +1,6 @@
 """아이랑 갈 곳 자료 확인 (읽기 전용): 행안부 어린이놀이시설(설치장소별 건수), 서울형 키즈카페, 관광공사 장소 건수"""
 import json, os, re, urllib.parse, urllib.request
-def get(u, t=40):
+def get(u, t=20):
     return urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "airang/1.0"}), timeout=t).read().decode("utf-8", "replace")
 K = os.environ.get("WEATHER_KEY", ""); key = K if "%" in K else urllib.parse.quote(K, safe="")
 hide = lambda s: s.replace(K, "***").replace(key, "***")
