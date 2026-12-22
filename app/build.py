@@ -86,6 +86,9 @@ def render(text, city):
     return re.sub(r"\{\{([a-z]+(?:\.[A-Za-z0-9_]+)?)\}\}", sub, s)
 
 
+OLD_ROUTES = ["home", "news", "about", "aca", "acas", "ad", "books", "care", "cares", "deals", "elite", "events", "jobs", "kid", "kinder", "kinders",
+              "library", "my", "myev", "premium", "region", "school", "seats", "sports", "vacation", "weather", "meals", "hospitals", "pharmacy", "benefits"]
+
 NAVER = json.load(open(os.path.join(HERE, "naver.json"), encoding="utf-8")) if os.path.exists(os.path.join(HERE, "naver.json")) else {}
 
 def build(city, out):
@@ -110,6 +113,8 @@ def build(city, out):
         if f.startswith("tpl-") or f == "_assets": continue
         dst = os.path.join(d, "assets", f) if f.startswith("hero-") else os.path.join(d, f)
         shutil.copy(os.path.join(own, f), dst)
+    # 예전 앱 화면 주소(/home, /kid/edit 등)는 지금 #home 처럼 해시로 바뀜 → 구글 404(2026-12-22 206개) 정리: 첫 화면으로 영구 이동
+    open(os.path.join(d, "_redirects"), "w", encoding="utf-8").write("".join(f"/{r} / 301\n/{r}/* / 301\n" for r in OLD_ROUTES))
     return d
 
 
