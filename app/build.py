@@ -130,7 +130,7 @@ def build_entry(out):
             g += f'<p>{label}</p>' + "".join(f'<a href="https://{k}.songgollab.co.kr/guide/">{c.get("sgg") or c["name"] + SIDOS[sd][2]} 학원·유치원·소아과</a>' for k, c in cs)
     src = src.replace("<!--GUIDES-->", f'<details class="lift guides"><summary>📍 동네별 학원·유치원·소아과 정보 모아보기</summary>{g}</details>')
     open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(src)
-    for f in ("icon-192.png", "icon-512.png"):
+    for f in ("icon-192.png", "icon-512.png", "privacy.html"):
         shutil.copy(os.path.join(HERE, "entry", f), d)
     for k in CFG["cities"]:
         own = os.path.join(HERE, "cities", k)
