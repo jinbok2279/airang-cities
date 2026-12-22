@@ -1,0 +1,30 @@
+name: autofix (자동 복구 — 실패한 수집 다시 실행·오늘 자료 확인)
+on:
+  schedule:
+    - cron: "41 * * * *"   # 1시간마다
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency: { group: autofix, cancel-in-progress: false }
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            tools/autofix.py
+            logs/autofix.md
+            data/*/brief.json
+            data/*/weather.json
+      - run: python3 tools/autofix.py
+        env: { GH_TOKEN: "${{ github.token }}" }
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add logs/autofix.md 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -qm "자동 복구 기록"
+          for i in 1 2 3; do git pull --rebase -X theirs --autostash && git push && break; sleep 5; done
