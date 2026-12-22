@@ -1,7 +1,20 @@
 {
- "updated_at": "2026-12-22 07:46:31",
+ "updated_at": "2026-12-23 07:37:30",
  "source": "공연예술통합전산망·한국관광공사·문화포털",
  "city": [
+  {
+   "id": "C392a692abd",
+   "title": "[청주] 어린이가족뮤지컬 투명물고기",
+   "start": "2026-12-24",
+   "end": "2027-01-18",
+   "place": "소극장 쇠내골",
+   "time": "20261224 ~ 20270118",
+   "grade": "",
+   "price": "",
+   "free": false,
+   "src": "culture",
+   "link": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=80146"
+  },
   {
    "id": "KPF302083",
    "title": "산타와 루돌프 [청주]",
@@ -196,6 +209,36 @@
    "src": "kopis",
    "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF308311",
    "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308311_261207_130223.jpg"
+  },
+  {
+   "id": "KPF308826",
+   "title": "어린이 서커스 쇼 [청주]",
+   "start": "2027-02-21",
+   "end": "2027-02-21",
+   "place": "청주예술의전당",
+   "time": "",
+   "grade": "아동공연",
+   "price": "",
+   "free": false,
+   "kind": "서커스/마술",
+   "src": "kopis",
+   "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF308826",
+   "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308826_261214_104157.jpg"
+  },
+  {
+   "id": "KPF309286",
+   "title": "피터팬 [청주]",
+   "start": "2027-02-21",
+   "end": "2027-02-21",
+   "place": "청주아트홀 (구. 청주시민회관)",
+   "time": "",
+   "grade": "아동공연",
+   "price": "",
+   "free": false,
+   "kind": "뮤지컬",
+   "src": "kopis",
+   "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309286",
+   "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309286_261221_103639.jpg"
   }
  ],
  "lib": []
