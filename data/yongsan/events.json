@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-23 06:57:32",
+ "updated_at": "2026-12-24 06:59:32",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -131,10 +131,10 @@
    "lib": "서울특별시 용산구 후암로13길 8 후암교회 1층 (후암동)",
    "target": "유아",
    "place": "서울특별시 용산구 후암로13길 8 후암교회 1층 (후암동)",
-   "start": "2026-12-22",
+   "start": "2026-12-23",
    "end": "2027-01-04",
    "period": "",
-   "applyStart": "2026-12-22",
+   "applyStart": "2026-12-23",
    "applyEnd": "2027-01-04",
    "apply": "",
    "count": "",
@@ -151,10 +151,10 @@
    "lib": "서울특별시 용산구 서빙고로 17 센트럴파크타워, 2층 (한강로3가)",
    "target": "유아",
    "place": "서울특별시 용산구 서빙고로 17 센트럴파크타워, 2층 (한강로3가)",
-   "start": "2026-12-22",
+   "start": "2026-12-23",
    "end": "2027-01-04",
    "period": "",
-   "applyStart": "2026-12-22",
+   "applyStart": "2026-12-23",
    "applyEnd": "2027-01-04",
    "apply": "",
    "count": "",
@@ -171,10 +171,10 @@
    "lib": "서울특별시 용산구 효창원로86가길 28 2층 (청파동1가)",
    "target": "유아",
    "place": "서울특별시 용산구 효창원로86가길 28 2층 (청파동1가)",
-   "start": "2026-12-22",
+   "start": "2026-12-23",
    "end": "2027-01-04",
    "period": "",
-   "applyStart": "2026-12-22",
+   "applyStart": "2026-12-23",
    "applyEnd": "2027-01-04",
    "apply": "",
    "count": "",
@@ -204,26 +204,6 @@
    "src": "yeyak",
    "kind": "공원탐방",
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261218100612195250"
-  },
-  {
-   "id": "RS261218102145451698",
-   "title": "(일)호시탐탐 남산탐험_새들의 겨울 생존법",
-   "lib": "한남공원이용지원센터",
-   "target": "초등학생(동반가족)",
-   "place": "한남공원이용지원센터",
-   "start": "2027-01-10",
-   "end": "2027-01-31",
-   "period": "",
-   "applyStart": "2026-12-20",
-   "applyEnd": "2027-01-28",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": true,
-   "src": "yeyak",
-   "kind": "공원탐방",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261218102145451698"
   },
   {
    "id": "RS261217165013709331",
@@ -306,6 +286,21 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160574&menuNo=200009",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=443ff65534ae47dfabc0ed6d98911d1f&thumb=Y"
+  },
+  {
+   "id": "Sd2a5a59249",
+   "title": "이성건 개인전 《개운》",
+   "start": "2026-12-23",
+   "end": "2027-01-03",
+   "place": "소슬금 갤러리, 신흥로 20길 17 1층",
+   "time": "12:00~19:00",
+   "grade": "누구나",
+   "price": "",
+   "free": true,
+   "kind": "전시/미술",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160642&menuNo=200009",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=6046c1b5305d41afa480e89aa0ba76c5&thumb=Y"
   }
  ]
 }
