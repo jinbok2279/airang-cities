@@ -3,3 +3,4 @@
 | 때(한국) | 한 일 |
 |---|---|
 | 12-24 03:12 | hospitals.yml 실패 → 실패한 부분만 다시 실행 (https://github.com/jinbok2279/airang-cities/actions/runs/51259215191) |
+| 12-24 08:30 | 오늘의 브리핑 93/93곳이 오늘 것이 아님 → 브리핑 다시 실행 |
