@@ -534,11 +534,18 @@ function dataFetch(name) {
 }
 // 접속 통계 (GoatCounter · 쿠키/개인정보 없음)
 let lastTracked = "";
-const NOCOUNT = /[?&]nocount=1/.test(location.search) || /^next\d*\./.test(location.hostname);   // NEXT 미리보기는 통계 끔   // 관리자 화면(앱 보기)에서 연 앱은 방문 수에 안 셈
+const NOCOUNT = /[?&]nocount=1/.test(location.search) || /^next\d*\./.test(location.hostname);   // NEXT 미리보기·관리자 화면(앱 보기)에서 연 앱은 방문 수에 안 셈
+// 2026-12-23: 해외 자동 접속(미국 안드로이드 크롬 등)이 방문 수의 절반을 차지 → 한국 사람만 방문 수에 셈.
+// 한국 사람 = 휴대폰 시간대가 한국이거나, 언어가 한국어 (해외에 사는 한국 분도 세려고 둘 중 하나만 맞아도 됨). 자동화 브라우저는 안 셈.
+// 빠진 접속도 버리지 않고 '해외-접속' 하나로 하루 한 번만 남겨서 얼마나 걸렀는지 볼 수 있게 함 (관제 방문 수에는 안 들어감).
+const KRUSER = (() => { let tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+  const lang = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""]).join(",");
+  return navigator.webdriver !== true && (tz === "Asia/Seoul" || /(^|,)ko\b/i.test(lang)); })();
 // 집계 신호는 0.6초 간격으로 하나씩 (앱을 열 때 신호 4~6개가 한꺼번에 나가면 GoatCounter 가 429로 거절해 일부가 빠지던 문제, 2026-12-15)
 const gcQ = []; let gcBusy = false;
 function gcRun() { if (gcBusy || !gcQ.length) return; gcBusy = true; const fn = gcQ.shift(); try { fn(window.goatcounter); } catch (e) {} setTimeout(() => { gcBusy = false; gcRun(); }, 600); }
-function gc(fn, tries = 0) { if (store("edu.admin") || NOCOUNT) return; if (window.goatcounter && window.goatcounter.count) { gcQ.push(fn); gcRun(); } else if (tries < 20) setTimeout(() => gc(fn, tries + 1), 500); }
+function gc(fn, tries = 0, raw = false) { if (store("edu.admin") || NOCOUNT || (!KRUSER && !raw)) return; if (window.goatcounter && window.goatcounter.count) { gcQ.push(fn); gcRun(); } else if (tries < 20) setTimeout(() => gc(fn, tries + 1, raw), 500); }
+if (!KRUSER) { try { const d = new Date().toISOString().slice(0, 10); if (localStorage.getItem("edu.fDay") !== d) { localStorage.setItem("edu.fDay", d); gc(g => g.count({ path: "해외-접속", title: "해외-접속", event: true }), 0, true); } } catch (e) {} }
 function trackView(route) {
   flowFirst(route);
   // 개인정보 최소화 (2026-12-18): 학교·기관·일정·아이 ID가 붙는 주소는 종류만 보냄 (어느 학교·기관을 봤는지 남기지 않음)
