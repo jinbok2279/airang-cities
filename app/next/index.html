@@ -534,7 +534,9 @@ function dataFetch(name) {
 }
 // 접속 통계 (GoatCounter · 쿠키/개인정보 없음)
 let lastTracked = "";
-const NOCOUNT = /[?&]nocount=1/.test(location.search) || /^next\d*\./.test(location.hostname);   // NEXT 미리보기는 통계 끔   // 관리자 화면(앱 보기)에서 연 앱은 방문 수에 안 셈
+const NOCOUNT = /[?&]nocount=1/.test(location.search) || /^next\d*\./.test(location.hostname)
+  || (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone !== "Asia/Seoul"; } catch (e) { return false; } })()   // 2026-12-23: 한국 시간대가 아닌 접속(해외 자동 접속)은 방문 수에 안 셈
+  || navigator.webdriver === true;   // 자동화 브라우저(로봇)도 안 셈   // NEXT 미리보기는 통계 끔   // 관리자 화면(앱 보기)에서 연 앱은 방문 수에 안 셈
 // 집계 신호는 0.6초 간격으로 하나씩 (앱을 열 때 신호 4~6개가 한꺼번에 나가면 GoatCounter 가 429로 거절해 일부가 빠지던 문제, 2026-12-15)
 const gcQ = []; let gcBusy = false;
 function gcRun() { if (gcBusy || !gcQ.length) return; gcBusy = true; const fn = gcQ.shift(); try { fn(window.goatcounter); } catch (e) {} setTimeout(() => { gcBusy = false; gcRun(); }, 600); }
