@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-23 07:00:53",
+ "updated_at": "2026-12-24 07:00:46",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -389,6 +389,21 @@
    "link": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=79922"
   },
   {
+   "id": "S78d4da59bb",
+   "title": "연극 [긴 제목의 연극]",
+   "start": "2026-12-24",
+   "end": "2026-12-27",
+   "place": "대학로 선돌극장 (서울 종로구 혜화로5길 5)",
+   "time": "목, 금 18:00 / 토 14:00, 18:00 / 일 14:00",
+   "grade": "성인, 청소년(15세 이상)",
+   "price": "정가 전석 40,000원 / 조기예매 할인 (60%) / 예술인패스 (3",
+   "free": false,
+   "kind": "연극",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160470&menuNo=200008",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=9c85b0f131e24de1ac028b852f4809ae&thumb=Y"
+  },
+  {
    "id": "T4115260",
    "title": "쿼드, 연극의 질문들：〈서안화차〉",
    "start": "2026-12-16",
@@ -402,6 +417,21 @@
    "src": "tour",
    "img": "https://tong.visitkorea.or.kr/cms/resource/61/4115261_image2_1.png",
    "link": "https://search.naver.com/search.naver?query=%EC%BF%BC%EB%93%9C%2C%20%EC%97%B0%EA%B7%B9%EC%9D%98%20%EC%A7%88%EB%AC%B8%EB%93%A4%EF%BC%9A%E3%80%88%EC%84%9C%EC%95%88%ED%99%94%EC%B0%A8%E3%80%89"
+  },
+  {
+   "id": "Sf66cd534da",
+   "title": "크리스마스 콘서트",
+   "start": "2026-12-24",
+   "end": "2026-12-24",
+   "place": "세종문화회관 세종체임버홀",
+   "time": "19:30",
+   "grade": "7세 이상 관람 가능 (2019년 포함 이전 출생자)",
+   "price": "R석 50,000원 S석 40,000원",
+   "free": false,
+   "kind": "클래식",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160620&menuNo=200008",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=99ddbb0978b8430e8adadccb2802598e&thumb=Y"
   },
   {
    "id": "T4082595",
@@ -432,36 +462,6 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160195&menuNo=200008",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=90a8f805c54847ef9d5e88f6eeeefc2e&thumb=Y"
-  },
-  {
-   "id": "S78d4da59bb",
-   "title": "연극 [긴 제목의 연극]",
-   "start": "2026-12-24",
-   "end": "2026-12-27",
-   "place": "대학로 선돌극장 (서울 종로구 혜화로5길 5)",
-   "time": "목, 금 18:00 / 토 14:00, 18:00 / 일 14:00",
-   "grade": "성인, 청소년(15세 이상)",
-   "price": "정가 전석 40,000원 / 조기예매 할인 (60%) / 예술인패스 (3",
-   "free": false,
-   "kind": "연극",
-   "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160470&menuNo=200008",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=9c85b0f131e24de1ac028b852f4809ae&thumb=Y"
-  },
-  {
-   "id": "Sf66cd534da",
-   "title": "크리스마스 콘서트",
-   "start": "2026-12-24",
-   "end": "2026-12-24",
-   "place": "세종문화회관 세종체임버홀",
-   "time": "19:30",
-   "grade": "7세 이상 관람 가능 (2019년 포함 이전 출생자)",
-   "price": "R석 50,000원 S석 40,000원",
-   "free": false,
-   "kind": "클래식",
-   "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160620&menuNo=200008",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=99ddbb0978b8430e8adadccb2802598e&thumb=Y"
   },
   {
    "id": "Sd587f23ab5",
@@ -522,6 +522,21 @@
    "src": "kopis",
    "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF308070",
    "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308070_261203_103038.jpg"
+  },
+  {
+   "id": "S37a2f42e3b",
+   "title": "2026 서울윈터페스티벌 [시민건강챌린지]",
+   "start": "2027-01-02",
+   "end": "2027-01-10",
+   "place": "광화문광장 잔디마당",
+   "time": "(월-금) 14:30~16:00 (토,일) 10:30~12:00",
+   "grade": "시민 누구나",
+   "price": "",
+   "free": true,
+   "kind": "교육/체험",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160652&menuNo=200011",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=c48a8f18b7e24a3c8d2129d9ab6362cb&thumb=Y"
   },
   {
    "id": "S902c9f7fb0",
@@ -761,10 +776,10 @@
    "lib": "서울특별시 종로구 성균관로 91 올림픽기념국민생활관 2층 (혜화동)",
    "target": "어린이,유아",
    "place": "서울특별시 종로구 성균관로 91 올림픽기념국민생활관 2층 (혜화동)",
-   "start": "2026-12-22",
+   "start": "2026-12-23",
    "end": "2027-01-04",
    "period": "",
-   "applyStart": "2026-12-22",
+   "applyStart": "2026-12-23",
    "applyEnd": "2027-01-04",
    "apply": "",
    "count": "",
@@ -781,10 +796,10 @@
    "lib": "서울특별시 종로구 동망산길 62  (숭인동)",
    "target": "유아",
    "place": "서울특별시 종로구 동망산길 62  (숭인동)",
-   "start": "2026-12-22",
+   "start": "2026-12-23",
    "end": "2027-01-04",
    "period": "",
-   "applyStart": "2026-12-22",
+   "applyStart": "2026-12-23",
    "applyEnd": "2027-01-04",
    "apply": "",
    "count": "",
@@ -794,6 +809,26 @@
    "src": "yeyak",
    "kind": "서울형키즈카페",
    "link": "https://umppa.seoul.go.kr/icare/user/kidsCafeResve/BD_selectKidsCafeResveCal.do?q_fcltyId=JN260701"
+  },
+  {
+   "id": "RS261223100406413056",
+   "title": "인사도시유적전시관 전시해설",
+   "lib": "인사도시유적전시관",
+   "target": "제한없음(유아 및 노인 등 동반시 보호자 필수 참석)",
+   "place": "인사도시유적전시관",
+   "start": "2027-01-05",
+   "end": "2027-01-29",
+   "period": "",
+   "applyStart": "2026-12-23",
+   "applyEnd": "2027-01-29",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": true,
+   "src": "yeyak",
+   "kind": "전시/관람",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261223100406413056"
   },
   {
    "id": "RS261124150749104338",
@@ -1008,6 +1043,21 @@
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=c784b77f9f3946479c3728f59b31c8d8&thumb=Y"
   },
   {
+   "id": "Sd559799550",
+   "title": "[서울공예박물관] 공예동행@쇼윈도 #7. Souvenirs: 장소의 기억들",
+   "start": "2026-12-16",
+   "end": "2027-01-31",
+   "place": "전시3동  1층 쇼윈도 갤러리",
+   "time": "10:00~18:00 (평일, 주말 동일) 매주 금요일 21:00까지",
+   "grade": "누구나",
+   "price": "",
+   "free": true,
+   "kind": "전시/미술",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160650&menuNo=200009",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=504da01156e24768a02bf2e8c7f82b54&thumb=Y"
+  },
+  {
    "id": "S7ff4f1a0db",
    "title": "[서울공예박물관] 공예협력전시 [안동별궁, 시간의 겹]",
    "start": "2026-04-28",
@@ -1128,6 +1178,21 @@
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=4277bcac1a50437682bd95e3987745ce&thumb=Y"
   },
   {
+   "id": "S9ffa355c64",
+   "title": "[세종문화회관] 2027한글일일달력전",
+   "start": "2026-12-15",
+   "end": "2027-01-10",
+   "place": "세종이야기전시장",
+   "time": "10:00~18:30 (30분전 입장마감) *매주 금요일 연장운영/ 매주 월요일 휴관",
+   "grade": "전 연령 관람가능",
+   "price": "",
+   "free": true,
+   "kind": "전시/미술",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160651&menuNo=200009",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=8890e4a290154d90834473a765f712c9&thumb=Y"
+  },
+  {
    "id": "Sf955937171",
    "title": "[운현궁] 서울 윈터페스타 X 서울 운현궁 [운현궁 맞춤형 다도 원데이 클래스]",
    "start": "2026-12-12",
@@ -1141,21 +1206,6 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160422&menuNo=200011",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=872c8002d294443cae00afbcc4b80b93&thumb=Y"
-  },
-  {
-   "id": "S4fae06ec1c",
-   "title": "[종로문화재단] 2026 창신소통공작소 결과보고전 [흔적과 기록]",
-   "start": "2026-12-11",
-   "end": "2026-12-23",
-   "place": "창신소통공작소 2층 (서울시 종로구 창신6가길 47)",
-   "time": "10:00 ~ 18:00",
-   "grade": "누구나",
-   "price": "",
-   "free": true,
-   "kind": "전시/미술",
-   "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160550&menuNo=200009",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=03619d981d0a475eb24d8cce36db1907&thumb=Y"
   },
   {
    "id": "Sa4dd60143a",
@@ -1186,6 +1236,26 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160548&menuNo=200009",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=7c9f375d9c014cbbb8ecc293edd3b0c0&thumb=Y"
+  },
+  {
+   "id": "RS261130140350271122",
+   "title": "「탑골공원 및 원각사지 십층석탑」공개관람 (종로구민)",
+   "lib": "탑골공원",
+   "target": "제한없음",
+   "place": "탑골공원",
+   "start": "2026-12-04",
+   "end": "2027-01-09",
+   "period": "",
+   "applyStart": "2026-12-07",
+   "applyEnd": "2027-01-07",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": true,
+   "src": "yeyak",
+   "kind": "전시/관람",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261130140350271122"
   },
   {
    "id": "RS261204150207483004",
@@ -1418,6 +1488,21 @@
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260304130746999535"
   },
   {
+   "id": "Sda7913f924",
+   "title": "툴루즈 로트렉과 수잔 발라동 : 몽마르트르의 화가들",
+   "start": "2026-11-07",
+   "end": "2027-02-09",
+   "place": "세종문화회관 세종미술관 1관",
+   "time": "10:00 ~ 19:00 (18:00 입장마감)",
+   "grade": "전 연령 관람가능",
+   "price": "성인 23,000원 / 청소년 18,000원 / 어린이 15,000원 /",
+   "free": false,
+   "kind": "전시/미술",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160649&menuNo=200009",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=5ee59a0485de4178a243636dacf31653&thumb=Y"
+  },
+  {
    "id": "S59a31a9243",
    "title": "팔색찬란 - K로 가득한 지역",
    "start": "2026-06-04",
@@ -1496,56 +1581,6 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160615&menuNo=200008",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=4bbe9daa1efc464ebbb4fed4ef1db497&thumb=Y"
-  },
-  {
-   "id": "RS261219102455644131",
-   "title": "2027 백인제가옥 전시해설 예약",
-   "lib": "서울역사박물관>백인제가옥",
-   "target": "제한없음",
-   "place": "서울역사박물관>백인제가옥",
-   "start": "2027-01-01",
-   "end": "2027-01-31",
-   "period": "",
-   "applyStart": "2026-12-19",
-   "applyEnd": "2027-01-30",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": true,
-   "src": "yeyak",
-   "kind": "전시/관람",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261219102455644131"
-  },
-  {
-   "id": "S7fc7eb3d0f",
-   "title": "[도암 키즈 아카데미] 2027 DOAM WINTER KIDS ART CAMP: 겨울을 바라보는 세 가지 시선",
-   "start": "2027-01-09",
-   "end": "2027-01-23",
-   "place": "도암갤러리내 아카데미실",
-   "time": "10:30~12:00 (총 3회, 단회차 신청가능, 90분 수업)",
-   "grade": "초등학교 1~6학년(초등학교 입학 예정자 제외)",
-   "price": "회당 35,000원",
-   "free": false,
-   "kind": "교육/체험",
-   "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160281&menuNo=200011",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=63916726906c488cbe08ad40791e8ba8&thumb=Y"
-  },
-  {
-   "id": "S21624a3c4c",
-   "title": "뮤지컬 [해밀턴] 내한공연 - 서울 (Musical HAMILTON)",
-   "start": "2027-01-21",
-   "end": "2027-03-20",
-   "place": "세종문화회관 세종대극장",
-   "time": "홈페이지 참고",
-   "grade": "중학생 이상 관람 가능 (2014년 포함 이전 출생자)",
-   "price": "VIP석 220,000원 R석 180,000원 S석 140,000원 A석",
-   "free": false,
-   "kind": "뮤지컬/오페라",
-   "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160618&menuNo=200008",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=25cc5ac7c34a4c45a90168e043c806ef&thumb=Y"
   }
  ]
 }
