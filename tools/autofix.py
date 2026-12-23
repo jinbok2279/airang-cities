@@ -53,5 +53,6 @@ if now.hour >= 7:
 if did:
     f = "logs/autofix.md"; old = open(f, encoding="utf-8").read().splitlines() if os.path.exists(f) else ["# 자동 복구 기록 (1시간마다, 최근 300줄)", "", "| 때(한국) | 한 일 |", "|---|---|"]
     lines = old[:4] + (old[4:] + did)[-300:]
+    os.makedirs("logs", exist_ok=True)   # 처음이라 폴더가 없을 때
     open(f, "w", encoding="utf-8").write("\n".join(lines) + "\n")
 else: print("할 일 없음 ✅")
