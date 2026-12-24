@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-24 06:59:42",
+ "updated_at": "2026-12-25 07:00:02",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -61,21 +61,6 @@
    "link": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=79206"
   },
   {
-   "id": "T2828431",
-   "title": "한강페스티벌",
-   "start": "2026-12-19",
-   "end": "2026-12-27",
-   "place": "서울시 영등포구 여의도동 8",
-   "time": "",
-   "grade": "",
-   "price": "",
-   "free": false,
-   "kind": "축제",
-   "src": "tour",
-   "img": "https://tong.visitkorea.or.kr/cms/resource/96/4183996_image2_1.jpg",
-   "link": "https://search.naver.com/search.naver?query=%ED%95%9C%EA%B0%95%ED%8E%98%EC%8A%A4%ED%8B%B0%EB%B2%8C"
-  },
-  {
    "id": "Sedc47c646a",
    "title": "윈터페스타 IN 문래 - 크리스마스의 선물",
    "start": "2026-12-25",
@@ -89,6 +74,21 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160507&menuNo=200010",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=27f723e4b07442c887d58cc9be4c4348&thumb=Y"
+  },
+  {
+   "id": "T2828431",
+   "title": "한강페스티벌",
+   "start": "2026-12-19",
+   "end": "2026-12-27",
+   "place": "서울시 영등포구 여의도동 8",
+   "time": "",
+   "grade": "",
+   "price": "",
+   "free": false,
+   "kind": "축제",
+   "src": "tour",
+   "img": "https://tong.visitkorea.or.kr/cms/resource/96/4183996_image2_1.jpg",
+   "link": "https://search.naver.com/search.naver?query=%ED%95%9C%EA%B0%95%ED%8E%98%EC%8A%A4%ED%8B%B0%EB%B2%8C"
   },
   {
    "id": "KPF308058",
@@ -137,26 +137,6 @@
   }
  ],
  "lib": [
-  {
-   "id": "RS261124125001259519",
-   "title": "샛강에서의 특별한 크리스마스",
-   "lib": "여의샛강생태체험관(여의도샛강생태공원 방문자센터)",
-   "target": "제한없음((6세이상, 아동은 보호자동반 필수))",
-   "place": "여의샛강생태체험관(여의도샛강생태공원 방문자센터)",
-   "start": "2026-12-01",
-   "end": "2026-12-25",
-   "period": "",
-   "applyStart": "2026-11-24",
-   "applyEnd": "2026-12-25",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": true,
-   "src": "yeyak",
-   "kind": "공원탐방",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261124125001259519"
-  },
   {
    "id": "RS261124121421814869",
    "title": "여의샛강생태공원 깃털 탐사대",
@@ -238,26 +218,6 @@
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S251231101302003815"
   },
   {
-   "id": "RS261127094256947273",
-   "title": "[강서습지] 한강공원의 새(양화한강공원)",
-   "lib": "양화한강공원",
-   "target": "가족(초등이상 포함 가족)",
-   "place": "양화한강공원",
-   "start": "2026-11-27",
-   "end": "2026-12-31",
-   "period": "",
-   "applyStart": "2026-11-27",
-   "applyEnd": "2026-12-31",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": true,
-   "src": "yeyak",
-   "kind": "자연/과학",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261127094256947273"
-  },
-  {
    "id": "RS261124103105869272",
    "title": "한강생태공원새들의 이야기",
    "lib": "여의샛강생태체험관(여의도샛강생태공원 방문자센터)",
@@ -283,10 +243,10 @@
    "lib": "서울특별시 영등포구 시흥대로 625 상가 2층 (대림동, 영등포자이르네)",
    "target": "유아",
    "place": "서울특별시 영등포구 시흥대로 625 상가 2층 (대림동, 영등포자이르네)",
-   "start": "2026-12-23",
+   "start": "2026-12-24",
    "end": "2027-01-04",
    "period": "",
-   "applyStart": "2026-12-23",
+   "applyStart": "2026-12-24",
    "applyEnd": "2027-01-04",
    "apply": "",
    "count": "",
@@ -303,10 +263,10 @@
    "lib": "서울특별시 영등포구 신길로40길 5 육아종합지원센터 3층 (신길동)",
    "target": "유아",
    "place": "서울특별시 영등포구 신길로40길 5 육아종합지원센터 3층 (신길동)",
-   "start": "2026-12-23",
+   "start": "2026-12-24",
    "end": "2027-01-04",
    "period": "",
-   "applyStart": "2026-12-23",
+   "applyStart": "2026-12-24",
    "applyEnd": "2027-01-04",
    "apply": "",
    "count": "",
@@ -323,10 +283,10 @@
    "lib": "서울특별시 영등포구 국제금융로 39 지하1층 (여의도동, 브라이튼 여의도)",
    "target": "유아",
    "place": "서울특별시 영등포구 국제금융로 39 지하1층 (여의도동, 브라이튼 여의도)",
-   "start": "2026-12-23",
+   "start": "2026-12-24",
    "end": "2027-01-04",
    "period": "",
-   "applyStart": "2026-12-23",
+   "applyStart": "2026-12-24",
    "applyEnd": "2027-01-04",
    "apply": "",
    "count": "",
