@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-24 06:20:35",
+ "updated_at": "2026-12-25 06:17:51",
  "source": "용인시청 문화달력 · 용인시도서관 문화행사",
  "city": [
   {
@@ -134,7 +134,7 @@
    "applyStart": "2026-12-23",
    "applyEnd": "2027-01-06",
    "apply": "2026.12.23(수) 10:00 ~ 2027.01.06(수) 18:00",
-   "count": "6/12",
+   "count": "11/12",
    "status": "접수중",
    "btn": "신청하기",
    "free": true,
@@ -143,7 +143,7 @@
   },
   {
    "id": "L138403",
-   "title": "[신봉] 1월 유아독서 프로그램 <그림책으로 여는 오감 상상놀이터> * 접수대상(22년~23년생)",
+   "title": "[신봉] 1월 유아독서 프로그램 <그림책으로 여는 오감 상상놀이터> * 접수대상(27년 기준 5~6세, 22년~23년생)",
    "lib": "신봉도서관",
    "target": "유아 (5~6세 유아 및 보호자 12팀(아이 아이디로 신청))",
    "place": "신봉도서관 다목적실(1층)",
@@ -159,6 +159,25 @@
    "free": true,
    "src": "lib",
    "link": "https://lib.yongin.go.kr/yongin/menu/10264/program/30027/lectureDetail.do?lectureIdx=138403"
+  },
+  {
+   "id": "L138341",
+   "title": "[포곡_특성화] 나만의 쿠키 만들기",
+   "lib": "포곡도서관",
+   "target": "가족 (10팀(1팀(2인) = 초등 1-3학년(2026년 기준) 1인 + 부모 1인))",
+   "place": "포곡도서관 B1층 시청각실",
+   "start": "2027-01-23",
+   "end": "2027-01-23",
+   "period": "2027.01.23(토) 14:00 ~ 16:00 1회",
+   "applyStart": "2026-12-24",
+   "applyEnd": "2027-01-08",
+   "apply": "2026.12.24(목) 10:00 ~ 2027.01.08(금) 18:00",
+   "count": "6/10",
+   "status": "접수중",
+   "btn": "신청하기",
+   "free": true,
+   "src": "lib",
+   "link": "https://lib.yongin.go.kr/yongin/menu/10264/program/30027/lectureDetail.do?lectureIdx=138341"
   },
   {
    "id": "L138261",
@@ -180,29 +199,10 @@
    "link": "https://lib.yongin.go.kr/yongin/menu/10264/program/30027/lectureDetail.do?lectureIdx=138261"
   },
   {
-   "id": "L138341",
-   "title": "[포곡_특성화] 나만의 쿠키 만들기",
-   "lib": "포곡도서관",
-   "target": "가족 (10팀(1팀(2인) = 초등 1-3학년(2026년 기준) 1인 + 부모 1인))",
-   "place": "포곡도서관 B1층 시청각실",
-   "start": "2027-01-23",
-   "end": "2027-01-23",
-   "period": "2027.01.23(토) 14:00 ~ 16:00 1회",
-   "applyStart": "2026-12-24",
-   "applyEnd": "2027-01-08",
-   "apply": "2026.12.24(목) 10:00 ~ 2027.01.08(금) 18:00",
-   "count": "0/10",
-   "status": "접수전",
-   "btn": "",
-   "free": true,
-   "src": "lib",
-   "link": "https://lib.yongin.go.kr/yongin/menu/10264/program/30027/lectureDetail.do?lectureIdx=138341"
-  },
-  {
    "id": "L138201",
    "title": "성복도서관 1월 특성화 프로그램 [Ni Hao! China! 두근두근 중국어 문화 여행]",
    "lib": "성복도서관",
-   "target": "초등 (초등 1~3학년)",
+   "target": "초등 ( 2026년 기준 1~3학년(2019~2017년생))",
    "place": "다목적실",
    "start": "2027-01-12",
    "end": "2027-01-15",
@@ -240,7 +240,7 @@
    "id": "L138202",
    "title": "성복도서관 1월 특성화 프로그램 [ Konnichiwa! Japan!두근두근 일본어 문화 여행]",
    "lib": "성복도서관",
-   "target": "초등 (초등학교 3~6학년 15명)",
+   "target": "초등 (2027년 기준 3~6학년(2017~2014))",
    "place": "온라인(ZOOM)",
    "start": "2027-01-18",
    "end": "2027-01-22",
@@ -292,6 +292,25 @@
    "free": true,
    "src": "lib",
    "link": "https://lib.yongin.go.kr/yongin/menu/10264/program/30027/lectureDetail.do?lectureIdx=138362"
+  },
+  {
+   "id": "L138441",
+   "title": "2027년 성복도서관 상반기 「AR영어독서클럽」 ('26년 하반기 페널티 부과자 신청 시 취소)",
+   "lib": "성복도서관",
+   "target": "초등 중등 (초등, 중등 100명(용인시 거주))",
+   "place": "성복도서관 다목적실, 온라인",
+   "start": "2027-02-01",
+   "end": "2027-05-31",
+   "period": "2027.02.01(월) ~ 2027.05.31(월) 00:00 ~ 00:00 3회",
+   "applyStart": "2027-01-15",
+   "applyEnd": "2027-05-22",
+   "apply": "2027.01.15(금) 10:00 ~ 2027.05.22(토) 18:00",
+   "count": "0/95",
+   "status": "접수전",
+   "btn": "",
+   "free": true,
+   "src": "lib",
+   "link": "https://lib.yongin.go.kr/yongin/menu/10264/program/30027/lectureDetail.do?lectureIdx=138441"
   }
  ]
 }
