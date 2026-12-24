@@ -1,22 +1,7 @@
 {
- "updated_at": "2026-12-24 06:12:40",
+ "updated_at": "2026-12-25 06:12:54",
  "source": "공연예술통합전산망·한국관광공사·문화포털",
  "city": [
-  {
-   "id": "KPF301502",
-   "title": "이은결 30주년: ONE OF ONE [고양]",
-   "start": "2026-12-24",
-   "end": "2026-12-26",
-   "place": "고양어울림누리",
-   "time": "",
-   "grade": "아동공연",
-   "price": "",
-   "free": false,
-   "kind": "서커스/마술",
-   "src": "kopis",
-   "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF301502",
-   "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF301502_260921_172744.jpg"
-  },
   {
    "id": "KPF287853",
    "title": "겨울왕국: 겨울이야기 [고양]",
@@ -31,6 +16,21 @@
    "src": "kopis",
    "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF287853",
    "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF287853_260324_095936.gif"
+  },
+  {
+   "id": "KPF301502",
+   "title": "이은결 30주년: ONE OF ONE [고양]",
+   "start": "2026-12-24",
+   "end": "2026-12-26",
+   "place": "고양어울림누리",
+   "time": "",
+   "grade": "아동공연",
+   "price": "",
+   "free": false,
+   "kind": "서커스/마술",
+   "src": "kopis",
+   "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF301502",
+   "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF301502_260921_172744.jpg"
   },
   {
    "id": "KPF302779",
@@ -91,28 +91,24 @@
    "src": "kopis",
    "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF307155",
    "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF307155_261123_112112.jpg"
+  },
+  {
+   "id": "KPF309547",
+   "title": "김동희 세계관, 환장 RPG: 핵쟁이 마왕과의 대결 [고양]",
+   "start": "2027-02-20",
+   "end": "2027-02-21",
+   "place": "고양어울림누리",
+   "time": "",
+   "grade": "아동공연",
+   "price": "",
+   "free": false,
+   "kind": "뮤지컬",
+   "src": "kopis",
+   "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309547",
+   "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309547_261224_144811.jpg"
   }
  ],
  "lib": [
-  {
-   "id": "L529695",
-   "title": "(2027년 기준 2~3학년) 2027 초등 겨울방학 독서교실",
-   "lib": "신원도서관",
-   "target": "초등2",
-   "place": "신원도서관 3층 교양교실",
-   "start": "2027-01-15",
-   "end": "2027-01-15",
-   "period": "2027.01.15 (1일)",
-   "applyStart": "2026-12-23",
-   "applyEnd": "2027-01-07",
-   "apply": "2026.12.23 10:00 ~ 2027.01.07 18:00",
-   "count": "15/18",
-   "status": "접수중",
-   "btn": "",
-   "free": true,
-   "src": "lib",
-   "link": "https://www.goyanglib.or.kr/center/menu/10045/program/30013/lectureDetail.do?lectureIdx=529695"
-  },
   {
    "id": "L528210",
    "title": "2027년 겨울방학 책이랑 놀자",
