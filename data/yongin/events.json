@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-25 06:17:51",
+ "updated_at": "2026-12-26 06:22:04",
  "source": "용인시청 문화달력 · 용인시도서관 문화행사",
  "city": [
   {
@@ -14,33 +14,6 @@
    "free": false,
    "src": "city",
    "link": "https://www.yongin.go.kr/partInfo/cultureArt/BD_selectCultureArt.do?q_showIdx=16941"
-  },
-  {
-   "id": "Ca30ed7c2bc",
-   "title": "[용인] 매직컬 스크루지",
-   "start": "2026-11-25",
-   "end": "2026-12-27",
-   "place": "용인어린이상상의숲 공연놀이터",
-   "time": "20261125 ~ 20261227",
-   "grade": "",
-   "price": "",
-   "free": false,
-   "src": "culture",
-   "link": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=78775",
-   "img": "http://www.culture.go.kr/upload/rdf/26/11/rdf_2026110621194983322.gif"
-  },
-  {
-   "id": "16984",
-   "title": "제2회 처인묵우회 수묵화, 사군자",
-   "start": "2026-12-22",
-   "end": "2026-12-25",
-   "place": "문화예술원 대전시실",
-   "time": "10:00~17:00 *12.22(화) 14:00부터 관람가능 *12.25(금) 14:00까지 관람가능",
-   "grade": "전체관람등급",
-   "price": "무료입장",
-   "free": true,
-   "src": "city",
-   "link": "https://www.yongin.go.kr/partInfo/cultureArt/BD_selectCultureArt.do?q_showIdx=16984"
   },
   {
    "id": "17020",
@@ -108,8 +81,21 @@
    "link": "https://www.yongin.go.kr/partInfo/cultureArt/BD_selectCultureArt.do?q_showIdx=17033"
   },
   {
+   "id": "17037",
+   "title": "강원도립극단 가족 뮤지컬 < 109 합창단>",
+   "start": "2027-01-29",
+   "end": "2027-01-30",
+   "place": "큰어울마당",
+   "time": "총 100분(인터미션없음)",
+   "grade": "초등학생 이상",
+   "price": "전석 10,000원(용인시민 50%할인)",
+   "free": false,
+   "src": "city",
+   "link": "https://www.yongin.go.kr/partInfo/cultureArt/BD_selectCultureArt.do?q_showIdx=17037"
+  },
+  {
    "id": "17024",
-   "title": "2027 키즈인비또",
+   "title": "2027 키즈인비또 - 패키지권 예매",
    "start": "2027-02-20",
    "end": "2027-12-11",
    "place": "마루홀",
@@ -123,25 +109,6 @@
  ],
  "lib": [
   {
-   "id": "L138401",
-   "title": "[신봉] 1월 청소년 특성화 프로그램 <뚝딱! 이모티콘 & 네 컷 만화 만들기>",
-   "lib": "신봉도서관",
-   "target": "초등 중등 (초등 5학년 ~ 중등 2학년 (*27학년도 기준))",
-   "place": "1층 다목적실",
-   "start": "2027-01-06",
-   "end": "2027-01-27",
-   "period": "2027.01.06(수) ~ 2027.01.27(수) 10:00 ~ 12:00 4회",
-   "applyStart": "2026-12-23",
-   "applyEnd": "2027-01-06",
-   "apply": "2026.12.23(수) 10:00 ~ 2027.01.06(수) 18:00",
-   "count": "11/12",
-   "status": "접수중",
-   "btn": "신청하기",
-   "free": true,
-   "src": "lib",
-   "link": "https://lib.yongin.go.kr/yongin/menu/10264/program/30027/lectureDetail.do?lectureIdx=138401"
-  },
-  {
    "id": "L138403",
    "title": "[신봉] 1월 유아독서 프로그램 <그림책으로 여는 오감 상상놀이터> * 접수대상(27년 기준 5~6세, 22년~23년생)",
    "lib": "신봉도서관",
@@ -153,7 +120,7 @@
    "applyStart": "2026-12-23",
    "applyEnd": "2027-01-06",
    "apply": "2026.12.23(수) 10:00 ~ 2027.01.06(수) 18:00",
-   "count": "0/12",
+   "count": "1/12",
    "status": "접수중",
    "btn": "신청하기",
    "free": true,
@@ -172,7 +139,7 @@
    "applyStart": "2026-12-24",
    "applyEnd": "2027-01-08",
    "apply": "2026.12.24(목) 10:00 ~ 2027.01.08(금) 18:00",
-   "count": "6/10",
+   "count": "7/10",
    "status": "접수중",
    "btn": "신청하기",
    "free": true,
@@ -197,6 +164,25 @@
    "free": true,
    "src": "lib",
    "link": "https://lib.yongin.go.kr/yongin/menu/10264/program/30027/lectureDetail.do?lectureIdx=138261"
+  },
+  {
+   "id": "L138481",
+   "title": "[신봉] 개관기념 작가초청강연회 「이희영 작가초청강연회」",
+   "lib": "신봉도서관",
+   "target": "중등 고등 성인 어르신 부모 가족 (청소년(중학생)~성인 60명)",
+   "place": "신봉도서관 다목적실",
+   "start": "2027-01-09",
+   "end": "2027-01-09",
+   "period": "2027.01.09(토) 14:00 ~ 16:00 1회",
+   "applyStart": "2026-12-29",
+   "applyEnd": "2027-01-07",
+   "apply": "2026.12.29(화) 10:00 ~ 2027.01.07(목) 18:00",
+   "count": "0/60",
+   "status": "접수전",
+   "btn": "",
+   "free": true,
+   "src": "lib",
+   "link": "https://lib.yongin.go.kr/yongin/menu/10264/program/30027/lectureDetail.do?lectureIdx=138481"
   },
   {
    "id": "L138201",
