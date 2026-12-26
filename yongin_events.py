@@ -77,6 +77,19 @@ def ymd(t):
 
 
 POSTER_BAD = re.compile(r"logo|icon|ico_|btn|bul_|common|layout|banner|footer|header|kogl|blank|qr|barcode|sns|favicon", re.I)
+def city_poster(html):
+    """시청 공연 상세: 숨은 대표그림(class=hidden_img)이 포스터. 없으면 본문 그림. 배너(webcontent/resrce)는 뺌."""
+    for tag in re.findall(r"<img[^>]+>", html or ""):
+        if "hidden_img" in tag:
+            m = re.search(r'src=["\']([^"\']+)', tag)
+            if m and m.group(1).startswith("http"): return m.group(1)
+    for tag in re.findall(r"<img[^>]+>", html or ""):
+        m = re.search(r'src=["\'](https?://[^"\']+)', tag)
+        if m and "/webcontent/resrce/" not in m.group(1) and re.search(r"/upload/", m.group(1)) and not POSTER_BAD.search(m.group(1)):
+            return m.group(1)
+    return ""
+
+
 def poster(html, base):
     """2026-12-26: 상세 화면 안의 포스터 그림 주소 하나 (아이콘·로고·QR 빼고). 그림은 저장하지 않고 주소만 — 앱이 원래 사이트에서 보여 줌."""
     for src in re.findall(r'<img[^>]+src=["\']([^"\']+)["\']', html or ""):
@@ -119,7 +132,7 @@ def city_events(today):
         info = {}
         try:
             html = get(CITY_VIEW, {"q_showIdx": ev["id"]}); t = Tree(); t.feed(html)
-            info["_img"] = poster(html, CITY_VIEW)
+            info["_img"] = city_poster(html)
             for li in t.root.find_all("li", "info_item"):
                 ems = li.find_all("em")
                 if len(ems) >= 2:
