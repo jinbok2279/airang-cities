@@ -68,6 +68,7 @@ h1,h2,h3{margin:0;letter-spacing:-.4px}
 .hero .dday b{display:block;font-size:26px;font-weight:800;line-height:1.1}
 .hero .dday span{font-size:11px;opacity:.9}
 .ev{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.evp{position:relative;width:62px;height:84px;flex:0 0 auto;border-radius:12px;overflow:hidden;background:#EEF0FA;box-shadow:0 6px 12px -6px rgba(43,52,120,.35)}.evp img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}.evp b{position:absolute;left:4px;bottom:4px;padding:1px 6px;border-radius:7px;background:rgba(20,24,60,.72);color:#fff;font-size:10.5px;font-weight:800}.evp i{position:absolute;right:3px;top:3px;font-style:normal;font-size:8.5px;color:#fff;background:rgba(0,0,0,.45);padding:0 4px;border-radius:5px}
 .ev:last-child{border-bottom:none}
 a.ev{color:inherit;text-decoration:none}
 .ev-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
@@ -2493,6 +2494,11 @@ function evOpen(e) { trackEvent("행사-" + (e.src === "lib" ? "도서관" : "�
 {{#else}}
 function evOpen(e) { trackEvent("행사-" + (e.src === "lib" ? "체험교육" : "공연축제")); }
 {{/if}}
+// 2026-12-26: 행사 포스터 — 시청·도서관 상세 화면의 그림을 원래 주소에서 바로 보여 줌 (저장 안 함). 용인만 수집.
+function evPoster(e, date, by) {
+  if (!e.img || !/^https:\/\//.test(e.img)) return "";
+  return `<div class="evp"><img src="${esc(e.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><i>${esc(by)}</i>${date ? `<b>${esc(date)}</b>` : ""}</div>`;
+}
 function cityRow(e) {
   const t = isoToday(), going = e.start <= t;
   const d = parseDate(going ? t : e.start);
@@ -2505,7 +2511,7 @@ function cityRow(e) {
 {{#else}}
   return `<a class="ev" href="${esc(safeUrl(e.link))}" target="_blank" rel="noopener" onclick='evOpen({src:"city"})'>
 {{/if}}
-    <div class="datebox city"><b>${d.getDate()}</b><span>${d.getMonth() + 1}월 ${WD[d.getDay()]}</span></div>
+    ${evPoster(e, `${d.getMonth() + 1}.${d.getDate()}`, "용인시청") || `<div class="datebox city"><b>${d.getDate()}</b><span>${d.getMonth() + 1}월 ${WD[d.getDay()]}</span></div>`}
     <div class="ev-body"><div class="ev-name">${EV_NEW.has(e.id) ? `<span style="display:inline-block;margin-right:5px;padding:1px 6px;border-radius:6px;background:#E5533D;color:#fff;font-size:10.5px;font-weight:800;vertical-align:2px">NEW</span>` : ""}${esc(e.title)}</div><div class="ev-sub">${esc(when)}${e.place ? " · " + esc(e.place) : ""}${e.time ? " · " + esc(e.time) : ""}</div><div class="ev-tags">${tags}</div></div></a>`;
 }
 function libRow(e) {
@@ -2522,7 +2528,7 @@ function libRow(e) {
 {{#else}}
   return `<a class="ev" href="${esc(safeUrl(e.link))}" target="_blank" rel="noopener" onclick='evOpen({src:"lib"})'>
 {{/if}}
-    <div class="datebox"><b>${d ? d.getDate() : "-"}</b><span>${d ? `${d.getMonth() + 1}월 ${WD[d.getDay()]}` : ""}</span></div>
+    ${evPoster(e, d ? `${d.getMonth() + 1}.${d.getDate()}` : "", "도서관") || `<div class="datebox"><b>${d ? d.getDate() : "-"}</b><span>${d ? `${d.getMonth() + 1}월 ${WD[d.getDay()]}` : ""}</span></div>`}
     <div class="ev-body"><div class="ev-name">${EV_NEW.has(e.id) ? `<span style="display:inline-block;margin-right:5px;padding:1px 6px;border-radius:6px;background:#E5533D;color:#fff;font-size:10.5px;font-weight:800;vertical-align:2px">NEW</span>` : ""}${esc(e.title)}</div><div class="ev-sub">${esc(e.lib || "")}${apply ? " · " + esc(apply) : ""}</div><div class="ev-tags">${tags}</div></div></a>`;
 }
 function homeEvents() {
