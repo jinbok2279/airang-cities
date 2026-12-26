@@ -48,7 +48,7 @@ def info(d, items):
     now = time.strftime("%Y-%m-%d"); old = time.strftime("%Y-%m-%d", time.gmtime(time.time() - 60 * 86400)); asked = 0
     for x in items:
         cid = x.get("cid")
-        if not cid or (cid in C and C[cid].get("at", "") > old): continue
+        if not cid or (cid in C and C[cid].get("at", "") > old and C[cid].get("v") == 2): continue
         if asked >= 300: break
         u = f"https://apis.data.go.kr/B551011/KorService2/detailCommon2?serviceKey={tk}&MobileOS=ETC&MobileApp=Airang&_type=json&contentId={cid}"
         asked += 1
@@ -56,12 +56,23 @@ def info(d, items):
             it = ((get(u)["response"]["body"].get("items") or {}).get("item") or [{}])[0]
         except Exception as e:
             print("  소개 실패", cid, str(e).replace(K, "***")[:80]); continue
-        hp = re.search(r'href=["\']?(https?://[^"\'> ]+)', it.get("homepage") or "")
+        hp = re.search(r'(https?://[^"\'<> ]+)', it.get("homepage") or "")
         ov = clean(it.get("overview"))
-        C[cid] = {"o": ov[:700] + ("…" if len(ov) > 700 else ""), **({"h": hp.group(1)} if hp else {}), **({"t": it["tel"][:40]} if (it.get("tel") or "").strip() else {}), "at": now}
+        R = {"o": ov[:700] + ("…" if len(ov) > 700 else ""), **({"h": hp.group(1)} if hp else {}), **({"t": clean(it["tel"])[:40]} if (it.get("tel") or "").strip() else {}), "at": now}
+        ct = x.get("ct") or it.get("contenttypeid") or ""
+        if ct:   # 이용시간·쉬는 날·요금·문의 (분류마다 칸 이름이 달라 앞부분으로 찾음)
+            try:
+                J = ((get(f"https://apis.data.go.kr/B551011/KorService2/detailIntro2?serviceKey={tk}&MobileOS=ETC&MobileApp=Airang&_type=json&contentId={cid}&contentTypeId={ct}")["response"]["body"].get("items") or {}).get("item") or [{}])[0]
+                pick = lambda pre, bad="": next((clean(v) for k, v in J.items() if k.startswith(pre) and (not bad or bad not in k) and clean(v)), "")
+                for key, pre, bad in (("u", "usetime", ""), ("r", "restdate", ""), ("f", "usefee", ""), ("p", "parking", "fee"), ("t", "infocenter", "")):
+                    v = pick(pre, bad)
+                    if v and not (key == "t" and R.get("t")): R[key] = v[:160]
+            except Exception as e:
+                print("  이용정보 실패", cid, str(e).replace(K, "***")[:80])
+        R["v"] = 2; C[cid] = R
         time.sleep(0.2)
     with open(p, "w", encoding="utf-8") as f: json.dump(C, f, ensure_ascii=False, separators=(",", ":"))
-    print(f"  {d} 소개 {len(C)}곳 (이번에 {asked}곳 물음)")
+    print(f"  {d} 소개 {len(C)}곳 (이번에 {asked}곳 물음 · 이용시간 {sum(1 for v in C.values() if v.get("u"))}곳)")
 def main():
     only = sys.argv[1:]; done = 0; total = 0
     for nm, c in city.CITIES.items():
@@ -86,7 +97,7 @@ def main():
             if re.search(r"갤러리|페어|박람회|엑스포|20\d\d|팝업|카페|웨딩", t["title"]): continue   # 기간 행사·상업 전시는 뺌
             E.append({"n": t["title"], "k": "exp", "s": e[0], "i": e[1], "g": ap[0], "d": ap[1], "a": t.get("addr1", ""), "x": round(float(t["mapx"]), 6), "y": round(float(t["mapy"]), 6),
                       "img": t["firstimage"].replace("http://", "https://"), "imgT": t["title"], "c": 1,
-                      **({"cid": str(t["contentid"])} if t.get("contentid") else {}), **({"tel": t["tel"][:40]} if (t.get("tel") or "").strip() else {})})
+                      **({"cid": str(t["contentid"]), "ct": str(t.get("contenttypeid") or "")} if t.get("contentid") else {}), **({"tel": t["tel"][:40]} if (t.get("tel") or "").strip() else {})})
         T = [(norm(t["title"]), (float(t["mapy"]), float(t["mapx"])), t) for t in T if t.get("mapy")]
         n = 0
         for x in its:
