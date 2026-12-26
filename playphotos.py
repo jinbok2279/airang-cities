@@ -39,7 +39,8 @@ def addr_parts(addr, c):
     if m and m.group(1) in (c.get("gus") or []): g = m.group(1)
     m = re.search(r"(\S+(?:동|읍|면))(?:\s|\d|$)", tail)
     return g, (m.group(1) if m else "")
-INFO = {"yongin"}   # 2026-12-26: 장소 소개(개요·홈페이지)는 용인부터. 한 번 받은 곳은 60일 동안 다시 묻지 않음
+INFO = {"yongin"}   # 사진 수집 때 같이 소개를 받는 도시 (나머지 도시는 playinfo-all 이 매일 조금씩)
+BUDGET = [int(os.environ.get("INFO_MAX", "10000"))]   # 한 번 실행에 관광공사에 묻는 최대 횟수 (하루 한도 1,000건을 행사 수집과 나눠 씀)
 def clean(h): return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", (h or "").replace("<br>", " "))).replace("&nbsp;", " ").replace("&amp;", "&").strip()
 def info(d, items):
     p = f"data/{d}/playinfo.json"
@@ -49,9 +50,9 @@ def info(d, items):
     for x in items:
         cid = x.get("cid")
         if not cid or (cid in C and C[cid].get("at", "") > old and C[cid].get("v") == 2): continue
-        if asked >= 300: break
+        if asked >= 300 or BUDGET[0] <= 0: break
         u = f"https://apis.data.go.kr/B551011/KorService2/detailCommon2?serviceKey={tk}&MobileOS=ETC&MobileApp=Airang&_type=json&contentId={cid}"
-        asked += 1
+        asked += 1; BUDGET[0] -= 2
         try:
             it = ((get(u)["response"]["body"].get("items") or {}).get("item") or [{}])[0]
         except Exception as e:
@@ -73,7 +74,14 @@ def info(d, items):
         time.sleep(0.2)
     with open(p, "w", encoding="utf-8") as f: json.dump(C, f, ensure_ascii=False, separators=(",", ":"))
     print(f"  {d} 소개 {len(C)}곳 (이번에 {asked}곳 물음 · 이용시간 {sum(1 for v in C.values() if v.get("u"))}곳)")
+def info_all():   # 2026-12-26: 93곳 체험 장소 소개를 매일 조금씩 (play.json 은 안 건드림)
+    for nm, c in city.CITIES.items():
+        p = f"data/{c['domain']}/play.json"
+        if BUDGET[0] <= 0: break
+        if not os.path.exists(p): continue
+        info(c["domain"], [x for x in json.load(open(p, encoding="utf-8")).get("items") or [] if x.get("cid")])
 def main():
+    if sys.argv[1:] == ["--info-all"]: return info_all()
     only = sys.argv[1:]; done = 0; total = 0
     for nm, c in city.CITIES.items():
         d = c["domain"]
@@ -95,6 +103,7 @@ def main():
             e = exp_of(t); ap = addr_parts(t.get("addr1", ""), c) if e else None
             if not e or ap is None or not t.get("mapy"): continue
             if re.search(r"갤러리|페어|박람회|엑스포|20\d\d|팝업|카페|웨딩", t["title"]): continue   # 기간 행사·상업 전시는 뺌
+            if re.search(r"술|양조|와인|와이너리|막걸리|맥주|브루어리|증류|여객선|터미널|문화재단|YTN|방송국|마음센터|광흥당|요리연구소|체육문화센터", t["title"]): continue   # 2026-12-26: 아이와 상관없는 곳(술·방송국·사당 등)
             E.append({"n": t["title"], "k": "exp", "s": e[0], "i": e[1], "g": ap[0], "d": ap[1], "a": t.get("addr1", ""), "x": round(float(t["mapx"]), 6), "y": round(float(t["mapy"]), 6),
                       "img": t["firstimage"].replace("http://", "https://"), "imgT": t["title"], "c": 1,
                       **({"cid": str(t["contentid"]), "ct": str(t.get("contenttypeid") or "")} if t.get("contentid") else {}), **({"tel": t["tel"][:40]} if (t.get("tel") or "").strip() else {})})

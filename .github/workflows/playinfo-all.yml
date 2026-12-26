@@ -1,0 +1,21 @@
+name: playinfo-all (93곳 체험 장소 소개·이용시간 매일 조금씩)
+# 관광공사 하루 한도(1,000건)를 행사 수집과 나눠 쓰려고 한 번에 300번까지만 묻는다. 60일 안에 받은 곳은 다시 안 물음.
+on:
+  schedule: [{ cron: "40 17 * * *" }]   # 매일 02:40 (한국)
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: playinfo-all, cancel-in-progress: false }
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - env: { TOUR_KEY: "${{ secrets.TOUR_KEY || secrets.WEATHER_KEY }}", INFO_MAX: "300" }
+        run: |
+          python -u playphotos.py --info-all 2>&1 | tail -25
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/*/playinfo.json 2>/dev/null || true; git diff --cached --quiet && exit 0
+          git commit -m "체험 장소 소개 (매일 조금씩)"
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs --autostash && git push && break; sleep $((i*5)); done
