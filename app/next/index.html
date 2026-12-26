@@ -68,6 +68,7 @@ h1,h2,h3{margin:0;letter-spacing:-.4px}
 .hero .dday b{display:block;font-size:26px;font-weight:800;line-height:1.1}
 .hero .dday span{font-size:11px;opacity:.9}
 .ev{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.evp{position:relative;width:62px;height:84px;flex:0 0 auto;border-radius:12px;overflow:hidden;background:#EEF0FA;box-shadow:0 6px 12px -6px rgba(43,52,120,.35)}.evp img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}.evp b{position:absolute;left:4px;bottom:4px;padding:1px 6px;border-radius:7px;background:rgba(20,24,60,.72);color:#fff;font-size:10.5px;font-weight:800}.evp i{position:absolute;right:3px;top:3px;font-style:normal;font-size:8.5px;color:#fff;background:rgba(0,0,0,.45);padding:0 4px;border-radius:5px}
 .ev:last-child{border-bottom:none}
 a.ev{color:inherit;text-decoration:none}
 .ev-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
@@ -319,6 +320,7 @@ body.nx-walk-open{overflow:hidden}
 .nx-wrow{display:flex;gap:7px;flex-wrap:wrap}
 .nx-wa{flex:1 1 calc(50% - 7px);text-align:left;background:#f1ffe612;color:#f1fff4;border:1px solid #c3f6d538;border-radius:16px;padding:11px 12px;min-height:50px;display:flex;align-items:center;gap:10px;font:inherit;font-size:14px;font-weight:750;cursor:pointer}
 .nx-wa::before{content:"";width:9px;height:9px;border:2px solid var(--nx-accent);border-radius:50%;flex:none}
+.nx-inl{margin-top:16px;padding:12px 14px 14px;border-radius:20px;background:#08170f99;border:1px solid #c3f6d52a}.nx-inl-h{margin:0 0 4px!important;font-size:13px!important}.nx-inl-h b{color:#f1fff4;font-size:15px}.nx-inl .ev:last-child{border-bottom:0}.nx-inl .nx-wa{width:100%}
 .nx-wa.strong{background:var(--nx-accent);color:#17391c}.nx-wa.strong::before{border-color:#17391c}
 .nx-ex{display:block;font-size:12px;color:#aac7b7;margin-top:14px;line-height:1.5}
 .moving .nx-wpanel,.moving .nx-crumbs,.moving .nx-whots{pointer-events:none}
@@ -1136,6 +1138,7 @@ const NX_ACT = {
   libev: () => { evTab = "lib"; go("events"); },
   evlib: () => { evTab = "lib"; go("events"); },
   evcity: () => { evTab = "city"; go("events"); },
+  evshow: () => { evTab = "city"; go("events"); },
 };
 const NX_FAC = {
   school: { name: "학교", ext: "edu_school", int: "school_interior", city: [.30, .44], entry: [.46, .58],
@@ -1149,7 +1152,7 @@ const NX_FAC = {
     rooms: [["어린이 책", "books", .19, .51], ["열람실 빈자리", "seats", .49, .53], ["도서관 프로그램", "libev", .81, .51]],
     desc: "인기 어린이 책, 열람실 빈자리, 도서관 프로그램으로 연결돼요.", more: [] },
   culture: { name: "문화공간", ext: "culture_hall", int: "culture_interior", city: [.73, .60], entry: [.53, .61],
-    rooms: [["체험 활동", "evlib", .19, .51], ["공연·축제", "evcity", .51, .48], ["전시·행사", "evcity", .83, .52]],
+    rooms: [["체험 활동", "evlib", .19, .51], ["공연·축제", "evcity", .51, .48], ["전시·행사", "evshow", .83, .52]],
     desc: "체험 활동, 공연·축제, 전시 정보를 실제 행사 자료로 보여 드려요.", more: [["방학 모음", "vacation"]] },
 };
 // 응급실·119: 병원 공간에서는 그림 이동 없이 항상 보이게 (안전 정보)
@@ -1379,7 +1382,7 @@ function nxOpen(fac) {
   if (!NXW) nxBuild();
   const W = NXW; if (W.root.classList.contains("open")) return;
   W.opener = document.activeElement; W.root.classList.add("open"); document.body.classList.add("nx-walk-open");
-  W.stage = "city"; W.fac = fac || "school"; W.moving = false; W.seq++;
+  W.stage = "city"; W.fac = fac || "school"; W.moving = false; W.seq++; W.sel = null;
   W.imgs[W.layer].src = NXI("city-900"); W.imgs[W.layer].className = "nx-wimg active"; W.imgs[1 - W.layer].className = "nx-wimg hidden";
   nxText(); history.pushState({ nxw: 1 }, ""); trackEvent("NX-공간탐색");
   W.root.querySelector(".nx-wclose").focus();
@@ -1411,6 +1414,7 @@ function nxBuild() {
     if (a.startsWith("open:")) { NXW.fac = a.slice(5); const i = new Image(); i.src = NXI(NX_FAC[NXW.fac].int); nxChange("exterior"); return; }
     if (["city", "exterior", "interior"].includes(a)) { nxChange(a); return; }
     if (a.startsWith("go:")) { nxRun(a.slice(3)); return; }
+    if (NXW.stage === "interior" && YAHO && NX_INLINE[a]) { nxInline(a); return; }
     nxRun(a);
   });
   root.addEventListener("keydown", e => { if (e.key === "Escape") nxClose(); if (e.key === "Tab") { const bs = [...root.querySelectorAll("button:not([disabled]),a[href]")], f = bs[0], l = bs.at(-1); if (e.shiftKey && document.activeElement === f) { e.preventDefault(); l.focus(); } else if (!e.shiftKey && document.activeElement === l) { e.preventDefault(); f.focus(); } } });
@@ -1436,17 +1440,36 @@ function nxText() {
   r.querySelector(".nx-whots").innerHTML = s.hot.map(([t, a]) => `<button class="nx-hot" data-w="${a}"><span>${esc(t)}</span><i></i></button>`).join("");
   nxHot(); nxPanel();
 }
+// 2026-12-26: 공간 안에서 버튼을 누르면 화면을 바꾸지 않고 바로 아래에 목록을 보여 줌 (행사·도서관 프로그램)
+const NX_SHOW = /전시|展|박람|체험전|특별전|기획전/;
+const NX_INLINE = {
+  evlib: () => ({ t: "체험 활동", sub: "도서관·기관 자료", list: libEvents(), row: libRow }),
+  libev: () => ({ t: "도서관 프로그램", sub: "도서관 프로그램 · 도서관 자료", list: libEvents(), row: libRow }),
+  evcity: () => ({ t: "공연·축제", sub: "{{name}} 공연·축제 · 기관 자료", list: cityEvents().filter(e => !NX_SHOW.test(e.title)), row: cityRow }),
+  evshow: () => { const l = cityEvents().filter(e => NX_SHOW.test(e.title)); return { t: "전시·행사", sub: l.length ? "{{name}} 전시 · 기관 자료" : "지금 모인 전시가 없어서 행사 전체를 보여 드려요", list: l.length ? l : cityEvents(), row: cityRow }; },
+};
+function nxInlineHtml(a) {
+  const m = NX_INLINE[a] && NX_INLINE[a](); if (!m) return "";
+  const all = `<button class="nx-wa strong" data-w="go:${a}" style="margin-top:12px">${esc(m.t)} 전체 보기${m.list.length ? ` (${m.list.length}개)` : ""}</button>`;
+  if (!EVENTS) return `<div class="nx-inl" id="nxInl"><p class="nx-inl-h">행사 정보를 불러오는 중이에요. 잠시 뒤 다시 눌러 주세요.</p>${all}</div>`;
+  if (!m.list.length) return `<div class="nx-inl" id="nxInl"><p class="nx-inl-h">지금 열린 ${esc(m.t)} 정보가 없어요.</p>${all}</div>`;
+  return `<div class="nx-inl" id="nxInl"><p class="nx-inl-h"><b>${esc(m.t)}</b> · ${esc(m.sub)}</p><div class="nx-inl-list">${m.list.slice(0, 6).map(m.row).join("")}</div>${all}</div>`;
+}
+function nxInline(a) {
+  const W = NXW; W.sel = a; trackEvent("NX-공간목록-" + a); nxPanel();
+  const el = document.getElementById("nxInl"); if (el) el.scrollIntoView({ behavior: nxReduce() ? "auto" : "smooth", block: "start" });
+}
 function nxPanel() {
   const W = NXW, f = NX_FAC[W.fac], act = (t, k, strong) => `<button class="nx-wa ${strong ? "strong" : ""}" data-w="${k}">${esc(t)}</button>`;
   let h;
   if (W.stage === "city") h = `<h2>어느 공간으로 갈까요?</h2><div class="nx-dests">${Object.entries(NX_FAC).map(([k, v]) => `<button class="nx-dest" data-w="open:${k}"><img src="${NXI(v.ext)}" alt="" loading="lazy"><b>${v.name}</b></button>`).join("")}</div><small class="nx-ex">그림은 예시예요. 안에 나오는 정보는 실제 기관 자료예요.</small>`;
   else if (W.stage === "exterior") h = `<h2>${f.name} 입구</h2><p>안으로 들어가거나 필요한 정보를 바로 열 수 있어요.</p><div class="nx-wrow">${act(f.name + " 안으로 들어가기", "interior", 1)}${f.rooms.map(r => act(r[0], r[1])).join("")}</div>
       ${f.more.length ? `<p style="margin-top:14px">같은 곳의 다른 메뉴</p><div class="nx-wrow">${f.more.map(([l, r]) => act(l, "go:" + r)).join("")}</div>` : ""}${W.fac === "hospital" ? nxErRow() : ""}`;
-  else h = `<h2>${f.name} 안에서 고르세요</h2><p>${esc(f.desc)}</p><div class="nx-wrow">${f.rooms.map((r, i) => act(r[0], r[1], i === 0)).join("")}</div>${W.fac === "hospital" ? nxErRow() : ""}<small class="nx-ex">움직이는 3D 모델이 아닌 이미지 기반 개념 공간이에요. 누르면 실제 기관 자료 화면이 열려요.</small>`;
+  else h = `<h2>${f.name} 안에서 고르세요</h2><p>${esc(f.desc)}</p><div class="nx-wrow">${f.rooms.map((r, i) => act(r[0], r[1], W.sel ? r[1] === W.sel : i === 0)).join("")}</div>${W.sel ? nxInlineHtml(W.sel) : ""}${W.fac === "hospital" ? nxErRow() : ""}<small class="nx-ex">움직이는 3D 모델이 아닌 이미지 기반 개념 공간이에요. 누르면 실제 기관 자료 화면이 열려요.</small>`;
   W.panel.innerHTML = h;
 }
 function nxChange(next) {
-  const W = NXW; if (W.moving) return; const prev = W.stage; W.stage = next;
+  const W = NXW; if (W.moving) return; const prev = W.stage; W.stage = next; W.sel = null;
   const n = ++W.seq, old = W.imgs[W.layer], other = W.imgs[1 - W.layer], tg = nxScn(next);
   if (nxReduce()) { old.src = NXI(tg.img); nxText(); return; }
   W.moving = true; W.root.classList.add("moving");
@@ -2493,6 +2516,11 @@ function evOpen(e) { trackEvent("행사-" + (e.src === "lib" ? "도서관" : "�
 {{#else}}
 function evOpen(e) { trackEvent("행사-" + (e.src === "lib" ? "체험교육" : "공연축제")); }
 {{/if}}
+// 2026-12-26: 행사 포스터 — 시청·도서관 상세 화면의 그림을 원래 주소에서 바로 보여 줌 (저장 안 함). 용인만 수집.
+function evPoster(e, date, by) {
+  if (!e.img || !/^https:\/\//.test(e.img)) return "";
+  return `<div class="evp"><img src="${esc(e.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><i>${esc(by)}</i>${date ? `<b>${esc(date)}</b>` : ""}</div>`;
+}
 function cityRow(e) {
   const t = isoToday(), going = e.start <= t;
   const d = parseDate(going ? t : e.start);
@@ -2505,7 +2533,7 @@ function cityRow(e) {
 {{#else}}
   return `<a class="ev" href="${esc(safeUrl(e.link))}" target="_blank" rel="noopener" onclick='evOpen({src:"city"})'>
 {{/if}}
-    <div class="datebox city"><b>${d.getDate()}</b><span>${d.getMonth() + 1}월 ${WD[d.getDay()]}</span></div>
+    ${evPoster(e, `${d.getMonth() + 1}.${d.getDate()}`, "용인시청") || `<div class="datebox city"><b>${d.getDate()}</b><span>${d.getMonth() + 1}월 ${WD[d.getDay()]}</span></div>`}
     <div class="ev-body"><div class="ev-name">${EV_NEW.has(e.id) ? `<span style="display:inline-block;margin-right:5px;padding:1px 6px;border-radius:6px;background:#E5533D;color:#fff;font-size:10.5px;font-weight:800;vertical-align:2px">NEW</span>` : ""}${esc(e.title)}</div><div class="ev-sub">${esc(when)}${e.place ? " · " + esc(e.place) : ""}${e.time ? " · " + esc(e.time) : ""}</div><div class="ev-tags">${tags}</div></div></a>`;
 }
 function libRow(e) {
@@ -2522,7 +2550,7 @@ function libRow(e) {
 {{#else}}
   return `<a class="ev" href="${esc(safeUrl(e.link))}" target="_blank" rel="noopener" onclick='evOpen({src:"lib"})'>
 {{/if}}
-    <div class="datebox"><b>${d ? d.getDate() : "-"}</b><span>${d ? `${d.getMonth() + 1}월 ${WD[d.getDay()]}` : ""}</span></div>
+    ${evPoster(e, d ? `${d.getMonth() + 1}.${d.getDate()}` : "", "도서관") || `<div class="datebox"><b>${d ? d.getDate() : "-"}</b><span>${d ? `${d.getMonth() + 1}월 ${WD[d.getDay()]}` : ""}</span></div>`}
     <div class="ev-body"><div class="ev-name">${EV_NEW.has(e.id) ? `<span style="display:inline-block;margin-right:5px;padding:1px 6px;border-radius:6px;background:#E5533D;color:#fff;font-size:10.5px;font-weight:800;vertical-align:2px">NEW</span>` : ""}${esc(e.title)}</div><div class="ev-sub">${esc(e.lib || "")}${apply ? " · " + esc(apply) : ""}</div><div class="ev-tags">${tags}</div></div></a>`;
 }
 function homeEvents() {
