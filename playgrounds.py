@@ -24,9 +24,15 @@ def page(i, n=1000):
             print("  다시 시도", i, str(e)[:80].replace(K, "***")); time.sleep(5 * (t + 1))
     return None
 
-def base(name):   # "청성역사공원놀이터-2", "OO공원 놀이터(1)" → 같은 곳으로 묶음
-    s = re.sub(r"\s*[-_]\s*\d+$|\s*\(\d+\)$|\s*\d+$|\s*[#No.]*\d+호기$", "", (name or "").strip())
-    return re.sub(r"\s+", " ", s).strip() or (name or "").strip()
+def base(name, kind=""):   # "청성역사공원놀이터-2", "OO공원 놀이터(1)", "꽃구름 어린이공원 놀이시설1(꿈틀이미끄럼틀)" → 같은 곳으로 묶음
+    raw = (name or "").strip()
+    s = re.sub(r"\s*[-_]\s*\d+$|\s*\(\d+\)$|\s*\d+$|\s*[#No.]*\d+호기$", "", raw)
+    if kind in ("park", "pub"):   # 공원·공공시설은 기구 이름을 떼고 장소 이름만 (키즈카페·식당은 가게 이름 그대로)
+        s = re.sub(r"\([^)]*\)", " ", s)
+        s = re.sub(r"\s*(어린이\s*|유아\s*|복합\s*|조합\s*)?(놀이\s*(시설|터|대|기구|공간)|놀이시설물)\s*[-_]?\s*\d*\s*$", "", s)
+        s = re.sub(r"\s*[-_]?\s*\d+$", "", s)
+    s = re.sub(r"\s+", " ", s).strip()
+    return s if len(s) >= 2 else raw
 
 def main():
     if not K: print("WEATHER_KEY 없음: 건너뜀"); return 0
@@ -54,13 +60,13 @@ def main():
         groups = {}
         for k, r, a in mine:
             addr = (r.get("ronaAddr") or "").strip()
-            key = (k, base(r.get("pfctNm")), addr or r.get("rgnCdNm"))
+            key = (k, base(r.get("pfctNm"), k), addr or r.get("rgnCdNm"))
             g = groups.get(key)
             if g: g["c"] += 1; g["i"] = g["i"] or (r.get("idrodrCdNm") == "실내"); g["w"] = g["w"] or r.get("wowaStylRideCd") == "X001"; continue
             gu = next((t for t in a[2:] if t.endswith("구")), "")
             try: y, x = round(float(r["latCrtsVl"]), 5), round(float(r["lotCrtsVl"]), 5)
             except (TypeError, ValueError, KeyError): y = x = None
-            groups[key] = {"n": base(r.get("pfctNm")), "k": k, "t": r.get("instlPlaceCdNm"), "a": addr, "g": gu, "d": a[-1] if len(a) > 2 else "",
+            groups[key] = {"n": base(r.get("pfctNm"), k), "k": k, "t": r.get("instlPlaceCdNm"), "a": addr, "g": gu, "d": a[-1] if len(a) > 2 else "",
                            "i": r.get("idrodrCdNm") == "실내", "w": r.get("wowaStylRideCd") == "X001", "y": y, "x": x, "c": 1}
         items = sorted(groups.values(), key=lambda g: ("kc food pub park".split().index(g["k"]), g["g"], g["d"], g["n"]))
         for g in items:
