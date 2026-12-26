@@ -1,81 +1,92 @@
+수원 격자 nx=61 ny=120
+  단기예보 20261226 2000: 1000건
+  단기예보 20261226 0200: 944건
+  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -12, 'hi': -5, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+저장: output/weather.json
 용인 격자 nx=63 ny=120
-  단기예보 20261226 1400: 798건
+  단기예보 20261226 2000: 1000건
   단기예보 20261226 0200: 944건
   날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -13, 'hi': -6, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
 저장: output/weather.json
-용산 격자 nx=60 ny=126
-  단기예보 20261226 1400: 798건
+성남 격자 nx=62 ny=124
+  단기예보 20261226 2000: 1000건
+  단기예보 20261226 0200: 944건
+  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -12, 'hi': -6, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+저장: output/weather.json
+고양 격자 nx=57 ny=129
+  단기예보 20261226 2000: 1000건
+  단기예보 20261226 0200: 944건
+  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -13, 'hi': -7, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+저장: output/weather.json
+안양 격자 nx=59 ny=123
+  단기예보 20261226 2000: 1000건
+  단기예보 20261226 0200: 944건
+  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -13, 'hi': -7, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+저장: output/weather.json
+화성 격자 nx=62 ny=119
+  단기예보 20261226 2000: 1000건
+  단기예보 20261226 0200: 944건
+  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -12, 'hi': -5, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+저장: output/weather.json
+부천 격자 nx=56 ny=125
+  단기예보 20261226 2000: 1000건
+  단기예보 20261226 0200: 944건
+  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -12, 'hi': -6, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+저장: output/weather.json
+강남 격자 nx=61 ny=126
+  단기예보 20261226 2000: 1000건
+  단기예보 20261226 0200: 944건
+  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -12, 'hi': -6, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+저장: output/weather.json
+양천 격자 nx=58 ny=126
+  단기예보 20261226 2000: 1000건
   단기예보 20261226 0200: 944건
   날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -12, 'hi': -7, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
 저장: output/weather.json
-성남 격자 nx=62 ny=124
-  단기예보 20261226 1400: 798건
-  단기예보 20261226 0200: 944건
-  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -12, 'hi': -6, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
-안양 격자 nx=59 ny=123
-  단기예보 20261226 1400: 798건
-  단기예보 20261226 0200: 944건
-  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -13, 'hi': -7, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
-고양 격자 nx=57 ny=129
-  단기예보 20261226 1400: 798건
-  단기예보 20261226 0200: 944건
-  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -13, 'hi': -7, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
-제천 격자 nx=81 ny=118
-  단기예보 20261226 1400: 798건
-  단기예보 20261226 0200: 944건
-  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -13, 'hi': -7, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
-수원 격자 nx=61 ny=120
-  단기예보 20261226 1400: 798건
-  단기예보 20261226 0200: 944건
-  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -12, 'hi': -5, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
-화성 격자 nx=62 ny=119
-  단기예보 20261226 1400: 798건
-  단기예보 20261226 0200: 944건
-  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -12, 'hi': -5, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
 평택 격자 nx=62 ny=114
-  단기예보 20261226 1400: 798건
-  단기예보 20261226 0200: 944건
-  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -11, 'hi': -5, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
-부천 격자 nx=56 ny=125
-  단기예보 20261226 1400: 798건
-  단기예보 20261226 0200: 944건
-  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -12, 'hi': -6, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
-오산 격자 nx=62 ny=118
-  응답 오류: <urlopen error timed out>
-  응답 오류: <urlopen error timed out>
-  응답 오류: <urlopen error timed out>
-  단기예보 20261226 1100: 0건
+  단기예보 20261226 2000: 1000건
   응답 오류: <urlopen error timed out>
   단기예보 20261226 0200: 0건
-  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -14, 'hi': -7, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -8, 'hi': -8, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+저장: output/weather.json
+오산 격자 nx=62 ny=118
+  단기예보 20261226 2000: 1000건
+  응답 오류: <urlopen error timed out>
+  단기예보 20261226 0200: 0건
+  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -9, 'hi': -8, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+저장: output/weather.json
+용산 격자 nx=60 ny=126
+  단기예보 20261226 2000: 1000건
+  응답 오류: <urlopen error timed out>
+  단기예보 20261226 0200: 0건
+  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -9, 'hi': -9, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+저장: output/weather.json
+제천 격자 nx=81 ny=118
+  단기예보 20261226 2000: 1000건
+  단기예보 20261226 0200: 944건
+  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -13, 'hi': -7, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
 저장: output/weather.json
 노원 격자 nx=61 ny=129
-  기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
-  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -15, 'hi': -8, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
-남양주 격자 nx=64 ny=128
-  기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
-  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -16, 'hi': -8, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+  응답 오류: <urlopen error timed out>
+  단기예보 20261226 2000: 1000건
+  단기예보 20261226 0200: 944건
+  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -13, 'hi': -6, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
 저장: output/weather.json
 안산 격자 nx=57 ny=121
-  기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
-  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -12, 'hi': -6, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+  응답 오류: <urlopen error timed out>
+  단기예보 20261226 2000: 1000건
+  응답 오류: <urlopen error timed out>
+  단기예보 20261226 0200: 0건
+  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -9, 'hi': -9, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
 저장: output/weather.json
-시흥 격자 nx=57 ny=123
-  기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
-  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -14, 'hi': -7, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
-파주 격자 nx=56 ny=131
-  기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
-  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -15, 'hi': -8, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+남양주 격자 nx=64 ny=128
+  응답 오류: <urlopen error timed out>
+  응답 오류: <urlopen error timed out>
+  응답 오류: <urlopen error timed out>
+  단기예보 20261226 1700: 0건
+  응답 오류: <urlopen error timed out>
+  단기예보 20261226 0200: 0건
+  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -16, 'hi': -8, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
 저장: output/weather.json
 김포 격자 nx=55 ny=128
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
@@ -101,15 +112,6 @@
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
   날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -14, 'hi': -8, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
 저장: output/weather.json
-강남 격자 nx=61 ny=126
-  응답 오류: <urlopen error timed out>
-  응답 오류: <urlopen error timed out>
-  응답 오류: <urlopen error timed out>
-  단기예보 20261226 1100: 0건
-  응답 오류: <urlopen error timed out>
-  단기예보 20261226 0200: 0건
-  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -14, 'hi': -8, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
 강동 격자 nx=62 ny=126
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
   날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -14, 'hi': -8, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
@@ -120,15 +122,6 @@
 저장: output/weather.json
 마포 격자 nx=59 ny=127
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
-  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -14, 'hi': -7, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
-양천 격자 nx=58 ny=126
-  응답 오류: <urlopen error timed out>
-  응답 오류: <urlopen error timed out>
-  응답 오류: <urlopen error timed out>
-  단기예보 20261226 1100: 0건
-  응답 오류: <urlopen error timed out>
-  단기예보 20261226 0200: 0건
   날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -14, 'hi': -7, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
 저장: output/weather.json
 성동 격자 nx=61 ny=127
@@ -165,13 +158,13 @@
 저장: output/weather.json
 동작 격자 nx=59 ny=126
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
-  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -14, 'hi': -7, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -14, 'hi': -8, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
 저장: output/weather.json
-성북 격자 nx=60 ny=127
+서대문 격자 nx=59 ny=127
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
   날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -15, 'hi': -8, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
 저장: output/weather.json
-서대문 격자 nx=59 ny=127
+성북 격자 nx=60 ny=127
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
   날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -15, 'hi': -8, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
 저장: output/weather.json
@@ -191,15 +184,15 @@
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
   날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -14, 'hi': -8, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
 저장: output/weather.json
+시흥 격자 nx=57 ny=123
+  응답 오류: <urlopen error timed out>
+  응답 오류: <urlopen error timed out>
+  응답 오류: <urlopen error timed out>
+  단기예보 20261226 1700: 0건
+  단기예보 20261226 0200: 944건
+  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -12, 'hi': -7, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+저장: output/weather.json
 광명 격자 nx=58 ny=125
-  기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
-  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -14, 'hi': -7, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
-중랑 격자 nx=62 ny=128
-  기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
-  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -15, 'hi': -8, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
-이천 격자 nx=68 ny=120
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
   날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -14, 'hi': -8, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
 저장: output/weather.json
@@ -211,17 +204,32 @@
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
   날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -16, 'hi': -8, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
 저장: output/weather.json
-안성 격자 nx=65 ny=115
+이천 격자 nx=68 ny=120
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
-  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -14, 'hi': -7, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -14, 'hi': -8, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
 저장: output/weather.json
 구리 격자 nx=62 ny=127
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
   날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -15, 'hi': -8, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
 저장: output/weather.json
+파주 격자 nx=56 ny=131
+  응답 오류: <urlopen error timed out>
+  단기예보 20261226 2000: 1000건
+  응답 오류: <urlopen error timed out>
+  단기예보 20261226 0200: 0건
+  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -10, 'hi': -10, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+저장: output/weather.json
+안성 격자 nx=65 ny=115
+  기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
+  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -14, 'hi': -7, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+저장: output/weather.json
 포천 격자 nx=64 ny=134
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
   날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -16, 'hi': -9, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+저장: output/weather.json
+의왕 격자 nx=60 ny=122
+  기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
+  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -15, 'hi': -8, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
 저장: output/weather.json
 과천 격자 nx=60 ny=124
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
@@ -231,9 +239,9 @@
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
   날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -16, 'hi': -9, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
 저장: output/weather.json
-의왕 격자 nx=60 ny=122
+여주 격자 nx=71 ny=121
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
-  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -15, 'hi': -8, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -14, 'hi': -7, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
 저장: output/weather.json
 양평 격자 nx=69 ny=125
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
@@ -243,21 +251,21 @@
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
   날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -16, 'hi': -9, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
 저장: output/weather.json
-여주 격자 nx=71 ny=121
+연천 격자 nx=61 ny=138
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
-  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -14, 'hi': -7, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
-남동 격자 nx=56 ny=124
-  기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
-  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -14, 'hi': -7, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -18, 'hi': -9, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
 저장: output/weather.json
 연수 격자 nx=55 ny=123
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
   날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -11, 'hi': -6, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
 저장: output/weather.json
-연천 격자 nx=61 ny=138
+남동 격자 nx=56 ny=124
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
-  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -18, 'hi': -9, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -14, 'hi': -7, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+저장: output/weather.json
+부평 격자 nx=55 ny=125
+  기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
+  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -14, 'hi': -7, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
 저장: output/weather.json
 미추홀 격자 nx=54 ny=124
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
@@ -267,37 +275,29 @@
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
   날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -14, 'hi': -7, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
 저장: output/weather.json
-부평 격자 nx=55 ny=125
-  기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
-  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -14, 'hi': -7, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
 천안 격자 nx=62 ny=110
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
-  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -13, 'hi': -6, 'pop': 2} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -13, 'hi': -6, 'pop': 25} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+저장: output/weather.json
+아산 격자 nx=60 ny=110
+  기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
+  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -11, 'hi': -6, 'pop': 25} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
 저장: output/weather.json
 제물포 격자 nx=54 ny=125
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
   날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -11, 'hi': -6, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
 저장: output/weather.json
-아산 격자 nx=60 ny=110
+영종 격자 nx=51 ny=125
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
-  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -11, 'hi': -6, 'pop': 2} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
-검단 격자 nx=54 ny=127
-  기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
-  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -14, 'hi': -7, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -12, 'hi': -7, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
 저장: output/weather.json
 서해 격자 nx=55 ny=126
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
   날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -14, 'hi': -7, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
 저장: output/weather.json
-영종 격자 nx=51 ny=125
+검단 격자 nx=54 ny=127
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
-  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -12, 'hi': -6, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
-공주 격자 nx=63 ny=102
-  기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
-  날씨: {'sky': '눈', 'icon': '❄️', 'lo': -10, 'hi': -5, 'pop': 4} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -14, 'hi': -7, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
 저장: output/weather.json
 강화 격자 nx=51 ny=131
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
@@ -305,55 +305,63 @@
 저장: output/weather.json
 옹진 격자 nx=51 ny=120
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
-  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -8, 'hi': -3, 'pop': 10} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -8, 'hi': -4, 'pop': 43} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
 저장: output/weather.json
 보령 격자 nx=54 ny=100
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
-  날씨: {'sky': '눈', 'icon': '❄️', 'lo': -7, 'hi': -4, 'pop': 47} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+  날씨: {'sky': '눈', 'icon': '❄️', 'lo': -7, 'hi': -5, 'pop': 50} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
 저장: output/weather.json
-논산 격자 nx=62 ny=97
+공주 격자 nx=63 ny=102
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
-  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -9, 'hi': -4, 'pop': 14} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+  날씨: {'sky': '눈', 'icon': '❄️', 'lo': -10, 'hi': -5, 'pop': 15} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
 저장: output/weather.json
 서산 격자 nx=51 ny=110
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
-  날씨: {'sky': '눈', 'icon': '❄️', 'lo': -8, 'hi': -4, 'pop': 39} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+  날씨: {'sky': '눈', 'icon': '❄️', 'lo': -8, 'hi': -5, 'pop': 67} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
 저장: output/weather.json
-당진 격자 nx=54 ny=112
+논산 격자 nx=62 ny=97
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
-  날씨: {'sky': '눈', 'icon': '❄️', 'lo': -8, 'hi': -4, 'pop': 12} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -9, 'hi': -4, 'pop': 27} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
 저장: output/weather.json
 계룡 격자 nx=65 ny=99
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
-  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -10, 'hi': -6, 'pop': 2} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -10, 'hi': -6, 'pop': 9} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+저장: output/weather.json
+당진 격자 nx=54 ny=112
+  기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
+  날씨: {'sky': '눈', 'icon': '❄️', 'lo': -8, 'hi': -5, 'pop': 27} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
 저장: output/weather.json
 금산 격자 nx=69 ny=95
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
-  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -11, 'hi': -5, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -11, 'hi': -6, 'pop': 11} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
 저장: output/weather.json
 부여 격자 nx=59 ny=99
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
-  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -8, 'hi': -4, 'pop': 14} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -8, 'hi': -4, 'pop': 27} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+저장: output/weather.json
+서천 격자 nx=55 ny=94
+  기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
+  날씨: {'sky': '눈', 'icon': '❄️', 'lo': -7, 'hi': -4, 'pop': 78} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
 저장: output/weather.json
 청양 격자 nx=57 ny=103
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
-  날씨: {'sky': '눈', 'icon': '❄️', 'lo': -9, 'hi': -5, 'pop': 25} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -9, 'hi': -5, 'pop': 39} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
 저장: output/weather.json
 홍성 격자 nx=55 ny=106
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
-  날씨: {'sky': '눈', 'icon': '❄️', 'lo': -8, 'hi': -4, 'pop': 25} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+  날씨: {'sky': '흐림', 'icon': '☁️', 'lo': -8, 'hi': -5, 'pop': 39} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
 저장: output/weather.json
 예산 격자 nx=58 ny=107
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
-  날씨: {'sky': '눈', 'icon': '❄️', 'lo': -9, 'hi': -5, 'pop': 14} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
-태안 격자 nx=48 ny=109
-  기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
-  날씨: {'sky': '눈', 'icon': '❄️', 'lo': -7, 'hi': -4, 'pop': 69} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+  날씨: {'sky': '눈', 'icon': '❄️', 'lo': -9, 'hi': -6, 'pop': 61} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
 저장: output/weather.json
 청주 격자 nx=69 ny=107
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
-  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -13, 'hi': -6, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -13, 'hi': -7, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+저장: output/weather.json
+태안 격자 nx=48 ny=109
+  기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
+  날씨: {'sky': '눈', 'icon': '❄️', 'lo': -7, 'hi': -4, 'pop': 80} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
 저장: output/weather.json
 충주 격자 nx=76 ny=115
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
@@ -365,16 +373,19 @@
 저장: output/weather.json
 옥천 격자 nx=71 ny=100
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
-  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -11, 'hi': -6, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -11, 'hi': -6, 'pop': 2} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+저장: output/weather.json
+영동 격자 nx=74 ny=97
+  기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
+  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -12, 'hi': -6, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
 저장: output/weather.json
 증평 격자 nx=71 ny=110
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
   날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -14, 'hi': -7, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
 저장: output/weather.json
-서천 격자 nx=55 ny=94
+진천 격자 nx=68 ny=111
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
-  Open-Meteo 오류: <urlopen error _ssl.c:994: The handshake operation timed out>
-  날씨: {'sky': '눈', 'icon': '❄️', 'lo': -7, 'hi': -3, 'pop': 70} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -14, 'hi': -7, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
 저장: output/weather.json
 괴산 격자 nx=74 ny=111
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
@@ -384,17 +395,13 @@
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
   날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -15, 'hi': -8, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
 저장: output/weather.json
-단양 격자 nx=84 ny=115
+중랑 격자 nx=62 ny=128
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
+  Open-Meteo 오류: <urlopen error _ssl.c:994: The handshake operation timed out>
   날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -15, 'hi': -8, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
 저장: output/weather.json
-영동 격자 nx=74 ny=97
+단양 격자 nx=84 ny=115
   기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
   Open-Meteo 오류: <urlopen error _ssl.c:994: The handshake operation timed out>
-  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -12, 'hi': -6, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
-저장: output/weather.json
-진천 격자 nx=68 ny=111
-  기상청 응답 없음(이번 실행 앞 도시) → Open-Meteo로 만듦
-  Open-Meteo 오류: <urlopen error _ssl.c:994: The handshake operation timed out>
-  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -14, 'hi': -7, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
+  날씨: {'sky': '맑음', 'icon': '☀️', 'lo': -15, 'hi': -8, 'pop': 0} 미세먼지: {'pm10': '좋음', 'pm25': '좋음'}
 저장: output/weather.json
