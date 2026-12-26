@@ -287,7 +287,7 @@ body.nx a{color:var(--nx-accent)}
 .nx-composer input{background:transparent;border:0;flex:1;min-width:0;color:#fff;font:inherit;font-size:16px;padding:8px 4px;outline:none}
 .nx-composer input::placeholder{color:#a6c3b4}
 .nx-send{background:var(--nx-accent);color:#153821;font:inherit;font-size:15px;font-weight:900;min-height:42px;padding:0 14px;border-radius:14px;border:0;cursor:pointer}
-.nx-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:7px}
+.nx-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:7px}
 .nx-nav button{background:transparent;border:0;border-radius:12px;padding:8px 4px;color:#9ab0a5;font:inherit;font-size:13px;display:flex;align-items:center;justify-content:center;gap:7px;font-weight:600;cursor:pointer;min-height:42px}
 .nx-nav button.on{color:var(--nx-accent);background:#c6ff7412}
 .nx-nav span{font-size:17px}
@@ -510,7 +510,7 @@ if (!/^next\d*\./.test(location.hostname)) { const g = document.createElement("s
 
 {{#if next}}
 <div class="nx-dock" role="navigation" aria-label="주 메뉴"><form class="nx-composer" onsubmit="nxAsk(event)"><span class="sp" aria-hidden="true">✦</span><input id="nxAskIn" placeholder="말하거나 써 주세요 (예: 약국)" aria-label="질문 입력" autocomplete="off" enterkeyhint="search"><button class="nx-mic" type="button" id="nxMicBtn" onclick="nxMic()" aria-label="말로 물어보기"><img src="assets/nx/microphone.webp" alt="" width="30" height="30"></button><button class="nx-send" type="submit">찾기</button></form>
-<div class="nx-nav"><button data-t="home" onclick="go('home')"><span aria-hidden="true">◉</span>오늘</button><button data-t="town" onclick="go('town')"><span aria-hidden="true">⌖</span>동네</button><button data-t="me" onclick="go('me')"><span aria-hidden="true">◫</span>내 정보</button></div></div>
+<div class="nx-nav"><button data-t="home" onclick="go('home')"><span aria-hidden="true">◉</span>오늘</button><button data-t="town" onclick="go('town')"><span aria-hidden="true">⌖</span>동네</button><button data-t="play" onclick="trackEvent('메뉴-야호');go('play')"><span aria-hidden="true">🎈</span>야호</button><button data-t="me" onclick="go('me')"><span aria-hidden="true">◫</span>내 정보</button></div></div>
 {{#else}}
 <nav class="nav glass" aria-label="주요 메뉴">
   <button class="navi" data-tab="home" style="--pill:#E8EBFF"><span class="ic"><img src="assets/nav-home.webp" alt="" width="32" height="32" decoding="async" onerror="this.replaceWith(document.createTextNode('🏠'))"></span>홈</button>
@@ -1771,7 +1771,8 @@ function nxAsk(e) {
 // 하단 탭 표시: 각 화면이 어느 탭에 속하는지
 function nxTab(r) {
   if (r === "home" || r === "") return "home";
-  if (/^(town|schools|school\/|elite|kinder|care|aca|premium|sports|hosp|library|books|events|vacation|bene|jobs|deals|ad|play)/.test(r)) return "town";
+  if (/^(town|schools|school\/|elite|kinder|care|aca|premium|sports|hosp|library|books|events|vacation|bene|jobs|deals|ad)/.test(r)) return "town";
+  if (/^play/.test(r)) return "play";   // 2026-12-26: 아이랑 야호는 아래 메뉴에 따로
   if (/^(me|kid|myev|region|news|about)/.test(r)) return "me";
   return "";
 }
