@@ -889,6 +889,22 @@ const PL_TIP = { exp: "운영 시간·체험 예약·요금은 시설마다 달�
 function plKey(x) { return x.n + "|" + (x.d || x.g || ""); }
 function plSaves() { try { return JSON.parse(localStorage.getItem("edu.plSave") || "[]"); } catch (e) { return []; } }
 function plSave(k) { const L = plSaves(), i = L.indexOf(k); if (i >= 0) L.splice(i, 1); else { L.push(k); trackEvent("놀곳-저장"); } try { localStorage.setItem("edu.plSave", JSON.stringify(L)); } catch (e) {} toast(i >= 0 ? "저장을 뺐어요" : "저장했어요 · 위 '저장한 곳'에서 다시 볼 수 있어요"); render(); }
+// 2026-12-26: 구글 지도 장소 사진 — 화면에 보이는 카드만, 우리 서버(/api/gphoto)를 거쳐 받음 (하루 상한 넘으면 그림 그대로). 사진은 저장하지 않음.
+let plGOff = false;
+function plGphoto() {
+  if (plGOff || !("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; const el = e.target; io.unobserve(el);
+    if (plGOff) return;
+    fetch("/api/gphoto?id=" + encodeURIComponent(el.dataset.gid)).then(r => { if (r.status === 429 || r.status === 503) plGOff = true; return r.ok ? r.json() : null; }).then(d => {
+      if (!d || !d.u) return;
+      const by = (d.by || [])[0];
+      el.style.background = "#ffffff10";
+      el.innerHTML = `<img src="${esc(safeUrl(d.u))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.style.display='none'" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;left:8px;bottom:6px;font-size:10.5px;font-weight:700;color:#fff;background:#0009;padding:2px 7px;border-radius:8px">Google 지도${by && by.n ? " · " + esc(by.n) : ""}</span>`;
+    }).catch(() => {});
+  }), { rootMargin: "200px" });
+  document.querySelectorAll("[data-gid]").forEach(el => io.observe(el));
+}
 function viewPlay() {
   const back = `<button class="back glass" onclick="history.back()" aria-label="뒤로">${icon.back}</button>
     <h1 style="font-size:27px;font-weight:900;margin-top:14px;letter-spacing:-.5px">아이랑 야호 <span style="font-size:22px">🎈</span></h1>
@@ -914,7 +930,7 @@ function viewPlay() {
     const map = `https://map.naver.com/p/search/${encodeURIComponent((x.a || `{{name}} ${x.d || ""}`) + " " + x.n)}`;
     return `<article style="margin:0 0 30px">
       <div style="display:flex;gap:3px;border-radius:22px;overflow:hidden">
-        ${x.img ? `<div style="flex:2;height:116px;position:relative;background:#ffffff10"><img src="${esc(safeUrl(x.img))}" alt="${esc(x.n)} 사진" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.style.display='none'" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;left:8px;bottom:6px;font-size:10.5px;font-weight:700;color:#fff;background:#0009;padding:2px 7px;border-radius:8px">사진 · 한국관광공사</span></div>` : tile(`linear-gradient(150deg,${c1},${c2})`, img(art, 58))}
+        ${!x.img && x.gid ? `<div data-gid="${esc(x.gid)}" style="flex:2;height:116px;position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(150deg,${c1},${c2})">${img(art, 58)}</div>` : x.img ? `<div style="flex:2;height:116px;position:relative;background:#ffffff10"><img src="${esc(safeUrl(x.img))}" alt="${esc(x.n)} 사진" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.style.display='none'" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;left:8px;bottom:6px;font-size:10.5px;font-weight:700;color:#fff;background:#0009;padding:2px 7px;border-radius:8px">사진 · 한국관광공사</span></div>` : tile(`linear-gradient(150deg,${c1},${c2})`, img(art, 58))}
         ${tile(x.i ? "linear-gradient(150deg,#ffe3b3,#ffb36e)" : "linear-gradient(150deg,#c8f5a8,#74d68f)", img(x.i ? "home_house" : "weather_sunny", 40) + `<span>${x.i ? "실내" : "실외"}${x.w ? " · 💦" : ""}</span>`)}
         ${tile("linear-gradient(150deg,#d9e4ff,#9fb4ff)", img("map_pin", 38) + `<span>${esc(x.d || x.g || "{{name}}")}${d ? `<br>${d}` : ""}</span>`)}
       </div>
@@ -936,7 +952,8 @@ function viewPlay() {
     `<div style="display:flex;gap:10px;align-items:flex-start;margin:0 0 18px;padding:12px 14px;border-radius:16px;background:#ffffff0d;font-size:13.5px;line-height:1.6"><span style="font-size:17px;line-height:1.3">👍</span><span>${PL_TIP[plTab] || ""}</span></div>` +
     (plNear ? `<div style="font-size:11.5px;color:var(--muted);margin:-8px 2px 12px">내 위치는 이 휴대폰 안에서 거리 계산에만 쓰고, 어디에도 보내지 않아요.</div>` : "") +
     (list.length ? list.slice(0, plMore).map(card).join("") + (list.length > plMore ? `<button class="btn btn-soft" style="width:100%;height:44px;font-size:14px" onclick="plSet('more')">더 보기 (${list.length - plMore}곳 더)</button>` : "") : empty) +
-    `<div class="foot">정보 · 체험은 한국관광공사 관광정보, 키즈카페·놀이터는 행정안전부 어린이놀이시설 안전관리시스템 (공공데이터포털, ${esc(PLAY.updated || "")} 기준). 운영 중으로 등록된 곳만 보여 드려요. 그림은 장소 종류를 나타낸 것이에요.${PLAY.imgSrc ? " 사진 · " + esc(PLAY.imgSrc) + " (이름이 같은 곳만)" : ""}</div>` + nearBar;
+    `<div class="foot">정보 · 체험은 한국관광공사 관광정보, 키즈카페·놀이터는 행정안전부 어린이놀이시설 안전관리시스템 (공공데이터포털, ${esc(PLAY.updated || "")} 기준). 운영 중으로 등록된 곳만 보여 드려요. 그림은 장소 종류를 나타낸 것이에요.${PLAY.imgSrc ? " 사진 · " + esc(PLAY.imgSrc) + " (이름이 같은 곳만)" : ""} 키즈카페·식당 사진은 Google 지도에서 볼 때마다 받아 보여 드려요.</div>` + nearBar;
+  plGphoto();
   const qi = document.getElementById("plq");
   if (qi) { let tm; qi.oninput = () => { clearTimeout(tm); tm = setTimeout(() => { plQ = qi.value.trim(); plMore = 40; const pos = qi.selectionStart; render(); const n = document.getElementById("plq"); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} } }, 350); }; }
 }
