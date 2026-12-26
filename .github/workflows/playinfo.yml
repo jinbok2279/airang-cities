@@ -1,0 +1,20 @@
+name: playinfo (한 도시 놀 곳 사진·체험·소개만 다시)
+on:
+  workflow_dispatch:
+    inputs: { city: { description: "도시 영문 (예: yongin)", default: "yongin" } }
+permissions: { contents: write }
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - env: { TOUR_KEY: "${{ secrets.TOUR_KEY || secrets.WEATHER_KEY }}" }
+        run: |
+          python -u playphotos.py ${{ inputs.city }} 2>&1 | tail -5
+          python3 -c "import json;d=json.load(open('data/${{ inputs.city }}/playinfo.json'));v=list(d.values());print(len(d),'곳, 소개',sum(1 for x in v if x.get('o')),'홈페이지',sum(1 for x in v if x.get('h')),'전화',sum(1 for x in v if x.get('t')))"
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/${{ inputs.city }}/play.json data/${{ inputs.city }}/playinfo.json; git diff --cached --quiet && exit 0
+          git commit -m "${{ inputs.city }} 놀 곳 소개"
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs --autostash && git push && break; sleep $((i*5)); done
