@@ -39,6 +39,29 @@ def addr_parts(addr, c):
     if m and m.group(1) in (c.get("gus") or []): g = m.group(1)
     m = re.search(r"(\S+(?:동|읍|면))(?:\s|\d|$)", tail)
     return g, (m.group(1) if m else "")
+INFO = {"yongin"}   # 2026-12-26: 장소 소개(개요·홈페이지)는 용인부터. 한 번 받은 곳은 60일 동안 다시 묻지 않음
+def clean(h): return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", (h or "").replace("<br>", " "))).replace("&nbsp;", " ").replace("&amp;", "&").strip()
+def info(d, items):
+    p = f"data/{d}/playinfo.json"
+    try: C = json.load(open(p, encoding="utf-8"))
+    except Exception: C = {}
+    now = time.strftime("%Y-%m-%d"); old = time.strftime("%Y-%m-%d", time.gmtime(time.time() - 60 * 86400)); asked = 0
+    for x in items:
+        cid = x.get("cid")
+        if not cid or (cid in C and C[cid].get("at", "") > old): continue
+        if asked >= 300: break
+        u = f"https://apis.data.go.kr/B551011/KorService2/detailCommon2?serviceKey={tk}&MobileOS=ETC&MobileApp=Airang&_type=json&contentId={cid}"
+        asked += 1
+        try:
+            it = ((get(u)["response"]["body"].get("items") or {}).get("item") or [{}])[0]
+        except Exception as e:
+            print("  소개 실패", cid, str(e).replace(K, "***")[:80]); continue
+        hp = re.search(r'href=["\']?(https?://[^"\'> ]+)', it.get("homepage") or "")
+        ov = clean(it.get("overview"))
+        C[cid] = {"o": ov[:700] + ("…" if len(ov) > 700 else ""), **({"h": hp.group(1)} if hp else {}), **({"t": it["tel"][:40]} if (it.get("tel") or "").strip() else {}), "at": now}
+        time.sleep(0.2)
+    with open(p, "w", encoding="utf-8") as f: json.dump(C, f, ensure_ascii=False, separators=(",", ":"))
+    print(f"  {d} 소개 {len(C)}곳 (이번에 {asked}곳 물음)")
 def main():
     only = sys.argv[1:]; done = 0; total = 0
     for nm, c in city.CITIES.items():
@@ -62,11 +85,12 @@ def main():
             if not e or ap is None or not t.get("mapy"): continue
             if re.search(r"갤러리|페어|박람회|엑스포|20\d\d|팝업|카페|웨딩", t["title"]): continue   # 기간 행사·상업 전시는 뺌
             E.append({"n": t["title"], "k": "exp", "s": e[0], "i": e[1], "g": ap[0], "d": ap[1], "a": t.get("addr1", ""), "x": round(float(t["mapx"]), 6), "y": round(float(t["mapy"]), 6),
-                      "img": t["firstimage"].replace("http://", "https://"), "imgT": t["title"], "c": 1})
+                      "img": t["firstimage"].replace("http://", "https://"), "imgT": t["title"], "c": 1,
+                      **({"cid": str(t["contentid"])} if t.get("contentid") else {}), **({"tel": t["tel"][:40]} if (t.get("tel") or "").strip() else {})})
         T = [(norm(t["title"]), (float(t["mapy"]), float(t["mapx"])), t) for t in T if t.get("mapy")]
         n = 0
         for x in its:
-            x.pop("img", None); x.pop("imgT", None)
+            x.pop("img", None); x.pop("imgT", None); x.pop("cid", None)
             if not x.get("y"): continue
             nx = norm(x["n"])
             if len(nx) < 3: continue
@@ -77,10 +101,12 @@ def main():
                     if dd < 1 and (not best or dd < best[0]): best = (dd, t)
             if best:
                 x["img"] = best[1]["firstimage"].replace("http://", "https://"); x["imgT"] = best[1]["title"]; n += 1
+                if best[1].get("contentid"): x["cid"] = str(best[1]["contentid"])
         E.sort(key=lambda x: (x["g"], x["n"]))
         P["items"] = E + its
         P["imgSrc"] = "한국관광공사 관광정보 (공공누리)"
         with open(p, "w", encoding="utf-8") as f: json.dump(P, f, ensure_ascii=False, separators=(",", ":"))
+        if d in INFO: info(d, E + its)
         done += 1; total += n
         print(f"{nm}: 체험 {len(E)}곳 · 놀 곳 사진 {n}곳 / {len(its)}곳", [x["n"] for x in E][:4], [f'{x["n"]}↔{x["imgT"]}' for x in its if x.get("img")][:3])
         time.sleep(0.5)
