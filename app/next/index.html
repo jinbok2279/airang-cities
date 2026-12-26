@@ -321,6 +321,7 @@ body.nx-walk-open{overflow:hidden}
 .nx-wa{flex:1 1 calc(50% - 7px);text-align:left;background:#f1ffe612;color:#f1fff4;border:1px solid #c3f6d538;border-radius:16px;padding:11px 12px;min-height:50px;display:flex;align-items:center;gap:10px;font:inherit;font-size:14px;font-weight:750;cursor:pointer}
 .nx-wa::before{content:"";width:9px;height:9px;border:2px solid var(--nx-accent);border-radius:50%;flex:none}
 .nxcat{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:10px -2px 4px;padding:2px}.nxcat button{flex:0 0 auto;height:34px;padding:0 13px;border-radius:17px;border:1px solid #c3f6d538;background:#f1ffe60d;color:#e4f5ea;font:inherit;font-size:13px;font-weight:750;cursor:pointer}.nxcat button small{opacity:.7;font-size:11.5px}.nxcat button.on{background:var(--nx-accent);color:#17391c;border-color:transparent}
+#plSheet{display:none;position:fixed;inset:0;z-index:120;background:#000a;align-items:flex-end;justify-content:center}#plSheet.open{display:flex}#plSheet .pls-box{position:relative;width:min(560px,100%);max-height:92dvh;overflow-y:auto;background:var(--bg,#0d1b17);color:var(--ink);border-radius:24px 24px 0 0;box-shadow:0 -10px 40px #0009}@media(min-width:700px){#plSheet{align-items:center}#plSheet .pls-box{border-radius:24px}}
 .nx-homeg{margin:4px 0 12px}.nx-homeg .nxc-im{aspect-ratio:4/5}
 .nxg{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px;margin-top:10px}.nxc{display:flex;flex-direction:column;gap:5px;color:inherit;text-decoration:none;min-width:0}.nxc-im{position:relative;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:#1b3328;display:flex;align-items:center;justify-content:center}.nxc-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}.nxc-im i{position:absolute;right:6px;top:6px;font-style:normal;font-size:10px;color:#fff;background:rgba(0,0,0,.5);padding:1px 6px;border-radius:7px}.nxc-im span{font-size:40px;font-weight:800;color:#c3f6d555}.nxc b{font-size:14.5px;line-height:1.35;color:var(--nx-accent);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.nxc small{font-size:12px;color:#b3cfbd;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.nxc-ch{display:flex;gap:5px;flex-wrap:wrap}.nxc-ch em{font-style:normal;font-size:11.5px;font-weight:750;padding:2px 8px;border-radius:9px;background:#f1ffe614;color:#e4f5ea}.nxc-ch em.on{background:#c8ff6a2e;color:var(--nx-accent)}.nx-hot.sel span{background:var(--nx-accent)!important;color:#17391c!important}
 .nx-inl{margin-top:16px;padding:12px 14px 14px;border-radius:20px;background:#08170f99;border:1px solid #c3f6d52a}.nx-inl-h{margin:0 0 4px!important;font-size:13px!important}.nx-inl-h b{color:#f1fff4;font-size:15px}.nx-inl .ev:last-child{border-bottom:0}.nx-inl .nx-wa{width:100%}
@@ -891,6 +892,51 @@ const PL_ART = { exp: ["amusement", "#ffd36e", "#ff8a5b"], kc: ["toy_play", "#ff
 const PL_SUB = { exp: "아이와 해 보는 체험·관람", kc: "놀이기구를 안전 등록한 키즈카페", food: "놀이방이 있는 식당", pub: "무료가 많은 공공 실내 놀이 공간", park: "공원·하천의 어린이 놀이터" };
 const PL_TIP = { exp: "운영 시간·체험 예약·요금은 시설마다 달라요. 가기 전에 지도에서 전화번호·홈페이지를 확인해 주세요.", kc: "운영시간·요금·예약은 가게마다 달라요. 가기 전에 지도에서 확인해 주세요.", food: "식사하는 동안 아이가 놀 수 있어요. 놀이방 운영 시간은 가게에 확인해 주세요.",
   pub: "육아종합지원센터·도서관 안 놀이 공간은 예약제인 곳이 많아요. 기관 홈페이지에서 예약해 주세요.", park: "흙·모래 놀이터는 비 온 다음 날 젖어 있을 수 있어요." };
+// 2026-12-26: 카드를 누르면 앱 안에서 기본 정보(사진·종류·주소·소개·작은 지도)를 먼저 보여 주고, 거기서 네이버 지도로
+let PLINFO = null, plInfoLoading = null;
+function plInfoData() { if (!plInfoLoading) plInfoLoading = dataFetch("playinfo.json").then(r => r.ok ? r.json() : {}).catch(() => ({})).then(j => (PLINFO = j || {})); return plInfoLoading; }
+function plNaver(x) { return x.x && x.y ? `https://map.naver.com/p/search/${encodeURIComponent(x.n)}?c=${(+x.x * 20037508.34 / 180).toFixed(1)},${(Math.log(Math.tan((90 + +x.y) * Math.PI / 360)) * 20037508.34 / Math.PI).toFixed(1)},15,0,0,0,dh` : `https://map.naver.com/p/search/${encodeURIComponent(x.n + " " + (x.d || x.g || "{{name}}"))}`; }
+function plMini(x) {   // 오픈스트리트맵 그림 조각 3×2장으로 만든 작은 지도 (키 없음, 출처 표시)
+  if (!x.x || !x.y) return "";
+  const z = 16, n = 2 ** z, fx = (+x.x + 180) / 360 * n, la = +x.y * Math.PI / 180, fy = (1 - Math.log(Math.tan(la) + 1 / Math.cos(la)) / Math.PI) / 2 * n;
+  const tx = Math.floor(fx), ty = Math.floor(fy), W = 256, ox = 128 + (fx - tx) * W, oy = 64 + (fy - ty) * W;   // 가운데 조각 왼쪽 위 = (128,64) 기준
+  let t = ""; for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) t += `<img src="https://tile.openstreetmap.org/${z}/${tx + i}/${ty + j}.png" alt="" loading="lazy" style="position:absolute;width:${W}px;height:${W}px;left:${128 + i * W}px;top:${64 + j * W}px">`;
+  return `<a href="${esc(plNaver(x))}" target="_blank" rel="noopener" onclick="trackEvent('놀곳-작은지도')" aria-label="네이버 지도에서 크게 보기" style="display:block;position:relative;height:170px;border-radius:16px;overflow:hidden;background:#dfe7e3;margin-top:14px">
+    <div style="position:absolute;left:50%;top:50%;width:0;height:0"><div style="position:absolute;left:${-ox}px;top:${-oy}px;width:${W * 4}px;height:${W * 3}px">${t}</div></div>
+    <span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);font-size:30px;line-height:1;filter:drop-shadow(0 3px 4px #0007)">📍</span>
+    <span style="position:absolute;z-index:2;right:6px;bottom:6px;font-size:10px;font-weight:700;background:#fff;color:#222;padding:1px 6px;border-radius:6px">© OpenStreetMap</span>
+    <span style="position:absolute;left:8px;top:8px;font-size:12px;font-weight:800;background:#0b1616e6;color:#fff;padding:4px 9px;border-radius:9px">눌러서 네이버 지도로 ›</span></a>`;
+}
+function plInfo(k) {
+  const x = ((PLAY && PLAY.items) || []).find(v => plKey(v) === k); if (!x) return;
+  trackEvent("놀곳-정보"); let el = document.getElementById("plSheet");
+  if (!el) { el = document.createElement("div"); el.id = "plSheet"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); document.body.append(el);
+    el.addEventListener("click", e => { if (e.target === el || e.target.closest("[data-x]")) plInfoClose(); }); }
+  const draw = () => { const I = (PLINFO && x.cid && PLINFO[x.cid]) || {}, on = plSaves().includes(k), tel = I.t || x.tel || "", km = plKm(x);
+    const kind = x.k === "exp" ? (x.s || "체험") : PL_SUB[x.k] || x.t || "";
+    const pic = x.img ? `<div style="position:relative;height:210px;background:#ffffff10"><img src="${esc(safeUrl(x.img))}" alt="${esc(x.n)} 사진" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover" onerror="this.remove()"><span style="position:absolute;left:10px;bottom:10px;font-size:11px;color:#fff;background:#0009;padding:2px 8px;border-radius:8px">사진 · 한국관광공사</span></div>`
+      : x.gid ? (() => { const g = document.querySelector(`#view [data-gid="${CSS.escape(x.gid)}"]`), im = g && g.querySelector("img"), lb = g && g.querySelector("span");   // 카드에서 이미 받은 구글 사진을 그대로 (다시 묻지 않음)
+          return im ? `<div style="position:relative;height:210px"><img src="${esc(im.src)}" alt="" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover">${lb ? `<span style="position:absolute;left:10px;bottom:10px;font-size:11px;color:#fff;background:#0009;padding:2px 8px;border-radius:8px">${esc(lb.textContent)}</span>` : ""}</div>` : ""; })() : "";
+    const btn = (h, t, ev, strong) => `<a href="${esc(h)}" ${/^https?:/.test(h) ? 'target="_blank" rel="noopener"' : ""} onclick="trackEvent('${ev}')" style="flex:1;display:flex;align-items:center;justify-content:center;height:46px;border-radius:14px;font-weight:800;font-size:14px;text-decoration:none;${strong ? "background:var(--nx-accent,#c6ff74);color:#17391c" : "background:#ffffff12;color:var(--ink)"}">${t}</a>`;
+    el.innerHTML = `<div class="pls-box">${pic}<button data-x aria-label="닫기" style="position:absolute;right:10px;top:10px;width:38px;height:38px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:18px;cursor:pointer">✕</button>
+      <div style="padding:16px 18px max(22px,env(safe-area-inset-bottom))">
+        <div style="font-size:12.5px;font-weight:800;color:var(--mint-ink,#75e5bc)">${esc(kind)}${x.i != null ? ` · ${x.i ? "🏠 실내" : "☀️ 실외"}` : ""}${x.w ? " · 💦 물놀이" : ""}${km != null ? ` · ${km < 1 ? Math.round(km * 1000) + "m" : km.toFixed(1) + "km"}` : ""}</div>
+        <h2 style="margin:4px 0 6px;font-size:22px;letter-spacing:-.4px">${esc(x.n)}</h2>
+        <div style="font-size:13px;color:var(--muted);line-height:1.5">📍 ${esc(x.a || [x.g, x.d].filter(Boolean).join(" ") || "{{name}}")}</div>
+        ${I.o ? `<p style="margin:12px 0 0;font-size:14px;line-height:1.7;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden" id="plsOv" onclick="this.style.webkitLineClamp='unset'">${esc(I.o)}</p><div style="font-size:11px;color:var(--muted);margin-top:4px">소개 · 한국관광공사 관광정보 (누르면 다 보여요)</div>` : x.cid && !PLINFO ? `<p style="margin:12px 0 0;font-size:13px;color:var(--muted)">소개를 불러오는 중…</p>` : ""}
+        ${[["🕘 이용 시간", I.u], ["🚫 쉬는 날", I.r], ["💳 요금", I.f], ["🅿️ 주차", I.p]].filter(r => r[1]).map(([l, v]) => `<div style="display:flex;gap:10px;margin-top:10px;font-size:13.5px;line-height:1.55"><b style="flex:0 0 84px;color:var(--muted);font-weight:700">${l}</b><span style="flex:1;min-width:0">${esc(v)}</span></div>`).join("")}
+        ${plMini(x)}
+        <div style="display:flex;gap:8px;margin-top:14px">${btn(plNaver(x), "네이버 지도", "놀곳-길찾기", 1)}${tel ? btn("tel:" + tel.replace(/[^\d-]/g, ""), "📞 전화", "놀곳-전화") : ""}${I.h ? btn(safeUrl(I.h), "홈페이지", "놀곳-홈페이지") : ""}</div>
+        <div style="display:flex;gap:8px;margin-top:8px"><button onclick="plSave(${esc(JSON.stringify(k))});plInfo(${esc(JSON.stringify(k))})" style="flex:1;height:42px;border-radius:14px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-weight:700;cursor:pointer">${on ? "🔖 저장됨" : "🏷️ 저장하기"}</button><button data-x style="flex:1;height:42px;border-radius:14px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-weight:700;cursor:pointer">닫기</button></div>
+        <p style="margin:12px 0 0;font-size:11.5px;color:var(--muted);line-height:1.6">운영 시간·요금·예약은 바뀔 수 있어요. 가기 전에 지도나 홈페이지에서 확인해 주세요.</p>
+      </div></div>`;
+    el.classList.add("open"); document.body.style.overflow = "hidden"; };
+  if (!el.classList.contains("open")) el.dataset.sv = JSON.stringify(plSaves());
+  draw(); if (!history.state || !history.state.pls) history.pushState({ pls: 1 }, "");
+  if (x.cid && !PLINFO) plInfoData().then(() => { if (el.classList.contains("open")) draw(); });
+}
+function plInfoClose(fromPop) { const el = document.getElementById("plSheet"); if (!el || !el.classList.contains("open")) return; el.classList.remove("open"); document.body.style.overflow = ""; if (JSON.stringify(plSaves()) !== el.dataset.sv) { const y = scrollY; render(); scrollTo(0, y); } if (!fromPop && history.state && history.state.pls) history.back(); }
+window.addEventListener("popstate", () => { const el = document.getElementById("plSheet"); if (el && el.classList.contains("open")) plInfoClose(true); });
 function plKey(x) { return x.n + "|" + (x.d || x.g || ""); }
 function plSaves() { try { return JSON.parse(localStorage.getItem("edu.plSave") || "[]"); } catch (e) { return []; } }
 function plSave(k) { const L = plSaves(), i = L.indexOf(k); if (i >= 0) L.splice(i, 1); else { L.push(k); trackEvent("놀곳-저장"); } try { localStorage.setItem("edu.plSave", JSON.stringify(L)); } catch (e) {} toast(i >= 0 ? "저장을 뺐어요" : "저장했어요 · 위 '저장한 곳'에서 다시 볼 수 있어요"); render(); }
@@ -946,9 +992,9 @@ function viewPlay() {
     const chip = (t, strong) => `<span style="display:inline-flex;align-items:center;height:22px;padding:0 7px;border-radius:11px;background:#ffffff10;font-size:11px;font-weight:700;white-space:nowrap;color:${strong ? "var(--mint-ink)" : "var(--ink)"}">${t}</span>`;
     const chips = [chip(x.i ? "🏠 실내" : "☀️ 실외"), x.w ? chip("💦") : "", chip("📍 " + esc(x.d || x.g || "{{name}}")), d ? chip(d, true) : ""].join("");
     return `<article style="min-width:0">
-      <div style="position:relative;border-radius:18px;overflow:hidden"><a href="${map}" target="_blank" rel="noopener" onclick="trackEvent('놀곳-사진')" aria-label="${esc(x.n)} 지도에서 보기" style="display:block;color:inherit">${cover}</a>
+      <div style="position:relative;border-radius:18px;overflow:hidden"><a href="#play" onclick="event.preventDefault();plInfo(${esc(JSON.stringify(k))})" aria-label="${esc(x.n)} 정보 보기" style="display:block;color:inherit">${cover}</a>
         <button onclick="plSave(${esc(JSON.stringify(k))})" aria-pressed="${on}" aria-label="${on ? "저장 빼기" : "저장하기"}" style="position:absolute;right:6px;top:6px;width:34px;height:34px;display:grid;place-items:center;border-radius:12px;border:0;background:#0007;font-size:16px;cursor:pointer">${on ? "🔖" : "🏷️"}</button></div>
-      <a href="${map}" target="_blank" rel="noopener" onclick="trackEvent('놀곳-길찾기')" style="display:block;color:inherit;text-decoration:none">
+      <a href="#play" onclick="event.preventDefault();plInfo(${esc(JSON.stringify(k))})" style="display:block;color:inherit;text-decoration:none">
         <b style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;line-height:1.35;letter-spacing:-.3px;margin-top:9px">${esc(x.n)}</b>
         <div style="font-size:12px;font-weight:700;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${x.k === "exp" ? esc(x.s || "체험") : PL_SUB[x.k] || esc(x.t || "")}</div>
       </a>
