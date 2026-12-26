@@ -900,7 +900,7 @@ function plGphoto() {
       if (!d || !d.u) return;
       const by = (d.by || [])[0];
       el.style.background = "#ffffff10";
-      el.innerHTML = `<img src="${esc(safeUrl(d.u))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.style.display='none'" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;left:8px;bottom:6px;font-size:10.5px;font-weight:700;color:#fff;background:#0009;padding:2px 7px;border-radius:8px">Google 지도${by && by.n ? " · " + esc(by.n) : ""}</span>`;
+      el.innerHTML = `<img src="${esc(safeUrl(d.u))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.style.display='none'" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;left:10px;bottom:8px;font-size:11px;font-weight:700;color:#fff;background:#0009;padding:3px 8px;border-radius:9px">Google 지도${by && by.n ? " · " + esc(by.n) : ""}</span>`;
     }).catch(() => {});
   }), { rootMargin: "200px" });
   document.querySelectorAll("[data-gid]").forEach(el => io.observe(el));
@@ -928,19 +928,23 @@ function viewPlay() {
   const img = (f, px) => `<img src="assets/nx/${f}.webp" alt="" width="${px}" height="${px}" loading="lazy" decoding="async" style="width:${px}px;height:${px}px;filter:drop-shadow(0 6px 10px #0004)">`;
   const card = x => { const k = plKey(x), on = saves.includes(k), d = km(x);
     const map = `https://map.naver.com/p/search/${encodeURIComponent((x.a || `{{name}} ${x.d || ""}`) + " " + x.n)}`;
+    // 2026-12-26: 사진(또는 종류 그림) 한 장을 크게, 실내·동네·거리는 사진 아래 작은 꼬리표로 (회장님 의견)
+    const H = 190, lab = t => `<span style="position:absolute;left:10px;bottom:8px;font-size:11px;font-weight:700;color:#fff;background:#0009;padding:3px 8px;border-radius:9px">${t}</span>`;
+    const cover = !x.img && x.gid ? `<div data-gid="${esc(x.gid)}" style="height:${H}px;position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(150deg,${c1},${c2})">${img(art, 84)}</div>`
+      : x.img ? `<div style="height:${H}px;position:relative;background:#ffffff10"><img src="${esc(safeUrl(x.img))}" alt="${esc(x.n)} 사진" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.style.background='linear-gradient(150deg,${c1},${c2})';this.remove()" style="width:100%;height:100%;object-fit:cover;display:block">${lab("사진 · 한국관광공사")}</div>`
+      : `<div style="height:${H}px;position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(150deg,${c1},${c2})">${img(art, 84)}${lab("그림")}</div>`;
+    const chip = (t, strong) => `<span style="display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px;border-radius:14px;background:#ffffff10;font-size:12.5px;font-weight:700;color:${strong ? "var(--mint-ink)" : "var(--ink)"}">${t}</span>`;
+    const chips = [chip(x.i ? "🏠 실내" : "☀️ 실외"), x.w ? chip("💦 물놀이") : "", chip("📍 " + esc(x.d || x.g || "{{name}}")), d ? chip("🚶 " + d, true) : "", x.c > 1 ? chip(`놀이터 ${x.c}곳`) : ""].join("");
     return `<article style="margin:0 0 30px">
-      <div style="display:flex;gap:3px;border-radius:22px;overflow:hidden">
-        ${!x.img && x.gid ? `<div data-gid="${esc(x.gid)}" style="flex:2;height:116px;position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(150deg,${c1},${c2})">${img(art, 58)}</div>` : x.img ? `<div style="flex:2;height:116px;position:relative;background:#ffffff10"><img src="${esc(safeUrl(x.img))}" alt="${esc(x.n)} 사진" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.style.display='none'" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;left:8px;bottom:6px;font-size:10.5px;font-weight:700;color:#fff;background:#0009;padding:2px 7px;border-radius:8px">사진 · 한국관광공사</span></div>` : tile(`linear-gradient(150deg,${c1},${c2})`, img(art, 58))}
-        ${tile(x.i ? "linear-gradient(150deg,#ffe3b3,#ffb36e)" : "linear-gradient(150deg,#c8f5a8,#74d68f)", img(x.i ? "home_house" : "weather_sunny", 40) + `<span>${x.i ? "실내" : "실외"}${x.w ? " · 💦" : ""}</span>`)}
-        ${tile("linear-gradient(150deg,#d9e4ff,#9fb4ff)", img("map_pin", 38) + `<span>${esc(x.d || x.g || "{{name}}")}${d ? `<br>${d}` : ""}</span>`)}
-      </div>
+      <div style="border-radius:22px;overflow:hidden">${cover}</div>
       <div style="display:flex;align-items:flex-start;gap:8px;margin-top:14px">
         <b style="flex:1;min-width:0;font-size:19px;line-height:1.35;letter-spacing:-.3px">${esc(x.n)}</b>
         <a href="${map}" target="_blank" rel="noopener" onclick="trackEvent('놀곳-길찾기')" aria-label="${esc(x.n)} 지도로 보기" style="flex:0 0 auto;width:38px;height:38px;display:grid;place-items:center;border-radius:12px;color:var(--ink);font-size:20px">🗺️</a>
         <button onclick="plSave(${esc(JSON.stringify(k))})" aria-pressed="${on}" aria-label="${on ? "저장 빼기" : "저장하기"}" style="flex:0 0 auto;width:38px;height:38px;display:grid;place-items:center;border-radius:12px;border:0;background:transparent;color:${on ? "var(--indigo)" : "var(--ink)"};font-size:20px;cursor:pointer">${on ? "🔖" : "🏷️"}</button>
       </div>
-      <div style="font-size:15px;font-weight:700;color:var(--muted);margin-top:4px">${x.k === "exp" ? esc(x.s || "체험") : PL_SUB[x.k] || esc(x.t || "")}${x.c > 1 ? ` · 놀이터 ${x.c}곳` : ""}</div>
-      <div style="font-size:13.5px;color:var(--muted);margin-top:6px">{{name}} ${esc(x.g || "")}${x.d && x.d !== x.g ? " · " + esc(x.d) : ""}${d ? ` · <b style="color:var(--mint-ink)">${d}</b>` : ""}</div>
+      <div style="font-size:15px;font-weight:700;color:var(--muted);margin-top:2px">${x.k === "exp" ? esc(x.s || "체험") : PL_SUB[x.k] || esc(x.t || "")}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">${chips}</div>
+      <div style="font-size:12.5px;color:var(--muted);margin-top:8px">{{name}} ${esc(x.g || "")}${x.d && x.d !== x.g ? " " + esc(x.d) : ""}</div>
     </article>`; };
   const empty = `<div class="lift empty" style="line-height:1.7">${PLAY.err ? "자료를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요." : plSaved ? "아직 저장한 곳이 없어요. 카드의 🏷️ 를 누르면 저장돼요." : plQ ? `“${esc(plQ)}”(으)로 찾은 곳이 없어요.` : "조건에 맞는 곳이 없어요."}${!PLAY.err && plTab === "kc" && !plSaved && cnt("pub") ? `<br><button class="btn btn-soft" style="height:38px;font-size:13px;margin-top:10px;padding:0 14px" onclick="plSet('tab','pub')">🏛️ 실내 공공 놀이 공간 ${cnt("pub")}곳 보기</button>` : ""}</div>`;
   const nearBar = !plNear && plNearAsk && navigator.geolocation ? `<div style="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(168px + env(safe-area-inset-bottom));z-index:30;width:min(440px,calc(100% - 28px));display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:20px;background:#0b1616f2;border:1px solid var(--line);box-shadow:0 12px 30px -10px #000c;backdrop-filter:blur(10px)">
