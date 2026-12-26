@@ -8,5 +8,5 @@ for cx, cy, nm in [(127.18, 37.25, "용인"), (127.15, 36.81, "천안")]:
     print("==", nm, len(its), "필드:", sorted(its[0].keys()))
     c = collections.defaultdict(list)
     for i in its:
-        if i.get("contentTypeId") in ("12", "14", "28"): c[(i.get("contentTypeId"), i.get("lclsSystm1"), i.get("lclsSystm2"), i.get("lclsSystm3"), i.get("cat3"))].append(i["title"] + ("📷" if i.get("firstimage") else ""))
+        if i.get("contenttypeid") in ("12", "14", "28"): c[(i.get("contenttypeid"), i.get("lclsSystm1"), i.get("lclsSystm2"), i.get("lclsSystm3"), i.get("cat3"))].append(i["title"] + ("📷" if i.get("firstimage") else ""))
     for k, v in sorted(c.items(), key=lambda kv: -len(kv[1]))[:40]: print(" ", k, len(v), v[:5])
