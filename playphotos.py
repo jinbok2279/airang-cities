@@ -90,6 +90,7 @@ def main():
         if not os.path.exists(p): continue
         P = json.load(open(p, encoding="utf-8")); its = P.get("items") or []
         pts = [(x["y"], x["x"]) for x in its if x.get("y")]
+        if not pts and c.get("lat"): pts = [(c["lat"], c["lon"])]   # 놀이시설 자료가 없는 도시(강화 등)는 도시 중심으로 체험만
         if not pts: continue
         cy, cx = sum(q[0] for q in pts) / len(pts), sum(q[1] for q in pts) / len(pts)
         u = f"https://apis.data.go.kr/B551011/KorService2/locationBasedList2?serviceKey={tk}&MobileOS=ETC&MobileApp=Airang&_type=json&numOfRows=1000&pageNo=1&mapX={cx}&mapY={cy}&radius=20000&arrange=E"
