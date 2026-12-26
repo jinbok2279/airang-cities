@@ -1,0 +1,19 @@
+name: evtest (용인 행사 포스터 시험, 저장 안 함)
+on: workflow_dispatch
+permissions: { contents: read }
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    env: { CITY: 용인, KOPIS_KEY: "${{ secrets.KOPIS_KEY }}", CULTURE_KEY: "${{ secrets.CULTURE_KEY }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          mkdir -p output && cp data/yongin/events.json output/ 2>/dev/null || true
+          python -u yongin_events.py 2>&1 | tail -8
+          python3 -c "
+          import json; d=json.load(open('output/events.json'))
+          for k in ('city','lib'):
+            L=d.get(k) or []; print(k, len(L), '포스터', sum(1 for x in L if x.get('img')))
+            for x in L[:6]: print('  ', x['title'][:30], '|', x.get('img','(없음)')[:110])"
