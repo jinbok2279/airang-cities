@@ -6,7 +6,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 tools/playimg_probe.py yongin suwon cheonan gangnam
+      - run: python3 tools/exp_probe.py
         env:
           TOUR_KEY: ${{ secrets.TOUR_KEY || secrets.WEATHER_KEY }}
           WEATHER_KEY: ${{ secrets.WEATHER_KEY }}
