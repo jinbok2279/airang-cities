@@ -1554,7 +1554,7 @@ function nxEvCard(e) {
   const place = lib ? e.lib : e.place;
   const chip = lib ? `<em class="${e.status === "접수중" ? "on" : ""}">${e.status === "접수중" ? "접수 중" : "접수 예정"}</em>`
     : `${e.free ? `<em class="on">무료</em>` : ""}<em>${e.start <= t ? "진행 중" : ddayText(dday(e.start))}</em>`;
-  const im = e.img && /^https:\/\//.test(e.img) ? `<img src="${esc(e.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><i>${lib ? "도서관" : "{{name}}시청"}</i>` : `<span>${esc((e.title || "")[0] || "")}</span>`;
+  const im = e.img && /^https:\/\//.test(e.img) ? `<img src="${esc(e.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><i>${esc(evBy(e))}</i>` : `<span>${esc((e.title || "")[0] || "")}</span>`;
   return `<a class="nxc" href="${esc(safeUrl(e.link))}" target="_blank" rel="noopener" onclick='evOpen({src:"${lib ? "lib" : "city"}"})'><div class="nxc-im">${im}</div><b>${esc(e.title)}</b><small>${esc([when, place].filter(Boolean).join(" · "))}</small><div class="nxc-ch">${chip}</div></a>`;
 }
 function nxInline(a) {
@@ -2631,7 +2631,9 @@ function evOpen(e) { trackEvent("행사-" + (e.src === "lib" ? "도서관" : "�
 function evOpen(e) { trackEvent("행사-" + (e.src === "lib" ? "체험교육" : "공연축제")); }
 {{/if}}
 // 2026-12-26: 행사 포스터 — 시청·도서관 상세 화면의 그림을 원래 주소에서 바로 보여 줌 (저장 안 함). 용인만 수집.
+const evBy = e => ({ kopis: "KOPIS", seoul: "서울문화포털", tour: "한국관광공사", lib: "도서관", city: "{{name}}시청" })[e.src] || "기관 자료";   // 포스터 출처 표시
 function evPoster(e, date, by) {
+  by = evBy(e);
   if (!e.img || !/^https:\/\//.test(e.img)) return "";
   return `<div class="evp"><img src="${esc(e.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><i>${esc(by)}</i>${date ? `<b>${esc(date)}</b>` : ""}</div>`;
 }
