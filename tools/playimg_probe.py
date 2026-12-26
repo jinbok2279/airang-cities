@@ -28,10 +28,10 @@ for city in (sys.argv[1:] or ["yongin", "suwon", "cheonan"]):
         for t in T:
             d = km((x["y"], x["x"]), (float(t["mapy"]), float(t["mapx"])))
             nx, nt = norm(x["n"]), norm(t["title"])
-            if d < 0.3 or (d < 2 and nx and nt and (nx in nt or nt in nx)):
+            if d < 2 and len(nx) >= 2 and len(nt) >= 2 and (nx in nt or nt in nx):   # 이름이 맞는 곳만 (거리만 가까운 다른 장소 사진은 안 씀)
                 if not best or d < best[0]: best = (d, t)
         if best:
             hit.setdefault(x["k"], []).append((x["n"], best[1]["title"], round(best[0] * 1000)))
     for k in ("kc", "food", "pub", "park"):
         n = sum(1 for x in P if x["k"] == k); h = hit.get(k, [])
-        print(f"  {k}: {len(h)}/{n} 맞음", [f"{a} ↔ {b} ({m}m)" for a, b, m in h[:4]])
+        print(f"  {k}: {len(h)}/{n} 맞음", [f"{a} ↔ {b} ({m}m)" for a, b, m in h[:6]])
