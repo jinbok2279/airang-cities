@@ -955,7 +955,7 @@ window.addEventListener("popstate", () => { const el = document.getElementById("
 function plKey(x) { return x.n + "|" + (x.d || x.g || ""); }
 function plSaves() { try { return JSON.parse(localStorage.getItem("edu.plSave") || "[]"); } catch (e) { return []; } }
 function plSave(k) { const L = plSaves(), i = L.indexOf(k); if (i >= 0) L.splice(i, 1); else { L.push(k); trackEvent("놀곳-저장"); } try { localStorage.setItem("edu.plSave", JSON.stringify(L)); } catch (e) {} toast(i >= 0 ? "저장을 뺐어요" : "저장했어요 · 위 '저장한 곳'에서 다시 볼 수 있어요"); render(); }
-const YAHO = "{{key}}" === "yongin";
+const YAHO = true;   // 2026-12-26: 93곳 모두 (용인에서 먼저 써 보고 넓힘). 다시 좁히려면 "{{key}}" === "yongin"
 { const f = () => { const b = document.querySelector('.nx-nav button[data-t="play"]'); if (!YAHO && b) { b.remove(); document.querySelector(".nx-nav").style.gridTemplateColumns = "repeat(3,1fr)"; } }; f(); document.addEventListener("DOMContentLoaded", f); }   // 2026-12-26: 아이랑 야호는 용인에서 먼저 시험 (회장님) — 다른 도시는 메뉴·말로 묻기에서 숨김
 // 2026-12-26: 구글 지도 장소 사진 — 화면에 보이는 카드만, 우리 서버(/api/gphoto)를 거쳐 받음 (하루 상한 넘으면 그림 그대로). 사진은 저장하지 않음.
 let plGOff = false;
@@ -1554,7 +1554,7 @@ function nxEvCard(e) {
   const place = lib ? e.lib : e.place;
   const chip = lib ? `<em class="${e.status === "접수중" ? "on" : ""}">${e.status === "접수중" ? "접수 중" : "접수 예정"}</em>`
     : `${e.free ? `<em class="on">무료</em>` : ""}<em>${e.start <= t ? "진행 중" : ddayText(dday(e.start))}</em>`;
-  const im = e.img && /^https:\/\//.test(e.img) ? `<img src="${esc(e.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><i>${lib ? "도서관" : "용인시청"}</i>` : `<span>${esc((e.title || "")[0] || "")}</span>`;
+  const im = e.img && /^https:\/\//.test(e.img) ? `<img src="${esc(e.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><i>${lib ? "도서관" : "{{name}}시청"}</i>` : `<span>${esc((e.title || "")[0] || "")}</span>`;
   return `<a class="nxc" href="${esc(safeUrl(e.link))}" target="_blank" rel="noopener" onclick='evOpen({src:"${lib ? "lib" : "city"}"})'><div class="nxc-im">${im}</div><b>${esc(e.title)}</b><small>${esc([when, place].filter(Boolean).join(" · "))}</small><div class="nxc-ch">${chip}</div></a>`;
 }
 function nxInline(a) {
@@ -2647,7 +2647,7 @@ function cityRow(e) {
 {{#else}}
   return `<a class="ev" href="${esc(safeUrl(e.link))}" target="_blank" rel="noopener" onclick='evOpen({src:"city"})'>
 {{/if}}
-    ${evPoster(e, `${d.getMonth() + 1}.${d.getDate()}`, "용인시청") || `<div class="datebox city"><b>${d.getDate()}</b><span>${d.getMonth() + 1}월 ${WD[d.getDay()]}</span></div>`}
+    ${evPoster(e, `${d.getMonth() + 1}.${d.getDate()}`, "{{name}}시청") || `<div class="datebox city"><b>${d.getDate()}</b><span>${d.getMonth() + 1}월 ${WD[d.getDay()]}</span></div>`}
     <div class="ev-body"><div class="ev-name">${EV_NEW.has(e.id) ? `<span style="display:inline-block;margin-right:5px;padding:1px 6px;border-radius:6px;background:#E5533D;color:#fff;font-size:10.5px;font-weight:800;vertical-align:2px">NEW</span>` : ""}${esc(e.title)}</div><div class="ev-sub">${esc(when)}${e.place ? " · " + esc(e.place) : ""}${e.time ? " · " + esc(e.time) : ""}</div><div class="ev-tags">${tags}</div></div></a>`;
 }
 function libRow(e) {
