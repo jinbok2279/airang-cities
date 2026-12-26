@@ -1,6 +1,6 @@
-name: evtest (용인 행사 포스터 시험, 저장 안 함)
+name: evtest (용인 행사만 다시 모으기 — 포스터 주소 포함)
 on: workflow_dispatch
-permissions: { contents: read }
+permissions: { contents: write }
 jobs:
   t:
     runs-on: ubuntu-latest
@@ -14,6 +14,9 @@ jobs:
           python -u yongin_events.py 2>&1 | tail -8
           python3 -c "
           import json; d=json.load(open('output/events.json'))
-          for k in ('city','lib'):
-            L=d.get(k) or []; print(k, len(L), '포스터', sum(1 for x in L if x.get('img')))
-            for x in L[:6]: print('  ', x['title'][:30], '|', x.get('img','(없음)')[:110])"
+          for k in ('city','lib'): L=d.get(k) or []; print(k, len(L), '포스터', sum(1 for x in L if x.get('img')))"
+          cp output/events.json data/yongin/
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/yongin/events.json; git diff --cached --quiet && exit 0
+          git commit -m "용인 행사 (포스터 주소)"
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs --autostash && git push && break; sleep $((i*5)); done
