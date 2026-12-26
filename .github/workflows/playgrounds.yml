@@ -3,6 +3,8 @@ on:
   schedule:
     - cron: "10 19 * * 1"   # 매주 화요일 04:10 (한국시간)
   workflow_dispatch:
+    inputs:
+      photos_only: { description: "사진만 (yes)", default: "" }
 permissions:
   contents: write
 concurrency: { group: playgrounds, cancel-in-progress: false }
@@ -15,12 +17,17 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: mkdir -p logs && python -u playgrounds.py 2>&1 | tee logs/playgrounds.txt
+        if: ${{ github.event.inputs.photos_only != 'yes' }}
         env:
+          WEATHER_KEY: ${{ secrets.WEATHER_KEY }}
+      - run: mkdir -p logs && python -u playphotos.py 2>&1 | tee logs/playphotos.txt   # 2026-12-26 관광공사 사진 (이름이 같은 곳만)
+        env:
+          TOUR_KEY: ${{ secrets.TOUR_KEY || secrets.WEATHER_KEY }}
           WEATHER_KEY: ${{ secrets.WEATHER_KEY }}
       - if: always()
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add logs/playgrounds.txt data/*/play.json 2>/dev/null || true
+          git add logs/playgrounds.txt logs/playphotos.txt data/*/play.json 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -m "아이랑 놀 곳 (어린이놀이시설)"
           for i in 1 2 3 4 5; do git pull --rebase -X theirs --autostash && git push && break; sleep $((i*5)); done
