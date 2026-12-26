@@ -21,7 +21,7 @@ def norm(s):
 EXP = [  # (분류 코드 앞부분, 이름표, 실내?)
     ("EX01", "전통 체험", False), ("EX03", "농촌 체험마을", False), ("EX06", "체험 뮤지엄", True), ("EX07", "이색 체험", True),
     ("VE0201", "테마파크", False), ("VE0202", "관광농원·물놀이", False), ("VE0203", "동물원·아쿠아리움", True), ("VE0205", "천문대", True),
-    ("VE0701", "박물관", True), ("VE0702", "기념관", True), ("VE0703", "전시·체험관", True), ("VE0705", "천문대", True), ("VE0706", "미술관", True),
+    ("VE0701", "박물관", True), ("VE0702", "기념관", True), ("VE0703", "전시·체험관", True), ("VE0705", "천문대", True),   # 미술관(VE0706)은 서울에서 작은 갤러리가 대부분이라 뺌
     ("VE1203", "어린이 문화공간", True), ("VE0303", "어린이 교통공원", False),
     ("NA0405", "생태공원", False), ("NA0406", "자연휴양림", False), ("NA0407", "수목원·정원", False),
     ("LS0110", "썰매장", False), ("LS0107", "승마장", False)]
@@ -60,6 +60,7 @@ def main():
         for t in T:
             e = exp_of(t); ap = addr_parts(t.get("addr1", ""), c) if e else None
             if not e or ap is None or not t.get("mapy"): continue
+            if re.search(r"갤러리|페어|박람회|엑스포|20\d\d|팝업|카페|웨딩", t["title"]): continue   # 기간 행사·상업 전시는 뺌
             E.append({"n": t["title"], "k": "exp", "s": e[0], "i": e[1], "g": ap[0], "d": ap[1], "a": t.get("addr1", ""), "x": round(float(t["mapx"]), 6), "y": round(float(t["mapy"]), 6),
                       "img": t["firstimage"].replace("http://", "https://"), "imgT": t["title"], "c": 1})
         T = [(norm(t["title"]), (float(t["mapy"]), float(t["mapx"])), t) for t in T if t.get("mapy")]
