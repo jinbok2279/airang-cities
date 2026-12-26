@@ -922,6 +922,7 @@ function viewPlay() {
   const search = `<label class="search" style="margin-top:10px;box-shadow:none">${icon.search}<input id="plq" placeholder="이름·동네로 찾기 (예: 동백)" value="${esc(plQ)}" aria-label="놀 곳 이름·동네 검색"></label>`;
   let list = plList().filter(x => (!plIn || x.i) && (!plSaved || saves.includes(plKey(x))));
   if (plNear) list = [...list].sort((a, b) => (plKm(a) ?? 1e9) - (plKm(b) ?? 1e9));
+  else list = [...list].sort((a, b) => (b.img || b.gid ? 1 : 0) - (a.img || a.gid ? 1 : 0));   // 사진 있는 곳 먼저 (순서는 그대로)
   const km = x => { const d = plKm(x); return d == null ? "" : d < 1 ? `${Math.round(d * 1000)}m` : `${d.toFixed(1)}km`; };
   const [art, c1, c2] = PL_ART[plTab] || PL_ART.kc;
   const tile = (bg, inner) => `<div style="flex:1;height:116px;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:${bg};color:#0d1b19;font-size:12px;font-weight:800;text-align:center;padding:6px">${inner}</div>`;
