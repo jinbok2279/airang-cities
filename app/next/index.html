@@ -321,6 +321,7 @@ body.nx-walk-open{overflow:hidden}
 .nx-wa{flex:1 1 calc(50% - 7px);text-align:left;background:#f1ffe612;color:#f1fff4;border:1px solid #c3f6d538;border-radius:16px;padding:11px 12px;min-height:50px;display:flex;align-items:center;gap:10px;font:inherit;font-size:14px;font-weight:750;cursor:pointer}
 .nx-wa::before{content:"";width:9px;height:9px;border:2px solid var(--nx-accent);border-radius:50%;flex:none}
 .nxcat{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:10px -2px 4px;padding:2px}.nxcat button{flex:0 0 auto;height:34px;padding:0 13px;border-radius:17px;border:1px solid #c3f6d538;background:#f1ffe60d;color:#e4f5ea;font:inherit;font-size:13px;font-weight:750;cursor:pointer}.nxcat button small{opacity:.7;font-size:11.5px}.nxcat button.on{background:var(--nx-accent);color:#17391c;border-color:transparent}
+.nx-homeg{margin:4px 0 12px}.nx-homeg .nxc-im{aspect-ratio:4/5}
 .nxg{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px;margin-top:10px}.nxc{display:flex;flex-direction:column;gap:5px;color:inherit;text-decoration:none;min-width:0}.nxc-im{position:relative;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:#1b3328;display:flex;align-items:center;justify-content:center}.nxc-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}.nxc-im i{position:absolute;right:6px;top:6px;font-style:normal;font-size:10px;color:#fff;background:rgba(0,0,0,.5);padding:1px 6px;border-radius:7px}.nxc-im span{font-size:40px;font-weight:800;color:#c3f6d555}.nxc b{font-size:14.5px;line-height:1.35;color:var(--nx-accent);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.nxc small{font-size:12px;color:#b3cfbd;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.nxc-ch{display:flex;gap:5px;flex-wrap:wrap}.nxc-ch em{font-style:normal;font-size:11.5px;font-weight:750;padding:2px 8px;border-radius:9px;background:#f1ffe614;color:#e4f5ea}.nxc-ch em.on{background:#c8ff6a2e;color:var(--nx-accent)}.nx-hot.sel span{background:var(--nx-accent)!important;color:#17391c!important}
 .nx-inl{margin-top:16px;padding:12px 14px 14px;border-radius:20px;background:#08170f99;border:1px solid #c3f6d52a}.nx-inl-h{margin:0 0 4px!important;font-size:13px!important}.nx-inl-h b{color:#f1fff4;font-size:15px}.nx-inl .ev:last-child{border-bottom:0}.nx-inl .nx-wa{width:100%}
 .nx-wa.strong{background:var(--nx-accent);color:#17391c}.nx-wa.strong::before{border-color:#17391c}
@@ -1451,7 +1452,10 @@ const NX_INLINE = {
   evlib: () => ({ t: "체험 활동", sub: "도서관·기관 자료", list: libEvents(), row: libRow }),
   libev: () => ({ t: "도서관 프로그램", sub: "도서관 프로그램 · 도서관 자료", list: libEvents(), row: libRow }),
   evcity: () => ({ t: "공연·축제", sub: "{{name}} 공연·축제 · 기관 자료", list: cityEvents().filter(e => !NX_SHOW.test(e.title)), row: cityRow }),
-  evshow: () => { const l = cityEvents().filter(e => NX_SHOW.test(e.title)); return { t: "전시·행사", sub: l.length ? "{{name}} 전시 · 기관 자료" : "지금 모인 전시가 없어서 행사 전체를 보여 드려요", list: l.length ? l : cityEvents(), row: cityRow }; },
+  evshow: () => { const l = cityEvents().filter(e => NX_SHOW.test(e.title)); if (l.length) return { t: "전시·행사", sub: "{{name}} 전시 · 기관 자료", list: l, row: cityRow };
+    // 2026-12-26: 지금 열린 전시 행사가 없으면 공연과 똑같은 목록 대신, 늘 전시를 볼 수 있는 곳(박물관·미술관·과학관)
+    const P = ((PLAY && PLAY.items) || []).filter(x => x.k === "exp" && /박물관|미술관|과학관|전시관|기념관|천문대|역사관/.test((x.s || "") + " " + x.n)).sort((a, b) => (b.img ? 1 : 0) - (a.img ? 1 : 0));
+    return { t: "전시·행사", sub: PLAY ? "지금 열린 전시 행사가 없어서, 전시를 볼 수 있는 곳을 보여 드려요 · 한국관광공사 자료" : "전시를 볼 수 있는 곳을 불러오는 중이에요", list: P, card: nxPlaceCard, places: 1, all: "play" }; },
 };
 // 공연·축제·체험 안에서 한 번 더 나누기 (제목·대상 글자로 분류, 한 행사가 두 곳에 들어갈 수 있음)
 const NX_CAT = {
@@ -1471,12 +1475,18 @@ function nxInlineHtml(a) {
   if (EVENTS && m.list.length > 2) { const cats = nxCats(m), cur = NXW.cat && cats.find(c => c[0] === NXW.cat) ? NXW.cat : "";
     if (cats.length) { chips = `<div class="nxcat">${[["전체", m.list], ...cats].map(([n, l]) => `<button class="${(n === "전체" ? !cur : n === cur) ? "on" : ""}" data-w="cat:${esc(n === "전체" ? "" : n)}">${esc(n)} <small>${l.length}</small></button>`).join("")}</div>`;
       if (cur) m = { ...m, list: cats.find(c => c[0] === cur)[1] }; } }
-  const all = `<button class="nx-wa strong" data-w="go:${a}" style="margin-top:12px">${esc(m.t)} 전체 보기${m.list.length ? ` (${m.list.length}개)` : ""}</button>`;
+  const all = `<button class="nx-wa strong" data-w="go:${m.all || a}" style="margin-top:12px">${m.places ? "아이랑 야호에서 더 보기" : esc(m.t) + " 전체 보기"}${m.list.length ? ` (${m.list.length}${m.places ? "곳" : "개"})` : ""}</button>`;
+  if (m.places) return `<div class="nx-inl" id="nxInl"><p class="nx-inl-h"><b>${esc(m.t)}</b> · ${esc(m.sub)}</p>${m.list.length ? `<div class="nxg">${m.list.slice(0, 8).map(m.card).join("")}</div>${all}` : ""}</div>`;
   if (!EVENTS) return `<div class="nx-inl" id="nxInl"><p class="nx-inl-h">행사 정보를 불러오는 중이에요. 잠시 뒤 다시 눌러 주세요.</p>${all}</div>`;
   if (!m.list.length) return `<div class="nx-inl" id="nxInl"><p class="nx-inl-h">지금 열린 ${esc(m.t)} 정보가 없어요.</p>${all}</div>`;
   return `<div class="nx-inl" id="nxInl"><p class="nx-inl-h"><b>${esc(m.t)}</b> · ${esc(m.sub)}</p>${chips}<div class="nxg">${m.list.slice(0, 8).map(nxEvCard).join("")}</div>${all}</div>`;
 }
 // 두 칸 카드: 위에 포스터, 아래에 제목·날짜·장소
+function nxPlaceCard(x) {
+  const map = x.x && x.y ? `https://map.naver.com/p/search/${encodeURIComponent(x.n)}?c=${(+x.x * 20037508.34 / 180).toFixed(1)},${(Math.log(Math.tan((90 + +x.y) * Math.PI / 360)) * 20037508.34 / Math.PI).toFixed(1)},15,0,0,0,dh` : `https://map.naver.com/p/search/${encodeURIComponent(x.n + " {{name}}")}`;
+  const im = x.img && /^https:\/\//.test(x.img) ? `<img src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><i>한국관광공사</i>` : `<span>${esc((x.n || "")[0] || "")}</span>`;
+  return `<a class="nxc" href="${esc(map)}" target="_blank" rel="noopener" onclick="trackEvent('NX-전시장소')"><div class="nxc-im">${im}</div><b>${esc(x.n)}</b><small>${esc([x.s, x.d || x.g].filter(Boolean).join(" · "))}</small><div class="nxc-ch"><em>${x.i ? "🏠 실내" : "☀️ 실외"}</em></div></a>`;
+}
 function nxEvCard(e) {
   const lib = e.src === "lib", t = isoToday();
   const when = lib ? (e.start ? (e.start === e.end || !e.end ? md(e.start) : `${md(e.start)} ~ ${md(e.end)}`) : "") : (e.start === e.end ? mdw(e.start) : `${md(e.start)} ~ ${md(e.end)}`);
@@ -1488,6 +1498,7 @@ function nxEvCard(e) {
 }
 function nxInline(a) {
   const W = NXW; W.sel = a; W.cat = ""; trackEvent("NX-공간목록-" + a); nxPanel();
+  if (a === "evshow" && !PLAY) loadPlay().then(() => { if (NXW.sel === "evshow" && NXW.root.classList.contains("open")) nxPanel(); });
   W.root.querySelectorAll(".nx-hot").forEach(b => { const on = b.dataset.w === a; b.classList.toggle("sel", on); on ? b.setAttribute("aria-pressed", "true") : b.removeAttribute("aria-pressed"); });
   const el = document.getElementById("nxInl"); if (el) el.scrollIntoView({ behavior: nxReduce() ? "auto" : "smooth", block: "start" });
 }
@@ -1816,6 +1827,10 @@ function nxWeekend() {
   const badge = e => `${e.free === true ? `<span class="b free">무료</span>` : e.price ? `<span class="b">${esc(e.price)}원</span>` : ""}${e.grade || e.target ? `<span class="b">${esc((e.grade || e.target).slice(0, 14))}</span>` : ""}`;
   const open = e => `trackEvent('NX-주말행사');window.open('${esc(e.link || "")}','_blank','noopener')`;
   const top = L[0], rest = L.slice(1, 3);
+  const pics = L.slice(0, 4);   // 2026-12-26: 포스터가 있으면 두 칸 포스터 카드로 (용인)
+  if (pics.some(e => e.img)) return `<section class="nx-mag">${hd}<div class="nxg nx-homeg">${pics.map(nxEvCard).join("")}</div>
+    <div class="nx-2btn"><button onclick="evTab='city';evGo({range:askRange('이번 주말')})">주말 행사 ${L.length}개 모두</button>${free ? `<button onclick="evTab='city';evGo({range:askRange('이번 주말'),free:true})">무료만 ${free}개</button>` : ""}</div>
+    <p class="nx-src">시청 문화달력·도서관 자료 · 포스터를 누르면 원문 페이지로 가요. 시간·회차는 원문에서 확인해 주세요.</p></section>`;
   return `<section class="nx-mag">${hd}
     <button class="nx-feat" onclick="${open(top)}"><img src="${NXC(top.src === "lib" ? "book_open" : "event_festival")}" alt="" width="56" height="56"><span><b>${esc(top.title)}</b><em>${per(top)} · ${esc(top.place || top.lib || "")}</em><span class="bs">${badge(top)}</span></span></button>
     ${rest.length ? `<div class="nx-card">${rest.map(e => `<button class="nx-ev" onclick="${open(e)}"><span class="d">${per(e)}</span><span><b>${esc(e.title)}</b><em>${esc(e.place || e.lib || "")}</em></span>${e.free === true ? `<span class="b free">무료</span>` : ""}</button>`).join("")}</div>` : ""}
@@ -1823,8 +1838,10 @@ function nxWeekend() {
     <p class="nx-src">시청 문화달력·도서관 자료 · 누르면 원문 페이지로 가요. 시간·회차는 원문에서 확인해 주세요.</p></section>`;
 }
 function nxVacProg() {
-  const t = todayYmd(), L = libEvents().filter(e => e.applyStart && (e.end || e.start) >= t).sort((a, b) => (a.applyStart || "").localeCompare(b.applyStart || "")).slice(0, 2);
+  const t = todayYmd(), A = libEvents().filter(e => e.applyStart && (e.end || e.start) >= t).sort((a, b) => (a.applyStart || "").localeCompare(b.applyStart || "")), L = A.slice(0, 2);
   if (!L.length) return "";
+  if (A.slice(0, 4).some(e => e.img)) return `<section class="nx-mag">${nxSecH("방학 시즌 도서관 프로그램", "방학 모음", "go('vacation')")}<div class="nxg nx-homeg">${A.slice(0, 4).map(nxEvCard).join("")}</div>
+    <p class="nx-src">방학 날짜는 학교마다 달라요 · {{name}} 도서관 강좌 자료 · 포스터를 누르면 신청 화면으로 가요</p></section>`;
   const md = d => `${+d.slice(5, 7)}/${+d.slice(8, 10)}`, st = e => t < e.applyStart ? `${md(e.applyStart)}부터 신청` : e.applyEnd && t <= e.applyEnd ? `신청 중 · ${md(e.applyEnd)}까지` : "신청 마감";
   return `<section class="nx-mag">${nxSecH("방학 시즌 도서관 프로그램", "방학 모음", "go('vacation')")}<div class="nx-card">
     ${L.map(e => nxRow(NX_VAC, `${esc(e.lib || "도서관")} · ${esc(st(e))}`, esc(e.title.replace(/^.*?도서관\s*\d+월\s*특성화\s*프로그램\s*/, "")), `${md(e.start)}~${md(e.end || e.start)} · ${esc((e.target || "").slice(0, 18))}${e.free === true ? " · 무료" : ""}`, `window.open('${esc(e.link)}','_blank','noopener')`)).join("")}</div>
