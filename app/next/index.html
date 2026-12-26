@@ -1443,7 +1443,7 @@ function nxText() {
 // 2026-12-26: 공간 안에서 버튼을 누르면 화면을 바꾸지 않고 바로 아래에 목록을 보여 줌 (행사·도서관 프로그램)
 const NX_SHOW = /전시|展|박람|체험전|특별전|기획전/;
 const NX_INLINE = {
-  evlib: () => ({ t: "체험 활동", sub: "도서관 프로그램 · 용인시도서관 자료", list: libEvents(), row: libRow }),
+  evlib: () => ({ t: "체험 활동", sub: "도서관·기관 자료", list: libEvents(), row: libRow }),
   libev: () => ({ t: "도서관 프로그램", sub: "도서관 프로그램 · 도서관 자료", list: libEvents(), row: libRow }),
   evcity: () => ({ t: "공연·축제", sub: "{{name}} 공연·축제 · 기관 자료", list: cityEvents().filter(e => !NX_SHOW.test(e.title)), row: cityRow }),
   evshow: () => { const l = cityEvents().filter(e => NX_SHOW.test(e.title)); return { t: "전시·행사", sub: l.length ? "{{name}} 전시 · 기관 자료" : "지금 모인 전시가 없어서 행사 전체를 보여 드려요", list: l.length ? l : cityEvents(), row: cityRow }; },
