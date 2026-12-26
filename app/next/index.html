@@ -955,7 +955,7 @@ window.addEventListener("popstate", () => { const el = document.getElementById("
 function plKey(x) { return x.n + "|" + (x.d || x.g || ""); }
 function plSaves() { try { return JSON.parse(localStorage.getItem("edu.plSave") || "[]"); } catch (e) { return []; } }
 function plSave(k) { const L = plSaves(), i = L.indexOf(k); if (i >= 0) L.splice(i, 1); else { L.push(k); trackEvent("놀곳-저장"); } try { localStorage.setItem("edu.plSave", JSON.stringify(L)); } catch (e) {} toast(i >= 0 ? "저장을 뺐어요" : "저장했어요 · 위 '저장한 곳'에서 다시 볼 수 있어요"); render(); }
-const YAHO = "{{key}}" === "yongin";
+const YAHO = true;   // 2026-12-26: 93곳 모두 (용인에서 먼저 써 보고 넓힘). 다시 좁히려면 "{{key}}" === "yongin"
 { const f = () => { const b = document.querySelector('.nx-nav button[data-t="play"]'); if (!YAHO && b) { b.remove(); document.querySelector(".nx-nav").style.gridTemplateColumns = "repeat(3,1fr)"; } }; f(); document.addEventListener("DOMContentLoaded", f); }   // 2026-12-26: 아이랑 야호는 용인에서 먼저 시험 (회장님) — 다른 도시는 메뉴·말로 묻기에서 숨김
 // 2026-12-26: 구글 지도 장소 사진 — 화면에 보이는 카드만, 우리 서버(/api/gphoto)를 거쳐 받음 (하루 상한 넘으면 그림 그대로). 사진은 저장하지 않음.
 let plGOff = false;
@@ -980,7 +980,7 @@ function viewPlay() {
     <p style="font-size:13px;color:var(--muted);margin-top:4px;line-height:1.55">{{name}} 아이랑 갈 곳 · 키즈카페 · 놀이터 · 체험</p>`;
   if (!PLAY) { loadPlay(); $view.innerHTML = back + `<div class="lift empty" style="margin-top:16px">놀 곳을 불러오는 중이에요…</div>`; return; }
   const all = PLAY.items || [], cnt = k => all.filter(x => x.k === k).length, saves = plSaves();
-  if (plTab === "exp" && !cnt("exp")) plTab = "kc";   // 체험 장소가 없는 도시는 키즈카페부터
+  if (!cnt(plTab)) { const f = PL_TABS.find(([k]) => cnt(k)); if (f) plTab = f[0]; }   // 고른 칸이 비면 자료가 있는 첫 칸 (체험·키즈카페가 없는 도시)
   const chip = (on, label, act, extra = "") => `<button onclick="${act}" aria-pressed="${on}" style="flex:0 0 auto;height:38px;padding:0 14px;border-radius:19px;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;white-space:nowrap;border:1px solid ${on ? "transparent" : "var(--line)"};background:${on ? "var(--indigo)" : "#ffffff0b"};color:${on ? "#0d1b19" : "var(--ink)"};${extra}">${label}</button>`;
   const kinds = `<div style="display:flex;gap:6px;overflow-x:auto;padding:14px 2px 2px;scrollbar-width:none">${PL_TABS.map(([k, e, t]) => chip(plTab === k, `${e} ${t} <span style="opacity:.7">${cnt(k)}</span>`, `trackEvent('놀곳-${t}');plSet('tab','${k}')`)).join("")}</div>`;
   const gus = ["전체", ...[...new Set(all.filter(x => x.k === plTab).map(x => x.g).filter(Boolean))].sort()];
@@ -1015,7 +1015,7 @@ function viewPlay() {
       </a>
       <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:7px">${chips}</div>
     </article>`; };
-  const empty = `<div class="lift empty" style="line-height:1.7">${PLAY.err ? "자료를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요." : plSaved ? "아직 저장한 곳이 없어요. 카드의 🏷️ 를 누르면 저장돼요." : plQ ? `“${esc(plQ)}”(으)로 찾은 곳이 없어요.` : "조건에 맞는 곳이 없어요."}${!PLAY.err && plTab === "kc" && !plSaved && cnt("pub") ? `<br><button class="btn btn-soft" style="height:38px;font-size:13px;margin-top:10px;padding:0 14px" onclick="plSet('tab','pub')">🏛️ 실내 공공 놀이 공간 ${cnt("pub")}곳 보기</button>` : ""}</div>`;
+  const empty = `<div class="lift empty" style="line-height:1.7">${PLAY.err ? "자료를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요." : !(PLAY.items || []).length ? "{{name}}은(는) 아직 모은 놀 곳 자료가 없어요. 자료가 들어오면 여기에 보여 드릴게요." : plSaved ? "아직 저장한 곳이 없어요. 카드의 🏷️ 를 누르면 저장돼요." : plQ ? `“${esc(plQ)}”(으)로 찾은 곳이 없어요.` : "조건에 맞는 곳이 없어요."}${!PLAY.err && plTab === "kc" && !plSaved && cnt("pub") ? `<br><button class="btn btn-soft" style="height:38px;font-size:13px;margin-top:10px;padding:0 14px" onclick="plSet('tab','pub')">🏛️ 실내 공공 놀이 공간 ${cnt("pub")}곳 보기</button>` : ""}</div>`;
   const nearBar = !plNear && plNearAsk && navigator.geolocation ? `<div style="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(168px + env(safe-area-inset-bottom));z-index:30;width:min(440px,calc(100% - 28px));display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:20px;background:#0b1616f2;border:1px solid var(--line);box-shadow:0 12px 30px -10px #000c;backdrop-filter:blur(10px)">
       <button onclick="plLocate()" role="switch" aria-checked="false" aria-label="가까운 곳 위주로 보기" style="flex:0 0 auto;width:52px;height:30px;border-radius:15px;border:0;background:#ffffff2a;position:relative;cursor:pointer"><span style="position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#fff"></span></button>
       <b style="flex:1;font-size:15px">가까운 곳 위주로 볼까요?</b>
@@ -1554,7 +1554,7 @@ function nxEvCard(e) {
   const place = lib ? e.lib : e.place;
   const chip = lib ? `<em class="${e.status === "접수중" ? "on" : ""}">${e.status === "접수중" ? "접수 중" : "접수 예정"}</em>`
     : `${e.free ? `<em class="on">무료</em>` : ""}<em>${e.start <= t ? "진행 중" : ddayText(dday(e.start))}</em>`;
-  const im = e.img && /^https:\/\//.test(e.img) ? `<img src="${esc(e.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><i>${lib ? "도서관" : "용인시청"}</i>` : `<span>${esc((e.title || "")[0] || "")}</span>`;
+  const im = e.img && /^https:\/\//.test(e.img) ? `<img src="${esc(e.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><i>${esc(evBy(e))}</i>` : `<span>${esc((e.title || "")[0] || "")}</span>`;
   return `<a class="nxc" href="${esc(safeUrl(e.link))}" target="_blank" rel="noopener" onclick='evOpen({src:"${lib ? "lib" : "city"}"})'><div class="nxc-im">${im}</div><b>${esc(e.title)}</b><small>${esc([when, place].filter(Boolean).join(" · "))}</small><div class="nxc-ch">${chip}</div></a>`;
 }
 function nxInline(a) {
@@ -2631,7 +2631,9 @@ function evOpen(e) { trackEvent("행사-" + (e.src === "lib" ? "도서관" : "�
 function evOpen(e) { trackEvent("행사-" + (e.src === "lib" ? "체험교육" : "공연축제")); }
 {{/if}}
 // 2026-12-26: 행사 포스터 — 시청·도서관 상세 화면의 그림을 원래 주소에서 바로 보여 줌 (저장 안 함). 용인만 수집.
+const evBy = e => ({ kopis: "KOPIS", seoul: "서울문화포털", tour: "한국관광공사", lib: "도서관", city: "{{name}}시청" })[e.src] || "기관 자료";   // 포스터 출처 표시
 function evPoster(e, date, by) {
+  by = evBy(e);
   if (!e.img || !/^https:\/\//.test(e.img)) return "";
   return `<div class="evp"><img src="${esc(e.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><i>${esc(by)}</i>${date ? `<b>${esc(date)}</b>` : ""}</div>`;
 }
@@ -2647,7 +2649,7 @@ function cityRow(e) {
 {{#else}}
   return `<a class="ev" href="${esc(safeUrl(e.link))}" target="_blank" rel="noopener" onclick='evOpen({src:"city"})'>
 {{/if}}
-    ${evPoster(e, `${d.getMonth() + 1}.${d.getDate()}`, "용인시청") || `<div class="datebox city"><b>${d.getDate()}</b><span>${d.getMonth() + 1}월 ${WD[d.getDay()]}</span></div>`}
+    ${evPoster(e, `${d.getMonth() + 1}.${d.getDate()}`, "{{name}}시청") || `<div class="datebox city"><b>${d.getDate()}</b><span>${d.getMonth() + 1}월 ${WD[d.getDay()]}</span></div>`}
     <div class="ev-body"><div class="ev-name">${EV_NEW.has(e.id) ? `<span style="display:inline-block;margin-right:5px;padding:1px 6px;border-radius:6px;background:#E5533D;color:#fff;font-size:10.5px;font-weight:800;vertical-align:2px">NEW</span>` : ""}${esc(e.title)}</div><div class="ev-sub">${esc(when)}${e.place ? " · " + esc(e.place) : ""}${e.time ? " · " + esc(e.time) : ""}</div><div class="ev-tags">${tags}</div></div></a>`;
 }
 function libRow(e) {
