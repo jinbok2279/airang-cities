@@ -1,4 +1,7 @@
-"""아이랑 놀 곳 사진 (2026-12-26): 한국관광공사 관광정보(KorService2)에 사진이 있는 장소 중 **이름이 확실히 같은 곳**만 play.json 에 사진 주소를 붙임.
+"""아이랑 놀 곳 사진 + 체험 (2026-12-26)
+체험: 관광공사 장소 중 아이와 갈 만한 분류(체험마을·박물관·테마파크·동물원·천문대·수목원·휴양림·썰매장·승마 등)이고 사진이 있는 곳을
+우리 도시 주소인 곳만 k="exp" 로 play.json 에 넣음 (매번 새로 만듦). 골프·낚시·사찰·향교·캠핑은 뺌.
+아래는 사진 설명:: 한국관광공사 관광정보(KorService2)에 사진이 있는 장소 중 **이름이 확실히 같은 곳**만 play.json 에 사진 주소를 붙임.
 - 사진은 저장하지 않고 관광공사 주소(tong.visitkorea.or.kr)로만 보여 줌. 화면에 '사진 · 한국관광공사' 출처 표시.
 - 거리만 가까운 다른 장소 사진은 쓰지 않음 (예: 놀이터 옆 식당). 이름이 같고 1km 안일 때만.
 - 도시마다 1번 묻기 (반경 20km, 1,000곳). 실패한 도시는 이전 사진 그대로."""
@@ -15,6 +18,27 @@ def norm(s):
     s = re.sub(r"\([^)]*\)|\[[^\]]*\]|\d+호", "", s or "")
     s = re.sub(r"어린이놀이터|어린이놀이시설|실내놀이시설|놀이시설|놀이터|어린이|물놀이장|\s내\s", " ", s)
     return re.sub(r"[\s·.,\-]", "", s)
+EXP = [  # (분류 코드 앞부분, 이름표, 실내?)
+    ("EX01", "전통 체험", False), ("EX03", "농촌 체험마을", False), ("EX06", "체험 뮤지엄", True), ("EX07", "이색 체험", True),
+    ("VE0201", "테마파크", False), ("VE0202", "관광농원·물놀이", False), ("VE0203", "동물원·아쿠아리움", True), ("VE0205", "천문대", True),
+    ("VE0701", "박물관", True), ("VE0702", "기념관", True), ("VE0703", "전시·체험관", True), ("VE0705", "천문대", True), ("VE0706", "미술관", True),
+    ("VE1203", "어린이 문화공간", True), ("VE0303", "어린이 교통공원", False),
+    ("NA0405", "생태공원", False), ("NA0406", "자연휴양림", False), ("NA0407", "수목원·정원", False),
+    ("LS0110", "썰매장", False), ("LS0107", "승마장", False)]
+def exp_of(t):
+    code = t.get("lclsSystm3") or ""
+    for pre, lab, ins in EXP:
+        if code.startswith(pre): return lab, ins
+    return None
+def addr_parts(addr, c):
+    a = c["area"]
+    if not re.search(r"(?<![가-힣])" + re.escape(a), addr or ""): return None
+    tail = (addr or "").split(a, 1)[-1]
+    g = ""
+    m = re.match(r"\s*(\S+구)\b", tail)
+    if m and m.group(1) in (c.get("gus") or []): g = m.group(1)
+    m = re.search(r"(\S+(?:동|읍|면))(?:\s|\d|$)", tail)
+    return g, (m.group(1) if m else "")
 def main():
     only = sys.argv[1:]; done = 0; total = 0
     for nm, c in city.CITIES.items():
@@ -31,6 +55,13 @@ def main():
             b = get(u)["response"]["body"]; T = [t for t in (((b.get("items") or {}) or {}).get("item") or []) if t.get("firstimage", "").startswith("http")]
         except Exception as e:
             print(nm, "관광공사 실패 (이전 사진 유지):", str(e).replace(K, "***")[:120]); continue
+        its = [x for x in its if x.get("k") != "exp"]   # 체험은 매번 새로
+        E = []
+        for t in T:
+            e = exp_of(t); ap = addr_parts(t.get("addr1", ""), c) if e else None
+            if not e or ap is None or not t.get("mapy"): continue
+            E.append({"n": t["title"], "k": "exp", "s": e[0], "i": e[1], "g": ap[0], "d": ap[1], "a": t.get("addr1", ""), "x": round(float(t["mapx"]), 6), "y": round(float(t["mapy"]), 6),
+                      "img": t["firstimage"].replace("http://", "https://"), "imgT": t["title"], "c": 1})
         T = [(norm(t["title"]), (float(t["mapy"]), float(t["mapx"])), t) for t in T if t.get("mapy")]
         n = 0
         for x in its:
@@ -45,10 +76,12 @@ def main():
                     if dd < 1 and (not best or dd < best[0]): best = (dd, t)
             if best:
                 x["img"] = best[1]["firstimage"].replace("http://", "https://"); x["imgT"] = best[1]["title"]; n += 1
+        E.sort(key=lambda x: (x["g"], x["n"]))
+        P["items"] = E + its
         P["imgSrc"] = "한국관광공사 관광정보 (공공누리)"
         with open(p, "w", encoding="utf-8") as f: json.dump(P, f, ensure_ascii=False, separators=(",", ":"))
         done += 1; total += n
-        print(f"{nm}: 사진 {n}곳 / {len(its)}곳", [f'{x["n"]}↔{x["imgT"]}' for x in its if x.get("img")][:3])
+        print(f"{nm}: 체험 {len(E)}곳 · 놀 곳 사진 {n}곳 / {len(its)}곳", [x["n"] for x in E][:4], [f'{x["n"]}↔{x["imgT"]}' for x in its if x.get("img")][:3])
         time.sleep(0.5)
     print(f"끝: {done}개 도시, 사진 {total}곳")
 if __name__ == "__main__": main()
