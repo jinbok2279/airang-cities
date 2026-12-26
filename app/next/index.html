@@ -880,35 +880,62 @@ function plList(tab = plTab, gu = plGu, q = plQ) {
   const qq = (q || "").replace(/\s+/g, "");
   return qq ? L.filter(x => (x.n + x.a + x.d + x.g).replace(/\s+/g, "").includes(qq)) : L;
 }
+// 2026-12-26 시안: 맘맘 앱처럼 큰 카드 목록 (그림 3칸 · 이름 · 한 줄 소개 · 동네·거리 · 팁 상자 · 지도/저장). 장소 사진이 자료에 없어 종류별 그림으로 대신함
+let plIn = false, plSaved = false, plNearAsk = true;
+const PL_ART = { kc: ["toy_play", "#ff9ec7", "#8f6bff"], food: ["school_meal", "#ffc36e", "#ff7a59"], pub: ["library_books", "#7fd3ff", "#5b7bff"], park: ["amusement", "#9be37a", "#2bb38a"] };
+const PL_SUB = { kc: "놀이기구를 안전 등록한 키즈카페", food: "놀이방이 있는 식당", pub: "무료가 많은 공공 실내 놀이 공간", park: "공원·하천의 어린이 놀이터" };
+const PL_TIP = { kc: "운영시간·요금·예약은 가게마다 달라요. 가기 전에 지도에서 확인해 주세요.", food: "식사하는 동안 아이가 놀 수 있어요. 놀이방 운영 시간은 가게에 확인해 주세요.",
+  pub: "육아종합지원센터·도서관 안 놀이 공간은 예약제인 곳이 많아요. 기관 홈페이지에서 예약해 주세요.", park: "흙·모래 놀이터는 비 온 다음 날 젖어 있을 수 있어요." };
+function plKey(x) { return x.n + "|" + (x.d || x.g || ""); }
+function plSaves() { try { return JSON.parse(localStorage.getItem("edu.plSave") || "[]"); } catch (e) { return []; } }
+function plSave(k) { const L = plSaves(), i = L.indexOf(k); if (i >= 0) L.splice(i, 1); else { L.push(k); trackEvent("놀곳-저장"); } try { localStorage.setItem("edu.plSave", JSON.stringify(L)); } catch (e) {} toast(i >= 0 ? "저장을 뺐어요" : "저장했어요 · 위 '저장한 곳'에서 다시 볼 수 있어요"); render(); }
 function viewPlay() {
   const back = `<button class="back glass" onclick="history.back()" aria-label="뒤로">${icon.back}</button>
     <h1 style="font-size:25px;font-weight:800;margin-top:14px">아이랑 놀 곳</h1>
     <p style="font-size:13px;color:var(--muted);margin-top:4px;line-height:1.55">{{name}}의 키즈카페·놀이방 식당·실내 놀이 공간·공원 놀이터예요.</p>`;
   if (!PLAY) { loadPlay(); $view.innerHTML = back + `<div class="lift empty" style="margin-top:16px">놀 곳을 불러오는 중이에요…</div>`; return; }
-  const all = PLAY.items || [], cnt = k => all.filter(x => x.k === k).length;
-  const seg = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px">${PL_TABS.map(([k, e, t]) => `<button class="btn ${plTab === k ? "btn-3d" : "btn-soft"}" style="height:46px;font-size:13.5px" onclick="trackEvent('놀곳-${t}');plSet('tab','${k}')" aria-pressed="${plTab === k}">${e} ${t} <span style="opacity:.75;font-weight:700">${cnt(k)}</span></button>`).join("")}</div>`;
+  const all = PLAY.items || [], cnt = k => all.filter(x => x.k === k).length, saves = plSaves();
+  const chip = (on, label, act, extra = "") => `<button onclick="${act}" aria-pressed="${on}" style="flex:0 0 auto;height:38px;padding:0 14px;border-radius:19px;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;white-space:nowrap;border:1px solid ${on ? "transparent" : "var(--line)"};background:${on ? "var(--indigo)" : "#ffffff0b"};color:${on ? "#0d1b19" : "var(--ink)"};${extra}">${label}</button>`;
+  const kinds = `<div style="display:flex;gap:6px;overflow-x:auto;padding:14px 2px 2px;scrollbar-width:none">${PL_TABS.map(([k, e, t]) => chip(plTab === k, `${e} ${t} <span style="opacity:.7">${cnt(k)}</span>`, `trackEvent('놀곳-${t}');plSet('tab','${k}')`)).join("")}</div>`;
   const gus = ["전체", ...[...new Set(all.filter(x => x.k === plTab).map(x => x.g).filter(Boolean))].sort()];
   if (!gus.includes(plGu)) plGu = "전체";
-  const chip = (on, label, act) => `<button onclick="${act}" style="flex:0 0 auto;height:34px;padding:0 12px;border-radius:17px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;border:1px solid ${on ? "transparent" : "#E1E4EC"};background:${on ? "var(--city-soft)" : "#fff"};color:${on ? "var(--city-ink)" : "#3A4256"}">${label}</button>`;
-  const chips = `<div style="display:flex;gap:6px;overflow-x:auto;padding:10px 2px 2px;scrollbar-width:none">${gus.length > 2 ? gus.map(g => chip(plGu === g, g === "전체" ? "전체 지역" : esc(g), `plSet('gu','${g}')`)).join("") : ""}${chip(!!plNear, "📍 가까운 순" + (plNear ? " ✕" : ""), "plLocate()")}</div>`;
-  const search = `<label class="search" style="margin-top:10px;background:#fff;border:1px solid #E6E8EF;box-shadow:none">${icon.search}<input id="plq" placeholder="이름·동네로 찾기 (예: 동백)" value="${esc(plQ)}" aria-label="놀 곳 이름·동네 검색"></label>`;
-  let list = plList();
+  const guSel = gus.length > 2 ? `<label style="flex:0 0 auto;position:relative;display:inline-flex;align-items:center;height:38px;padding:0 30px 0 14px;border-radius:19px;border:1px solid ${plGu !== "전체" ? "transparent" : "var(--line)"};background:${plGu !== "전체" ? "var(--indigo)" : "#ffffff0b"};color:${plGu !== "전체" ? "#0d1b19" : "var(--ink)"};font-size:13.5px;font-weight:800">${plGu === "전체" ? "지역" : esc(plGu)} <span style="position:absolute;right:12px">▾</span>
+      <select onchange="plSet('gu',this.value)" aria-label="지역 고르기" style="position:absolute;inset:0;opacity:0;font-size:16px">${gus.map(g => `<option value="${esc(g)}"${g === plGu ? " selected" : ""}>${g === "전체" ? "전체 지역" : esc(g)}</option>`).join("")}</select></label>` : "";
+  const filters = `<div style="display:flex;gap:6px;overflow-x:auto;padding:8px 2px 2px;scrollbar-width:none">${guSel}${chip(plIn, "🏠 실내만", "plIn=!plIn;render()")}${chip(plSaved, `🔖 저장한 곳${saves.length ? " " + saves.length : ""}`, "plSaved=!plSaved;render()")}${chip(!!plNear, "📍 가까운 순" + (plNear ? " ✕" : ""), "plLocate()")}</div>`;
+  const search = `<label class="search" style="margin-top:10px;box-shadow:none">${icon.search}<input id="plq" placeholder="이름·동네로 찾기 (예: 동백)" value="${esc(plQ)}" aria-label="놀 곳 이름·동네 검색"></label>`;
+  let list = plList().filter(x => (!plIn || x.i) && (!plSaved || saves.includes(plKey(x))));
   if (plNear) list = [...list].sort((a, b) => (plKm(a) ?? 1e9) - (plKm(b) ?? 1e9));
-  const km = x => { const d = plKm(x); return d == null ? "" : d < 1 ? ` · ${Math.round(d * 1000)}m` : ` · ${d.toFixed(1)}km`; };
-  const tag = t => `<span style="font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:10px;background:#EEF0F6;color:var(--ink)">${t}</span>`;
-  const card = x => `<div class="lift" style="padding:14px 16px;margin-bottom:10px">
-      <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline"><b style="font-size:15.5px">${esc(x.n)}</b><span style="font-size:12px;color:var(--muted);flex:0 0 auto">${esc(x.d || x.g || "")}${km(x)}</span></div>
-      <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px">${x.k === "pub" || x.k === "park" ? tag(esc(x.t)) : ""}${tag(x.i ? "실내" : "실외")}${x.w ? tag("💦 물놀이") : ""}${x.c > 1 ? tag(`놀이터 ${x.c}곳`) : ""}</div>
-      <div style="font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.6">${esc(x.a || `{{name}} ${x.g || ""} ${x.d || ""}`.replace(/\s+/g, " "))}</div>
-      <div style="display:flex;gap:8px;margin-top:10px"><a class="btn btn-soft" style="flex:1;height:38px;font-size:12.5px" href="https://map.naver.com/p/search/${encodeURIComponent((x.a || `{{name}} ${x.d || ""}`) + " " + x.n)}" target="_blank" rel="noopener" onclick="trackEvent('놀곳-길찾기')">📍 지도·길찾기</a></div></div>`;
-  const note = { kc: "놀이기구를 안전 등록한 키즈카페예요. 운영시간·요금·예약은 가게에 확인해 주세요.", food: "식당 안에 놀이 공간(놀이방)이 있는 곳이에요. 영업시간은 가게에 확인해 주세요.",
-    pub: "육아종합지원센터·도서관·박물관 같은 공공시설 안 놀이 공간이에요. 무료인 곳이 많아요. 운영시간은 기관에 확인해 주세요.", park: "공원·하천·휴양림의 어린이 놀이터예요." }[plTab];
-  const empty = `<div class="lift empty" style="line-height:1.7">${PLAY.err ? "자료를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요." : plQ ? `“${esc(plQ)}”(으)로 찾은 곳이 없어요.` : "{{name}}에는 아직 등록된 곳이 없어요."}${!PLAY.err && plTab === "kc" && cnt("pub") ? `<br><button class="btn btn-soft" style="height:38px;font-size:13px;margin-top:10px;padding:0 14px" onclick="plSet('tab','pub')">🏛️ 실내 공공 놀이 공간 ${cnt("pub")}곳 보기</button>` : ""}</div>`;
-  $view.innerHTML = back + seg + search + chips +
-    `<div style="font-size:12.5px;color:var(--muted);margin:14px 2px 8px;line-height:1.55"><b style="color:var(--ink,#1B2233);font-size:13.5px">${list.length}곳</b>${plNear ? " · 가까운 순" : ""} · ${note}</div>` +
-    (plNear ? `<div style="font-size:11.5px;color:var(--muted);margin:-2px 2px 8px">내 위치는 이 휴대폰 안에서 거리 계산에만 쓰고, 어디에도 보내지 않아요.</div>` : "") +
+  const km = x => { const d = plKm(x); return d == null ? "" : d < 1 ? `${Math.round(d * 1000)}m` : `${d.toFixed(1)}km`; };
+  const [art, c1, c2] = PL_ART[plTab] || PL_ART.kc;
+  const tile = (bg, inner) => `<div style="flex:1;aspect-ratio:1/1.05;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:${bg};color:#0d1b19;font-size:12px;font-weight:800;text-align:center;padding:6px">${inner}</div>`;
+  const img = (f, px) => `<img src="assets/nx/${f}.webp" alt="" width="${px}" height="${px}" loading="lazy" decoding="async" style="width:${px}px;height:${px}px;filter:drop-shadow(0 6px 10px #0004)">`;
+  const card = x => { const k = plKey(x), on = saves.includes(k), d = km(x);
+    const map = `https://map.naver.com/p/search/${encodeURIComponent((x.a || `{{name}} ${x.d || ""}`) + " " + x.n)}`;
+    return `<article style="margin:0 0 26px">
+      <div style="display:flex;gap:3px;border-radius:22px;overflow:hidden">
+        ${tile(`linear-gradient(150deg,${c1},${c2})`, img(art, 64))}
+        ${tile(x.i ? "linear-gradient(150deg,#ffe3b3,#ffb36e)" : "linear-gradient(150deg,#c8f5a8,#74d68f)", img(x.i ? "home_house" : "weather_sunny", 48) + `<span>${x.i ? "실내" : "실외"}${x.w ? " · 💦" : ""}</span>`)}
+        ${tile("linear-gradient(150deg,#d9e4ff,#9fb4ff)", img("map_pin", 44) + `<span>${esc(x.d || x.g || "{{name}}")}${d ? `<br>${d}` : ""}</span>`)}
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:8px;margin-top:14px">
+        <b style="flex:1;min-width:0;font-size:19px;line-height:1.35;letter-spacing:-.3px">${esc(x.n)}</b>
+        <a href="${map}" target="_blank" rel="noopener" onclick="trackEvent('놀곳-길찾기')" aria-label="${esc(x.n)} 지도로 보기" style="flex:0 0 auto;width:38px;height:38px;display:grid;place-items:center;border-radius:12px;color:var(--ink);font-size:20px">🗺️</a>
+        <button onclick="plSave(${esc(JSON.stringify(k))})" aria-pressed="${on}" aria-label="${on ? "저장 빼기" : "저장하기"}" style="flex:0 0 auto;width:38px;height:38px;display:grid;place-items:center;border-radius:12px;border:0;background:transparent;color:${on ? "var(--indigo)" : "var(--ink)"};font-size:20px;cursor:pointer">${on ? "🔖" : "🏷️"}</button>
+      </div>
+      <div style="font-size:15px;font-weight:700;color:var(--muted);margin-top:4px">${PL_SUB[x.k] || esc(x.t || "")}${x.c > 1 ? ` · 놀이터 ${x.c}곳` : ""}</div>
+      <div style="font-size:13.5px;color:var(--muted);margin-top:6px">{{name}} ${esc(x.g || "")}${x.d ? " · " + esc(x.d) : ""}${d ? ` · <b style="color:var(--mint-ink)">${d}</b>` : ""}</div>
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:12px 14px;border-radius:16px;background:#ffffff0d;font-size:13.5px;line-height:1.6;color:var(--ink)"><span style="font-size:17px;line-height:1.3">👍</span><span>${PL_TIP[x.k] || ""}</span></div>
+    </article>`; };
+  const empty = `<div class="lift empty" style="line-height:1.7">${PLAY.err ? "자료를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요." : plSaved ? "아직 저장한 곳이 없어요. 카드의 🏷️ 를 누르면 저장돼요." : plQ ? `“${esc(plQ)}”(으)로 찾은 곳이 없어요.` : "조건에 맞는 곳이 없어요."}${!PLAY.err && plTab === "kc" && !plSaved && cnt("pub") ? `<br><button class="btn btn-soft" style="height:38px;font-size:13px;margin-top:10px;padding:0 14px" onclick="plSet('tab','pub')">🏛️ 실내 공공 놀이 공간 ${cnt("pub")}곳 보기</button>` : ""}</div>`;
+  const nearBar = !plNear && plNearAsk && navigator.geolocation ? `<div style="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(98px + env(safe-area-inset-bottom));z-index:30;width:min(440px,calc(100% - 28px));display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:20px;background:#0b1616f2;border:1px solid var(--line);box-shadow:0 12px 30px -10px #000c;backdrop-filter:blur(10px)">
+      <button onclick="plLocate()" role="switch" aria-checked="false" aria-label="가까운 곳 위주로 보기" style="flex:0 0 auto;width:52px;height:30px;border-radius:15px;border:0;background:#ffffff2a;position:relative;cursor:pointer"><span style="position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#fff"></span></button>
+      <b style="flex:1;font-size:15px">가까운 곳 위주로 볼까요?</b>
+      <button onclick="plNearAsk=false;render()" aria-label="닫기" style="flex:0 0 auto;border:0;background:transparent;color:var(--muted);font-size:20px;cursor:pointer">✕</button></div>` : "";
+  $view.innerHTML = back + kinds + filters + search +
+    `<div style="font-size:12.5px;color:var(--muted);margin:16px 2px 14px"><b style="color:var(--ink);font-size:14px">${list.length}곳</b>${plNear ? " · 가까운 순" : ""}${plIn ? " · 실내만" : ""}${plSaved ? " · 저장한 곳" : ""}</div>` +
+    (plNear ? `<div style="font-size:11.5px;color:var(--muted);margin:-8px 2px 12px">내 위치는 이 휴대폰 안에서 거리 계산에만 쓰고, 어디에도 보내지 않아요.</div>` : "") +
     (list.length ? list.slice(0, plMore).map(card).join("") + (list.length > plMore ? `<button class="btn btn-soft" style="width:100%;height:44px;font-size:14px" onclick="plSet('more')">더 보기 (${list.length - plMore}곳 더)</button>` : "") : empty) +
-    `<div class="foot">정보 · 행정안전부 어린이놀이시설 안전관리시스템 (공공데이터포털, ${esc(PLAY.updated || "")} 기준). 운영 중으로 등록된 곳만 보여 드려요.</div>`;
+    `<div class="foot">정보 · 행정안전부 어린이놀이시설 안전관리시스템 (공공데이터포털, ${esc(PLAY.updated || "")} 기준). 운영 중으로 등록된 곳만 보여 드려요. 그림은 장소 종류를 나타낸 것이에요.</div>` + nearBar;
   const qi = document.getElementById("plq");
   if (qi) { let tm; qi.oninput = () => { clearTimeout(tm); tm = setTimeout(() => { plQ = qi.value.trim(); plMore = 40; const pos = qi.selectionStart; render(); const n = document.getElementById("plq"); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} } }, 350); }; }
 }
