@@ -639,7 +639,8 @@ function trackArrive() {
   }
   // 2026-12-23: 구글 플레이스토어 앱으로 연 사람 따로 셈. 플레이 앱(TWA)은 처음 열 때 주소 출처가 android-app:// 로 오고,
   // 웹뷰 방식이면 UA에 "; wv)" 가 붙음. 한 번 보이면 기억 (같은 폰에서 크롬으로 먼저 썼어도 플레이 설치는 따로 1번 셈).
-  const play = /^android-app:\/\//.test(document.referrer || "") || /; wv\)/.test(ua) || store("edu.playApp") === "1";
+  // 2026-12-26: 아이랑 플레이스토어 앱은 UA에서 "; wv)"를 빼고 " AirangApp/1"을 붙이고 window.AirangApp 을 줌 → 그걸로 알아봄
+  const play = /^android-app:\/\//.test(document.referrer || "") || /AirangApp\//.test(ua) || !!window.AirangApp || /; wv\)/.test(ua) || store("edu.playApp") === "1";
   if (play) {
     store("edu.playApp", "1");
     if (!store("edu.playFirst")) { store("edu.playFirst", d); trackEvent("앱설치-플레이스토어"); }
@@ -1509,7 +1510,7 @@ function nxText() {
 // 2026-12-26: 공간 안에서 버튼을 누르면 화면을 바꾸지 않고 바로 아래에 목록을 보여 줌 (행사·도서관 프로그램)
 const NX_SHOW = /전시|展|박람|체험전|특별전|기획전/;
 const NX_INLINE = {
-  evlib: () => ({ t: "체험 활동", sub: "도서관·기관 자료", list: libEvents(), row: libRow }),
+  evlib: () => ({ t: "체험 활동", sub: "도서관·기관 자료", list: libEvents().filter(libKid), row: libRow }),
   libev: () => ({ t: "도서관 프로그램", sub: "도서관 프로그램 · 도서관 자료", list: libEvents(), row: libRow }),
   evcity: () => ({ t: "공연·축제", sub: "{{name}} 공연·축제 · 기관 자료", list: cityEvents().filter(e => !NX_SHOW.test(e.title)), row: cityRow }),
   evshow: () => { const l = cityEvents().filter(e => NX_SHOW.test(e.title)); if (l.length) return { t: "전시·행사", sub: "{{name}} 전시 · 기관 자료", list: l, row: cityRow };
@@ -1897,8 +1898,10 @@ function nxWeekend() {
     <div class="nx-2btn"><button onclick="evTab='city';evGo({range:askRange('이번 주말')})">주말 행사 ${L.length}개 모두</button>${free ? `<button onclick="evTab='city';evGo({range:askRange('이번 주말'),free:true})">무료만 ${free}개</button>` : ""}</div>
     <p class="nx-src">시청 문화달력·도서관 자료 · 누르면 원문 페이지로 가요. 시간·회차는 원문에서 확인해 주세요.</p></section>`;
 }
+// 2026-12-26: 대상이 중·고등·성인·어르신뿐이고 유아·초등이 없는 도서관 프로그램은 아이랑 목록에서 뺌 (대상 앞부분 분류 기준)
+function libKid(e) { const t = (e.target || "").split("(")[0]; if (!t.trim()) return true; return !(/중등|고등|성인|어르신|청소년/.test(t) && !/유아|초등|영유아|어린이|아동/.test(t)); }
 function nxVacProg() {
-  const t = todayYmd(), A = libEvents().filter(e => e.applyStart && (e.end || e.start) >= t).sort((a, b) => (a.applyStart || "").localeCompare(b.applyStart || "")), L = A.slice(0, 2);
+  const t = todayYmd(), A = libEvents().filter(e => e.applyStart && (e.end || e.start) >= t && libKid(e)).sort((a, b) => (a.applyStart || "").localeCompare(b.applyStart || "")), L = A.slice(0, 2);
   if (!L.length) return "";
   if (A.slice(0, 4).some(e => e.img)) return `<section class="nx-mag">${nxSecH("방학 시즌 도서관 프로그램", "방학 모음", "go('vacation')")}<div class="nxg nx-homeg">${A.slice(0, 4).map(nxEvCard).join("")}</div>
     <p class="nx-src">방학 날짜는 학교마다 달라요 · {{name}} 도서관 강좌 자료 · 포스터를 누르면 신청 화면으로 가요</p></section>`;
