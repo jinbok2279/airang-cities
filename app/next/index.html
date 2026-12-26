@@ -893,7 +893,7 @@ const PL_SUB = { exp: "아이와 해 보는 체험·관람", kc: "놀이기구�
 const PL_TIP = { exp: "운영 시간·체험 예약·요금은 시설마다 달라요. 가기 전에 지도에서 전화번호·홈페이지를 확인해 주세요.", kc: "운영시간·요금·예약은 가게마다 달라요. 가기 전에 지도에서 확인해 주세요.", food: "식사하는 동안 아이가 놀 수 있어요. 놀이방 운영 시간은 가게에 확인해 주세요.",
   pub: "육아종합지원센터·도서관 안 놀이 공간은 예약제인 곳이 많아요. 기관 홈페이지에서 예약해 주세요.", park: "흙·모래 놀이터는 비 온 다음 날 젖어 있을 수 있어요." };
 // 2026-12-26: 카드를 누르면 앱 안에서 기본 정보(사진·종류·주소·소개·작은 지도)를 먼저 보여 주고, 거기서 네이버 지도로
-let PLINFO = null, plInfoLoading = null;
+let PLINFO = null, plInfoLoading = null, plGIOff = false; const PLG = {};
 function plInfoData() { if (!plInfoLoading) plInfoLoading = dataFetch("playinfo.json").then(r => r.ok ? r.json() : {}).catch(() => ({})).then(j => (PLINFO = j || {})); return plInfoLoading; }
 function plNaver(x) { return x.x && x.y ? `https://map.naver.com/p/search/${encodeURIComponent(x.n)}?c=${(+x.x * 20037508.34 / 180).toFixed(1)},${(Math.log(Math.tan((90 + +x.y) * Math.PI / 360)) * 20037508.34 / Math.PI).toFixed(1)},15,0,0,0,dh` : `https://map.naver.com/p/search/${encodeURIComponent(x.n + " " + (x.d || x.g || "{{name}}"))}`; }
 function plMini(x) {   // 오픈스트리트맵 그림 조각 3×2장으로 만든 작은 지도 (키 없음, 출처 표시)
@@ -912,7 +912,8 @@ function plInfo(k) {
   trackEvent("놀곳-정보"); let el = document.getElementById("plSheet");
   if (!el) { el = document.createElement("div"); el.id = "plSheet"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); document.body.append(el);
     el.addEventListener("click", e => { if (e.target === el || e.target.closest("[data-x]")) plInfoClose(); }); }
-  const draw = () => { const I = (PLINFO && x.cid && PLINFO[x.cid]) || {}, on = plSaves().includes(k), tel = I.t || x.tel || "", km = plKm(x);
+  const draw = () => { const G = (!x.cid && x.gid && PLG[x.gid]) || {}, I = (PLINFO && x.cid && PLINFO[x.cid]) || (G.hours ? { u: G.today } : {}), on = plSaves().includes(k), tel = I.t || x.tel || G.tel || "", km = plKm(x);
+    if (G.web) I.h = G.web;
     const kind = x.k === "exp" ? (x.s || "체험") : PL_SUB[x.k] || x.t || "";
     const pic = x.img ? `<div style="position:relative;height:210px;background:#ffffff10"><img src="${esc(safeUrl(x.img))}" alt="${esc(x.n)} 사진" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover" onerror="this.remove()"><span style="position:absolute;left:10px;bottom:10px;font-size:11px;color:#fff;background:#0009;padding:2px 8px;border-radius:8px">사진 · 한국관광공사</span></div>`
       : x.gid ? (() => { const g = document.querySelector(`#view [data-gid="${CSS.escape(x.gid)}"]`), im = g && g.querySelector("img"), lb = g && g.querySelector("span");   // 카드에서 이미 받은 구글 사진을 그대로 (다시 묻지 않음)
@@ -924,7 +925,11 @@ function plInfo(k) {
         <h2 style="margin:4px 0 6px;font-size:22px;letter-spacing:-.4px">${esc(x.n)}</h2>
         <div style="font-size:13px;color:var(--muted);line-height:1.5">📍 ${esc(x.a || [x.g, x.d].filter(Boolean).join(" ") || "{{name}}")}</div>
         ${I.o ? `<p style="margin:12px 0 0;font-size:14px;line-height:1.7;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden" id="plsOv" onclick="this.style.webkitLineClamp='unset'">${esc(I.o)}</p><div style="font-size:11px;color:var(--muted);margin-top:4px">소개 · 한국관광공사 관광정보 (누르면 다 보여요)</div>` : x.cid && !PLINFO ? `<p style="margin:12px 0 0;font-size:13px;color:var(--muted)">소개를 불러오는 중…</p>` : ""}
-        ${[["🕘 이용 시간", I.u], ["🚫 쉬는 날", I.r], ["💳 요금", I.f], ["🅿️ 주차", I.p]].filter(r => r[1]).map(([l, v]) => `<div style="display:flex;gap:10px;margin-top:10px;font-size:13.5px;line-height:1.55"><b style="flex:0 0 84px;color:var(--muted);font-weight:700">${l}</b><span style="flex:1;min-width:0">${esc(v)}</span></div>`).join("")}
+        ${G.open != null ? `<div style="margin-top:12px"><span style="display:inline-flex;height:26px;align-items:center;padding:0 10px;border-radius:13px;font-size:12.5px;font-weight:800;${G.open ? "background:#c6ff7430;color:var(--nx-accent,#c6ff74)" : "background:#ffffff14;color:var(--muted)"}">${G.open ? "지금 영업 중" : "지금은 영업 시간이 아니에요"}</span></div>` : ""}
+        ${G.load ? `<p style="margin:12px 0 0;font-size:13px;color:var(--muted)">영업시간·전화를 불러오는 중…</p>` : ""}
+        ${[["🕘 " + (G.hours ? "오늘 영업" : "이용 시간"), I.u], ["🚫 쉬는 날", I.r], ["💳 요금", I.f], ["🅿️ 주차", I.p]].filter(r => r[1]).map(([l, v]) => `<div style="display:flex;gap:10px;margin-top:10px;font-size:13.5px;line-height:1.55"><b style="flex:0 0 84px;color:var(--muted);font-weight:700">${l}</b><span style="flex:1;min-width:0">${esc(v)}</span></div>`).join("")}
+        ${G.hours && G.hours.length ? `<details style="margin-top:8px;font-size:13px;line-height:1.7"><summary style="cursor:pointer;color:var(--muted);font-weight:700">요일별 영업시간 보기</summary>${G.hours.map(h => `<div>${esc(h)}</div>`).join("")}</details>` : ""}
+        ${G.src ? `<div style="font-size:11px;color:var(--muted);margin-top:8px">영업시간·전화·홈페이지 · Google 지도 정보</div>` : ""}
         ${plMini(x)}
         <div style="display:flex;gap:8px;margin-top:14px">${btn(plNaver(x), "네이버 지도", "놀곳-길찾기", 1)}${tel ? btn("tel:" + tel.replace(/[^\d-]/g, ""), "📞 전화", "놀곳-전화") : ""}${I.h ? btn(safeUrl(I.h), "홈페이지", "놀곳-홈페이지") : ""}</div>
         <div style="display:flex;gap:8px;margin-top:8px"><button onclick="plSave(${esc(JSON.stringify(k))});plInfo(${esc(JSON.stringify(k))})" style="flex:1;height:42px;border-radius:14px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-weight:700;cursor:pointer">${on ? "🔖 저장됨" : "🏷️ 저장하기"}</button><button data-x style="flex:1;height:42px;border-radius:14px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-weight:700;cursor:pointer">닫기</button></div>
@@ -932,8 +937,15 @@ function plInfo(k) {
       </div></div>`;
     el.classList.add("open"); document.body.style.overflow = "hidden"; };
   if (!el.classList.contains("open")) el.dataset.sv = JSON.stringify(plSaves());
+  el.dataset.k = k;
   draw(); if (!history.state || !history.state.pls) history.pushState({ pls: 1 }, "");
   if (x.cid && !PLINFO) plInfoData().then(() => { if (el.classList.contains("open")) draw(); });
+  // 2026-12-26: 관광공사 자료가 없는 키즈카페 등은 구글 지도에서 영업시간·전화·홈페이지를 그때그때 받아 옴 (저장 안 함, 하루 한도)
+  if (!x.cid && x.gid && !PLG[x.gid] && !plGIOff) { PLG[x.gid] = { load: 1 }; draw();
+    fetch("/api/ginfo?id=" + encodeURIComponent(x.gid)).then(r => { if (r.status === 429 || r.status === 503) plGIOff = true; return r.ok ? r.json() : null; }).then(d => {
+      const wd = (new Date().getDay() + 6) % 7;
+      PLG[x.gid] = d ? { tel: d.tel, web: d.web, hours: d.hours, today: (d.hours && d.hours[wd] || "").replace(/^[^:]+:\s*/, ""), open: d.open, src: 1 } : {};
+    }).catch(() => { PLG[x.gid] = {}; }).then(() => { if (el.classList.contains("open") && el.dataset.k === k) draw(); }); }
 }
 function plInfoClose(fromPop) { const el = document.getElementById("plSheet"); if (!el || !el.classList.contains("open")) return; el.classList.remove("open"); document.body.style.overflow = ""; if (JSON.stringify(plSaves()) !== el.dataset.sv) { const y = scrollY; render(); scrollTo(0, y); } if (!fromPop && history.state && history.state.pls) history.back(); }
 window.addEventListener("popstate", () => { const el = document.getElementById("plSheet"); if (el && el.classList.contains("open")) plInfoClose(true); });
