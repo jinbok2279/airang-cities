@@ -980,7 +980,7 @@ function viewPlay() {
     <p style="font-size:13px;color:var(--muted);margin-top:4px;line-height:1.55">{{name}} 아이랑 갈 곳 · 키즈카페 · 놀이터 · 체험</p>`;
   if (!PLAY) { loadPlay(); $view.innerHTML = back + `<div class="lift empty" style="margin-top:16px">놀 곳을 불러오는 중이에요…</div>`; return; }
   const all = PLAY.items || [], cnt = k => all.filter(x => x.k === k).length, saves = plSaves();
-  if (plTab === "exp" && !cnt("exp")) plTab = "kc";   // 체험 장소가 없는 도시는 키즈카페부터
+  if (!cnt(plTab)) { const f = PL_TABS.find(([k]) => cnt(k)); if (f) plTab = f[0]; }   // 고른 칸이 비면 자료가 있는 첫 칸 (체험·키즈카페가 없는 도시)
   const chip = (on, label, act, extra = "") => `<button onclick="${act}" aria-pressed="${on}" style="flex:0 0 auto;height:38px;padding:0 14px;border-radius:19px;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;white-space:nowrap;border:1px solid ${on ? "transparent" : "var(--line)"};background:${on ? "var(--indigo)" : "#ffffff0b"};color:${on ? "#0d1b19" : "var(--ink)"};${extra}">${label}</button>`;
   const kinds = `<div style="display:flex;gap:6px;overflow-x:auto;padding:14px 2px 2px;scrollbar-width:none">${PL_TABS.map(([k, e, t]) => chip(plTab === k, `${e} ${t} <span style="opacity:.7">${cnt(k)}</span>`, `trackEvent('놀곳-${t}');plSet('tab','${k}')`)).join("")}</div>`;
   const gus = ["전체", ...[...new Set(all.filter(x => x.k === plTab).map(x => x.g).filter(Boolean))].sort()];
