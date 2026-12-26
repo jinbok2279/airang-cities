@@ -2,7 +2,7 @@
 관광공사 자료는 공공누리 표시에 따라 출처를 밝히고 씀. 도시 중심에서 반경 20km 장소를 받아 이름·거리(300m)로 맞춤."""
 import json, math, os, re, sys, urllib.parse, urllib.request
 K = os.environ.get("TOUR_KEY") or os.environ.get("WEATHER_KEY", ""); tk = K if "%" in K else urllib.parse.quote(K, safe="")
-def get(u): return json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "airang/1.0"}), timeout=25).read().decode("utf-8", "replace"))
+def get(u): return json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "airang/1.0"}), timeout=40).read().decode("utf-8", "replace"))
 def km(a, b): r = math.pi / 180; dy = (a[0] - b[0]) * r; dx = (a[1] - b[1]) * r * math.cos(a[0] * r); return 6371 * math.hypot(dx, dy)
 norm = lambda s: re.sub(r"[\s()\[\]·.,\-]|어린이|놀이터|공원$", "", s or "")
 for city in (sys.argv[1:] or ["yongin", "suwon", "cheonan"]):
