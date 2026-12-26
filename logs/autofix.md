@@ -6,3 +6,4 @@
 | 12-24 08:30 | 오늘의 브리핑 93/93곳이 오늘 것이 아님 → 브리핑 다시 실행 |
 | 12-25 08:46 | 오늘의 브리핑 93/93곳이 오늘 것이 아님 → 브리핑 다시 실행 |
 | 12-26 00:10 | hospitals.yml 실패 → 실패한 부분만 다시 실행 (https://github.com/jinbok2279/airang-cities/actions/runs/51747209557) |
+| 12-26 18:02 | childcare.yml 실패 → 실패한 부분만 다시 실행 (https://github.com/jinbok2279/airang-cities/actions/runs/51875219159) |
