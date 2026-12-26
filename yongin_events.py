@@ -76,6 +76,16 @@ def ymd(t):
     return f"{t[0]}-{t[1]}-{t[2]}"
 
 
+POSTER_BAD = re.compile(r"logo|icon|ico_|btn|bul_|common|layout|banner|footer|header|kogl|blank|qr|barcode|sns|favicon", re.I)
+def poster(html, base):
+    """2026-12-26: 상세 화면 안의 포스터 그림 주소 하나 (아이콘·로고·QR 빼고). 그림은 저장하지 않고 주소만 — 앱이 원래 사이트에서 보여 줌."""
+    for src in re.findall(r'<img[^>]+src=["\']([^"\']+)["\']', html or ""):
+        if POSTER_BAD.search(src) or "data:" in src or "'" in src or "+" in src: continue
+        if re.search(r"/upload|/attach|/file|/images?/show|/thumb|\.(jpe?g|png|webp|gif)(\?|$)", src, re.I):
+            return urllib.parse.urljoin(base, src)
+    return ""
+
+
 def city_events(today):
     horizon = today + timedelta(days=60)
     found = []
@@ -108,7 +118,8 @@ def city_events(today):
             continue
         info = {}
         try:
-            t = Tree(); t.feed(get(CITY_VIEW, {"q_showIdx": ev["id"]}))
+            html = get(CITY_VIEW, {"q_showIdx": ev["id"]}); t = Tree(); t.feed(html)
+            info["_img"] = poster(html, CITY_VIEW)
             for li in t.root.find_all("li", "info_item"):
                 ems = li.find_all("em")
                 if len(ems) >= 2:
@@ -120,7 +131,7 @@ def city_events(today):
         if not kid or re.search(r"19세|청소년관람불가|14세 이상|15세 이상", grade):
             continue
         out.append({**ev, "time": info.get("관람시간", ""), "grade": grade, "price": price,
-                    "free": bool(re.search(r"무료", price)), "src": "city",
+                    "free": bool(re.search(r"무료", price)), "src": "city", **({"img": info["_img"]} if info.get("_img") else {}),
                     "link": CITY_VIEW + "?" + urllib.parse.urlencode({"q_showIdx": ev["id"]})})
         time.sleep(0.3)
     return out
@@ -241,6 +252,13 @@ def lib_events():
                 })
             if len(items) < 40:
                 break
+    for e in out:   # 2026-12-26: 도서관 프로그램 상세 화면의 포스터 (robots.txt 허용, 한 곳 0.3초)
+        try:
+            im = poster(get(e["link"], tries=1, timeout=20), LIB)
+            if im: e["img"] = im
+        except Exception as er:
+            print("  도서관 포스터 실패:", e["id"], er)
+        time.sleep(0.3)
     return out
 
 
