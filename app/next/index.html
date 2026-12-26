@@ -1414,7 +1414,7 @@ function nxBuild() {
     if (a.startsWith("open:")) { NXW.fac = a.slice(5); const i = new Image(); i.src = NXI(NX_FAC[NXW.fac].int); nxChange("exterior"); return; }
     if (["city", "exterior", "interior"].includes(a)) { nxChange(a); return; }
     if (a.startsWith("go:")) { nxRun(a.slice(3)); return; }
-    if (NXW.stage === "interior" && NX_INLINE[a]) { nxInline(a); return; }
+    if (NXW.stage === "interior" && YAHO && NX_INLINE[a]) { nxInline(a); return; }
     nxRun(a);
   });
   root.addEventListener("keydown", e => { if (e.key === "Escape") nxClose(); if (e.key === "Tab") { const bs = [...root.querySelectorAll("button:not([disabled]),a[href]")], f = bs[0], l = bs.at(-1); if (e.shiftKey && document.activeElement === f) { e.preventDefault(); l.focus(); } else if (!e.shiftKey && document.activeElement === l) { e.preventDefault(); f.focus(); } } });
