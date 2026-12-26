@@ -320,6 +320,7 @@ body.nx-walk-open{overflow:hidden}
 .nx-wrow{display:flex;gap:7px;flex-wrap:wrap}
 .nx-wa{flex:1 1 calc(50% - 7px);text-align:left;background:#f1ffe612;color:#f1fff4;border:1px solid #c3f6d538;border-radius:16px;padding:11px 12px;min-height:50px;display:flex;align-items:center;gap:10px;font:inherit;font-size:14px;font-weight:750;cursor:pointer}
 .nx-wa::before{content:"";width:9px;height:9px;border:2px solid var(--nx-accent);border-radius:50%;flex:none}
+.nxg{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px;margin-top:10px}.nxc{display:flex;flex-direction:column;gap:5px;color:inherit;text-decoration:none;min-width:0}.nxc-im{position:relative;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:#1b3328;display:flex;align-items:center;justify-content:center}.nxc-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}.nxc-im i{position:absolute;right:6px;top:6px;font-style:normal;font-size:10px;color:#fff;background:rgba(0,0,0,.5);padding:1px 6px;border-radius:7px}.nxc-im span{font-size:40px;font-weight:800;color:#c3f6d555}.nxc b{font-size:14.5px;line-height:1.35;color:var(--nx-accent);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.nxc small{font-size:12px;color:#b3cfbd;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.nxc-ch{display:flex;gap:5px;flex-wrap:wrap}.nxc-ch em{font-style:normal;font-size:11.5px;font-weight:750;padding:2px 8px;border-radius:9px;background:#f1ffe614;color:#e4f5ea}.nxc-ch em.on{background:#c8ff6a2e;color:var(--nx-accent)}.nx-hot.sel span{background:var(--nx-accent)!important;color:#17391c!important}
 .nx-inl{margin-top:16px;padding:12px 14px 14px;border-radius:20px;background:#08170f99;border:1px solid #c3f6d52a}.nx-inl-h{margin:0 0 4px!important;font-size:13px!important}.nx-inl-h b{color:#f1fff4;font-size:15px}.nx-inl .ev:last-child{border-bottom:0}.nx-inl .nx-wa{width:100%}
 .nx-wa.strong{background:var(--nx-accent);color:#17391c}.nx-wa.strong::before{border-color:#17391c}
 .nx-ex{display:block;font-size:12px;color:#aac7b7;margin-top:14px;line-height:1.5}
@@ -1437,7 +1438,8 @@ function nxText() {
   r.querySelector(".nx-wtitle small").textContent = s.label + " · 개념 이미지"; r.querySelector(".nx-wtitle h1").textContent = s.title; r.querySelector(".nx-wtitle p").textContent = s.desc;
   const order = ["city", "exterior", "interior"], labels = ["{{name}} 도시", f.name + " 외관", f.name + " 내부"];
   r.querySelector(".nx-crumbs").innerHTML = order.map((v, i) => `<button class="nx-crumb ${W.stage === v ? "cur" : ""}" data-w="${v}" ${i > order.indexOf(W.stage) ? "disabled" : ""}>${labels[i]}</button>`).join('<span aria-hidden="true">›</span>');
-  r.querySelector(".nx-whots").innerHTML = s.hot.map(([t, a]) => `<button class="nx-hot" data-w="${a}"><span>${esc(t)}</span><i></i></button>`).join("");
+  const hsel = W.stage === "interior" && YAHO ? (W.sel || (f.rooms.every(x => NX_INLINE[x[1]]) ? f.rooms[0][1] : "")) : "";
+  r.querySelector(".nx-whots").innerHTML = s.hot.map(([t, a]) => `<button class="nx-hot${a === hsel ? " sel" : ""}" data-w="${a}" ${a === hsel ? 'aria-pressed="true"' : ""}><span>${esc(t)}</span><i></i></button>`).join("");
   nxHot(); nxPanel();
 }
 // 2026-12-26: 공간 안에서 버튼을 누르면 화면을 바꾸지 않고 바로 아래에 목록을 보여 줌 (행사·도서관 프로그램)
@@ -1453,10 +1455,21 @@ function nxInlineHtml(a) {
   const all = `<button class="nx-wa strong" data-w="go:${a}" style="margin-top:12px">${esc(m.t)} 전체 보기${m.list.length ? ` (${m.list.length}개)` : ""}</button>`;
   if (!EVENTS) return `<div class="nx-inl" id="nxInl"><p class="nx-inl-h">행사 정보를 불러오는 중이에요. 잠시 뒤 다시 눌러 주세요.</p>${all}</div>`;
   if (!m.list.length) return `<div class="nx-inl" id="nxInl"><p class="nx-inl-h">지금 열린 ${esc(m.t)} 정보가 없어요.</p>${all}</div>`;
-  return `<div class="nx-inl" id="nxInl"><p class="nx-inl-h"><b>${esc(m.t)}</b> · ${esc(m.sub)}</p><div class="nx-inl-list">${m.list.slice(0, 6).map(m.row).join("")}</div>${all}</div>`;
+  return `<div class="nx-inl" id="nxInl"><p class="nx-inl-h"><b>${esc(m.t)}</b> · ${esc(m.sub)}</p><div class="nxg">${m.list.slice(0, 8).map(nxEvCard).join("")}</div>${all}</div>`;
+}
+// 두 칸 카드: 위에 포스터, 아래에 제목·날짜·장소
+function nxEvCard(e) {
+  const lib = e.src === "lib", t = isoToday();
+  const when = lib ? (e.start ? (e.start === e.end || !e.end ? md(e.start) : `${md(e.start)} ~ ${md(e.end)}`) : "") : (e.start === e.end ? mdw(e.start) : `${md(e.start)} ~ ${md(e.end)}`);
+  const place = lib ? e.lib : e.place;
+  const chip = lib ? `<em class="${e.status === "접수중" ? "on" : ""}">${e.status === "접수중" ? "접수 중" : "접수 예정"}</em>`
+    : `${e.free ? `<em class="on">무료</em>` : ""}<em>${e.start <= t ? "진행 중" : ddayText(dday(e.start))}</em>`;
+  const im = e.img && /^https:\/\//.test(e.img) ? `<img src="${esc(e.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><i>${lib ? "도서관" : "용인시청"}</i>` : `<span>${esc((e.title || "")[0] || "")}</span>`;
+  return `<a class="nxc" href="${esc(safeUrl(e.link))}" target="_blank" rel="noopener" onclick='evOpen({src:"${lib ? "lib" : "city"}"})'><div class="nxc-im">${im}</div><b>${esc(e.title)}</b><small>${esc([when, place].filter(Boolean).join(" · "))}</small><div class="nxc-ch">${chip}</div></a>`;
 }
 function nxInline(a) {
   const W = NXW; W.sel = a; trackEvent("NX-공간목록-" + a); nxPanel();
+  W.root.querySelectorAll(".nx-hot").forEach(b => { const on = b.dataset.w === a; b.classList.toggle("sel", on); on ? b.setAttribute("aria-pressed", "true") : b.removeAttribute("aria-pressed"); });
   const el = document.getElementById("nxInl"); if (el) el.scrollIntoView({ behavior: nxReduce() ? "auto" : "smooth", block: "start" });
 }
 function nxPanel() {
@@ -1465,6 +1478,8 @@ function nxPanel() {
   if (W.stage === "city") h = `<h2>어느 공간으로 갈까요?</h2><div class="nx-dests">${Object.entries(NX_FAC).map(([k, v]) => `<button class="nx-dest" data-w="open:${k}"><img src="${NXI(v.ext)}" alt="" loading="lazy"><b>${v.name}</b></button>`).join("")}</div><small class="nx-ex">그림은 예시예요. 안에 나오는 정보는 실제 기관 자료예요.</small>`;
   else if (W.stage === "exterior") h = `<h2>${f.name} 입구</h2><p>안으로 들어가거나 필요한 정보를 바로 열 수 있어요.</p><div class="nx-wrow">${act(f.name + " 안으로 들어가기", "interior", 1)}${f.rooms.map(r => act(r[0], r[1])).join("")}</div>
       ${f.more.length ? `<p style="margin-top:14px">같은 곳의 다른 메뉴</p><div class="nx-wrow">${f.more.map(([l, r]) => act(l, "go:" + r)).join("")}</div>` : ""}${W.fac === "hospital" ? nxErRow() : ""}`;
+  else if (YAHO && f.rooms.every(r => NX_INLINE[r[1]])) { const sel = W.sel || f.rooms[0][1];   // 용인: 글자 버튼 없이 그림 위 버튼으로 고르고 바로 아래 목록
+    h = `<h2>${f.name} 안</h2><p>그림 위 버튼(${f.rooms.map(r => esc(r[0])).join(" · ")})을 누르면 아래 목록이 바뀌어요.</p>${nxInlineHtml(sel)}`; }
   else h = `<h2>${f.name} 안에서 고르세요</h2><p>${esc(f.desc)}</p><div class="nx-wrow">${f.rooms.map((r, i) => act(r[0], r[1], W.sel ? r[1] === W.sel : i === 0)).join("")}</div>${W.sel ? nxInlineHtml(W.sel) : ""}${W.fac === "hospital" ? nxErRow() : ""}<small class="nx-ex">움직이는 3D 모델이 아닌 이미지 기반 개념 공간이에요. 누르면 실제 기관 자료 화면이 열려요.</small>`;
   W.panel.innerHTML = h;
 }
