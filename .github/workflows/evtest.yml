@@ -10,6 +10,13 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: |
+          python3 -c "
+          import yongin_events as y,re,json
+          d=json.load(open('data/yongin/events.json'))
+          for e in d['city'][:2]:
+            h=y.get(y.CITY_VIEW,{'q_showIdx':e['id']})
+            for m in re.finditer(r'<img[^>]+>',h): print('IMG',m.group(0)[:220])
+          "
           mkdir -p output && cp data/yongin/events.json output/ 2>/dev/null || true
           python -u yongin_events.py 2>&1 | tail -8
           python3 -c "
