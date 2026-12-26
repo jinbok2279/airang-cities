@@ -320,6 +320,7 @@ body.nx-walk-open{overflow:hidden}
 .nx-wrow{display:flex;gap:7px;flex-wrap:wrap}
 .nx-wa{flex:1 1 calc(50% - 7px);text-align:left;background:#f1ffe612;color:#f1fff4;border:1px solid #c3f6d538;border-radius:16px;padding:11px 12px;min-height:50px;display:flex;align-items:center;gap:10px;font:inherit;font-size:14px;font-weight:750;cursor:pointer}
 .nx-wa::before{content:"";width:9px;height:9px;border:2px solid var(--nx-accent);border-radius:50%;flex:none}
+.nxcat{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:10px -2px 4px;padding:2px}.nxcat button{flex:0 0 auto;height:34px;padding:0 13px;border-radius:17px;border:1px solid #c3f6d538;background:#f1ffe60d;color:#e4f5ea;font:inherit;font-size:13px;font-weight:750;cursor:pointer}.nxcat button small{opacity:.7;font-size:11.5px}.nxcat button.on{background:var(--nx-accent);color:#17391c;border-color:transparent}
 .nxg{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px;margin-top:10px}.nxc{display:flex;flex-direction:column;gap:5px;color:inherit;text-decoration:none;min-width:0}.nxc-im{position:relative;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:#1b3328;display:flex;align-items:center;justify-content:center}.nxc-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}.nxc-im i{position:absolute;right:6px;top:6px;font-style:normal;font-size:10px;color:#fff;background:rgba(0,0,0,.5);padding:1px 6px;border-radius:7px}.nxc-im span{font-size:40px;font-weight:800;color:#c3f6d555}.nxc b{font-size:14.5px;line-height:1.35;color:var(--nx-accent);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.nxc small{font-size:12px;color:#b3cfbd;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.nxc-ch{display:flex;gap:5px;flex-wrap:wrap}.nxc-ch em{font-style:normal;font-size:11.5px;font-weight:750;padding:2px 8px;border-radius:9px;background:#f1ffe614;color:#e4f5ea}.nxc-ch em.on{background:#c8ff6a2e;color:var(--nx-accent)}.nx-hot.sel span{background:var(--nx-accent)!important;color:#17391c!important}
 .nx-inl{margin-top:16px;padding:12px 14px 14px;border-radius:20px;background:#08170f99;border:1px solid #c3f6d52a}.nx-inl-h{margin:0 0 4px!important;font-size:13px!important}.nx-inl-h b{color:#f1fff4;font-size:15px}.nx-inl .ev:last-child{border-bottom:0}.nx-inl .nx-wa{width:100%}
 .nx-wa.strong{background:var(--nx-accent);color:#17391c}.nx-wa.strong::before{border-color:#17391c}
@@ -934,7 +935,8 @@ function viewPlay() {
   const tile = (bg, inner) => `<div style="flex:1;height:116px;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:${bg};color:#0d1b19;font-size:12px;font-weight:800;text-align:center;padding:6px">${inner}</div>`;
   const img = (f, px) => `<img src="assets/nx/${f}.webp" alt="" width="${px}" height="${px}" loading="lazy" decoding="async" style="width:${px}px;height:${px}px;filter:drop-shadow(0 6px 10px #0004)">`;
   const card = x => { const k = plKey(x), on = saves.includes(k), d = km(x);
-    const map = `https://map.naver.com/p/search/${encodeURIComponent((x.a || `{{name}} ${x.d || ""}`) + " " + x.n)}`;
+    // 2026-12-26: 주소가 아니라 이름으로 찾고, 그 자리 근처를 먼저 보이게 (같은 이름 지점이 여럿이어도 맞는 곳)
+    const map = x.x && x.y ? `https://map.naver.com/p/search/${encodeURIComponent(x.n)}?c=${+x.x},${+x.y},15,0,0,0,dh` : `https://map.naver.com/p/search/${encodeURIComponent(x.n + " " + (x.d || x.g || "{{name}}"))}`;
     // 2026-12-26: 두 칸씩 (회장님 의견) — 사진(또는 종류 그림) 위, 이름·종류·꼬리표 아래
     const H = 128, lab = t => `<span style="position:absolute;left:6px;bottom:6px;font-size:10px;font-weight:700;color:#fff;background:#0009;padding:2px 6px;border-radius:8px;max-width:calc(100% - 12px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${t}</span>`;
     const cover = !x.img && x.gid ? `<div data-gid="${esc(x.gid)}" style="height:${H}px;position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(150deg,${c1},${c2})">${img(art, 56)}</div>`
@@ -943,7 +945,7 @@ function viewPlay() {
     const chip = (t, strong) => `<span style="display:inline-flex;align-items:center;height:22px;padding:0 7px;border-radius:11px;background:#ffffff10;font-size:11px;font-weight:700;white-space:nowrap;color:${strong ? "var(--mint-ink)" : "var(--ink)"}">${t}</span>`;
     const chips = [chip(x.i ? "🏠 실내" : "☀️ 실외"), x.w ? chip("💦") : "", chip("📍 " + esc(x.d || x.g || "{{name}}")), d ? chip(d, true) : ""].join("");
     return `<article style="min-width:0">
-      <div style="position:relative;border-radius:18px;overflow:hidden">${cover}
+      <div style="position:relative;border-radius:18px;overflow:hidden"><a href="${map}" target="_blank" rel="noopener" onclick="trackEvent('놀곳-사진')" aria-label="${esc(x.n)} 지도에서 보기" style="display:block;color:inherit">${cover}</a>
         <button onclick="plSave(${esc(JSON.stringify(k))})" aria-pressed="${on}" aria-label="${on ? "저장 빼기" : "저장하기"}" style="position:absolute;right:6px;top:6px;width:34px;height:34px;display:grid;place-items:center;border-radius:12px;border:0;background:#0007;font-size:16px;cursor:pointer">${on ? "🔖" : "🏷️"}</button></div>
       <a href="${map}" target="_blank" rel="noopener" onclick="trackEvent('놀곳-길찾기')" style="display:block;color:inherit;text-decoration:none">
         <b style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;line-height:1.35;letter-spacing:-.3px;margin-top:9px">${esc(x.n)}</b>
@@ -1415,6 +1417,7 @@ function nxBuild() {
     if (a.startsWith("open:")) { NXW.fac = a.slice(5); const i = new Image(); i.src = NXI(NX_FAC[NXW.fac].int); nxChange("exterior"); return; }
     if (["city", "exterior", "interior"].includes(a)) { nxChange(a); return; }
     if (a.startsWith("go:")) { nxRun(a.slice(3)); return; }
+    if (a.startsWith("cat:")) { NXW.cat = a.slice(4); trackEvent("NX-분류-" + (NXW.cat || "전체")); nxPanel(); return; }
     if (NXW.stage === "interior" && YAHO && NX_INLINE[a]) { nxInline(a); return; }
     nxRun(a);
   });
@@ -1450,12 +1453,28 @@ const NX_INLINE = {
   evcity: () => ({ t: "공연·축제", sub: "{{name}} 공연·축제 · 기관 자료", list: cityEvents().filter(e => !NX_SHOW.test(e.title)), row: cityRow }),
   evshow: () => { const l = cityEvents().filter(e => NX_SHOW.test(e.title)); return { t: "전시·행사", sub: l.length ? "{{name}} 전시 · 기관 자료" : "지금 모인 전시가 없어서 행사 전체를 보여 드려요", list: l.length ? l : cityEvents(), row: cityRow }; },
 };
+// 공연·축제·체험 안에서 한 번 더 나누기 (제목·대상 글자로 분류, 한 행사가 두 곳에 들어갈 수 있음)
+const NX_CAT = {
+  city: [["어린이·가족", /공연놀이터|어린이|유아|키즈|가족/], ["뮤지컬·연극", /뮤지컬|연극|인형극|아동극|극단|그림자극/], ["음악·콘서트", /음악|콘서트|오케스트라|합창|클래식|국악|밴드|리사이틀|피아노|심포니/], ["마술·과학", /마술|마법|과학|매직쇼/], ["전시", /전시|展|박람|특별전|기획전/], ["축제·행사", /축제|페스티벌|마켓|대회|행사/]],
+  lib: [["유아", /유아|영유아|미취학|[4-7]세|어린이집|유치원/], ["초등", /초등|초[1-6]|어린이/], ["가족", /가족|부모|엄마|아빠/], ["청소년·성인", /청소년|중등|고등|성인|어르신/]],
+};
+function nxCats(m) {
+  const kind = m.list[0] && m.list[0].src === "lib" ? "lib" : "city";
+  const txt = e => (e.title || "") + " " + (e.target || "");
+  const cats = NX_CAT[kind].map(([n, re]) => [n, m.list.filter(e => re.test(txt(e)))]).filter(([, l]) => l.length);
+  const free = m.list.filter(e => e.free); if (kind === "city" && free.length && free.length < m.list.length) cats.push(["무료", free]);
+  return cats;
+}
 function nxInlineHtml(a) {
-  const m = NX_INLINE[a] && NX_INLINE[a](); if (!m) return "";
+  let m = NX_INLINE[a] && NX_INLINE[a](); if (!m) return "";
+  let chips = "";
+  if (EVENTS && m.list.length > 2) { const cats = nxCats(m), cur = NXW.cat && cats.find(c => c[0] === NXW.cat) ? NXW.cat : "";
+    if (cats.length) { chips = `<div class="nxcat">${[["전체", m.list], ...cats].map(([n, l]) => `<button class="${(n === "전체" ? !cur : n === cur) ? "on" : ""}" data-w="cat:${esc(n === "전체" ? "" : n)}">${esc(n)} <small>${l.length}</small></button>`).join("")}</div>`;
+      if (cur) m = { ...m, list: cats.find(c => c[0] === cur)[1] }; } }
   const all = `<button class="nx-wa strong" data-w="go:${a}" style="margin-top:12px">${esc(m.t)} 전체 보기${m.list.length ? ` (${m.list.length}개)` : ""}</button>`;
   if (!EVENTS) return `<div class="nx-inl" id="nxInl"><p class="nx-inl-h">행사 정보를 불러오는 중이에요. 잠시 뒤 다시 눌러 주세요.</p>${all}</div>`;
   if (!m.list.length) return `<div class="nx-inl" id="nxInl"><p class="nx-inl-h">지금 열린 ${esc(m.t)} 정보가 없어요.</p>${all}</div>`;
-  return `<div class="nx-inl" id="nxInl"><p class="nx-inl-h"><b>${esc(m.t)}</b> · ${esc(m.sub)}</p><div class="nxg">${m.list.slice(0, 8).map(nxEvCard).join("")}</div>${all}</div>`;
+  return `<div class="nx-inl" id="nxInl"><p class="nx-inl-h"><b>${esc(m.t)}</b> · ${esc(m.sub)}</p>${chips}<div class="nxg">${m.list.slice(0, 8).map(nxEvCard).join("")}</div>${all}</div>`;
 }
 // 두 칸 카드: 위에 포스터, 아래에 제목·날짜·장소
 function nxEvCard(e) {
@@ -1468,7 +1487,7 @@ function nxEvCard(e) {
   return `<a class="nxc" href="${esc(safeUrl(e.link))}" target="_blank" rel="noopener" onclick='evOpen({src:"${lib ? "lib" : "city"}"})'><div class="nxc-im">${im}</div><b>${esc(e.title)}</b><small>${esc([when, place].filter(Boolean).join(" · "))}</small><div class="nxc-ch">${chip}</div></a>`;
 }
 function nxInline(a) {
-  const W = NXW; W.sel = a; trackEvent("NX-공간목록-" + a); nxPanel();
+  const W = NXW; W.sel = a; W.cat = ""; trackEvent("NX-공간목록-" + a); nxPanel();
   W.root.querySelectorAll(".nx-hot").forEach(b => { const on = b.dataset.w === a; b.classList.toggle("sel", on); on ? b.setAttribute("aria-pressed", "true") : b.removeAttribute("aria-pressed"); });
   const el = document.getElementById("nxInl"); if (el) el.scrollIntoView({ behavior: nxReduce() ? "auto" : "smooth", block: "start" });
 }
@@ -1484,7 +1503,7 @@ function nxPanel() {
   W.panel.innerHTML = h;
 }
 function nxChange(next) {
-  const W = NXW; if (W.moving) return; const prev = W.stage; W.stage = next; W.sel = null;
+  const W = NXW; if (W.moving) return; const prev = W.stage; W.stage = next; W.sel = null; W.cat = "";
   const n = ++W.seq, old = W.imgs[W.layer], other = W.imgs[1 - W.layer], tg = nxScn(next);
   if (nxReduce()) { old.src = NXI(tg.img); nxText(); return; }
   W.moving = true; W.root.classList.add("moving");
