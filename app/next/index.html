@@ -936,7 +936,7 @@ function viewPlay() {
   const img = (f, px) => `<img src="assets/nx/${f}.webp" alt="" width="${px}" height="${px}" loading="lazy" decoding="async" style="width:${px}px;height:${px}px;filter:drop-shadow(0 6px 10px #0004)">`;
   const card = x => { const k = plKey(x), on = saves.includes(k), d = km(x);
     // 2026-12-26: 주소가 아니라 이름으로 찾고, 그 자리 근처를 먼저 보이게 (같은 이름 지점이 여럿이어도 맞는 곳)
-    const map = x.x && x.y ? `https://map.naver.com/p/search/${encodeURIComponent(x.n)}?c=${+x.x},${+x.y},15,0,0,0,dh` : `https://map.naver.com/p/search/${encodeURIComponent(x.n + " " + (x.d || x.g || "{{name}}"))}`;
+    const map = x.x && x.y ? `https://map.naver.com/p/search/${encodeURIComponent(x.n)}?c=${(+x.x * 20037508.34 / 180).toFixed(1)},${(Math.log(Math.tan((90 + +x.y) * Math.PI / 360)) * 20037508.34 / Math.PI).toFixed(1)},15,0,0,0,dh` : `https://map.naver.com/p/search/${encodeURIComponent(x.n + " " + (x.d || x.g || "{{name}}"))}`;
     // 2026-12-26: 두 칸씩 (회장님 의견) — 사진(또는 종류 그림) 위, 이름·종류·꼬리표 아래
     const H = 128, lab = t => `<span style="position:absolute;left:6px;bottom:6px;font-size:10px;font-weight:700;color:#fff;background:#0009;padding:2px 6px;border-radius:8px;max-width:calc(100% - 12px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${t}</span>`;
     const cover = !x.img && x.gid ? `<div data-gid="${esc(x.gid)}" style="height:${H}px;position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(150deg,${c1},${c2})">${img(art, 56)}</div>`
