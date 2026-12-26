@@ -904,7 +904,7 @@ function plMini(x) {   // 오픈스트리트맵 그림 조각 3×2장으로 만�
   return `<a href="${esc(plNaver(x))}" target="_blank" rel="noopener" onclick="trackEvent('놀곳-작은지도')" aria-label="네이버 지도에서 크게 보기" style="display:block;position:relative;height:170px;border-radius:16px;overflow:hidden;background:#dfe7e3;margin-top:14px">
     <div style="position:absolute;left:50%;top:50%;width:0;height:0"><div style="position:absolute;left:${-ox}px;top:${-oy}px;width:${W * 4}px;height:${W * 3}px">${t}</div></div>
     <span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);font-size:30px;line-height:1;filter:drop-shadow(0 3px 4px #0007)">📍</span>
-    <span style="position:absolute;right:6px;bottom:6px;font-size:10px;background:#fffd;color:#333;padding:1px 6px;border-radius:6px">© OpenStreetMap</span>
+    <span style="position:absolute;z-index:2;right:6px;bottom:6px;font-size:10px;font-weight:700;background:#fff;color:#222;padding:1px 6px;border-radius:6px">© OpenStreetMap</span>
     <span style="position:absolute;left:8px;top:8px;font-size:12px;font-weight:800;background:#0b1616e6;color:#fff;padding:4px 9px;border-radius:9px">눌러서 네이버 지도로 ›</span></a>`;
 }
 function plInfo(k) {
