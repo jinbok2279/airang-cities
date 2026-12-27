@@ -8,3 +8,5 @@
 | 12-26 00:10 | hospitals.yml 실패 → 실패한 부분만 다시 실행 (https://github.com/jinbok2279/airang-cities/actions/runs/51747209557) |
 | 12-26 18:02 | childcare.yml 실패 → 실패한 부분만 다시 실행 (https://github.com/jinbok2279/airang-cities/actions/runs/51875219159) |
 | 12-27 05:25 | hospitals.yml 실패 → 실패한 부분만 다시 실행 (https://github.com/jinbok2279/airang-cities/actions/runs/51921584810) |
+| 12-27 15:31 | brief-voice.yml 실패 → 실패한 부분만 다시 실행 (https://github.com/jinbok2279/airang-cities/actions/runs/52027600622) |
+| 12-27 15:31 | alio.yml 실패 → 실패한 부분만 다시 실행 (https://github.com/jinbok2279/airang-cities/actions/runs/52035215013) |
