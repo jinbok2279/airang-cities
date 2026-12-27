@@ -11,3 +11,4 @@
 | 12-27 15:31 | brief-voice.yml 실패 → 실패한 부분만 다시 실행 (https://github.com/jinbok2279/airang-cities/actions/runs/52027600622) |
 | 12-27 15:31 | alio.yml 실패 → 실패한 부분만 다시 실행 (https://github.com/jinbok2279/airang-cities/actions/runs/52035215013) |
 | 12-27 22:57 | hospitals.yml 실패 → 실패한 부분만 다시 실행 (https://github.com/jinbok2279/airang-cities/actions/runs/52048336622) |
+| 12-28 08:14 | 오늘의 브리핑 93/93곳이 오늘 것이 아님 → 브리핑 다시 실행 |
