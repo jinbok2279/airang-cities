@@ -16,7 +16,10 @@
 <link rel="icon" href="icon-192.png?v=59">
 <link rel="apple-touch-icon" href="icon-192.png?v=59">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- 2026-12-27 속도: 글꼴이 화면 그리기를 막지 않게 (받는 동안 기본 글꼴) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap"></noscript>
 <style>
 :root{
   --ink:#141A2E;--muted:#5C6478;--line:#EEF0F6;--ground:#EEF1F8;
@@ -511,7 +514,7 @@ if (!/^next\d*\./.test(location.hostname)) { const g = document.createElement("s
 </head>
 <body>
 <div class="bg"></div>
-<div class="topscape" id="topscape" hidden><div><img src="assets/hero-{{key}}-800.webp" srcset="assets/hero-{{key}}-800.webp 800w, assets/hero-{{key}}.webp 1200w" sizes="(max-width:560px) 100vw, 524px" width="1200" height="500" alt="" decoding="async"></div></div>
+<div class="topscape" id="topscape" hidden><div><img loading="lazy" src="assets/hero-{{key}}-800.webp" srcset="assets/hero-{{key}}-800.webp 800w, assets/hero-{{key}}.webp 1200w" sizes="(max-width:560px) 100vw, 524px" width="1200" height="500" alt="" decoding="async"></div></div>
 <main class="wrap" id="view"><div class="loading">불러오는 중…</div></main>
 
 {{#if next}}
@@ -959,12 +962,14 @@ const YAHO = true;   // 2026-12-26: 93곳 모두 (용인에서 먼저 써 보고
 { const f = () => { const b = document.querySelector('.nx-nav button[data-t="play"]'); if (!YAHO && b) { b.remove(); document.querySelector(".nx-nav").style.gridTemplateColumns = "repeat(3,1fr)"; } }; f(); document.addEventListener("DOMContentLoaded", f); }   // 2026-12-26: 아이랑 야호는 용인에서 먼저 시험 (회장님) — 다른 도시는 메뉴·말로 묻기에서 숨김
 // 2026-12-26: 구글 지도 장소 사진 — 화면에 보이는 카드만, 우리 서버(/api/gphoto)를 거쳐 받음 (하루 상한 넘으면 그림 그대로). 사진은 저장하지 않음.
 let plGOff = false;
+const plGMem = {};
 function plGphoto() {
   if (plGOff || !("IntersectionObserver" in window)) return;
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return; const el = e.target; io.unobserve(el);
     if (plGOff) return;
-    fetch("/api/gphoto?id=" + encodeURIComponent(el.dataset.gid)).then(r => { if (r.status === 429 || r.status === 503) plGOff = true; return r.ok ? r.json() : null; }).then(d => {
+    const gid = el.dataset.gid;   // 2026-12-27: 같은 장소 사진은 앱을 열어 둔 동안 한 번만 부름 (메모리에만, 저장 안 함) — 하루 상한 아끼기
+    (plGMem[gid] = plGMem[gid] || fetch("/api/gphoto?id=" + encodeURIComponent(gid)).then(r => { if (r.status === 429 || r.status === 503) plGOff = true; return r.ok ? r.json() : null; }).catch(() => null)).then(d => {
       if (!d || !d.u) return;
       const by = (d.by || [])[0];
       el.style.background = "#ffffff10";
@@ -1257,7 +1262,8 @@ function nxScene(opt = {}) {
     return `<button class="nx-pin ${ln.hot ? "hot" : ""}" data-x="${f.city[0]}" data-y="${f.city[1]}" onclick="nxOpen('${k}')" aria-label="${f.name}${ln.t ? " · " + esc(ln.t) : ""} — 공간으로 가기"><span><b>${f.name}</b>${ln.t ? `<em>${esc(ln.t)}</em>` : ""}</span><i></i></button>`; }).join("");
   if (wx === "rain" || wx === "snow") requestAnimationFrame(() => nxFx(wx));
   return `<section class="nx-scene tod-${tod} wx-${wx}${nxHasTod(tod) ? "" : " tf-" + tod}">
-    <img class="nx-scene-img" src="${NXI(ci + "-900")}" srcset="${NXI(ci + "-900")} 900w, ${NXI(ci)} 1448w" sizes="(max-width:560px) 100vw, 560px" alt="{{name}} 예시 그림 (${{ day: "낮", dusk: "저녁", night: "밤" }[tod]})" width="1448" height="1086" fetchpriority="high" decoding="async" onload="this.classList.add('ok');nxPins()" onerror="this.classList.add('bad');nxPins()">${wx === "rain" || wx === "snow" ? `<canvas class="nx-fx" aria-hidden="true"></canvas>` : ""}
+    ${"" /* 2026-12-27 속도: sizes 60vw → 휴대폰(3배 화면)도 900px 그림(191KB)을 고름. 1448px 원본(450KB 안팎)은 넓은 화면만 */}
+    <img class="nx-scene-img" src="${NXI(ci + "-900")}" srcset="${NXI(ci + "-900")} 900w, ${NXI(ci)} 1448w" sizes="(max-width:560px) 60vw, 560px" alt="{{name}} 예시 그림 (${{ day: "낮", dusk: "저녁", night: "밤" }[tod]})" width="1448" height="1086" fetchpriority="high" decoding="async" onload="this.classList.add('ok');nxPins()" onerror="this.classList.add('bad');nxPins()">${wx === "rain" || wx === "snow" ? `<canvas class="nx-fx" aria-hidden="true"></canvas>` : ""}
     ${nxWx()}${nxTry("t", ["day", "dusk", "night"]) || nxTry("wx", ["clear", "cloud", "rain", "snow"]) ? `<div class="nx-demo">연출 미리보기: ${{ day: "낮", dusk: "저녁", night: "밤" }[tod]}·${{ clear: "맑음", cloud: "흐림", rain: "비", snow: "눈" }[wx]} / 실제 예보: ${esc((((nxBriefNums() || {}).nums) || {}).sky || "정보 없음")}</div>` : ""}<div class="nx-scene-head"><div class="nx-eye"><span class="nx-dot"></span>${opt.eye || ""}</div><h1>${opt.title || ""}</h1><p class="nx-sub">${opt.sub || ""}</p></div>
     <div class="nx-pins">${pins}</div>
     <div class="nx-scene-foot"><span class="nx-note">그림은 예시 · 정보는 실제 자료${wx !== "clear" ? " · 날씨 예보 기준" : ""}</span><button class="nx-launch" onclick="nxOpen()">공간 탐색</button></div></section>`;
@@ -3761,7 +3767,7 @@ const NEWS = [
 ];
 function newsDate(d) { const [y, m, dd] = d.split("-").map(Number); return `${m}월 ${dd}일`; }
 // 새 버전으로 바뀐 걸 홈 맨 위에 한 번 알려 줌 (닫거나 소식을 보면 사라짐)
-const APP_VER = "1.0.95";
+const APP_VER = "1.0.96";
 let UPDATED_FROM = null;
 const IS_NEW_PHONE = !store("edu.appVer");   // 이 휴대폰에서 처음 열었는지 (예전에 쓴 적 있으면 앱 버전이 남아 있음)
 (function () { const last = store("edu.appVer"); if (last && last !== APP_VER) UPDATED_FROM = last; if (!last) store("edu.appVer", APP_VER); })();

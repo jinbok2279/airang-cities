@@ -23,13 +23,19 @@ self.addEventListener("activate", (e) => {
 });
 
 // 인터넷 먼저, 안 되면 마지막 저장본
+// 2026-12-27 속도: 신호가 약해 3초 넘게 답이 없으면, 저장본이 있을 때 그걸 먼저 보여 줌 (새 답은 뒤에서 받아 다음에 씀). 저장본이 없으면 끝까지 기다림
 function networkFirst(req) {
-  return fetch(req)
-    .then((res) => {
-      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
-      return res;
-    })
-    .catch(() => caches.match(req, { ignoreSearch: true }));
+  const net = fetch(req).then((res) => {
+    if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
+    return res;
+  });
+  return new Promise((resolve) => {
+    let done = false;
+    const finish = (r) => { if (!done && r) { done = true; resolve(r); } };
+    const t = setTimeout(() => caches.match(req, { ignoreSearch: true }).then(finish), 3000);
+    net.then((r) => { clearTimeout(t); finish(r); })
+      .catch(() => caches.match(req, { ignoreSearch: true }).then((h) => { clearTimeout(t); if (!done) { done = true; resolve(h || Response.error()); } }));
+  });
 }
 
 self.addEventListener("fetch", (e) => {
