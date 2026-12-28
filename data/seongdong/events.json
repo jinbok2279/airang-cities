@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-28 06:51:52",
+ "updated_at": "2026-12-29 06:45:58",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -33,21 +33,6 @@
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=0f77dbb41066453a9cf39fabf0b69b95&thumb=Y"
   },
   {
-   "id": "S8f5dfd264e",
-   "title": "[성동문화재단] 성동구민대학 겨울학기 수강생 모집",
-   "start": "2026-11-30",
-   "end": "2027-02-20",
-   "place": "성동구민대학",
-   "time": "강좌별 상이",
-   "grade": "강좌별 상이",
-   "price": "강좌별 상이",
-   "free": false,
-   "kind": "교육/체험",
-   "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160581&menuNo=200011",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=1787fd1b06c64884829839895a8442f2&thumb=Y"
-  },
-  {
    "id": "Sad27db98e3",
    "title": "[성동문화재단] 다락(樂)옥수 「문화, 곁으로 오다」 LP 싸롱 시즌3-노래와 삶의 역학 : 생명을 살리는 노래들",
    "start": "2026-12-29",
@@ -61,6 +46,21 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160579&menuNo=200011",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=891d3bb80acc47d38f1507dcd0ef145c&thumb=Y"
+  },
+  {
+   "id": "S8f5dfd264e",
+   "title": "[성동문화재단] 성동구민대학 겨울학기 수강생 모집",
+   "start": "2026-11-30",
+   "end": "2027-02-20",
+   "place": "성동구민대학",
+   "time": "강좌별 상이",
+   "grade": "강좌별 상이",
+   "price": "강좌별 상이",
+   "free": false,
+   "kind": "교육/체험",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160581&menuNo=200011",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=1787fd1b06c64884829839895a8442f2&thumb=Y"
   },
   {
    "id": "KPF306325",
@@ -149,7 +149,7 @@
    "end": "2026-12-29",
    "period": "",
    "applyStart": "2026-11-25",
-   "applyEnd": "2026-12-28",
+   "applyEnd": "2026-12-29",
    "apply": "",
    "count": "",
    "status": "접수중",
@@ -185,10 +185,10 @@
    "lib": "서울특별시 성동구 무수막18길 1 금호2,3가동주민센터 4층 (금호동2가)",
    "target": "유아",
    "place": "서울특별시 성동구 무수막18길 1 금호2,3가동주민센터 4층 (금호동2가)",
-   "start": "2026-12-27",
+   "start": "2026-12-28",
    "end": "2027-01-04",
    "period": "",
-   "applyStart": "2026-12-27",
+   "applyStart": "2026-12-28",
    "applyEnd": "2027-01-04",
    "apply": "",
    "count": "",
@@ -205,10 +205,10 @@
    "lib": "서울특별시 성동구 뚝섬로3길 18 성수1가1동주민센터 1층 (성수동1가)",
    "target": "유아",
    "place": "서울특별시 성동구 뚝섬로3길 18 성수1가1동주민센터 1층 (성수동1가)",
-   "start": "2026-12-27",
+   "start": "2026-12-28",
    "end": "2027-01-04",
    "period": "",
-   "applyStart": "2026-12-27",
+   "applyStart": "2026-12-28",
    "applyEnd": "2027-01-04",
    "apply": "",
    "count": "",
@@ -622,26 +622,6 @@
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=e96dc05c1f0743608cb18f5b7d23d6ff&thumb=Y"
   },
   {
-   "id": "RS261118164457493480",
-   "title": "서울숲, 정원이 즐겁다(겨울 나무)",
-   "lib": "서울숲 군마상",
-   "target": "성인",
-   "place": "서울숲 군마상",
-   "start": "2026-11-20",
-   "end": "2026-12-29",
-   "period": "",
-   "applyStart": "2026-11-25",
-   "applyEnd": "2026-12-28",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": true,
-   "src": "yeyak",
-   "kind": "자연/과학",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261118164457493480"
-  },
-  {
    "id": "RS261222091722101764",
    "title": "서울숲, 휴휴산방(1월 위빙직조)",
    "lib": "서울숲 생태학습장",
@@ -726,5 +706,8 @@
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160341&menuNo=200008",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=6f5a227ef95c4bbdada5e3a8174d20c9&thumb=Y"
   }
+ ],
+ "miss": [
+  "한국관광공사"
  ]
 }
