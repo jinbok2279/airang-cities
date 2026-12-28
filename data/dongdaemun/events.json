@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-28 06:59:49",
+ "updated_at": "2026-12-29 06:56:17",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -25,10 +25,10 @@
    "lib": "서울특별시 동대문구 약령시로7길 19 동대문구육아종합지원센터 제기점 2층",
    "target": "유아",
    "place": "서울특별시 동대문구 약령시로7길 19 동대문구육아종합지원센터 제기점 2층",
-   "start": "2026-12-27",
+   "start": "2026-12-28",
    "end": "2027-01-04",
    "period": "",
-   "applyStart": "2026-12-27",
+   "applyStart": "2026-12-28",
    "applyEnd": "2027-01-04",
    "apply": "",
    "count": "",
@@ -45,10 +45,10 @@
    "lib": "서울특별시 동대문구 답십리로 130 309동 커뮤니티센터 내 (답십리동, 래미안위브)",
    "target": "유아",
    "place": "서울특별시 동대문구 답십리로 130 309동 커뮤니티센터 내 (답십리동, 래미안위브)",
-   "start": "2026-12-27",
+   "start": "2026-12-28",
    "end": "2027-01-04",
    "period": "",
-   "applyStart": "2026-12-27",
+   "applyStart": "2026-12-28",
    "applyEnd": "2027-01-04",
    "apply": "",
    "count": "",
@@ -65,10 +65,10 @@
    "lib": "서울특별시 동대문구 답십리로66길 3 서울형 키즈카페 장안1동점 (장안동)",
    "target": "유아",
    "place": "서울특별시 동대문구 답십리로66길 3 서울형 키즈카페 장안1동점 (장안동)",
-   "start": "2026-12-27",
+   "start": "2026-12-28",
    "end": "2027-01-04",
    "period": "",
-   "applyStart": "2026-12-27",
+   "applyStart": "2026-12-28",
    "applyEnd": "2027-01-04",
    "apply": "",
    "count": "",
@@ -85,10 +85,10 @@
    "lib": "서울특별시 동대문구 회기로18길 8 (1층) (회기동)",
    "target": "유아",
    "place": "서울특별시 동대문구 회기로18길 8 (1층) (회기동)",
-   "start": "2026-12-27",
+   "start": "2026-12-28",
    "end": "2027-01-04",
    "period": "",
-   "applyStart": "2026-12-27",
+   "applyStart": "2026-12-28",
    "applyEnd": "2027-01-04",
    "apply": "",
    "count": "",
@@ -105,10 +105,10 @@
    "lib": "서울특별시 동대문구 사가정로2길 99  (답십리동) 서울형키즈카페 새샘공원점_답십리초등학교 후문 옆 새샘근린공원 내 두번째 건물",
    "target": "유아",
    "place": "서울특별시 동대문구 사가정로2길 99  (답십리동) 서울형키즈카페 새샘공원점_답십리초등학교 후문 옆 새샘근린공원 내 두번째 건물",
-   "start": "2026-12-27",
+   "start": "2026-12-28",
    "end": "2027-01-04",
    "period": "",
-   "applyStart": "2026-12-27",
+   "applyStart": "2026-12-28",
    "applyEnd": "2027-01-04",
    "apply": "",
    "count": "",
@@ -118,6 +118,26 @@
    "src": "yeyak",
    "kind": "서울형키즈카페",
    "link": "https://umppa.seoul.go.kr/icare/user/kidsCafeResve/BD_selectKidsCafeResveCal.do?q_fcltyId=DM250901"
+  },
+  {
+   "id": "RS261224100914035961",
+   "title": "[초등겨울방학] 동의보감 속 소금 이야기와 한방 족욕 소금 만들기 교육안내",
+   "lib": "동대문구청 서울한방진흥센터",
+   "target": "초등학생(초등3~6학년)",
+   "place": "동대문구청 서울한방진흥센터",
+   "start": "2027-01-15",
+   "end": "2027-01-23",
+   "period": "",
+   "applyStart": "2027-01-14",
+   "applyEnd": "2027-01-20",
+   "apply": "",
+   "count": "",
+   "status": "접수전",
+   "btn": "",
+   "free": false,
+   "src": "yeyak",
+   "kind": "교육체험",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261224100914035961"
   }
  ],
  "adult": [
@@ -176,5 +196,9 @@
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160486&menuNo=200009",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=b3b47a036a7d44eaaa434255d8601e3b&thumb=Y"
   }
+ ],
+ "miss": [
+  "공연예술통합전산망",
+  "한국관광공사"
  ]
 }
