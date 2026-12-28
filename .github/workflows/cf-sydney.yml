@@ -1,4 +1,5 @@
 name: cf-sydney (아이랑 시드니를 Cloudflare Pages로)
+# 필요한 키: CLOUDFLARE_API_TOKEN (권한은 Account · Cloudflare Pages · Edit 하나면 됨). 주소(DNS)는 2026-12-28에 이미 연결함.
 # 국내 도시(airang-all)와 따로 둔 사이트 airang-sydney. sydney/ 폴더가 바뀌면 올린다.
 on:
   workflow_dispatch:
@@ -35,10 +36,6 @@ jobs:
           wrangler pages deploy sydney --project-name "$PRJ" --branch main --commit-dirty=true > /tmp/d.log 2>&1; rc=$?; tail -3 /tmp/d.log; echo "deploy rc=$rc"
           if [ $rc = 0 ] && [ -n "$SUB" ]; then
             [ -z "$(curl -s "$P/$PRJ/domains/$DOM" -H "$H" | jq -r '.result.status // empty')" ] && curl -s -X POST "$P/$PRJ/domains" -H "$H" -H "Content-Type: application/json" -d "{\"name\":\"$DOM\"}" | jq -c '{domain:.success,errors}'
-            Z=$API/zones/$(curl -s "$API/zones?name=songgollab.co.kr" -H "$H" | jq -r '.result[0].id')/dns_records
-            R=$(curl -s "$Z?name=$DOM" -H "$H"); echo "dns before: $(echo "$R" | jq -c '[.result[]|{type,content}]')"
-            # 이미 있는 주소는 바꾸지 않는다
-            [ "$(echo "$R" | jq '.result | length')" = 0 ] && curl -s -X POST "$Z" -H "$H" -H "Content-Type: application/json" -d "{\"type\":\"CNAME\",\"name\":\"$DOM\",\"content\":\"$SUB\",\"proxied\":true}" | jq -c '{dns:.success,errors}'
             for i in $(seq 1 24); do c=$(curl -s -o /tmp/p.html -m 15 -w "%{http_code}" "https://$DOM/"); [ "$c" = 200 ] && break; sleep 15; done
             echo "https=$c title=$(grep -o '<title>.*</title>' /tmp/p.html) status=$(curl -s "$P/$PRJ/domains/$DOM" -H "$H" | jq -r .result.status)"
           fi
