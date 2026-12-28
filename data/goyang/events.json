@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-28 06:14:59",
+ "updated_at": "2026-12-29 06:12:38",
  "source": "공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -61,28 +61,39 @@
    "src": "kopis",
    "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309547",
    "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309547_261224_144811.jpg"
+  },
+  {
+   "id": "KPF308893",
+   "title": "슈퍼윙스 [고양]",
+   "start": "2027-02-27",
+   "end": "2027-02-27",
+   "place": "고양어울림누리",
+   "time": "",
+   "grade": "아동공연",
+   "price": "",
+   "free": false,
+   "kind": "뮤지컬",
+   "src": "kopis",
+   "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF308893",
+   "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308893_261214_142101.jpg"
+  },
+  {
+   "id": "KPF309493",
+   "title": "한글용사 아이야 라이브 VER. 달라도 친구야! [고양]",
+   "start": "2027-02-27",
+   "end": "2027-02-28",
+   "place": "고양어울림누리",
+   "time": "",
+   "grade": "아동공연",
+   "price": "",
+   "free": false,
+   "kind": "뮤지컬",
+   "src": "kopis",
+   "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309493",
+   "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309493_261223_132251.gif"
   }
  ],
  "lib": [
-  {
-   "id": "L528210",
-   "title": "2027년 겨울방학 책이랑 놀자",
-   "lib": "높빛도서관",
-   "target": "어린이",
-   "place": "높빛도서관 1층 동아리방",
-   "start": "2027-01-20",
-   "end": "2027-02-10",
-   "period": "2027.01.20 ~ 2027.02.10",
-   "applyStart": "2026-12-28",
-   "applyEnd": "2027-01-18",
-   "apply": "2026.12.28 10:00 ~ 2027.01.18 17:00",
-   "count": "0/10",
-   "status": "접수전",
-   "btn": "",
-   "free": true,
-   "src": "lib",
-   "link": "https://www.goyanglib.or.kr/center/menu/10045/program/30013/lectureDetail.do?lectureIdx=528210"
-  },
   {
    "id": "L527480",
    "title": "2027년 Granny와 뒹굴뒹굴 영어그림책",
