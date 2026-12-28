@@ -1,0 +1,18 @@
+name: appcheck (도시 앱 93곳 열어 보기 — 읽기만)
+on:
+  workflow_dispatch:
+    inputs:
+      where: { description: "next = 미리보기, main = 운영", type: choice, options: [next, main], default: next }
+permissions: { contents: read }
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "app\ntools" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - run: npm i --no-save playwright >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
+      - env: { WHERE: "${{ inputs.where }}" }
+        run: node tools/appcheck.mjs
