@@ -269,22 +269,23 @@ $('fb').onsubmit=async e=>{e.preventDefault();if(![1,2,3].some(i=>$('f'+i).value
   if (get('nocount') || navigator.webdriver || location.hostname !== 'sydney.songgollab.co.kr') return;
   const s = document.createElement('script'); s.async = true; s.src = 'https://gc.zgo.at/count.js'; s.dataset.goatcounter = 'https://sydney-edu-app.goatcounter.com/count'; s.dataset.goatcounterSettings = '{"no_onload": true}'; document.head.append(s);
   const q = []; let busy = false;
-  const run = () => { if (busy || !q.length) return; const g = window.goatcounter; if (!g || !g.count) return; busy = true; try { g.count(q.shift()) } catch {} setTimeout(() => { busy = false; run() }, 600) };
+  const run = () => { if (busy || !q.length) return; const g = window.goatcounter; if (!g || !g.count) return; busy = true; const x = q.shift(); try { g.count(x.v); x.ok && x.ok() } catch {} setTimeout(() => { busy = false; run() }, 600) };
   s.onload = run;
-  const ev = p => { q.push({ path: p, title: p, event: true }); run() };
+  const ev = (p, ok) => { q.push({ v: { path: p, title: p, event: true }, ok }); run() };
+  let pend = '';   // 보내는 중인 날짜 (실제로 보낸 뒤에만 '오늘 셈' 표시)
   let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '' } catch {}
   const near = /^(Australia\/|Asia\/Seoul)/.test(tz) || /(^|,)ko\b/i.test((navigator.languages || [navigator.language || '']).join());
   const day = () => new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
   const visit = () => {
     const d = day();
-    if (!near) { if (get('gcF') !== d) { set('gcF', d); ev('그밖-접속') } return }   // 호주·한국이 아니고 한국어도 아닌 접속은 자동 접속이 많아 따로
-    if (get('gcDay') !== d) { const first = !get('gcDay'); set('gcDay', d); ev('방문-하루'); ev(first ? '방문-새로' : '방문-다시'); ev(document.documentElement.lang === 'ko' ? '언어-한국어' : '언어-영어') }
+    if (!near) { if (get('gcF') !== d && pend !== d) { pend = d; ev('그밖-접속', () => set('gcF', d)) } return }   // 호주·한국이 아니고 한국어도 아닌 접속은 자동 접속이 많아 따로
+    if (get('gcDay') !== d && pend !== d) { pend = d; const first = !get('gcDay'); ev('방문-하루', () => set('gcDay', d)); ev(first ? '방문-새로' : '방문-다시'); ev(document.documentElement.lang === 'ko' ? '언어-한국어' : '언어-영어') }
     const now = Date.now(), last = +get('gcLast') || 0; set('gcLast', now);
     let [od, n] = (get('gcOpen') || '|0').split('|'); n = od === d ? +n : 0;
     if (!n || now - last > 18e5) { n++; set('gcOpen', d + '|' + n); if (n <= 50) ev('방문-열기-' + n) }
   };
   const V = ['areas', 'learn', 'korean', 'today', 'places', 'schools', 'dates', 'feedback', 'find', 'kids']; let lastV = '';
-  const view = () => { visit(); if (!near) return; let v = location.hash.slice(1).split(/[:/?]/)[0]; if (!V.includes(v)) v = 'today'; if (v === lastV) return; lastV = v; q.push({ path: '/' + v, title: v }); run() };
+  const view = () => { visit(); if (!near) return; let v = location.hash.slice(1).split(/[:/?]/)[0]; if (!V.includes(v)) v = 'today'; if (v === lastV) return; lastV = v; q.push({ v: { path: '/' + v, title: v } }); run() };
   addEventListener('hashchange', view); document.addEventListener('visibilitychange', () => { if (!document.hidden) visit() }); view();
 })();
 </script>
