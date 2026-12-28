@@ -1,0 +1,58 @@
+name: cf-apps (아이랑 앱들을 Cloudflare Pages로)
+# 2026-12-28: airang-stats(비공개, 실행 시간 월 한도 있음)에서 이 공개 저장소로 옮김 — 여기서는 실행 시간이 무료.
+# 도시 앱 전부를 사이트 하나(airang-all)에 올린다. 키는 GitHub Secrets CLOUDFLARE_API_TOKEN 만 씀 (코드에 없음).
+#   to=main  : 운영 (바뀐 경우에만 올림)
+#   to=next 등: 미리보기 https://<자리>.airang-all.pages.dev/<도시>/ — 운영 주소·기록은 그대로
+on:
+  workflow_dispatch:
+    inputs:
+      to: { description: "올릴 곳 (main = 운영, next | preview = 미리보기)", type: choice, options: [next, preview, main], default: next }
+      force: { description: "바뀌지 않아도 올리기 (yes)", default: "no" }
+  schedule:
+    - cron: "7 2 * * *"      # 11:07(한국) 하루 한 번: 검색용 페이지 새로
+permissions:
+  contents: write
+concurrency: { group: "cf-apps-${{ inputs.to || 'main' }}", cancel-in-progress: false }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: fdf0f693700c270e15a856ec9453fde7
+      TO: ${{ inputs.to || 'main' }}
+      FORCE: ${{ inputs.force || 'no' }}
+    steps:
+      - name: 운영은 main 가지에서만
+        if: ${{ (inputs.to || 'main') == 'main' && github.ref != 'refs/heads/main' }}
+        run: echo "::error::운영은 main 가지에서만 올릴 수 있음"; exit 1
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - name: 만들기
+        run: |
+          python3 app/build.py --out all >/dev/null
+          python3 app/seo.py --out all --data data --state deployed/seo-lastmod.json
+          python3 allsite/make_all.py all app/cities.json allsite/worker.js
+      - name: 올리기
+        run: |
+          npm i -g wrangler@3 >/dev/null 2>&1
+          sha=$(cd all && find . -type f | sort | xargs sha256sum | sha256sum | cut -c1-16)
+          if [ "$TO" = main ] && [ "$FORCE" != yes ] && [ "$(cat deployed/all 2>/dev/null)" = "$sha" ]; then echo "앱 그대로 (올리지 않음)"; exit 0; fi
+          wrangler pages deploy all --project-name airang-all --branch "$TO" --commit-dirty=true > /tmp/d.log 2>&1 || { tail -8 /tmp/d.log; echo "::error::배포 실패"; exit 1; }
+          tail -2 /tmp/d.log; echo "앱 $(ls -d all/*/ | wc -l)곳 한 번에 올림 ($TO)"
+          [ "$TO" = main ] && echo "$sha" > deployed/all || true
+      - name: 새 도시 주소 붙이기
+        if: ${{ (inputs.to || 'main') == 'main' }}
+        run: |
+          H="Authorization: Bearer $CLOUDFLARE_API_TOKEN"; A=https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/airang-all/domains
+          python3 -c "import json;c=json.load(open('app/cities.json'));print('\n'.join([v['domain'] for v in c['cities'].values()]+[c['entry']['domain']]))" | while read dom; do
+            r=$(curl -s "$A/$dom" -H "$H" || true); [ -n "$(echo "$r" | jq -r '.result.status // empty' 2>/dev/null)" ] && continue
+            echo "새 주소 붙이기: $dom"; curl -s -X POST "$A" -H "$H" -H "Content-Type: application/json" -d "{\"name\":\"$dom\"}" | jq -c '{success,errors}' || true
+          done
+      - name: 기록 저장
+        if: ${{ (inputs.to || 'main') == 'main' }}
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add deployed; git diff --cached --quiet && exit 0
+          git commit -qm "앱 배포 기록"; for i in 1 2 3 4 5; do git pull -q --rebase --autostash && git push -q && break; sleep $((i*4)); done
