@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26 06:54:38",
+  "updated_at": "2026-12-29 06:46:48",
   "source": "도서관 정보나루 (국립중앙도서관)",
   "lists": [
     {
@@ -8,6 +8,17 @@
       "desc": "관악구 공공도서관 · 초등(8~13세) 대출 · 최근 1달",
       "books": [
         {
+          "title": "흔한남매",
+          "author": "원작: 흔한남매, 유난희",
+          "publisher": "미래엔",
+          "cover": "https://image.aladin.co.kr/product/35371/5/cover200/k792035405_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6986836",
+          "isbn": "9791173114038",
+          "loans": 6,
+          "rank": 1,
+          "series": 8
+        },
+        {
           "title": "(정승제의) 수학 대모험",
           "author": "설민석,재담웹툰랩",
           "publisher": "단꿈아이",
@@ -15,7 +26,18 @@
           "link": "https://data4library.kr/bookV?seq=7278862",
           "isbn": "9791194616702",
           "loans": 6,
-          "rank": 1,
+          "rank": 2,
+          "series": 1
+        },
+        {
+          "title": "다판다 편의점",
+          "author": "강효미 글, 밤코 그림",
+          "publisher": "다산북스",
+          "cover": "https://image.aladin.co.kr/product/36655/35/cover200/k252030080_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7084986",
+          "isbn": "9791130667546",
+          "loans": 5,
+          "rank": 3,
           "series": 1
         },
         {
@@ -26,52 +48,19 @@
           "link": "https://data4library.kr/bookV?seq=6576357",
           "isbn": "9791168413955",
           "loans": 5,
-          "rank": 2,
-          "series": 3
+          "rank": 4,
+          "series": 2
         },
         {
           "title": "슈뻘맨의 숨은 과학 찾기 :엉뚱 도전 속에 숨은 과학 상식",
           "author": "슈뻘맨 원작, 류수형 그림",
           "publisher": "미래엔",
-          "cover": "https://image.aladin.co.kr/product/33334/30/cover/k722938698_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6825216",
-          "isbn": "9791168417786",
-          "loans": 5,
-          "rank": 3,
-          "series": 4
-        },
-        {
-          "title": "흔한남매",
-          "author": "원작: 흔한남매, 유난희",
-          "publisher": "미래엔",
-          "cover": "https://image.aladin.co.kr/product/35371/5/cover200/k792035405_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6986836",
-          "isbn": "9791173114038",
-          "loans": 5,
-          "rank": 4,
-          "series": 6
-        },
-        {
-          "title": "웃소 =Wootso",
-          "author": "원작: 웃소, 박강호",
-          "publisher": "미래엔",
-          "cover": "https://image.aladin.co.kr/product/36119/77/cover200/k402038165_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7036104",
-          "isbn": "9791173474705",
+          "cover": "https://image.aladin.co.kr/product/35090/86/cover200/k962934495_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6968667",
+          "isbn": "9791173111686",
           "loans": 5,
           "rank": 5,
-          "series": 2
-        },
-        {
-          "title": "수염 탐정 로빈 :이상 현상 추리 파일",
-          "author": "원작: 로빈, 정수영",
-          "publisher": "대원씨아이",
-          "cover": "https://image.aladin.co.kr/product/39844/40/cover200/k712130211_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7300881",
-          "isbn": "9791142354915",
-          "loans": 4,
-          "rank": 6,
-          "series": 2
+          "series": 5
         },
         {
           "title": "슈뻘맨의 슈퍼 상식 월드컵",
@@ -80,8 +69,8 @@
           "cover": "https://image.aladin.co.kr/product/38886/11/cover200/k172137402_1.jpg",
           "link": "https://data4library.kr/bookV?seq=7242312",
           "isbn": "9791173325373",
-          "loans": 4,
-          "rank": 7,
+          "loans": 5,
+          "rank": 6,
           "series": 1
         },
         {
@@ -91,8 +80,52 @@
           "cover": "https://image.aladin.co.kr/product/40202/20/cover200/k912131473_1.jpg",
           "link": "https://data4library.kr/bookV?seq=7347948",
           "isbn": "9791175488861",
+          "loans": 5,
+          "rank": 7,
+          "series": 1
+        },
+        {
+          "title": "타키포오 얼렁뚱땅 상식스쿨",
+          "author": "원작: 캐릭온TV, 조수현",
+          "publisher": "대원씨아이",
+          "cover": "https://image.aladin.co.kr/product/36975/2/cover200/k852030920_2.jpg",
+          "link": "https://data4library.kr/bookV?seq=7110812",
+          "isbn": "9791142324437",
           "loans": 4,
           "rank": 8,
+          "series": 2
+        },
+        {
+          "title": "후덜덜 식당",
+          "author": "강효미, 유영근",
+          "publisher": "지학사",
+          "cover": "https://image.aladin.co.kr/product/34349/24/cover200/k362932999_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6918737",
+          "isbn": "9791162041697",
+          "loans": 4,
+          "rank": 9,
+          "series": 1
+        },
+        {
+          "title": "슈뻘맨의 숨은 국어 찾기 :슈뻘맨과 함께 국어 완전 정복!",
+          "author": "슈뻘맨 원작, 류수형 그림",
+          "publisher": "미래엔",
+          "cover": "https://image.aladin.co.kr/product/35227/77/cover200/k672934634_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6975090",
+          "isbn": "9791173114168",
+          "loans": 4,
+          "rank": 10,
+          "series": 1
+        },
+        {
+          "title": "웃소 =Wootso",
+          "author": "원작: 웃소, 박강호",
+          "publisher": "미래엔",
+          "cover": "https://image.aladin.co.kr/product/36119/77/cover200/k402038165_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7036104",
+          "isbn": "9791173474705",
+          "loans": 4,
+          "rank": 11,
           "series": 1
         },
         {
@@ -103,18 +136,29 @@
           "link": "https://data4library.kr/bookV?seq=7112630",
           "isbn": "9791193031964",
           "loans": 4,
-          "rank": 9,
+          "rank": 12,
           "series": 1
         },
         {
-          "title": "(흔한 남매) 세계사 탐험대",
-          "author": "원작: 흔한남매,팀키즈",
+          "title": "설민석의 한국사 대모험",
+          "author": "설민석,정현희",
+          "publisher": "Dankkum i(단꿈아이)",
+          "cover": "https://image.aladin.co.kr/product/40067/94/cover200/k412130141_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7317045",
+          "isbn": "9791194616641",
+          "loans": 4,
+          "rank": 13,
+          "series": 1
+        },
+        {
+          "title": "초코 케이크 도둑",
+          "author": "소연 글, 간장 그림",
           "publisher": "김영사",
-          "cover": "https://shopping-phinf.pstatic.net/main_4991206/49912061623.20240830071621.jpg",
-          "link": "https://data4library.kr/bookV?seq=6938502",
-          "isbn": "9788934941330",
+          "cover": "https://image.aladin.co.kr/product/29258/90/cover/8934948698_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=3460438",
+          "isbn": "9788934948698",
           "loans": 3,
-          "rank": 10,
+          "rank": 14,
           "series": 1
         },
         {
@@ -125,7 +169,18 @@
           "link": "https://data4library.kr/bookV?seq=6780194",
           "isbn": "9788936448523",
           "loans": 3,
-          "rank": 11,
+          "rank": 15,
+          "series": 1
+        },
+        {
+          "title": "내일은 실험왕 :본격 대결 과학실험 만화",
+          "author": "곰돌이 co., 홍종현",
+          "publisher": "미래엔컬처그룹",
+          "cover": "https://bookthumb-phinf.pstatic.net/cover/060/560/06056062.jpg?type=m1&udate=20160219",
+          "link": "https://data4library.kr/bookV?seq=2371735",
+          "isbn": "9788937847639",
+          "loans": 3,
+          "rank": 16,
           "series": 1
         },
         {
@@ -136,7 +191,7 @@
           "link": "https://data4library.kr/bookV?seq=6061650",
           "isbn": "9788950996505",
           "loans": 3,
-          "rank": 12,
+          "rank": 17,
           "series": 1
         },
         {
@@ -147,18 +202,18 @@
           "link": "https://data4library.kr/bookV?seq=1128469",
           "isbn": "9788957982648",
           "loans": 3,
-          "rank": 13,
+          "rank": 18,
           "series": 1
         },
         {
-          "title": "백앤아 :교양이 층층 쌓이는 점프 맵",
-          "author": "원작: 백앤아, 돌만",
-          "publisher": "샌드박스네트워크",
-          "cover": "https://shopping-phinf.pstatic.net/main_6060054/60600545656.20260625165722.jpg",
-          "link": "https://data4library.kr/bookV?seq=7290399",
-          "isbn": "9791124580028",
+          "title": "생일엔 마라탕",
+          "author": "류미정, 손수정",
+          "publisher": "밝은미래",
+          "cover": "https://shopping-phinf.pstatic.net/main_5073507/50735078622.20241008110633.jpg",
+          "link": "https://data4library.kr/bookV?seq=6958463",
+          "isbn": "9788965467083",
           "loans": 3,
-          "rank": 14,
+          "rank": 19,
           "series": 1
         },
         {
@@ -168,61 +223,6 @@
           "cover": "https://shopping-phinf.pstatic.net/main_5092669/50926695627.20241019083957.jpg",
           "link": "https://data4library.kr/bookV?seq=6964311",
           "isbn": "9791130657806",
-          "loans": 3,
-          "rank": 15,
-          "series": 3
-        },
-        {
-          "title": "다판다 편의점",
-          "author": "강효미 글, 밤코 그림",
-          "publisher": "다산북스",
-          "cover": "https://image.aladin.co.kr/product/36655/35/cover200/k252030080_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7084986",
-          "isbn": "9791130667546",
-          "loans": 3,
-          "rank": 16,
-          "series": 1
-        },
-        {
-          "title": "별이 빛나는 고양이 마을 4 : 별고양이와 푸른 바다",
-          "author": "히요 (지은이), 고양이와 스프 (원작), 루체 (그림)",
-          "publisher": "다산어린이",
-          "cover": "https://image.aladin.co.kr/product/38468/85/cover200/k222135916_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7209212",
-          "isbn": "9791130674063",
-          "loans": 3,
-          "rank": 17,
-          "series": 1
-        },
-        {
-          "title": "타키포오 얼렁뚱땅 상식스쿨",
-          "author": "원작: 캐릭온TV, 조수현",
-          "publisher": "대원씨아이",
-          "cover": "https://image.aladin.co.kr/product/35374/11/cover200/k682035504_2.jpg",
-          "link": "https://data4library.kr/bookV?seq=6988651",
-          "isbn": "9791142303814",
-          "loans": 3,
-          "rank": 18,
-          "series": 3
-        },
-        {
-          "title": "수상한 아빠",
-          "author": "데이비드 월리엄스 글, 천미나 옮김",
-          "publisher": "제제의숲",
-          "cover": "https://image.aladin.co.kr/product/17757/99/cover/s232534320_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=5349251",
-          "isbn": "9791158731304",
-          "loans": 3,
-          "rank": 19,
-          "series": 1
-        },
-        {
-          "title": "(마법을 부르는) 코인노래방",
-          "author": "류미정 글, 오묘 그림",
-          "publisher": "노란돼지",
-          "cover": "https://image.aladin.co.kr/product/38709/62/cover200/k062136336_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7227229",
-          "isbn": "9791159955761",
           "loans": 3,
           "rank": 20,
           "series": 1
@@ -246,17 +246,6 @@
           "series": 1
         },
         {
-          "title": "썬킴의 세계사 완전 정복 :패권전쟁으로 이해하는 역사의 흐름",
-          "author": "썬킴 지음",
-          "publisher": "RHK(알에이치코리아)",
-          "cover": "https://image.aladin.co.kr/product/29943/78/cover/8925577887_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6542032",
-          "isbn": "9788925577883",
-          "loans": 2,
-          "rank": 2,
-          "series": 1
-        },
-        {
           "title": "너는 기억 못하겠지만 :후지마루 장편소설",
           "author": "후지마루, 김은모",
           "publisher": "Arte(북이십일 아르테)",
@@ -264,29 +253,7 @@
           "link": "https://data4library.kr/bookV?seq=5348026",
           "isbn": "9788950978976",
           "loans": 2,
-          "rank": 3,
-          "series": 1
-        },
-        {
-          "title": "필링 굿",
-          "author": "데이비드 번스 지음, 이미옥 옮김",
-          "publisher": "길벗어린이",
-          "cover": "https://image.aladin.co.kr/product/31864/36/cover/8955826966_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6711223",
-          "isbn": "9788955826968",
-          "loans": 2,
-          "rank": 4,
-          "series": 1
-        },
-        {
-          "title": "구의 증명 :최진영 소설",
-          "author": "최진영",
-          "publisher": "은행나무",
-          "cover": "https://image.aladin.co.kr/product/5527/50/cover/8956608555_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=2619618",
-          "isbn": "9788956608556",
-          "loans": 2,
-          "rank": 5,
+          "rank": 2,
           "series": 1
         },
         {
@@ -297,7 +264,7 @@
           "link": "https://data4library.kr/bookV?seq=2285543",
           "isbn": "9788993285673",
           "loans": 2,
-          "rank": 6,
+          "rank": 3,
           "series": 1
         },
         {
@@ -308,7 +275,7 @@
           "link": "https://data4library.kr/bookV?seq=6640745",
           "isbn": "9788998417567",
           "loans": 2,
-          "rank": 7,
+          "rank": 4,
           "series": 1
         },
         {
@@ -319,7 +286,7 @@
           "link": "https://data4library.kr/bookV?seq=7288242",
           "isbn": "9791124575178",
           "loans": 2,
-          "rank": 8,
+          "rank": 5,
           "series": 1
         },
         {
@@ -330,7 +297,7 @@
           "link": "https://data4library.kr/bookV?seq=2645770",
           "isbn": "9791130604626",
           "loans": 2,
-          "rank": 9,
+          "rank": 6,
           "series": 1
         },
         {
@@ -341,18 +308,7 @@
           "link": "https://data4library.kr/bookV?seq=6541800",
           "isbn": "9791160408331",
           "loans": 2,
-          "rank": 10,
-          "series": 1
-        },
-        {
-          "title": "불편한 편의점 :김호연 장편소설",
-          "author": "김호연",
-          "publisher": "나무옆의자",
-          "cover": "https://image.aladin.co.kr/product/29858/98/cover/k432838027_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6529613",
-          "isbn": "9791161571379",
-          "loans": 2,
-          "rank": 11,
+          "rank": 7,
           "series": 1
         },
         {
@@ -363,7 +319,7 @@
           "link": "https://data4library.kr/bookV?seq=5738747",
           "isbn": "9791190090261",
           "loans": 2,
-          "rank": 12,
+          "rank": 8,
           "series": 1
         },
         {
@@ -374,7 +330,7 @@
           "link": "https://data4library.kr/bookV?seq=7149402",
           "isbn": "9791193262702",
           "loans": 2,
-          "rank": 13,
+          "rank": 9,
           "series": 1
         },
         {
@@ -385,7 +341,7 @@
           "link": "https://data4library.kr/bookV?seq=7148336",
           "isbn": "9791194725206",
           "loans": 2,
-          "rank": 14,
+          "rank": 10,
           "series": 1
         },
         {
@@ -396,7 +352,7 @@
           "link": "https://data4library.kr/bookV?seq=7051689",
           "isbn": "9791197221989",
           "loans": 2,
-          "rank": 15,
+          "rank": 11,
           "series": 1
         },
         {
@@ -407,18 +363,7 @@
           "link": "https://data4library.kr/bookV?seq=6591389",
           "isbn": "9780008263713",
           "loans": 1,
-          "rank": 16,
-          "series": 1
-        },
-        {
-          "title": "Really Good, Actually (Hardcover)",
-          "author": "Monica Heisey (지은이)",
-          "publisher": "William Morrow & Company",
-          "cover": "https://image.aladin.co.kr/product/29904/72/cover/0063235412_2.jpg",
-          "link": "https://data4library.kr/bookV?seq=6761747",
-          "isbn": "9780063235410",
-          "loans": 1,
-          "rank": 17,
+          "rank": 12,
           "series": 1
         },
         {
@@ -429,7 +374,7 @@
           "link": "https://data4library.kr/bookV?seq=2378990",
           "isbn": "9780198480730",
           "loans": 1,
-          "rank": 18,
+          "rank": 13,
           "series": 1
         },
         {
@@ -440,7 +385,7 @@
           "link": "https://data4library.kr/bookV?seq=2378991",
           "isbn": "9780198480747",
           "loans": 1,
-          "rank": 19,
+          "rank": 14,
           "series": 1
         },
         {
@@ -450,6 +395,61 @@
           "cover": "https://bookthumb-phinf.pstatic.net/cover/129/423/12942306.jpg?type=m1&udate=20171218",
           "link": "https://data4library.kr/bookV?seq=2379001",
           "isbn": "9780198480815",
+          "loans": 1,
+          "rank": 15,
+          "series": 1
+        },
+        {
+          "title": "Oxford Reading Tree: Level 1+: More First Sentences B: Floppy's Bone (Paperback)",
+          "author": "Hunt|Roderick",
+          "publisher": "OUPOxford",
+          "cover": "https://bookthumb-phinf.pstatic.net/cover/129/673/12967392.jpg?type=m1&udate=20171219",
+          "link": "https://data4library.kr/bookV?seq=2378998",
+          "isbn": "9780198480822",
+          "loans": 1,
+          "rank": 16,
+          "series": 1
+        },
+        {
+          "title": "Oxford Reading Tree: Level 1+: More First Sentences B: The Box of Treasure (Paperback)",
+          "author": "Hunt|Roderick",
+          "publisher": "OxfordPrimary/Secondary",
+          "cover": "https://bookthumb-phinf.pstatic.net/cover/129/873/12987363.jpg?type=m1&udate=20171221",
+          "link": "https://data4library.kr/bookV?seq=2378996",
+          "isbn": "9780198480839",
+          "loans": 1,
+          "rank": 17,
+          "series": 1
+        },
+        {
+          "title": "Oxford Reading Tree: Level 1+: More First Sentences B: Hook a Duck (Paperback)",
+          "author": "Roderick Hunt",
+          "publisher": "OxfordUniversityPress",
+          "cover": "https://bookthumb-phinf.pstatic.net/cover/074/245/07424591.jpg?type=m1&udate=20171216",
+          "link": "https://data4library.kr/bookV?seq=2378999",
+          "isbn": "9780198480846",
+          "loans": 1,
+          "rank": 18,
+          "series": 1
+        },
+        {
+          "title": "Oxford Reading Tree: Level 1+: More First Sentences B: Chip's Robot (Paperback)",
+          "author": "Roderick Hunt",
+          "publisher": "OxfordUniversityPress",
+          "cover": "https://bookthumb-phinf.pstatic.net/cover/073/899/07389945.jpg?type=m1&udate=20131213",
+          "link": "https://data4library.kr/bookV?seq=2378997",
+          "isbn": "9780198480853",
+          "loans": 1,
+          "rank": 19,
+          "series": 1
+        },
+        {
+          "title": "Oxford Reading Tree: Level 1+: More First Sentences B: One Wheel (Paperback)",
+          "author": "Hunt|Roderick",
+          "publisher": "OxfordUniversityPress",
+          "cover": "https://bookthumb-phinf.pstatic.net/cover/092/358/09235888.jpg?type=m1&udate=20150702",
+          "link": "https://data4library.kr/bookV?seq=2379000",
+          "isbn": "9780198480860",
           "loans": 1,
           "rank": 20,
           "series": 1
@@ -468,7 +468,7 @@
           "cover": "https://image.aladin.co.kr/product/27587/94/cover/8954681158_1.jpg",
           "link": "https://data4library.kr/bookV?seq=6050062",
           "isbn": "9788954681155",
-          "loans": 23,
+          "loans": 21,
           "rank": 1,
           "series": 1
         },
@@ -479,19 +479,8 @@
           "cover": "https://image.aladin.co.kr/product/24191/64/cover/k562639753_1.jpg",
           "link": "https://data4library.kr/bookV?seq=5678862",
           "isbn": "9791188331796",
-          "loans": 23,
+          "loans": 20,
           "rank": 2,
-          "series": 1
-        },
-        {
-          "title": "워런 버핏 익스프레스 =가치투자 워너비를 위한 단기 속성 마스터클래스 /Warren Buffett express",
-          "author": "이건규 지음",
-          "publisher": "에프엔미디어",
-          "cover": "https://image.aladin.co.kr/product/31248/20/cover/k442832264_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6649351",
-          "isbn": "9791188754809",
-          "loans": 19,
-          "rank": 3,
           "series": 1
         },
         {
@@ -502,18 +491,7 @@
           "link": "https://data4library.kr/bookV?seq=2037399",
           "isbn": "9788936434120",
           "loans": 18,
-          "rank": 4,
-          "series": 1
-        },
-        {
-          "title": "아코디언 :천명관 장편소설",
-          "author": "천명관",
-          "publisher": "창비",
-          "cover": "https://shopping-phinf.pstatic.net/main_6041993/60419931459.20260612143521.jpg",
-          "link": "https://data4library.kr/bookV?seq=7282009",
-          "isbn": "9788936439965",
-          "loans": 17,
-          "rank": 5,
+          "rank": 3,
           "series": 1
         },
         {
@@ -523,52 +501,8 @@
           "cover": "https://image.aladin.co.kr/product/15268/43/cover/8937463539_1.jpg",
           "link": "https://data4library.kr/bookV?seq=3788927",
           "isbn": "9788937463532",
-          "loans": 17,
-          "rank": 6,
-          "series": 1
-        },
-        {
-          "title": "절창 :구병모 장편소설",
-          "author": "구병모",
-          "publisher": "문학동네",
-          "cover": "https://image.aladin.co.kr/product/37172/36/cover200/k662031678_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7149374",
-          "isbn": "9791141602451",
-          "loans": 17,
-          "rank": 7,
-          "series": 1
-        },
-        {
-          "title": "내면 근력 :결국 멘탈 게임이다",
-          "author": "짐 머피 지음, 지여울 옮김",
-          "publisher": "윌북",
-          "cover": "https://image.aladin.co.kr/product/38895/53/cover200/k602137608_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7243246",
-          "isbn": "9791155819227",
-          "loans": 17,
-          "rank": 8,
-          "series": 1
-        },
-        {
-          "title": "자몽살구클럽",
-          "author": "한로로 (HANRORO) (지은이)",
-          "publisher": "어센틱",
-          "cover": "https://image.aladin.co.kr/product/36808/37/cover200/k082030009_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7095794",
-          "isbn": "9791199305304",
-          "loans": 17,
-          "rank": 9,
-          "series": 1
-        },
-        {
-          "title": "혼모노 :성해나 소설집",
-          "author": "성해나",
-          "publisher": "창비",
-          "cover": "https://image.aladin.co.kr/product/36101/66/cover200/893643974x_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7035395",
-          "isbn": "9788936439743",
           "loans": 16,
-          "rank": 10,
+          "rank": 4,
           "series": 1
         },
         {
@@ -579,51 +513,40 @@
           "link": "https://data4library.kr/bookV?seq=6854342",
           "isbn": "9791158161767",
           "loans": 16,
-          "rank": 11,
+          "rank": 5,
           "series": 1
         },
         {
-          "title": "나 홀로 읽는 도덕경",
-          "author": "최진석 지음",
-          "publisher": "시공사",
-          "cover": "https://image.aladin.co.kr/product/26799/48/cover/k952730681_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=5949365",
-          "isbn": "9791165795054",
+          "title": "워런 버핏 익스프레스 =가치투자 워너비를 위한 단기 속성 마스터클래스 /Warren Buffett express",
+          "author": "이건규 지음",
+          "publisher": "에프엔미디어",
+          "cover": "https://image.aladin.co.kr/product/31248/20/cover/k442832264_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6649351",
+          "isbn": "9791188754809",
           "loans": 16,
-          "rank": 12,
+          "rank": 6,
           "series": 1
         },
         {
-          "title": "시간의 감촉 :은희경 장편소설",
-          "author": "은희경",
-          "publisher": "문학동네",
-          "cover": "https://image.aladin.co.kr/product/39536/43/cover200/k182139749_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7280669",
-          "isbn": "9791141617226",
+          "title": "아코디언 :천명관 장편소설",
+          "author": "천명관",
+          "publisher": "창비",
+          "cover": "https://shopping-phinf.pstatic.net/main_6041993/60419931459.20260612143521.jpg",
+          "link": "https://data4library.kr/bookV?seq=7282009",
+          "isbn": "9788936439965",
           "loans": 15,
-          "rank": 13,
+          "rank": 7,
           "series": 1
         },
         {
-          "title": "독서의 기술 =책은 어떻게 삶의 무기가 되는가 /The art of reading",
-          "author": "고명환 지음",
-          "publisher": "라곰",
-          "cover": "https://shopping-phinf.pstatic.net/main_6058347/60583478236.20260624104607.jpg",
-          "link": "https://data4library.kr/bookV?seq=7289879",
-          "isbn": "9791193939666",
+          "title": "자몽살구클럽",
+          "author": "한로로 (HANRORO) (지은이)",
+          "publisher": "어센틱",
+          "cover": "https://image.aladin.co.kr/product/36808/37/cover200/k082030009_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7095794",
+          "isbn": "9791199305304",
           "loans": 15,
-          "rank": 14,
-          "series": 1
-        },
-        {
-          "title": "초한지 :이문열의 史記 이야기",
-          "author": "이문열",
-          "publisher": "민음사",
-          "cover": "https://bookthumb-phinf.pstatic.net/cover/045/935/04593572.jpg?type=m1&udate=20160505",
-          "link": "https://data4library.kr/bookV?seq=2374511",
-          "isbn": "9788937481680",
-          "loans": 14,
-          "rank": 15,
+          "rank": 8,
           "series": 1
         },
         {
@@ -634,18 +557,7 @@
           "link": "https://data4library.kr/bookV?seq=6086446",
           "isbn": "9788954682152",
           "loans": 14,
-          "rank": 16,
-          "series": 1
-        },
-        {
-          "title": "예술로서의 투기와 삶에 관한 단상들",
-          "author": "딕슨 와츠 저, 해동선 편저",
-          "publisher": "이레미디어",
-          "cover": "https://image.aladin.co.kr/product/238/4/cover/8991998194_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=2222199",
-          "isbn": "9788991998193",
-          "loans": 14,
-          "rank": 17,
+          "rank": 9,
           "series": 1
         },
         {
@@ -656,28 +568,116 @@
           "link": "https://data4library.kr/bookV?seq=6791651",
           "isbn": "9791130646381",
           "loans": 14,
+          "rank": 10,
+          "series": 1
+        },
+        {
+          "title": "절창 :구병모 장편소설",
+          "author": "구병모",
+          "publisher": "문학동네",
+          "cover": "https://image.aladin.co.kr/product/37172/36/cover200/k662031678_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7149374",
+          "isbn": "9791141602451",
+          "loans": 14,
+          "rank": 11,
+          "series": 1
+        },
+        {
+          "title": "내면 근력 :결국 멘탈 게임이다",
+          "author": "짐 머피 지음, 지여울 옮김",
+          "publisher": "윌북",
+          "cover": "https://image.aladin.co.kr/product/38895/53/cover200/k602137608_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7243246",
+          "isbn": "9791155819227",
+          "loans": 14,
+          "rank": 12,
+          "series": 1
+        },
+        {
+          "title": "괴테는 모든 것을 말했다",
+          "author": "스즈키 유이 지음, 이지수 옮김",
+          "publisher": "콘텐츠그룹 포레스트",
+          "cover": "https://image.aladin.co.kr/product/37676/59/cover200/k212032349_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7177757",
+          "isbn": "9791194530701",
+          "loans": 14,
+          "rank": 13,
+          "series": 1
+        },
+        {
+          "title": "채식주의자 :한강 장편소설",
+          "author": "한강",
+          "publisher": "창비",
+          "cover": "https://image.aladin.co.kr/product/29137/2/cover/8936434594_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6428779",
+          "isbn": "9788936434595",
+          "loans": 13,
+          "rank": 14,
+          "series": 1
+        },
+        {
+          "title": "혼모노 :성해나 소설집",
+          "author": "성해나",
+          "publisher": "창비",
+          "cover": "https://image.aladin.co.kr/product/36101/66/cover200/893643974x_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7035395",
+          "isbn": "9788936439743",
+          "loans": 13,
+          "rank": 15,
+          "series": 1
+        },
+        {
+          "title": "바깥은 여름 :김애란 소설",
+          "author": "김애란",
+          "publisher": "문학동네",
+          "cover": "https://image.aladin.co.kr/product/15533/81/cover/k852533629_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=3451595",
+          "isbn": "9788954646079",
+          "loans": 13,
+          "rank": 16,
+          "series": 1
+        },
+        {
+          "title": "밝은 밤 :최은영 장편소설",
+          "author": "최은영",
+          "publisher": "문학동네",
+          "cover": "https://image.aladin.co.kr/product/27541/91/cover/8954681174_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6045915",
+          "isbn": "9788954681179",
+          "loans": 13,
+          "rank": 17,
+          "series": 1
+        },
+        {
+          "title": "시간의 감촉 :은희경 장편소설",
+          "author": "은희경",
+          "publisher": "문학동네",
+          "cover": "https://image.aladin.co.kr/product/39536/43/cover200/k182139749_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7280669",
+          "isbn": "9791141617226",
+          "loans": 13,
           "rank": 18,
           "series": 1
         },
         {
-          "title": "삶의 실력, 장자 :내면의 두께를 갖춘 자유로운 생산자",
-          "author": "최진석",
-          "publisher": "위즈덤하우스",
-          "cover": "https://image.aladin.co.kr/product/36134/81/cover200/k572038477_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7038606",
-          "isbn": "9791171713967",
-          "loans": 14,
+          "title": "나 홀로 읽는 도덕경",
+          "author": "최진석 지음",
+          "publisher": "시공사",
+          "cover": "https://image.aladin.co.kr/product/26799/48/cover/k952730681_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=5949365",
+          "isbn": "9791165795054",
+          "loans": 13,
           "rank": 19,
           "series": 1
         },
         {
-          "title": "50억 벌어 교수직도 던진 최성락 투자법",
-          "author": "최성락",
-          "publisher": "페이퍼로드",
-          "cover": "https://image.aladin.co.kr/product/28589/38/cover/k162835645_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6375106",
-          "isbn": "9791190475983",
-          "loans": 14,
+          "title": "독서의 기술 =책은 어떻게 삶의 무기가 되는가 /The art of reading",
+          "author": "고명환 지음",
+          "publisher": "라곰",
+          "cover": "https://shopping-phinf.pstatic.net/main_6058347/60583478236.20260624104607.jpg",
+          "link": "https://data4library.kr/bookV?seq=7289879",
+          "isbn": "9791193939666",
+          "loans": 13,
           "rank": 20,
           "series": 1
         }
