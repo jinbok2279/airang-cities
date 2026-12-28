@@ -301,6 +301,7 @@ def ggac_events(today):
     return out
 
 
+MISS = []   # 2026-12-28: 이번에 못 받아 온 출처 이름 → events.json 의 miss (앱이 "0건"과 "못 받아 옴"을 나눠 보여 줌)
 KOPIS_KEY = os.environ.get("KOPIS_KEY", "").strip()
 KOPIS_API = "https://www.kopis.or.kr/openApi/restful/pblprfr"  # https 우선 (키 보호)
 KOPIS_API_HTTP = "http://kopis.or.kr/openApi/restful/pblprfr"
@@ -336,7 +337,7 @@ def kopis_events(today):
                     raw = get(KOPIS_API_HTTP, q, tries=1, timeout=40)
                 root, items = xml_items(raw, "db")
             except Exception as e:
-                print("  KOPIS 실패:", str(e).replace(KOPIS_KEY, "***")[:150]); return []
+                print("  KOPIS 실패:", str(e).replace(KOPIS_KEY, "***")[:150]); MISS.append("공연예술통합전산망"); return []
             if page == 1 and not items:
                 msg = sp(root.findtext(".//returncode") or root.findtext(".//errmsg") or "")
                 if msg:
@@ -383,7 +384,7 @@ def tour_festivals(today):
         try:
             data = json.loads(get(url, tries=2, timeout=40))
         except Exception as e:
-            print("  관광공사 실패:", str(e).replace(TOUR_KEY, "***")[:150]); break
+            print("  관광공사 실패:", str(e).replace(TOUR_KEY, "***")[:150]); MISS.append("한국관광공사"); break
         body = (data.get("response") or {}).get("body") or {}
         got = ((body.get("items") or {}) or {}).get("item") or []
         if isinstance(got, dict):
@@ -723,6 +724,8 @@ def main():
         adult = [e for e in ADULT if (e.get("end") or "9") >= t]
         adult.sort(key=lambda e: (e.get("status", "접수중") != "접수중", max(e.get("start") or t, t), e["title"]))
         result["adult"] = adult[:40]
+    if MISS:
+        result["miss"] = sorted(set(MISS))
     with open("output/events.json", "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=1)
     print(f"공연·축제 {len(city)}건, 체험·교육 {len(lib)}건 저장")
