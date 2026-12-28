@@ -265,6 +265,7 @@ body.nx a{color:var(--nx-accent)}
 .nx-dest img{width:100%;height:150px;aspect-ratio:auto;object-fit:cover;object-position:center 60%;display:block;flex:none}
 .nx-dest b{padding:9px 11px 2px;font-size:15px}.nx-dest small{padding:0 11px 10px;font-size:11.5px;color:var(--nx-dim)}
 .nx-items{display:flex;flex-direction:column;gap:7px}
+.nx-life{text-decoration:none}.nx-life-im{display:flex;align-items:center;justify-content:center;height:96px;flex:none;background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--c) 38%,transparent),color-mix(in srgb,var(--c) 10%,transparent) 70%)}.nx-life-im img{width:72px;height:72px;object-fit:contain;filter:drop-shadow(0 8px 10px #0006)}
 .nx-item{display:flex;align-items:center;gap:11px;background:#ffffff08;border:1px solid #ffffff1a;border-radius:14px;padding:10px 13px;min-height:56px;font:inherit;color:#e8f6f0;cursor:pointer;text-align:left;text-decoration:none}
 .nx-item img{width:36px;height:36px;object-fit:contain}.nx-item b{flex:1;font-size:15px}.nx-go{color:var(--nx-dim);font-size:18px}
 .nx-ic{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#c6ff7418;color:var(--nx-accent);font-weight:800;font-size:15px;flex:0 0 auto}
@@ -1395,17 +1396,19 @@ function viewHomeNX() {
       ${footer()}</main>`;
   requestAnimationFrame(nxPins);
 }
+const NX_LIFE = {"지원 혜택": "bene", "일자리": "jobs", "동네 할인": "deals", "운동교실": "sports", "아이랑 야호": "play", "방학 모음": "vacation", "인기 도서 순위": "books", "도서관 찾기": "library", "성범죄자 알림e": "safety"};   // 2026-12-28: 생활 정보 실사 그림 (GPT 제작, WebP 900×538)
 function viewTownNX() {
   const card = (k, f) => `<button class="nx-dest" onclick="nxOpen('${k}')"><img src="${NXI(f.ext)}" alt="" loading="lazy" decoding="async" width="900" height="538"><b>${f.name}</b><small>${f.rooms.map(r => r[0]).join(" · ")}</small></button>`;
-  const life = [["지원 혜택", "go('bene')", "benefits_gift"], ["일자리", "go('jobs')", "job_briefcase"], ["동네 할인", "go('deals')", "deal_tag"], ["운동교실", "go('sports')", "sports_class"], ...(YAHO ? [["아이랑 야호", "go('play')", "toy_play"]] : []), ["방학 모음", "go('vacation')", NX_VAC], ["인기 도서 순위", "go('books')", "book_open"], ["도서관 찾기", "go('library')", "library_books"]];
+  const life = [["지원 혜택", "go('bene')", "benefits_gift", "출산·육아 지원금", "#ffb86b"], ["일자리", "go('jobs')", "job_briefcase", "우리 동네 구인", "#8fc8ff"], ["동네 할인", "go('deals')", "deal_tag", "가게 할인 소식", "#ff8fa3"], ["운동교실", "go('sports')", "sports_class", "체육·수영 교실", "#7be0a8"], ...(YAHO ? [["아이랑 야호", "go('play')", "toy_play", "체험·키즈카페·놀이터", "#ffd36b"]] : []), ["방학 모음", "go('vacation')", NX_VAC, "방학 프로그램", "#9fd8ff"], ["인기 도서 순위", "go('books')", "book_open", "도서관 대출 순위", "#c9a8ff"], ["도서관 찾기", "go('library')", "library_books", "가까운 도서관", "#a8e6cf"]];
+  // 2026-12-28: 생활 정보도 공간 카드처럼 두 칸 그림 카드 (그림은 아이콘, 칸마다 다른 바탕색)
+  const tile = ([l, a, ic, sub, col], ext) => `<${ext ? `a href="${ext}" target="_blank" rel="noopener"` : "button"} class="nx-dest nx-life" onclick="trackEvent('${ext ? "안전-성범죄자알림e" : "NX-동네-" + l}');${ext ? "" : a}"><img src="assets/nx-life/life_${NX_LIFE[l]}.webp" alt="" loading="lazy" decoding="async" width="900" height="538"><b>${l}${ext ? " ↗" : ""}</b><small>${sub}</small></${ext ? "a" : "button"}>`;
   const row = ([l, a, ic]) => `<button class="nx-item" onclick="trackEvent('NX-동네-${l}');${a}">${ic ? `<img src="${NXC(ic)}" alt="" width="36" height="36">` : `<span class="nx-ic">${l[0]}</span>`}<b>${l}</b><span class="nx-go">›</span></button>`;
   $view.innerHTML = `${nxHead("동네")}${nxScene({ eye: "{{name}} · 동네", title: "우리 동네<br>생활 공간", sub: "건물을 눌러 공간으로 들어가 보세요." })}
     <main class="nx-work"><div class="nx-ph"><div class="nx-kicker">공간 탐색</div><h2>어느 공간으로 갈까요?</h2></div>
       <div class="nx-dests">${Object.entries(NX_FAC).map(([k, f]) => card(k, f)).join("")}</div>
       <p class="nx-hint">그림은 이해를 돕는 예시라 실제 건물·위치와 달라요. 각 공간 안의 정보(병원·약국·급식·행사)는 모두 실제 기관 자료예요.</p>
       <div class="nx-ph" style="margin-top:22px"><div class="nx-kicker">동네 생활</div><h2>생활 정보</h2></div>
-      <div class="nx-items">${life.map(row).join("")}
-        <a class="nx-item" href="https://www.sexoffender.go.kr" target="_blank" rel="noopener" onclick="trackEvent('안전-성범죄자알림e')"><img src="${NXC("lock_privacy")}" alt="" width="36" height="36"><b>성범죄자 알림e</b><span class="nx-go">↗</span></a></div>
+      <div class="nx-dests">${life.map(x => tile(x)).join("")}${tile(["성범죄자 알림e", "", "lock_privacy", "우리 동네 안전 확인", "#b8c4cc"], "https://www.sexoffender.go.kr")}</div>
       ${AD && !AD_HOME ? `<button class="nx-ad" onclick="adOpen('info');go('ad')"><img src="${AD.img}" alt="${esc(AD.name)} 전경" loading="lazy"><span class="nx-adtag">광고</span><b>${esc(AD.name)}</b><small>${esc(AD.where)}</small></button>` : ""}
       ${footer()}</main>`;
   requestAnimationFrame(nxPins);
