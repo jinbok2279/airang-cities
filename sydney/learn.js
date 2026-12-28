@@ -1,0 +1,37 @@
+// Korean language schools in Sydney from the NSW Department of Education "Find a language school" page, updated 8 December 2026.
+// School, class venue, street, suburb, postcode, times, and an approximate position where the suburb has no public school
+const KS=[
+["Australian Korean Dream","Chatswood Public School","5 Centennial Avenue","Chatswood","2067",["Sat 10:00-13:00"]],
+["Chester Hill Presbyterian Church Korean School","Chester Hill Presbyterian Church","64 Priam Street","Chester Hill","2162",["Sat 09:30-12:30"]],
+["Cho Dae Korean Baptist Church","Newington Public School","Newington Boulevarde","Newington","2127",["Sat 09:30-14:00"]],
+["Disciples Church Joyful Korean Language School","Baulkham Hills North Public School","2A Girralong Avenue","Baulkham Hills","2153",["Sat 09:30-12:00"]],
+["Disciples Church Joyful Korean Language School","Yudi Gunyi School","237 Botany Road","Waterloo","2017",["Sat 14:30-16:30","Sun 10:30-12:30"]],
+["Epping Blue Church of Sydney","Epping Blue Church","30 Downing Street","Epping","2121",["Sun 10:30-14:30"]],
+["Hanaro Korean School","Hanaro Presbyterian Church","72-82 Burwood Road","Belfield","2191",["Sat 09:30-12:30"],[-33.902,151.083]],
+["Hills Korean Culture School","Rouse Hill High School","240 Withers Road","Rouse Hill","2155",["Sat 09:00-12:00"]],
+["Immanuel Australia Church","Immanuel Australia Church","15 Park Road","Rydalmere","2116",["Sat 09:30-12:30"]],
+["International Youth Fellowship","Good News Korean School","72-74 Joseph Street","Lidcombe","2141",["Mon 18:30-20:30","Thu 18:30-20:30","Sat 10:00-12:30"]],
+["Korean Catholic Language School","St Joachim’s Catholic Primary School","7 Mary Street","Lidcombe","2141",["Sat 09:30-12:30"]],
+["Korean Cultural Centre","Cherrybrook Public School","131 New Line Road","Cherrybrook","2126",["Sat 09:00-13:00"]],
+["Lindfield Korean School","Denistone East Public School","Lovell Road","Eastwood","2122",["Tue 15:00-17:00"]],
+["Lindfield Korean School","Epping Public School","2-16 Norfolk Road","Epping","2121",["Thu 15:30-17:30"]],
+["Lindfield Korean School","Turramurra High School","Maxwell Street","South Turramurra","2074",["Sat 09:30-14:30"]],
+["Ocean Park Ministry","Auburn Anglican Church","48 Hall Street","Auburn","2144",["Sat 09:30-12:30"]],
+["Onhamsung Malgeul Korean Language School","Northmead Creative and Performing Arts High School","Campbell Street","Northmead","2152",["Sat 09:00-11:00"]],
+["Parramatta Hanguel School","Dong San Uniting Church","125 Great Western Highway","Mays Hill","2145",["Sat 09:30-12:30"]],
+["Penrith Korean Language School","Cambridge Park Public School","35 Oxford Street","Cambridge Park","2747",["Sat 09:30-12:30"]],
+["Penrith Korean Language School","Penrith Uniting Church","15 Evan Street","Penrith","2750",["Sun 11:00-14:00"]],
+["Sae Soon Korean School","Sae Soon Presbyterian Church","219A North Rocks Road","North Rocks","2151",["Sun 09:30-11:30"]],
+["SOL Korean Language School","Oran Park High School","1 Podium Way","Oran Park","2570",["Sat 15:00-17:00"]],
+["Sydney Elim Korean Language School","Eastwood Heights Public School","Lincoln Street","Eastwood","2122",["Sat 09:30-12:30"]],
+["Sydney Full Gospel Church Korean Language School","Blacktown Girls High School","Fifth Avenue","Blacktown","2148",["Sat 09:30-12:30"]],
+["Sydney Full Gospel Church Korean Language School","Marsden High School","8 Rhodes Street","Meadowbank","2114",["Sat 09:30-16:30"]],
+["Sydney Full Gospel Church Korean Language School","Restore Church Castle Hill","47 Britannia Road","Castle Hill","2154",["Sat 09:30-12:30"]],
+["Sydney Full Gospel Church Korean Language School","Sydney Full Gospel Church","204 Waterloo Road","Greenacre","2190",["Sat 09:30-12:30"]],
+["Sydney Grace Korean School","Riverside Girls High School","Huntleys Point Road","Gladesville","2111",["Sun 09:30-11:30"]],
+["Sydney Juan Church Language School","Sydney Juan Church","2 Station Street","West Ryde","2114",["Sun 09:30-11:30"]],
+["Baek Hab Korean Language School","Sydney Evangelical Holiness Church","15 Cowells Lane","Ermington","2115",["Sat 09:30-12:30","Sun 11:00-14:30"]],
+["The Australia Korean School","Pennant Hills High School","Laurence Street","Pennant Hills","2120",["Sat 09:30-12:30"]],
+["Sydney Young Nak Presbyterian Church","Sydney Young Nak Presbyterian Church","7-9 Manson Street","Telopea","2117",["Sat 09:30-12:30"]]];
+// Class types: label, words to search on Google Maps, icon, 1 if the NSW kids voucher can cover it
+const CL=[["Tutoring centre","tutoring centre","academy",0],["Maths","maths tutoring","stats_chart",0],["English and writing","English tutoring","book_open",0],["Selective and OC prep","selective school coaching","school_cap",0],["Korean-speaking tutors","Korean tutor","chat_bubble",0],["Swimming","swim school for kids","swim",1],["Music","music lessons for kids","microphone",1],["Art","art classes for kids","pencil_note",1],["Dance","dance school for kids","event_festival",1],["Taekwondo and martial arts","taekwondo for kids","fitness",1],["Soccer and sport","junior soccer club","sports_class",1],["Coding","coding classes for kids","toy_play",1]];

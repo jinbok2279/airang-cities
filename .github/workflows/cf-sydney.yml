@@ -1,0 +1,46 @@
+name: cf-sydney (아이랑 시드니를 Cloudflare Pages로)
+# 국내 도시(airang-all)와 따로 둔 사이트 airang-sydney. sydney/ 폴더가 바뀌면 올린다.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["sydney/**", ".github/workflows/cf-sydney.yml"]
+permissions:
+  contents: read
+concurrency: { group: cf-sydney, cancel-in-progress: false }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: fdf0f693700c270e15a856ec9453fde7
+      DOM: sydney.songgollab.co.kr
+      PRJ: airang-sydney
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - run: |
+          set +e; [ -n "$CLOUDFLARE_API_TOKEN" ] || { echo "키 없음: CLOUDFLARE_API_TOKEN"; exit 1; }
+          npm i -g wrangler@3 >/dev/null 2>&1
+          H="Authorization: Bearer $CLOUDFLARE_API_TOKEN"; API=https://api.cloudflare.com/client/v4
+          P=$API/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects
+          {
+          date -u
+          if [ "$(curl -s "$P/$PRJ" -H "$H" | jq -r .success)" != true ]; then
+            echo "사이트 만들기"; curl -s -X POST "$P" -H "$H" -H "Content-Type: application/json" -d "{\"name\":\"$PRJ\",\"production_branch\":\"main\"}" | jq -c '{success,errors,sub:.result.subdomain}'
+          fi
+          SUB=$(curl -s "$P/$PRJ" -H "$H" | jq -r '.result.subdomain // empty'); echo "sub=$SUB"
+          wrangler pages deploy sydney --project-name "$PRJ" --branch main --commit-dirty=true > /tmp/d.log 2>&1; rc=$?; tail -3 /tmp/d.log; echo "deploy rc=$rc"
+          if [ $rc = 0 ] && [ -n "$SUB" ]; then
+            [ -z "$(curl -s "$P/$PRJ/domains/$DOM" -H "$H" | jq -r '.result.status // empty')" ] && curl -s -X POST "$P/$PRJ/domains" -H "$H" -H "Content-Type: application/json" -d "{\"name\":\"$DOM\"}" | jq -c '{domain:.success,errors}'
+            Z=$API/zones/$(curl -s "$API/zones?name=songgollab.co.kr" -H "$H" | jq -r '.result[0].id')/dns_records
+            R=$(curl -s "$Z?name=$DOM" -H "$H"); echo "dns before: $(echo "$R" | jq -c '[.result[]|{type,content}]')"
+            # 이미 있는 주소는 바꾸지 않는다
+            [ "$(echo "$R" | jq '.result | length')" = 0 ] && curl -s -X POST "$Z" -H "$H" -H "Content-Type: application/json" -d "{\"type\":\"CNAME\",\"name\":\"$DOM\",\"content\":\"$SUB\",\"proxied\":true}" | jq -c '{dns:.success,errors}'
+            for i in $(seq 1 24); do c=$(curl -s -o /tmp/p.html -m 15 -w "%{http_code}" "https://$DOM/"); [ "$c" = 200 ] && break; sleep 15; done
+            echo "https=$c title=$(grep -o '<title>.*</title>' /tmp/p.html) status=$(curl -s "$P/$PRJ/domains/$DOM" -H "$H" | jq -r .result.status)"
+          fi
+          } 2>&1 | tee /tmp/r.txt
+          grep -q 'deploy rc=0' /tmp/r.txt
