@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-29 06:55:43",
+ "updated_at": "2026-12-30 07:00:10",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -143,11 +143,11 @@
    "lib": "서울특별시 영등포구 시흥대로 625 상가 2층 (대림동, 영등포자이르네)",
    "target": "유아",
    "place": "서울특별시 영등포구 시흥대로 625 상가 2층 (대림동, 영등포자이르네)",
-   "start": "2026-12-28",
-   "end": "2027-01-04",
+   "start": "2026-12-29",
+   "end": "2027-01-11",
    "period": "",
-   "applyStart": "2026-12-28",
-   "applyEnd": "2027-01-04",
+   "applyStart": "2026-12-29",
+   "applyEnd": "2027-01-11",
    "apply": "",
    "count": "",
    "status": "접수중",
@@ -163,11 +163,11 @@
    "lib": "서울특별시 영등포구 신길로40길 5 육아종합지원센터 3층 (신길동)",
    "target": "유아",
    "place": "서울특별시 영등포구 신길로40길 5 육아종합지원센터 3층 (신길동)",
-   "start": "2026-12-28",
-   "end": "2027-01-04",
+   "start": "2026-12-29",
+   "end": "2027-01-11",
    "period": "",
-   "applyStart": "2026-12-28",
-   "applyEnd": "2027-01-04",
+   "applyStart": "2026-12-29",
+   "applyEnd": "2027-01-11",
    "apply": "",
    "count": "",
    "status": "접수중",
@@ -183,11 +183,11 @@
    "lib": "서울특별시 영등포구 국제금융로 39 지하1층 (여의도동, 브라이튼 여의도)",
    "target": "유아",
    "place": "서울특별시 영등포구 국제금융로 39 지하1층 (여의도동, 브라이튼 여의도)",
-   "start": "2026-12-28",
-   "end": "2027-01-04",
+   "start": "2026-12-29",
+   "end": "2027-01-11",
    "period": "",
-   "applyStart": "2026-12-28",
-   "applyEnd": "2027-01-04",
+   "applyStart": "2026-12-29",
+   "applyEnd": "2027-01-11",
    "apply": "",
    "count": "",
    "status": "접수중",
@@ -358,21 +358,9 @@
    "src": "yeyak",
    "kind": "기타",
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260626104437983225"
-  },
-  {
-   "id": "S928f371ae3",
-   "title": "성지윤·정주원 《JOY COY BOY TOY》",
-   "start": "2026-12-06",
-   "end": "2026-12-29",
-   "place": "아케이드 서울",
-   "time": "화-일요일 11:00~19:00",
-   "grade": "누구나",
-   "price": "",
-   "free": true,
-   "kind": "전시/미술",
-   "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160535&menuNo=200009",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=5675f49ffc1a4fbaa6b67407e8029c13&thumb=Y"
   }
+ ],
+ "miss": [
+  "한국관광공사"
  ]
 }
