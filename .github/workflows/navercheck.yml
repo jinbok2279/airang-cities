@@ -1,0 +1,11 @@
+name: navercheck (네이버 로봇이 도시 사이트를 읽을 수 있는지 — 읽기만)
+on: workflow_dispatch
+permissions: { contents: read }
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "app\ntools" }
+      - run: python3 tools/navercheck.py
