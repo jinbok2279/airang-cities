@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-29 06:56:54",
+ "updated_at": "2026-12-30 07:03:18",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -103,11 +103,11 @@
    "lib": "서울특별시 용산구 후암로13길 8 후암교회 1층 (후암동)",
    "target": "유아",
    "place": "서울특별시 용산구 후암로13길 8 후암교회 1층 (후암동)",
-   "start": "2026-12-28",
-   "end": "2027-01-04",
+   "start": "2026-12-29",
+   "end": "2027-01-11",
    "period": "",
-   "applyStart": "2026-12-28",
-   "applyEnd": "2027-01-04",
+   "applyStart": "2026-12-29",
+   "applyEnd": "2027-01-11",
    "apply": "",
    "count": "",
    "status": "접수중",
@@ -123,11 +123,11 @@
    "lib": "서울특별시 용산구 서빙고로 17 센트럴파크타워, 2층 (한강로3가)",
    "target": "유아",
    "place": "서울특별시 용산구 서빙고로 17 센트럴파크타워, 2층 (한강로3가)",
-   "start": "2026-12-28",
-   "end": "2027-01-04",
+   "start": "2026-12-29",
+   "end": "2027-01-11",
    "period": "",
-   "applyStart": "2026-12-28",
-   "applyEnd": "2027-01-04",
+   "applyStart": "2026-12-29",
+   "applyEnd": "2027-01-11",
    "apply": "",
    "count": "",
    "status": "접수중",
@@ -143,11 +143,11 @@
    "lib": "서울특별시 용산구 효창원로86가길 28 2층 (청파동1가)",
    "target": "유아",
    "place": "서울특별시 용산구 효창원로86가길 28 2층 (청파동1가)",
-   "start": "2026-12-28",
-   "end": "2027-01-04",
+   "start": "2026-12-29",
+   "end": "2027-01-11",
    "period": "",
-   "applyStart": "2026-12-28",
-   "applyEnd": "2027-01-04",
+   "applyStart": "2026-12-29",
+   "applyEnd": "2027-01-11",
    "apply": "",
    "count": "",
    "status": "접수중",
@@ -156,26 +156,6 @@
    "src": "yeyak",
    "kind": "서울형키즈카페",
    "link": "https://umppa.seoul.go.kr/icare/user/kidsCafeResve/BD_selectKidsCafeResveCal.do?q_fcltyId=YS260401"
-  },
-  {
-   "id": "RS261218102145451698",
-   "title": "(일)호시탐탐 남산탐험_새들의 겨울 생존법",
-   "lib": "한남공원이용지원센터",
-   "target": "초등학생(동반가족)",
-   "place": "한남공원이용지원센터",
-   "start": "2027-01-10",
-   "end": "2027-01-31",
-   "period": "",
-   "applyStart": "2026-12-20",
-   "applyEnd": "2027-01-28",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": true,
-   "src": "yeyak",
-   "kind": "공원탐방",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261218102145451698"
   },
   {
    "id": "RS261217165013709331",
@@ -274,5 +254,8 @@
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160642&menuNo=200009",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=6046c1b5305d41afa480e89aa0ba76c5&thumb=Y"
   }
+ ],
+ "miss": [
+  "한국관광공사"
  ]
 }
