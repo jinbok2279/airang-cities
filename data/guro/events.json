@@ -1,7 +1,22 @@
 {
- "updated_at": "2026-12-30 06:53:41",
+ "updated_at": "2026-12-31 06:55:44",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
+  {
+   "id": "S4db5202acc",
+   "title": "[구로문화재단] 2027 신년음악회 New Year's Concert",
+   "start": "2027-01-16",
+   "end": "2027-01-16",
+   "place": "구로아트밸리 예술극장",
+   "time": "17:00",
+   "grade": "8세 이상",
+   "price": "전석 1만원",
+   "free": false,
+   "kind": "클래식",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160701&menuNo=200008",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=81b6a459039948a88cf3002a8b089b15&thumb=Y"
+  },
   {
    "id": "KPF307181",
    "title": "호두까기인형 [서울 구로]",
@@ -165,10 +180,10 @@
    "lib": "서울특별시 구로구 구로동로26길 54 서울형 키즈카페 (구로동)",
    "target": "유아",
    "place": "서울특별시 구로구 구로동로26길 54 서울형 키즈카페 (구로동)",
-   "start": "2026-12-29",
+   "start": "2026-12-30",
    "end": "2027-01-11",
    "period": "",
-   "applyStart": "2026-12-29",
+   "applyStart": "2026-12-30",
    "applyEnd": "2027-01-11",
    "apply": "",
    "count": "",
@@ -185,10 +200,10 @@
    "lib": "서울특별시 구로구 경인로 318-15 2층 (개봉동)",
    "target": "유아",
    "place": "서울특별시 구로구 경인로 318-15 2층 (개봉동)",
-   "start": "2026-12-29",
+   "start": "2026-12-30",
    "end": "2027-01-11",
    "period": "",
-   "applyStart": "2026-12-29",
+   "applyStart": "2026-12-30",
    "applyEnd": "2027-01-11",
    "apply": "",
    "count": "",
@@ -205,10 +220,10 @@
    "lib": "서울특별시 구로구 경인로 688 신도림역 지상 2층 (신도림동)",
    "target": "유아",
    "place": "서울특별시 구로구 경인로 688 신도림역 지상 2층 (신도림동)",
-   "start": "2026-12-29",
+   "start": "2026-12-30",
    "end": "2027-01-11",
    "period": "",
-   "applyStart": "2026-12-29",
+   "applyStart": "2026-12-30",
    "applyEnd": "2027-01-11",
    "apply": "",
    "count": "",
@@ -225,10 +240,10 @@
    "lib": "서울특별시 구로구 금오로 878 서울형 키즈카페 구로구 천왕근린공원점 (천왕동)",
    "target": "유아",
    "place": "서울특별시 구로구 금오로 878 서울형 키즈카페 구로구 천왕근린공원점 (천왕동)",
-   "start": "2026-12-29",
+   "start": "2026-12-30",
    "end": "2027-01-11",
    "period": "",
-   "applyStart": "2026-12-29",
+   "applyStart": "2026-12-30",
    "applyEnd": "2027-01-11",
    "apply": "",
    "count": "",
@@ -626,5 +641,8 @@
    "kind": "교육체험",
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261111175015754864"
   }
+ ],
+ "miss": [
+  "한국관광공사"
  ]
 }
