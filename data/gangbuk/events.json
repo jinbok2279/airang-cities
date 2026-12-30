@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-30 06:49:29",
+ "updated_at": "2026-12-31 06:51:59",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [],
  "lib": [
@@ -9,10 +9,10 @@
    "lib": "서울특별시 강북구 오현로 208 번동주공아파트 309동, 1층 (주민복지관 1, 어린이실내놀이터)",
    "target": "유아",
    "place": "서울특별시 강북구 오현로 208 번동주공아파트 309동, 1층 (주민복지관 1, 어린이실내놀이터)",
-   "start": "2026-12-29",
+   "start": "2026-12-30",
    "end": "2027-01-11",
    "period": "",
-   "applyStart": "2026-12-29",
+   "applyStart": "2026-12-30",
    "applyEnd": "2027-01-11",
    "apply": "",
    "count": "",
@@ -29,10 +29,10 @@
    "lib": "서울특별시 강북구 삼양로 220 반도중앙교회 교육관 1층 (미아동)",
    "target": "유아",
    "place": "서울특별시 강북구 삼양로 220 반도중앙교회 교육관 1층 (미아동)",
-   "start": "2026-12-29",
+   "start": "2026-12-30",
    "end": "2027-01-11",
    "period": "",
-   "applyStart": "2026-12-29",
+   "applyStart": "2026-12-30",
    "applyEnd": "2027-01-11",
    "apply": "",
    "count": "",
@@ -64,26 +64,9 @@
    "src": "yeyak",
    "kind": "문화행사",
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S251211152049329500"
-  },
-  {
-   "id": "RS250605185735074262",
-   "title": "강북구 스마트팜 센터 반려식물 클리닉",
-   "lib": "강북구 스마트팜 센터",
-   "target": "제한없음",
-   "place": "강북구 스마트팜 센터",
-   "start": "2026-01-05",
-   "end": "2026-12-31",
-   "period": "",
-   "applyStart": "2026-01-05",
-   "applyEnd": "2026-12-31",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": true,
-   "src": "yeyak",
-   "kind": "도시농업",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S250605185735074262"
   }
+ ],
+ "miss": [
+  "한국관광공사"
  ]
 }
