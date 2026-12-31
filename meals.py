@@ -66,12 +66,23 @@ def main():
     schools = json.load(open("output/latest.json", encoding="utf-8"))["schools"]
     now = datetime.now(KST)
     start, end = now.strftime("%Y%m%d"), (now + timedelta(days=DAYS)).strftime("%Y%m%d")
-    result, ok, fail = {}, 0, 0
+    try:
+        old = json.load(open("output/meals.json", encoding="utf-8")).get("schools") or {}   # 지난번 식단 (못 받은 학교는 오늘부터의 것만 이어 씀)
+    except Exception:
+        old = {}
+    today = now.strftime("%Y-%m-%d")
+    result, ok, fail, row = {}, 0, 0, 0   # row = 잇달아 실패한 학교 수
     for s in schools:
-        rows = fetch(s["code"], start, end)
+        rows = fetch(s["code"], start, end) if row < 4 else None   # 4곳 잇달아 실패 = 나이스가 멈춘 것 → 더 묻지 않음 (2027-01-01: 도시마다 25분씩 기다리다 끊겼음)
         if rows is None:
-            fail += 1
+            fail += 1; row += 1
+            if row == 4:
+                print("  나이스가 응답하지 않아 나머지 학교는 지난번 식단을 그대로 씀")
+            keep = [m for m in old.get(s["code"], []) if m[0] >= today]
+            if keep:
+                result[s["code"]] = keep
             continue
+        row = 0
         meals = []
         for r in rows:
             ymd = r.get("MLSV_YMD", "")
