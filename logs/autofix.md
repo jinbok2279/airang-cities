@@ -19,3 +19,4 @@
 | 12-31 02:59 | hospitals.yml 실패 → 실패한 부분만 다시 실행 (https://github.com/jinbok2279/airang-cities/actions/runs/52691839191) |
 | 12-31 09:00 | 오늘의 브리핑 93/93곳이 오늘 것이 아님 → 브리핑 다시 실행 |
 | 12-31 16:18 | alio.yml 실패 → 실패한 부분만 다시 실행 (https://github.com/jinbok2279/airang-cities/actions/runs/52882449449) |
+| 01-01 07:11 | 오늘의 브리핑 93/93곳이 오늘 것이 아님 → 브리핑 다시 실행 |
