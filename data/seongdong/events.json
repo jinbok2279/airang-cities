@@ -1,37 +1,7 @@
 {
- "updated_at": "2026-12-31 06:48:22",
+ "updated_at": "2027-01-01 08:38:46",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
-  {
-   "id": "Sdc9421e9d2",
-   "title": "[서울디자인재단] SUP 시민참여 프로그램 [자원순환 이야기]",
-   "start": "2026-01-02",
-   "end": "2026-12-31",
-   "place": "서울새활용플라자 1층 새활용하우스",
-   "time": "매주 화, 목, 토 10:00, 14:00 (※매주 일요일 휴관)",
-   "grade": "만 7세 이상 전 연령(만 7세 미만은 아동 1명 당 ",
-   "price": "",
-   "free": true,
-   "kind": "교육/체험",
-   "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=156557&menuNo=200011",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=80e93c16fdef4ae49cf04b149dc2701f&thumb=Y"
-  },
-  {
-   "id": "Sa07b00a241",
-   "title": "[서울디자인재단] [해치와 나눔히어로] 장난감 기부, 나눔 체험",
-   "start": "2026-01-02",
-   "end": "2026-12-31",
-   "place": "서울새활용플라자 1층 새활용하우스",
-   "time": "매주 월-토 10:00~18:00 ※ 상설체험 (※매주 일요일 휴관)",
-   "grade": "누구나",
-   "price": "",
-   "free": true,
-   "kind": "교육/체험",
-   "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=156555&menuNo=200011",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=0f77dbb41066453a9cf39fabf0b69b95&thumb=Y"
-  },
   {
    "id": "S8f5dfd264e",
    "title": "[성동문화재단] 성동구민대학 겨울학기 수강생 모집",
@@ -121,6 +91,21 @@
    "src": "kopis",
    "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309123",
    "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309123_261217_113606.png"
+  },
+  {
+   "id": "KPF309837",
+   "title": "트니트니, 트니와 프렌즈: 꿈나라 마법사 [서울]",
+   "start": "2027-02-27",
+   "end": "2027-02-28",
+   "place": "소월아트홀 (성동문화회관)",
+   "time": "",
+   "grade": "아동공연",
+   "price": "",
+   "free": false,
+   "kind": "뮤지컬",
+   "src": "kopis",
+   "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309837",
+   "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309837_261231_100940.gif"
   }
  ],
  "lib": [
@@ -130,10 +115,10 @@
    "lib": "서울특별시 성동구 무수막18길 1 금호2,3가동주민센터 4층 (금호동2가)",
    "target": "유아",
    "place": "서울특별시 성동구 무수막18길 1 금호2,3가동주민센터 4층 (금호동2가)",
-   "start": "2026-12-30",
+   "start": "2027-01-01",
    "end": "2027-01-11",
    "period": "",
-   "applyStart": "2026-12-30",
+   "applyStart": "2027-01-01",
    "applyEnd": "2027-01-11",
    "apply": "",
    "count": "",
@@ -150,10 +135,10 @@
    "lib": "서울특별시 성동구 뚝섬로3길 18 성수1가1동주민센터 1층 (성수동1가)",
    "target": "유아",
    "place": "서울특별시 성동구 뚝섬로3길 18 성수1가1동주민센터 1층 (성수동1가)",
-   "start": "2026-12-30",
+   "start": "2027-01-01",
    "end": "2027-01-11",
    "period": "",
-   "applyStart": "2026-12-30",
+   "applyStart": "2027-01-01",
    "applyEnd": "2027-01-11",
    "apply": "",
    "count": "",
@@ -325,16 +310,16 @@
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261219111633720670"
   },
   {
-   "id": "RS261219145739780092",
-   "title": "[주말/토 오후/초등 1~3학년]물방울의 변신",
+   "id": "RS261219143600504667",
+   "title": "[겨울방학특별/수, 금 오후/초등학생]변기 속 사이펀의 원리",
    "lib": "서울하수도과학관(주차료 변경)",
-   "target": "어린이(2026년 기준 초등1~3학년)",
+   "target": "어린이(초등학생(2026년도 기준))",
    "place": "서울하수도과학관(주차료 변경)",
    "start": "2026-12-19",
-   "end": "2027-03-27",
+   "end": "2027-02-05",
    "period": "",
-   "applyStart": "2026-12-30",
-   "applyEnd": "2027-03-27",
+   "applyStart": "2026-12-29",
+   "applyEnd": "2027-02-05",
    "apply": "",
    "count": "",
    "status": "접수중",
@@ -342,7 +327,7 @@
    "free": true,
    "src": "yeyak",
    "kind": "자연/과학",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261219145739780092"
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261219143600504667"
   },
   {
    "id": "RS261219144310844273",
@@ -385,6 +370,46 @@
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261219145101760960"
   },
   {
+   "id": "RS261219145739780092",
+   "title": "[주말/토 오후/초등 1~3학년]물방울의 변신",
+   "lib": "서울하수도과학관(주차료 변경)",
+   "target": "어린이(2026년 기준 초등1~3학년)",
+   "place": "서울하수도과학관(주차료 변경)",
+   "start": "2026-12-19",
+   "end": "2027-03-27",
+   "period": "",
+   "applyStart": "2026-12-30",
+   "applyEnd": "2027-03-27",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": true,
+   "src": "yeyak",
+   "kind": "자연/과학",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261219145739780092"
+  },
+  {
+   "id": "RS261227103333146567",
+   "title": "[유아단체]하수야! 어디 가?",
+   "lib": "서울하수도과학관(주차료 변경)",
+   "target": "유아(만 4세~6세 유아 단체)",
+   "place": "서울하수도과학관(주차료 변경)",
+   "start": "2026-12-27",
+   "end": "2027-06-24",
+   "period": "",
+   "applyStart": "2026-12-31",
+   "applyEnd": "2027-06-22",
+   "apply": "",
+   "count": "",
+   "status": "접수중",
+   "btn": "",
+   "free": true,
+   "src": "yeyak",
+   "kind": "자연/과학",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261227103333146567"
+  },
+  {
    "id": "RS261226124922377273",
    "title": "[현장/초4 이상]하수처리장 견학(70분)",
    "lib": "서울하수도과학관(주차료 변경)",
@@ -423,26 +448,6 @@
    "src": "yeyak",
    "kind": "자연/과학",
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261226122253429435"
-  },
-  {
-   "id": "RS261227103333146567",
-   "title": "[유아단체]하수야! 어디 가?",
-   "lib": "서울하수도과학관(주차료 변경)",
-   "target": "유아(만 4세~6세 유아 단체)",
-   "place": "서울하수도과학관(주차료 변경)",
-   "start": "2026-12-27",
-   "end": "2027-06-24",
-   "period": "",
-   "applyStart": "2026-12-31",
-   "applyEnd": "2027-06-22",
-   "apply": "",
-   "count": "",
-   "status": "접수전",
-   "btn": "",
-   "free": true,
-   "src": "yeyak",
-   "kind": "자연/과학",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261227103333146567"
   }
  ],
  "adult": [
@@ -467,21 +472,6 @@
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261222090021329042"
   },
   {
-   "id": "S0f91aea63b",
-   "title": "[서울디자인재단] 2025 [Now for Zero-Waste Vol.2 : 새로제로] 展",
-   "start": "2026-01-02",
-   "end": "2026-12-31",
-   "place": "서울새활용플라자 1층 새활용하우스",
-   "time": "매주 월-토요일 10:00~18:00 (※매주 일요일 휴관)",
-   "grade": "누구나",
-   "price": "",
-   "free": true,
-   "kind": "전시/미술",
-   "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=156558&menuNo=200009",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=6d22a5166ca244068a398ed32972e504&thumb=Y"
-  },
-  {
    "id": "S14dc73c84b",
    "title": "[서울새활용플라자] 새활용 PICK 고능소비 팝업 X 모레상점",
    "start": "2026-10-27",
@@ -495,21 +485,6 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160411&menuNo=200009",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=0e7c54ce94f64a459a320655f45cf1ee&thumb=Y"
-  },
-  {
-   "id": "S6cfeec56ba",
-   "title": "[성동문화재단] 성수아뜰리에 연말기획전시 《겨울, 서로의 온기가 되는 풍경》",
-   "start": "2026-12-10",
-   "end": "2026-12-31",
-   "place": "스탈릿 성수 3층 성수아뜰리에 (성수역 4번 출구 외부 연결통로)",
-   "time": "10:00~18:00 (일·월·공휴일 휴관)",
-   "grade": "누구나",
-   "price": "",
-   "free": true,
-   "kind": "전시/미술",
-   "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160580&menuNo=200009",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=2a89bcedd5c04eeb819c1fa98d8eb2da&thumb=Y"
   },
   {
    "id": "Sdf99e01ec3",
@@ -560,6 +535,21 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160410&menuNo=200009",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=d86a397f6daa467aa6a4b5dd4928259a&thumb=Y"
+  },
+  {
+   "id": "S6bd4b4a489",
+   "title": "[성동문화재단] 제13회 한일포토콘테스트 수상작품전",
+   "start": "2027-01-18",
+   "end": "2027-02-05",
+   "place": "소월아트홀 소월전시실",
+   "time": "10:00~18:00",
+   "grade": "누구나",
+   "price": "",
+   "free": true,
+   "kind": "전시/미술",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160647&menuNo=200009",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=db2aa2c8b2ad45cbb094efb319171577&thumb=Y"
   }
  ]
 }
