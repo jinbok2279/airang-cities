@@ -1,7 +1,20 @@
 {
- "updated_at": "2026-12-31 06:44:22",
+ "updated_at": "2027-01-01 08:11:35",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
+  {
+   "id": "C4add1d4f7b",
+   "title": "[청주] 호두까기 인형",
+   "start": "2027-01-02",
+   "end": "2027-01-02",
+   "place": "청주예술의전당 대공연장",
+   "time": "20270102 ~ 20270102",
+   "grade": "",
+   "price": "",
+   "free": false,
+   "src": "culture",
+   "link": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=80579"
+  },
   {
    "id": "S61b8ba5f1d",
    "title": "루시어콘서트 '최문석' : 노마드 루시어, 브림의 나라에서",
@@ -83,10 +96,10 @@
    "lib": "서울특별시 서초구 사임당로 115 헤센파크힐 L층",
    "target": "유아",
    "place": "서울특별시 서초구 사임당로 115 헤센파크힐 L층",
-   "start": "2026-12-30",
+   "start": "2026-12-31",
    "end": "2027-01-11",
    "period": "",
-   "applyStart": "2026-12-30",
+   "applyStart": "2026-12-31",
    "applyEnd": "2027-01-11",
    "apply": "",
    "count": "",
@@ -103,10 +116,10 @@
    "lib": "서울특별시 서초구 양재천로 125-10 양재공영주차빌딩 2층 (양재동)",
    "target": "유아",
    "place": "서울특별시 서초구 양재천로 125-10 양재공영주차빌딩 2층 (양재동)",
-   "start": "2026-12-30",
+   "start": "2026-12-31",
    "end": "2027-01-11",
    "period": "",
-   "applyStart": "2026-12-30",
+   "applyStart": "2026-12-31",
    "applyEnd": "2027-01-11",
    "apply": "",
    "count": "",
@@ -123,10 +136,10 @@
    "lib": "서울특별시 서초구 방배천로24길 8 방주교회 1층 (방배동)",
    "target": "유아",
    "place": "서울특별시 서초구 방배천로24길 8 방주교회 1층 (방배동)",
-   "start": "2026-12-30",
+   "start": "2026-12-31",
    "end": "2027-01-11",
    "period": "",
-   "applyStart": "2026-12-30",
+   "applyStart": "2026-12-31",
    "applyEnd": "2027-01-11",
    "apply": "",
    "count": "",
@@ -143,10 +156,10 @@
    "lib": "서울특별시 서초구 양재대로2길 110 우면열린문화센터 1층 (우면동)",
    "target": "유아",
    "place": "서울특별시 서초구 양재대로2길 110 우면열린문화센터 1층 (우면동)",
-   "start": "2026-12-30",
+   "start": "2026-12-31",
    "end": "2027-01-11",
    "period": "",
-   "applyStart": "2026-12-30",
+   "applyStart": "2026-12-31",
    "applyEnd": "2027-01-11",
    "apply": "",
    "count": "",
@@ -163,10 +176,10 @@
    "lib": "서울특별시 서초구 서초대로 50  (방배동, 디에이치방배) 커뮤니티시설 1층",
    "target": "유아",
    "place": "서울특별시 서초구 서초대로 50  (방배동, 디에이치방배) 커뮤니티시설 1층",
-   "start": "2026-12-30",
+   "start": "2026-12-31",
    "end": "2027-01-11",
    "period": "",
-   "applyStart": "2026-12-30",
+   "applyStart": "2026-12-31",
    "applyEnd": "2027-01-11",
    "apply": "",
    "count": "",
@@ -200,21 +213,6 @@
  ],
  "adult": [
   {
-   "id": "S02c435a021",
-   "title": "2027 New Year Eve Jam Session (그루브)",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "place": "재즈클럽그루브",
-   "time": "20:00~22:00",
-   "grade": "누구나",
-   "price": "10,000원",
-   "free": false,
-   "kind": "콘서트",
-   "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160675&menuNo=200008",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=cef08e86599f415ca7d8c374752577b7&thumb=Y"
-  },
-  {
    "id": "S613d53c56f",
    "title": "[재즈클럽 그루브] 내한공연 [Lee Jones 영국 재즈기타리스트 그루브 콘서트]",
    "start": "2027-01-15",
@@ -229,8 +227,5 @@
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160539&menuNo=200008",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=0a9a1626e4134656b6c90ebfa4fa33b0&thumb=Y"
   }
- ],
- "miss": [
-  "한국관광공사"
  ]
 }
