@@ -3,6 +3,8 @@ on:
   schedule:
     - cron: "50 19 * * 0"   # 매주 월요일 04:50 (한국시간)
   workflow_dispatch:
+    inputs:
+      force: { description: "6일 안에 받은 도시도 다시 받기 (yes)", default: "no" }
 permissions:
   contents: write
 concurrency: { group: hospitals, cancel-in-progress: false }
@@ -112,16 +114,21 @@ jobs:
       WEATHER_KEY: ${{ secrets.WEATHER_KEY }}
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }   # 앞 도시들이 저장한 것까지 본다
+      - id: f   # 6일 안에 받은 도시는 건너뜀 → 다시 돌 때 실패한 도시만 받음 (tools/fresh.py)
+        run: if [ "${{ inputs.force }}" = "yes" ]; then echo "fresh=no"; else python3 tools/fresh.py ${{ matrix.d }} 6 hospitals benefits; fi | tee -a "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
+        if: steps.f.outputs.fresh != 'yes'
         with: { python-version: "3.12" }
-      - run: |
+      - if: steps.f.outputs.fresh != 'yes'
+        run: |
           mkdir -p output logs
           cp data/${{ matrix.d }}/hospitals.json output/ 2>/dev/null || true   # 실패하면 지난번 것을 그대로 쓰게
           cp data/${{ matrix.d }}/benefits.json output/ 2>/dev/null || true
           set -o pipefail
           python -u benefits.py 2>&1 | tee logs/benefits-${{ matrix.d }}.txt || true
           python -u hospitals.py 2>&1 | tee logs/hospitals-${{ matrix.d }}.txt
-      - if: always()
+      - if: always() && steps.f.outputs.fresh != 'yes'
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add logs/hospitals-${{ matrix.d }}.txt logs/benefits-${{ matrix.d }}.txt
