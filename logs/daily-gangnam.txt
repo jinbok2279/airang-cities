@@ -108,8 +108,13 @@ RuntimeError: 1쪽을 가져오지 못했습니다
   4. 프로젝트 헤일메리 / 앤디 위어 지음, 강동혁 옮김 (대출 39)
   5. 안녕이라 그랬어 :김애란 소설 / 김애란 (대출 39)
   서울시 문화행사 강남구 아이·가족 0건, 엄마·아빠 4건
-  KOPIS 강남 아동공연 3건
-  KOPIS 강남 아동공연 2건
+  다시 시도 1/2: <urlopen error timed out>
+  다시 시도 2/2: <urlopen error timed out>
+  다시 시도 1/1: <urlopen error timed out>
+  KOPIS 실패: 접속 실패: http://kopis.or.kr/openApi/restful/pblprfr
+  다시 시도 1/2: <urlopen error timed out>
+  다시 시도 2/2: <urlopen error timed out>
+  관광공사 실패: 접속 실패: https://apis.data.go.kr/B551011/KorService2/searchFestival2
   관광공사 강남 축제·행사 0건
   다시 시도 1/2: HTTP Error 429: Too Many Requests
   다시 시도 2/2: HTTP Error 429: Too Many Requests
@@ -123,17 +128,31 @@ RuntimeError: 1쪽을 가져오지 못했습니다
   [교육] 접수중 서울형 키즈카페 강남구 대치1동점 | 유아 2027-01-11
 경기도가 아니라 채용 정보는 건너뜀
 강남 : 운동교실 준비 중
+  검색 실패 web '강남사랑상품권 할인': <urlopen error timed out>
+  검색 실패 web '강남사랑상품권 할인': <urlopen error timed out>
+  검색 실패 blog '강남사랑상품권 할인': <urlopen error timed out>
+  검색 실패 blog '강남사랑상품권 할인': <urlopen error timed out>
   동네 가게 할인 0건
-  현대백화점 무역센터점: 11건 중 3건
-  롯데백화점 강남점: 2건 중 2건
-  현대백화점 압구정본점: 3건 중 3건
-저장: 강남 할인 8건 (지역화폐 0, 백화점 8)
-  [백화점] 2027-01-02 1월 2일(토)~17일 백화점 3사 신년 정기세일 총정리 — 롯데·신세계·현대 최대 70%
-  [백화점] 2027-01-02 백화점 신년 정기세일 1월 2일부터 17일까지 최대 70% 롯데 신세계 현대 총정리
-  [백화점] 2027-01-01 2027 신년 정기세일 1월 2일 시작! 롯데 신세계 현대 어디가 더 쌀까? 최대 70% 
-  [백화점] 2027-01-01 신세계 현대 롯데백화점 세일 1월2일~ 17일 신년 정기세일 최대 70%
-  [백화점] 2027-01-01 2027 백화점 신년 정기세일 1월 2일~17일, 롯데 신세계 현대 할인율과 겨울 아우터 
-  [백화점] 2027-01-01 롯데 vs 신세계 vs 현대, 내일(1/2) 신년 세일 어디가 좋을까? 최대 70%·앱 쿠
-  [백화점] 2026-12-31 🎁 2027년 설 선물 세트 사전 예약 시작 | 롯데·신세계·현대·갤러리아백화점 최대 60
-  [백화점] 2026-12-31 백화점 신년 세일 1월 2일 시작, 롯데·현대 혜택 정리
+  검색 실패 web '현대백화점 무역센터점 행사': <urlopen error timed out>
+  검색 실패 web '현대백화점 무역센터점 행사': <urlopen error timed out>
+  검색 실패 blog '현대백화점 무역센터점 행사': <urlopen error timed out>
+  검색 실패 blog '현대백화점 무역센터점 행사': <urlopen error timed out>
+  검색 실패 blog '현대백화점 무역센터점 키즈 체험': <urlopen error timed out>
+  검색 실패 blog '현대백화점 무역센터점 키즈 체험': <urlopen error timed out>
+  현대백화점 무역센터점: 0건 중 0건
+  검색 실패 web '롯데백화점 강남점 행사': <urlopen error timed out>
+  검색 실패 web '롯데백화점 강남점 행사': <urlopen error timed out>
+  검색 실패 blog '롯데백화점 강남점 행사': <urlopen error timed out>
+  검색 실패 blog '롯데백화점 강남점 행사': <urlopen error timed out>
+  검색 실패 blog '롯데백화점 강남점 키즈 체험': <urlopen error timed out>
+  검색 실패 blog '롯데백화점 강남점 키즈 체험': <urlopen error timed out>
+  롯데백화점 강남점: 0건 중 0건
+  검색 실패 web '현대백화점 압구정본점 행사': <urlopen error timed out>
+  검색 실패 web '현대백화점 압구정본점 행사': <urlopen error timed out>
+  검색 실패 blog '현대백화점 압구정본점 행사': <urlopen error timed out>
+  검색 실패 blog '현대백화점 압구정본점 행사': <urlopen error timed out>
+  검색 실패 blog '현대백화점 압구정본점 키즈 체험': <urlopen error timed out>
+  검색 실패 blog '현대백화점 압구정본점 키즈 체험': <urlopen error timed out>
+  현대백화점 압구정본점: 0건 중 0건
+저장: 강남 할인 0건 (지역화폐 0, 백화점 0)
 gangnam: 좌석 연결 없음 (건너뜀)
