@@ -57,16 +57,35 @@ Traceback (most recent call last):
     raise URLError(err)
 urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
   1쪽 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-노원구 1쪽: 1000건 (전체 1408)
-노원구 2쪽: 408건 (전체 1408)
-개원 학원·교습소 1408곳 저장: {'구 미상': 1408}
-동 모름: 147 곳
-수강료 공개: 527 곳
+  1쪽 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  1쪽 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+Traceback (most recent call last):
+  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 200, in <module>
+    main()
+  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 143, in main
+    total, got = fetch_page(page, zone)
+                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 40, in fetch_page
+    raise RuntimeError(f"{page}쪽을 가져오지 못했습니다")
+RuntimeError: 1쪽을 가져오지 못했습니다
   basicInfo2.do 11350 다시 시도 1/3: HTTP Error 400: Bad Request
   basicInfo2.do 11350 다시 시도 2/3: HTTP Error 400: Bad Request
   basicInfo2.do 11350 다시 시도 3/3: HTTP Error 400: Bad Request
  일반현황을 가져오지 못했습니다
-학교 93곳 중 93곳 확인 (실패 0), 식단 있는 학교 43곳
+  7051110 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7051110 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7051110 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7051112 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7051112 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7051112 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7051113 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7051113 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7051113 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7051114 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7051114 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7051114 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  나이스가 응답하지 않아 나머지 학교는 지난번 식단을 그대로 씀
+급식 정보를 하나도 받지 못했습니다
 [초등 인기 도서]
   : 60권
   1. 설민석의 한국사 대모험 / 설민석,정현희 (대출 9)
@@ -89,13 +108,8 @@ urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resol
   4. 찌니주의보 :정지아 장편소설 / 정지아 (대출 39)
   5. 투명한 나선 / 히가시노 게이고, 김선영 (대출 38)
   서울시 문화행사 노원구 아이·가족 6건, 엄마·아빠 2건
-  다시 시도 1/2: <urlopen error timed out>
-  다시 시도 2/2: <urlopen error timed out>
-  다시 시도 1/1: <urlopen error timed out>
-  KOPIS 실패: 접속 실패: http://kopis.or.kr/openApi/restful/pblprfr
-  다시 시도 1/2: <urlopen error timed out>
-  다시 시도 2/2: <urlopen error timed out>
-  관광공사 실패: 접속 실패: https://apis.data.go.kr/B551011/KorService2/searchFestival2
+  KOPIS 노원 아동공연 3건
+  KOPIS 노원 아동공연 3건
   관광공사 노원 축제·행사 0건
   다시 시도 1/2: HTTP Error 429: Too Many Requests
   다시 시도 2/2: HTTP Error 429: Too Many Requests
@@ -121,17 +135,8 @@ urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resol
   [교육] 접수중 [단체예약]2027년 서울생활사박물관 어린이체험실 옴팡 관람 단체 예약 | 어린이(보호자인원포함) 2027-12-31
 경기도가 아니라 채용 정보는 건너뜀
 노원 : 운동교실 준비 중
-  검색 실패 web '노원사랑상품권 할인': <urlopen error timed out>
-  검색 실패 web '노원사랑상품권 할인': <urlopen error timed out>
-  검색 실패 blog '노원사랑상품권 할인': <urlopen error timed out>
-  검색 실패 blog '노원사랑상품권 할인': <urlopen error timed out>
   동네 가게 할인 0건
-  검색 실패 web '롯데백화점 노원점 행사': <urlopen error timed out>
-  검색 실패 web '롯데백화점 노원점 행사': <urlopen error timed out>
-  검색 실패 blog '롯데백화점 노원점 행사': <urlopen error timed out>
-  검색 실패 blog '롯데백화점 노원점 행사': <urlopen error timed out>
-  검색 실패 blog '롯데백화점 노원점 키즈 체험': <urlopen error timed out>
-  검색 실패 blog '롯데백화점 노원점 키즈 체험': <urlopen error timed out>
-  롯데백화점 노원점: 0건 중 0건
-저장: 노원 할인 0건 (지역화폐 0, 백화점 0)
+  롯데백화점 노원점: 1건 중 1건
+저장: 노원 할인 1건 (지역화폐 0, 백화점 1)
+  [백화점] 2027-01-01 2027 백화점 3사 신년 정기세일 1/2~17｜롯데·현대·신세계 할인율·영업시간 총정리 
 nowon: 좌석 연결 없음 (건너뜀)
