@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-01 08:29:59",
+ "updated_at": "2027-01-02 06:47:09",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -16,6 +16,21 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160523&menuNo=200013",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=0df9d851266a4fd1b8a0bcbcf3674578&thumb=Y"
+  },
+  {
+   "id": "Sf6dc658e3d",
+   "title": "[마포구립서강도서관] 1월/어린이메이킹 [해봄아 노올자! 해봄맘껏Time]",
+   "start": "2027-01-02",
+   "end": "2027-01-30",
+   "place": "마포구립서강도서관 4층 어린이자료실 내 해봄",
+   "time": "매주 목·금·토요일 15:00~17:00",
+   "grade": "마포구립도서관 정회원, 해봄이로 등록한 초등학생",
+   "price": "",
+   "free": true,
+   "kind": "교육/체험",
+   "src": "seoul",
+   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160600&menuNo=200011",
+   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=04e0c35dc3c04845b6ea546332272aa6&thumb=Y"
   },
   {
    "id": "KPF305108",
@@ -46,21 +61,6 @@
    "src": "kopis",
    "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF304789",
    "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF304789_261029_105113.gif"
-  },
-  {
-   "id": "Sf6dc658e3d",
-   "title": "[마포구립서강도서관] 1월/어린이메이킹 [해봄아 노올자! 해봄맘껏Time]",
-   "start": "2027-01-02",
-   "end": "2027-01-30",
-   "place": "마포구립서강도서관 4층 어린이자료실 내 해봄",
-   "time": "매주 목·금·토요일 15:00~17:00",
-   "grade": "마포구립도서관 정회원, 해봄이로 등록한 초등학생",
-   "price": "",
-   "free": true,
-   "kind": "교육/체험",
-   "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160600&menuNo=200011",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=04e0c35dc3c04845b6ea546332272aa6&thumb=Y"
   },
   {
    "id": "S2176e3099f",
@@ -852,24 +852,24 @@
  ],
  "adult": [
   {
-   "id": "RS261224124847592522",
-   "title": "[월드컵공원]  액운을 막고 행운을 가져오는 마크라메 만들기 (1월)",
-   "lib": "노을에코교실(구, 노을여가센터)",
-   "target": "성인",
-   "place": "노을에코교실(구, 노을여가센터)",
-   "start": "2026-12-28",
-   "end": "2027-01-09",
+   "id": "RS261210153157642485",
+   "title": "2027년 서울월드컵경기장 스타디움 투어 예약안내",
+   "lib": "서울월드컵경기장>스타디움 투어 대기실",
+   "target": "제한없음",
+   "place": "서울월드컵경기장>스타디움 투어 대기실",
+   "start": "2027-01-01",
+   "end": "2027-12-31",
    "period": "",
    "applyStart": "2026-12-28",
-   "applyEnd": "2027-01-08",
+   "applyEnd": "2027-01-26",
    "apply": "",
    "count": "",
    "status": "접수중",
    "btn": "",
    "free": false,
    "src": "yeyak",
-   "kind": "자연/과학",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261224124847592522"
+   "kind": "교육체험",
+   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261210153157642485"
   },
   {
    "id": "RS261224134115874194",
