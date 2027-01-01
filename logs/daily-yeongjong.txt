@@ -1,59 +1,165 @@
-영종구 초등학교 12곳
-영종구 중학교 6곳
-영종구 고등학교 8곳
-  인천공항초등학교: 학교 일정 55건
-  인천달빛초등학교: 학교 일정 39건
-  인천별빛초등학교: 학교 일정 57건
-  인천삼목초등학교: 학교 일정 53건
-  인천영종초등학교: 학교 일정 55건
-  인천영종초등학교금산분교장: 학교 일정 55건
-  인천용유초등학교: 학교 일정 36건
-  인천운남초등학교: 학교 일정 40건
-  인천운서초등학교: 학교 일정 55건
-  인천윤슬초등학교: 학교 일정 62건
-  인천중산초등학교: 학교 일정 60건
-  인천하늘초등학교: 학교 일정 49건
-  영종중학교: 학교 일정 42건
-  용유중학교: 학교 일정 48건
-  인천공항중학교: 학교 일정 49건
-  인천운서중학교: 학교 일정 58건
-  인천중산중학교: 학교 일정 3건
-  인천하늘중학교: 학교 일정 55건
-  영종국제물류고등학교: 학교 일정 54건
-  인천공항고등학교: 학교 일정 2건
-  인천과학고등학교: 학교 일정 55건
-  인천국제고등학교: 학교 일정 58건
-  인천영종고등학교: 학교 일정 47건
-  인천운남고등학교: 학교 일정 58건
-  인천중산고등학교: 학교 일정 56건
-  인천하늘고등학교: 학교 일정 44건
-저장 완료: 주요 일정 1231건, 공휴일 9건
-영종구 1쪽: 30건 (전체 30)
-중구 1쪽: 336건 (전체 336)
-  옛 구 중구에서 이 구 주소 304건
-개원 학원·교습소 334곳 저장: {'구 미상': 334}
-동 모름: 1 곳
-수강료 공개: 78 곳
-  필드: addr, ag3fpcnt, ag4fpcnt, ag5fpcnt, clcnt3, clcnt4, clcnt5, edate, establish, faxno, hpaddr, key, kindercode, kindername, ldgrname, lngtcdnt, lttdcdnt, mixclcnt, mixfpcnt, mixppcnt, odate, officeedu, opertime, pbnttmng, ppcnt3, ppcnt4, ppcnt5, prmstfcnt, rppnname, rpst_yn, shclcnt, shppcnt, spcnfpcnt, subofficeedu, telno
-(28155): 유치원 14곳, 통학차량 14, 방과후 14
-원비: 새로 0곳 · 그대로 14곳 · 실패 0곳 (전체 14곳)
-유치원 14곳 저장 · 설립유형 {'사립(사인)': 5, '공립(단설)': 2, '공립(병설)': 7}
-  예: 뒤나미스유치원 사립(사인)   정원 418 현원 370 차량 {'yn': 'Y', 'cnt': 4}
-  예: 무지개유치원 사립(사인)  운서동 정원 244 현원 220 차량 {'yn': 'Y', 'cnt': 3}
-  예: 영종유치원 공립(단설)  중산동 정원 192 현원 190 차량 {'yn': 'Y', 'cnt': 8}
-학교 26곳 중 26곳 확인 (실패 0), 식단 있는 학교 17곳
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1357, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1386, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1432, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1381, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1141, in _send_output
+    self.send(msg)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1085, in send
+    self.connect()
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1520, in connect
+    super().connect()
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1051, in connect
+    self.sock = self._create_connection(
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socket.py", line 841, in create_connection
+    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socket.py", line 978, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 189, in <module>
+    main()
+  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 118, in main
+    schools = find_schools()
+              ^^^^^^^^^^^^^^
+  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 55, in find_schools
+    rows += call("schoolInfo", ATPT_OFCDC_SC_CODE=OFFICE, SCHUL_KND_SC_NM=level)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 30, in call
+    with urllib.request.urlopen(url, timeout=30) as res:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 515, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 532, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1405, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1360, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
+  1쪽 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  1쪽 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  1쪽 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+Traceback (most recent call last):
+  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 200, in <module>
+    main()
+  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 143, in main
+    total, got = fetch_page(page, zone)
+                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 40, in fetch_page
+    raise RuntimeError(f"{page}쪽을 가져오지 못했습니다")
+RuntimeError: 1쪽을 가져오지 못했습니다
+  basicInfo2.do 28155 다시 시도 1/3: HTTP Error 400: Bad Request
+  basicInfo2.do 28155 다시 시도 2/3: HTTP Error 400: Bad Request
+  basicInfo2.do 28155 다시 시도 3/3: HTTP Error 400: Bad Request
+ 일반현황을 가져오지 못했습니다
+  7321019 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321019 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321019 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321238 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321238 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321238 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321228 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321228 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321228 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321027 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321027 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321027 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321042 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321042 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321042 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321062 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321062 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321062 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321043 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321043 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321043 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321048 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321048 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321048 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321049 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321049 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321049 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321236 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321236 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321236 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321221 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321221 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321221 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321196 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321196 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321196 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321080 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321080 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321080 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321082 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321082 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321082 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321086 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321086 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321086 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321233 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321233 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321233 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321223 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321223 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321223 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321230 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321230 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321230 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7310261 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7310261 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7310261 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7310205 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7310205 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7310205 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7310058 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7310058 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7310058 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7310334 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7310334 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7310334 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7310405 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7310405 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7310405 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7310642 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7310642 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7310642 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7310562 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7310562 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7310562 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7310371 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7310371 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7310371 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+급식 정보를 하나도 받지 못했습니다
   KOPIS 영종 아동공연 0건
-  KOPIS 경기 전체 아동공연 18건
+  KOPIS 경기 전체 아동공연 19건
   KOPIS 영종 아동공연 0건
-  다시 시도 1/2: <urlopen error timed out>
-  다시 시도 2/2: <urlopen error timed out>
-  관광공사 실패: 접속 실패: https://apis.data.go.kr/B551011/KorService2/searchFestival2
   관광공사 영종 축제·행사 0건
-  다시 시도 1/1: HTTP Error 429: Too Many Requests
+  다시 시도 1/2: HTTP Error 429: Too Many Requests
+  다시 시도 2/2: HTTP Error 429: Too Many Requests
   문화포털 건너뜀: 접속 실패: https://api.kcisa.kr/openapi/CNV_060/request
   문화포털 영종 가족 행사 0건
-공연·축제 1건, 체험·교육 0건 저장
-  [행사] 2026-01-05 왕가의 산책 | 영종구 공항로 272 (운서동) |  
+공연·축제 0건, 체험·교육 0건 저장
 경기도가 아니라 채용 정보는 건너뜀
 영종 : 운동교실 준비 중
 모르는 도시: 영종
