@@ -88,6 +88,9 @@ RuntimeError: 1쪽을 가져오지 못했습니다
 급식 정보를 하나도 받지 못했습니다
   KOPIS 안산 아동공연 6건
   KOPIS 안산 아동공연 6건
+  다시 시도 1/2: <urlopen error timed out>
+  다시 시도 2/2: <urlopen error timed out>
+  관광공사 실패: 접속 실패: https://apis.data.go.kr/B551011/KorService2/searchFestival2
   관광공사 안산 축제·행사 0건
   다시 시도 1/2: HTTP Error 429: Too Many Requests
   다시 시도 2/2: HTTP Error 429: Too Many Requests
@@ -103,7 +106,11 @@ RuntimeError: 1쪽을 가져오지 못했습니다
   교육청 기간제·사립교원: 0건
   교육청 시간강사·방과후: 0건
   교육청 교육공무직: 0건
-  어린이집 구인: 5건
+  다시 시도 1/3: <urlopen error timed out>
+  다시 시도 2/3: <urlopen error timed out>
+  다시 시도 3/3: <urlopen error timed out>
+  어린이집 목록 실패: 접속 실패: https://gyeonggi.childcare.go.kr/ccef/job/JobOfferSlPL.jsp
+어린이집 구인 실패: 접속 실패: https://gyeonggi.childcare.go.kr/ccef/job/JobOfferSlPL.jsp
 학교·유치원 3건, 어린이집 5건 저장
   [학교] 교육공무직 상록고등학교 학교운동부(펜싱) 전임지도자 채용 공고_3차 재공고 2027-02-26
   [학교] 시간강사·방과후 안산나루유치원 2026학년도 특수학급 종일반 특성화 강사 위탁 계획 및 공고(체육, 음악) 2027-02-27
@@ -114,7 +121,10 @@ RuntimeError: 1쪽을 가져오지 못했습니다
   [어린이집] 한강어린이집 공공형 보육교사 초지동 2027-01-31 보육사업 지침 준용
   [어린이집] ASV공동직장어린이집 보육교사 해양동 2027-01-10 보육사업 지침 준용
 안산 : 운동교실 준비 중
+  검색 실패 web '다온 할인': <urlopen error timed out>
+  검색 실패 web '다온 할인': <urlopen error timed out>
+  검색 실패 blog '다온 할인': <urlopen error timed out>
+  검색 실패 blog '다온 할인': <urlopen error timed out>
   동네 가게 할인 0건
-저장: 안산 할인 1건 (지역화폐 1, 백화점 0)
-  [지역화폐] 2027-01-01 바칠레 다온 4인 홈세트 18p, 골드박스 26,910원...전 체크 4가지 (57% 할인
+저장: 안산 할인 0건 (지역화폐 0, 백화점 0)
 ansan: 좌석 연결 없음 (건너뜀)
