@@ -1,22 +1,7 @@
 {
- "updated_at": "2027-01-01 08:41:00",
+ "updated_at": "2027-01-02 06:53:43",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
-  {
-   "id": "S3203771149",
-   "title": "[강서구] 2027 개화산 해맞이 행사",
-   "start": "2027-01-01",
-   "end": "2027-01-01",
-   "place": "개화산 정상 (방화2동 소재, 높이 128m)",
-   "time": "07:00~08:30",
-   "grade": "누구나",
-   "price": "",
-   "free": true,
-   "kind": "축제-자연/경관",
-   "src": "seoul",
-   "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160627&menuNo=200010",
-   "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=5ee3559c4b28440e8639fc69c6b6f315&thumb=Y"
-  },
   {
    "id": "Sd98ad13b78",
    "title": "[서울식물원] 2026 서울식물원 기획전시 《다정한 균형: 서로를 비추는》 연계 상설 프로그램 [사이를 잇는]",
@@ -250,26 +235,6 @@
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261217153659013898"
   },
   {
-   "id": "RS261222134607543221",
-   "title": "[강서습지] 강서습지 새를 보다",
-   "lib": "강서한강공원>강서습지생태공원>강서습지생태공원안내센터",
-   "target": "가족(초등이상 포함 가족)",
-   "place": "강서한강공원>강서습지생태공원>강서습지생태공원안내센터",
-   "start": "2026-12-22",
-   "end": "2027-01-31",
-   "period": "",
-   "applyStart": "2026-12-22",
-   "applyEnd": "2027-01-31",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": true,
-   "src": "yeyak",
-   "kind": "자연/과학",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261222134607543221"
-  },
-  {
    "id": "RXML-animal6804",
    "title": "(화,토)겨울방학교육<새해 첫 잔, 건강을 위하여!>",
    "lib": "허준박물관",
@@ -416,5 +381,8 @@
    "kind": "문화행사",
    "link": "https://kctg.or.kr/tour/touristSiteView.do?tourist_cd=TOURIST_ID00011135"
   }
+ ],
+ "miss": [
+  "한국관광공사"
  ]
 }
