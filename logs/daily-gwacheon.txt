@@ -1,32 +1,117 @@
-과천시 초등학교 6곳
-과천시 중학교 3곳
-과천시 고등학교 4곳
-  과천갈현초등학교: 학교 일정 60건
-  과천율목초등학교: 학교 일정 43건
-  과천초등학교: 학교 일정 60건
-  관문초등학교: 학교 일정 60건
-  문원초등학교: 학교 일정 60건
-  청계초등학교: 학교 일정 41건
-  과천문원중학교: 학교 일정 53건
-  과천율목중학교: 학교 일정 55건
-  과천중학교: 학교 일정 56건
-  과천고등학교: 학교 일정 61건
-  과천여자고등학교: 학교 일정 53건
-  과천외국어고등학교: 학교 일정 53건
-  과천중앙고등학교: 학교 일정 60건
-저장 완료: 주요 일정 713건, 공휴일 5건
-과천시 1쪽: 310건 (전체 310)
-개원 학원·교습소 310곳 저장: {'구 미상': 310}
-동 모름: 2 곳
-수강료 공개: 126 곳
-  필드: addr, ag3fpcnt, ag4fpcnt, ag5fpcnt, clcnt3, clcnt4, clcnt5, edate, establish, faxno, hpaddr, key, kindercode, kindername, ldgrname, lngtcdnt, lttdcdnt, mixclcnt, mixfpcnt, mixppcnt, odate, officeedu, opertime, pbnttmng, ppcnt3, ppcnt4, ppcnt5, prmstfcnt, rppnname, rpst_yn, shclcnt, shppcnt, spcnfpcnt, subofficeedu, telno
-(41290): 유치원 9곳, 통학차량 9, 방과후 9
-원비: 새로 0곳 · 그대로 9곳 · 실패 0곳 (전체 9곳)
-유치원 9곳 저장 · 설립유형 {'공립(병설)': 5, '사립(사인)': 3, '공립(단설)': 1}
-  예: 과천갈현초등학교병설유치원 공립(병설)   정원 58 현원 53 차량 {'yn': 'N', 'cnt': 0}
-  예: 과천노들유치원 사립(사인)  원문동 정원 150 현원 150 차량 {'yn': 'Y', 'cnt': 2}
-  예: 과천초등학교병설유치원 공립(병설)  중앙동 정원 58 현원 28 차량 {'yn': 'N', 'cnt': 0}
-학교 13곳 중 13곳 확인 (실패 0), 식단 있는 학교 3곳
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1357, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1386, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1432, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1381, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1141, in _send_output
+    self.send(msg)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1085, in send
+    self.connect()
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1520, in connect
+    super().connect()
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1051, in connect
+    self.sock = self._create_connection(
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socket.py", line 841, in create_connection
+    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socket.py", line 978, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 189, in <module>
+    main()
+  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 118, in main
+    schools = find_schools()
+              ^^^^^^^^^^^^^^
+  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 55, in find_schools
+    rows += call("schoolInfo", ATPT_OFCDC_SC_CODE=OFFICE, SCHUL_KND_SC_NM=level)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 30, in call
+    with urllib.request.urlopen(url, timeout=30) as res:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 515, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 532, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1405, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1360, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
+  1쪽 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  1쪽 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  1쪽 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+Traceback (most recent call last):
+  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 200, in <module>
+    main()
+  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 143, in main
+    total, got = fetch_page(page, zone)
+                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 40, in fetch_page
+    raise RuntimeError(f"{page}쪽을 가져오지 못했습니다")
+RuntimeError: 1쪽을 가져오지 못했습니다
+  basicInfo2.do 41290 다시 시도 1/3: HTTP Error 400: Bad Request
+  basicInfo2.do 41290 다시 시도 2/3: HTTP Error 400: Bad Request
+  basicInfo2.do 41290 다시 시도 3/3: HTTP Error 400: Bad Request
+ 일반현황을 가져오지 못했습니다
+  7569213 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7569213 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7569213 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7569216 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7569216 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7569216 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7569010 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7569010 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7569010 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7569011 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7569011 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7569011 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7569018 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7569018 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7569018 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7569109 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7569109 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7569109 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7569054 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7569054 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7569054 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7569217 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7569217 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7569217 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7569053 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7569053 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7569053 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7530048 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7530048 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7530048 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7530145 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7530145 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7530145 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7530146 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7530146 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7530146 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7530469 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7530469 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7530469 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+급식 정보를 하나도 받지 못했습니다
   KOPIS 과천 아동공연 2건
   KOPIS 과천 아동공연 2건
   관광공사 과천 축제·행사 0건
@@ -40,13 +125,13 @@
   교육청 기간제·사립교원: 0건
   교육청 시간강사·방과후: 0건
   교육청 교육공무직: 0건
-  어린이집 구인: 32건
-학교·유치원 0건, 어린이집 32건 저장
+  어린이집 구인: 25건
+학교·유치원 0건, 어린이집 25건 저장
+  [어린이집] 과천시립 꽃다온어린이집 보육교사 갈현동 2027-01-29 보육사업 지침 준용
+  [어린이집] 과천시립 지혜숲어린이집 대체교사 갈현동 2027-01-31 보육사업 지침 준용
+  [어린이집] 과천시립 푸른숲어린이집 보육교사 갈현동 2027-01-08 보육사업 지침 준용
   [어린이집] 시립 해솔어린이집 대체교사 중앙동 2027-01-18 보육사업 지침 준용
   [어린이집] 시립 해솔어린이집 보육교사 중앙동 2027-01-15 보육사업 지침 준용
-  [어린이집] 과천시립 지혜숲어린이집 대체교사 갈현동 2027-01-31 보육사업 지침 준용
-  [어린이집] 과천시립 누리봄어린이집 특수교사 갈현동 2027-01-31 보육사업 지침 준용
-  [어린이집] 과천시립 푸른숲어린이집 보육교사 갈현동 2026-12-31 보육사업 지침 준용
 과천 : 운동교실 준비 중
 모르는 도시: 과천
 gwacheon: 좌석 연결 없음 (건너뜀)
