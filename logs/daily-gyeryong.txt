@@ -84,35 +84,34 @@ RuntimeError: 1쪽을 가져오지 못했습니다
   8222019 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
   8222019 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
   8222019 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8222046 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8222046 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8222046 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8222051 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8222051 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8222051 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8222119 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8222119 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8222119 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8222017 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8222017 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8222017 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8222012 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8222012 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8222012 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8140237 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8140237 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8140237 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8140063 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8140063 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8140063 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  나이스가 응답하지 않아 나머지 학교는 지난번 식단을 그대로 씀
 급식 정보를 하나도 받지 못했습니다
+[초등 인기 도서]
+  시도 전체 인기 도서로 대신함: 60권
+  1. 흔한남매 / 원작: 흔한남매, 유난희 (대출 27)
+  2. 흔한남매 오해요 :귀염 뽀짝 부캐들과 펼치는 초단편 콩트 만화 / 원작: 흔한남매, 유난희 (대출 20)
+  3. 흔한남매의 흔한 호기심 :일상에서 만나는 과학 상식 / 원작: 흔한남매, 유난희 (대출 18)
+  4. (흔한남매) 수수께끼 어드벤처 :수수께끼로 배우는 교과 지식 / 원작: 흔한남매, 도니패밀리 (대출 18)
+  5. 흔한남매 과학 탐험대 / 원작: 흔한남매, 임혜영 (대출 18)
+[청소년 인기 도서]
+  시도 전체 인기 도서로 대신함: 60권
+  1. 데미안 / 헤르만 헤세, 전영애 (대출 11)
+  2. 혼모노 :성해나 소설집 / 성해나 (대출 10)
+  3. 모순 :양귀자 장편소설 / 양귀자 (대출 10)
+  4. 소년이 온다 :한강 장편소설 / 한강 (대출 9)
+  5. 급류 :정대건 장편소설 / 정대건 (대출 9)
+[계룡시 대출 베스트]
+  시도 전체 인기 도서로 대신함: 60권
+  1. 안녕이라 그랬어 :김애란 소설 / 김애란 (대출 111)
+  2. 혼모노 :성해나 소설집 / 성해나 (대출 94)
+  3. 모순 :양귀자 장편소설 / 양귀자 (대출 91)
+  4. 흔한남매 / 원작: 흔한남매, 유난희 (대출 91)
+  5. 빵충 사육 준수 사항 :김혜영 장편소설 / 김혜영 (대출 82)
   KOPIS 계룡 아동공연 0건
   KOPIS 경기 전체 아동공연 12건
   KOPIS 계룡 아동공연 0건
-  관광공사 응답: {'OpenAPI_ServiceResponse': {'cmmMsgHeader': {'errMsg': 'HTTP_ERROR', 'returnAuthMsg': 'HTTP 에러', 'returnReasonCode': '04'}}}
   관광공사 계룡 축제·행사 0건
-  다시 시도 1/2: HTTP Error 429: Too Many Requests
-  다시 시도 2/2: HTTP Error 429: Too Many Requests
+  다시 시도 1/1: HTTP Error 429: Too Many Requests
   문화포털 건너뜀: 접속 실패: https://api.kcisa.kr/openapi/CNV_060/request
   문화포털 계룡 가족 행사 0건
 공연·축제 0건, 체험·교육 0건 저장
