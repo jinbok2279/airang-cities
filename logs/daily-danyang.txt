@@ -84,62 +84,17 @@ RuntimeError: 1쪽을 가져오지 못했습니다
   8111012 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
   8111012 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
   8111012 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8111013 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8111013 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8111013 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8111014 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8111014 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8111014 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8111015 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8111015 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8111015 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8111016 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8111016 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8111016 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8111017 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8111017 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8111017 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8111019 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8111019 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8111019 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8111020 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8111020 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8111020 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8111021 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8111021 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8111021 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8111051 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8111051 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8111051 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8111006 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8111006 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8111006 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8111045 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8111045 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8111045 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8111007 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8111007 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8111007 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8111008 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8111008 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8111008 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8111010 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8111010 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8111010 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8000040 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8000040 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8000040 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8000311 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8000311 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8000311 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  나이스가 응답하지 않아 나머지 학교는 지난번 식단을 그대로 씀
 급식 정보를 하나도 받지 못했습니다
   KOPIS 단양 아동공연 0건
-  다시 시도 1/2: HTTP Error 400: Bad Request
   KOPIS 경기 전체 아동공연 21건
   KOPIS 단양 아동공연 0건
-  관광공사 응답: {'OpenAPI_ServiceResponse': {'cmmMsgHeader': {'errMsg': 'HTTP_ERROR', 'returnAuthMsg': 'HTTP 에러', 'returnReasonCode': '04'}}}
+  다시 시도 1/2: <urlopen error timed out>
+  다시 시도 2/2: <urlopen error timed out>
+  관광공사 실패: 접속 실패: https://apis.data.go.kr/B551011/KorService2/searchFestival2
   관광공사 단양 축제·행사 0건
-  다시 시도 1/1: HTTP Error 429: Too Many Requests
+  다시 시도 1/2: HTTP Error 429: Too Many Requests
+  다시 시도 2/2: HTTP Error 429: Too Many Requests
   문화포털 건너뜀: 접속 실패: https://api.kcisa.kr/openapi/CNV_060/request
   문화포털 단양 가족 행사 0건
 공연·축제 0건, 체험·교육 0건 저장
