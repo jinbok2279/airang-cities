@@ -1,7 +1,22 @@
 {
- "updated_at": "2027-01-01 07:33:20",
+ "updated_at": "2027-01-02 06:31:20",
  "source": "서울시 문화행사·공공서비스예약·공연예술통합전산망·한국관광공사·문화포털",
  "city": [
+  {
+   "id": "KPF309051",
+   "title": "AI로봇과 함께하는 사이언스 마술쇼 [서울 노원]",
+   "start": "2027-01-02",
+   "end": "2027-01-02",
+   "place": "노원구민의전당(구. 노원구민회관)",
+   "time": "",
+   "grade": "아동공연",
+   "price": "",
+   "free": false,
+   "kind": "서커스/마술",
+   "src": "kopis",
+   "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309051",
+   "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309051_261216_124816.jpg"
+  },
   {
    "id": "Sc3c1268246",
    "title": "[서울생활사박물관] 육아 가족의 성장",
@@ -46,21 +61,6 @@
    "src": "seoul",
    "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160303&menuNo=200009",
    "img": "https://culture.seoul.go.kr/cmmn/file/getImage.do?atchFileId=d1172baddc714f16b29b7e7fc2fd7620&thumb=Y"
-  },
-  {
-   "id": "KPF309051",
-   "title": "AI로봇과 함께하는 사이언스 마술쇼 [서울 노원]",
-   "start": "2027-01-02",
-   "end": "2027-01-02",
-   "place": "노원구민의전당(구. 노원구민회관)",
-   "time": "",
-   "grade": "아동공연",
-   "price": "",
-   "free": false,
-   "kind": "서커스/마술",
-   "src": "kopis",
-   "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309051",
-   "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309051_261216_124816.jpg"
   },
   {
    "id": "KPF309047",
@@ -145,10 +145,10 @@
    "lib": "서울특별시 노원구 동일로203길 73 중평공원 내 (하계동)",
    "target": "유아",
    "place": "서울특별시 노원구 동일로203길 73 중평공원 내 (하계동)",
-   "start": "2026-12-31",
+   "start": "2027-01-01",
    "end": "2027-01-11",
    "period": "",
-   "applyStart": "2026-12-31",
+   "applyStart": "2027-01-01",
    "applyEnd": "2027-01-11",
    "apply": "",
    "count": "",
@@ -165,10 +165,10 @@
    "lib": "서울특별시 노원구 상계로9나길 25 빛가온교회 드림센터 1층 (상계동)",
    "target": "유아",
    "place": "서울특별시 노원구 상계로9나길 25 빛가온교회 드림센터 1층 (상계동)",
-   "start": "2026-12-31",
+   "start": "2027-01-01",
    "end": "2027-01-11",
    "period": "",
-   "applyStart": "2026-12-31",
+   "applyStart": "2027-01-01",
    "applyEnd": "2027-01-11",
    "apply": "",
    "count": "",
@@ -178,26 +178,6 @@
    "src": "yeyak",
    "kind": "서울형키즈카페",
    "link": "https://umppa.seoul.go.kr/icare/user/kidsCafeResve/BD_selectKidsCafeResveCal.do?q_fcltyId=NW260302"
-  },
-  {
-   "id": "RS261209162649136153",
-   "title": "(가족 대상 과정) 내 손 안의 과학, 겨울을 담다",
-   "lib": "서울시립과학관",
-   "target": "가족(초등 예비 2학년 이상), 장애인(차상위계층, 장애인 등)",
-   "place": "서울시립과학관",
-   "start": "2026-12-09",
-   "end": "2027-01-22",
-   "period": "",
-   "applyStart": "2026-12-11",
-   "applyEnd": "2027-01-22",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": false,
-   "src": "yeyak",
-   "kind": "자연/과학",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261209162649136153"
   },
   {
    "id": "RS260318140757709753",
@@ -298,26 +278,6 @@
    "src": "yeyak",
    "kind": "자연/과학",
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261209112602895714"
-  },
-  {
-   "id": "RS261211183623485512",
-   "title": "(토) 불암산나비정원 네이쳐 LAB - 겨울잠을 자는 동물들",
-   "lib": "불암산 나비정원",
-   "target": "어린이",
-   "place": "불암산 나비정원",
-   "start": "2026-12-14",
-   "end": "2027-02-27",
-   "period": "",
-   "applyStart": "2026-12-14",
-   "applyEnd": "2027-02-26",
-   "apply": "",
-   "count": "",
-   "status": "접수중",
-   "btn": "",
-   "free": false,
-   "src": "yeyak",
-   "kind": "자연/과학",
-   "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261211183623485512"
   },
   {
    "id": "RS261112144700621229",
@@ -491,5 +451,9 @@
    "kind": "교육체험",
    "link": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260319171148070871"
   }
+ ],
+ "miss": [
+  "공연예술통합전산망",
+  "한국관광공사"
  ]
 }

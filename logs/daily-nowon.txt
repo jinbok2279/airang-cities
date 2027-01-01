@@ -57,118 +57,81 @@ Traceback (most recent call last):
     raise URLError(err)
 urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
   1쪽 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  1쪽 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  1쪽 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-Traceback (most recent call last):
-  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 200, in <module>
-    main()
-  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 143, in main
-    total, got = fetch_page(page, zone)
-                 ^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 40, in fetch_page
-    raise RuntimeError(f"{page}쪽을 가져오지 못했습니다")
-RuntimeError: 1쪽을 가져오지 못했습니다
+노원구 1쪽: 1000건 (전체 1408)
+노원구 2쪽: 408건 (전체 1408)
+개원 학원·교습소 1408곳 저장: {'구 미상': 1408}
+동 모름: 147 곳
+수강료 공개: 527 곳
   basicInfo2.do 11350 다시 시도 1/3: HTTP Error 400: Bad Request
   basicInfo2.do 11350 다시 시도 2/3: HTTP Error 400: Bad Request
   basicInfo2.do 11350 다시 시도 3/3: HTTP Error 400: Bad Request
  일반현황을 가져오지 못했습니다
-  7051110 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051110 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051110 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051112 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051112 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051112 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051113 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051113 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051113 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051114 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051114 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051114 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051115 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051115 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051115 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051116 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051116 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051116 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051117 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051117 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051117 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051119 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051119 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051119 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051120 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051120 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051120 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051122 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051122 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051122 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051125 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051125 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051125 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051126 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051126 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051126 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051127 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051127 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051127 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051128 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051128 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051128 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051129 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051129 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051129 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051130 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051130 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051130 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051131 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051131 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051131 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051132 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051132 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051132 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051133 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051133 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051133 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051134 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051134 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051134 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051135 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051135 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051135 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051137 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051137 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051137 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7051139 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+학교 93곳 중 93곳 확인 (실패 0), 식단 있는 학교 43곳
+[초등 인기 도서]
+  : 60권
+  1. 설민석의 한국사 대모험 / 설민석,정현희 (대출 9)
+  2. 흔한남매 / 원작: 흔한남매, 유난희 (대출 8)
+  3. 고양이 해결사 깜냥 / 홍민정 동화, 김재희 그림 (대출 7)
+  4. 다판다 편의점 / 강효미 글, 밤코 그림 (대출 7)
+  5. 낭만 강아지 봉봉 / 홍민정 글, 김무연 그림 (대출 7)
+[청소년 인기 도서]
+  : 60권
+  1. 프린키피아 / 아이작 뉴턴 지음, 박병철 옮김 (대출 8)
+  2. 구데리안 :한 군인의 회상 / 하인츠 구데리안, 번역: 이수영 (대출 7)
+  3. 급류 :정대건 장편소설 / 정대건 (대출 6)
+  4. 커넥토그래피 혁명 :글로벌 연결 혁명은 어떻게 새로운 미래를 만들고 있는가 / 파라그 카나 지음, 고영태 옮김 (대출 6)
+  5. (모든 그림 그리는 이들을 위한) 석가의 해부학 노트 =Stonehouse's anatomy note / 석정현 지음 (대출 5)
+[노원구 대출 베스트]
+  : 60권
+  1. 이중 하나는 거짓말 :김애란 장편소설 / 김애란 (대출 59)
+  2. 혼모노 :성해나 소설집 / 성해나 (대출 46)
+  3. 소년이 온다 :한강 장편소설 / 한강 (대출 43)
+  4. 찌니주의보 :정지아 장편소설 / 정지아 (대출 39)
+  5. 투명한 나선 / 히가시노 게이고, 김선영 (대출 38)
   서울시 문화행사 노원구 아이·가족 6건, 엄마·아빠 2건
-  KOPIS 노원 아동공연 3건
-  KOPIS 노원 아동공연 3건
+  다시 시도 1/2: <urlopen error timed out>
+  다시 시도 2/2: <urlopen error timed out>
+  다시 시도 1/1: <urlopen error timed out>
+  KOPIS 실패: 접속 실패: http://kopis.or.kr/openApi/restful/pblprfr
+  다시 시도 1/2: <urlopen error timed out>
+  다시 시도 2/2: <urlopen error timed out>
+  관광공사 실패: 접속 실패: https://apis.data.go.kr/B551011/KorService2/searchFestival2
   관광공사 노원 축제·행사 0건
-  다시 시도 1/1: HTTP Error 429: Too Many Requests
+  다시 시도 1/2: HTTP Error 429: Too Many Requests
+  다시 시도 2/2: HTTP Error 429: Too Many Requests
   문화포털 건너뜀: 접속 실패: https://api.kcisa.kr/openapi/CNV_060/request
   문화포털 노원 가족 행사 0건
-  서울시 공공서비스예약 노원구 아이·가족 12건 (키즈카페 2곳), 엄마·아빠 4건
-공연·축제 9건, 체험·교육 12건 저장
+  서울시 공공서비스예약 노원구 아이·가족 10건 (키즈카페 2곳), 엄마·아빠 4건
+공연·축제 9건, 체험·교육 10건 저장
+  [행사] 2027-01-02 AI로봇과 함께하는 사이언스 마술쇼 [서울 노원] | 노원구민의전당(구. 노원구민회관) | 아동공연 
   [행사] 2026-11-06 [서울생활사박물관] 육아 가족의 성장 | 서울생활사박물관 기획전시실 | 누구나 
   [행사] 2026-12-19 [서울시립과학관] (가족 대상 과정) 내 손 안의 과학, 겨울을 담다 | 서울시립과학관 메이커 스튜디오,1교육실(상세 이미지 참조) | 가족 (2인 이상, 예비 초등 2학년 이상) 인당 10,000원
   [행사] 2026-11-27 [서울시립과학관] 특별기획전 [겉은 바삭하게, 속은 과학으로] | 서울시립과학관 X전시실 | 누구나 
-  [행사] 2027-01-02 AI로봇과 함께하는 사이언스 마술쇼 [서울 노원] | 노원구민의전당(구. 노원구민회관) | 아동공연 
   [행사] 2027-01-09 팥죽할머니와 호랑이 [서울 노원] | 노원구민의전당(구. 노원구민회관) | 아동공연 
   [행사] 2027-01-11 [서울생활사박물관] 2027년 겨울방학 교육 우리는 박물관 학예연구사(중학생) | 서울생활사박물관(생활사전시실, 기획전시실, 수장고, 교육실 등) | 청소년(중학생 1~3학년) 
   [행사] 2027-01-12 [서울시립과학관] 2027 겨울방학 교육 프로그램 [겨울방학] 특강 | 서울시립과학관 2~4교육실 (2,3교육실 3층 / 4교육실 1층) | 예비중1 ~ 중3학년 1인당 10,000원
   [행사] 2027-01-13 [서울생활사박물관] 2027년 겨울방학 교육 프로그램 [조각조각 가족이야기 엮기] | 서울생활사박물관 | 초등학생 동반 가족(회당 10가족 20명 내외) 
   [교육] 접수중 서울형 키즈카페 노원구 중평공원점 | 유아 2027-01-11
   [교육] 접수중 서울형 키즈카페 노원구 상계2동점 | 유아 2027-01-11
-  [교육] 접수중 (가족 대상 과정) 내 손 안의 과학, 겨울을 담다 | 가족(초등 예비 2학년 이상), 장애인(차상위계층, 장애인 등) 2027-01-22
   [교육] 접수중 [노원정원지원센터/목,토] - 반려식물학교 1월 원데이 플랜트: 열두달의 꽃잎 | 성인(18세 이상) 2027-01-23
   [교육] 접수중 (평일 오전)2027년 1월 불암산나비정원 단체 관람 | 성인, 어린이, 유아, 장애인, 청소년 2027-01-28
   [교육] 접수중 [노원정원지원센터] - (상시/방문) 1월 반려식물클리닉 | 성인(18세 이상) 2027-01-29
   [교육] 접수중 (목) 불암산나비정원 네이쳐 LAB - 생태 피라미드 | 초등학생 2027-02-24
   [교육] 접수중 (수/금) 불암산나비정원 겨울방학 특별 프로그램 - 곤충 디스커버리 | 초등학생 2027-02-25
+  [교육] 접수중 [단체예약]2027년 서울생활사박물관 어린이체험실 옴팡 관람 단체 예약 | 어린이(보호자인원포함) 2027-12-31
 경기도가 아니라 채용 정보는 건너뜀
 노원 : 운동교실 준비 중
+  검색 실패 web '노원사랑상품권 할인': <urlopen error timed out>
+  검색 실패 web '노원사랑상품권 할인': <urlopen error timed out>
+  검색 실패 blog '노원사랑상품권 할인': <urlopen error timed out>
+  검색 실패 blog '노원사랑상품권 할인': <urlopen error timed out>
   동네 가게 할인 0건
-  롯데백화점 노원점: 2건 중 2건
-저장: 노원 할인 2건 (지역화폐 0, 백화점 2)
-  [백화점] 2026-12-29 2027년 1월 서울 롯데·신세계·현대백화점 신년 휴무일 및 세일·설 사전예약 혜택 정리
-  [백화점] 2026-12-28 오늘의 노원 소식 TOP 4 (12월 28일) | 트레이더스 연말 특가, 롯데백화점 설 선
+  검색 실패 web '롯데백화점 노원점 행사': <urlopen error timed out>
+  검색 실패 web '롯데백화점 노원점 행사': <urlopen error timed out>
+  검색 실패 blog '롯데백화점 노원점 행사': <urlopen error timed out>
+  검색 실패 blog '롯데백화점 노원점 행사': <urlopen error timed out>
+  검색 실패 blog '롯데백화점 노원점 키즈 체험': <urlopen error timed out>
+  검색 실패 blog '롯데백화점 노원점 키즈 체험': <urlopen error timed out>
+  롯데백화점 노원점: 0건 중 0건
+저장: 노원 할인 0건 (지역화폐 0, 백화점 0)
 nowon: 좌석 연결 없음 (건너뜀)
