@@ -41,7 +41,9 @@ def main():
         t = text_for(key, b); h = hashlib.sha1(t.encode()).hexdigest()[:12]
         od = os.path.join(OUT, key); os.makedirs(od, exist_ok=True); meta_p = os.path.join(od, "brief_voice.json")
         old = json.load(open(meta_p, encoding="utf-8")) if os.path.exists(meta_p) else {}
-        if old.get("hash") == h and os.path.exists(os.path.join(od, "brief.mp3")): print(key, "같은 글 · 건너뜀"); continue
+        if old.get("hash") == h and os.path.exists(os.path.join(od, "brief.mp3")):
+            old.update(date=b["date"], updated=b.get("updated")); json.dump(old, open(meta_p, "w", encoding="utf-8"), ensure_ascii=False)   # 글은 같아도 시각은 맞춰야 앱이 틀어 줌
+            print(key, "같은 글 · 건너뜀"); continue
         if model is None: model = TTS(language="KR", device="cpu"); spk = model.hps.data.spk2id["KR"]
         a = time.time(); wav = os.path.join(od, "brief.wav"); model.tts_to_file(t, spk, wav, speed=0.95)
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", wav, "-ac", "1", "-b:a", "48k", os.path.join(od, "brief.mp3")], check=True); os.remove(wav)

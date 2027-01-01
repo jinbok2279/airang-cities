@@ -7,9 +7,13 @@ permissions: { contents: write }
 concurrency: { group: brief-voice, cancel-in-progress: false }
 env: { VOICE_CITIES: "yongin,goyang,seongnam,hwaseong,anyang,bucheon,ansan,pyeongtaek,hanam,gimpo,gwangmyeong,paju,gwacheon,namyangju,siheung,uiwang,suwon,osan,gunpo,yangju,guri,uijeongbu,anseong,icheon,yeoju,pocheon,yeoncheon,dongducheon,gwangju,gapyeong,yangpyeong,jongno,jung,yongsan,dongdaemun,gangbuk,gwangjin,jungnang,seongbuk,seongdong,dobong,eunpyeong,nowon,seodaemun,yangcheon,mapo,gangnam,seocho,songpa,gangseo,gwanak,guro,geumcheon,dongjak,yeongdeungpo,gangdong,yeonsu,namdong,yeongjong,seohae,geomdan,bupyeong,michuhol,gyeyang,jemulpo,ganghwa,ongjin,cheonan,asan,gongju,nonsan,gyeryong,buyeo,cheongyang,geumsan,hongseong,boryeong,seosan,dangjin,seocheon,yesan,taean,cheongju,chungju,jecheon,boeun,okcheon,yeongdong,jeungpyeong,jincheon,goesan,eumseong,danyang" }
 jobs:
-  run:
+  # 2027-01-01: 한 대가 93곳을 45분 넘게 만들다 중간에 꺼지면 전부 버려져 12-28부터 음성이 멈췄음 → 6대로 나누고, 만든 만큼은 저장
+  make:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix: { n: [0, 1, 2, 3, 4, 5] }
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
@@ -26,10 +30,32 @@ jobs:
         run: |
           mkdir -p voice_out
           git fetch -q origin voice 2>/dev/null && git --work-tree=voice_out checkout origin/voice -- . 2>/dev/null && git reset -q || true
-      - name: 만들기
-        run: python tts/brief_voice.py voice_out "$VOICE_CITIES"
+      - name: 만들기 (맡은 도시만)
+        run: |
+          mine=$(echo "$VOICE_CITIES" | tr ',' '\n' | awk "NR%6==${{ matrix.n }}" | paste -sd,)
+          echo "$mine" > /tmp/mine; python tts/brief_voice.py voice_out "$mine"
+      - if: always()
+        run: mkdir -p part && for c in $(tr ',' ' ' < /tmp/mine); do [ -f voice_out/$c/brief_voice.json ] && cp -r voice_out/$c part/ && rm -f part/$c/*.wav; done; ls part | wc -l
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "voice-${{ matrix.n }}", path: part, retention-days: 1 }
+  save:
+    needs: make
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, sparse-checkout: "app/cities.json", sparse-checkout-cone-mode: false }
+      - name: 이전 음성 위에 새로 만든 것 얹기
+        run: |
+          mkdir -p voice_out
+          git fetch -q origin voice 2>/dev/null && git --work-tree=voice_out checkout origin/voice -- . 2>/dev/null && git reset -q || true
+      - uses: actions/download-artifact@v4
+        with: { pattern: "voice-*", path: voice_out, merge-multiple: true }
       - name: 저장 (voice 가지 한 커밋으로 덮어쓰기)
         run: |
+          [ "$(ls voice_out/*/brief.mp3 | wc -l)" -ge 80 ] || { echo "::error::음성이 너무 적어 저장하지 않음"; exit 1; }
           cd voice_out && rm -rf .git && git init -q -b voice && git add -A
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "브리핑 음성 $(date -u +%F' '%H:%M)"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" voice
