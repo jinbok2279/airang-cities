@@ -84,59 +84,13 @@ RuntimeError: 1쪽을 가져오지 못했습니다
   8092033 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
   8092033 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
   8092033 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8092013 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8092013 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8092013 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8092014 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8092014 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8092014 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8092018 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8092018 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8092018 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8000117 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8000117 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8000117 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8000527 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8000527 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8000527 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8000102 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8000102 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8000102 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  나이스가 응답하지 않아 나머지 학교는 지난번 식단을 그대로 씀
 급식 정보를 하나도 받지 못했습니다
-[초등 인기 도서]
-  loanItemSrch 다시 시도 1/3: The read operation timed out
-  loanItemSrch 다시 시도 2/3: The read operation timed out
-  loanItemSrch 다시 시도 3/3: timed out
-  시도 전체도 실패: loanItemSrch 실패: timed out
-  실패: 4개 구 모두 실패
-  1. 흔한남매 / 원작: 흔한남매, 유난희 (대출 25)
-  2. 흔한남매의 흔한 호기심 :일상에서 만나는 과학 상식 / 원작: 흔한남매, 유난희 (대출 21)
-  3. 백앤아×고고프렌즈 국어별동대 1 : 시작 / 백앤아, 고고프렌즈 (원작), 한바리 (글), 정수영 (그림), 김선 (감수) (대출 21)
-  4. 슈뻘맨의 숨은 과학 찾기 :엉뚱 도전 속에 숨은 과학 상식 / 슈뻘맨 원작, 류수형 그림 (대출 20)
-  5. 죽이고 싶은 아이 :이꽃님 장편소설 / 이꽃님 (대출 19)
-[청소년 인기 도서]
-  시도 전체 인기 도서로 대신함: 60권
-  1. 급류 :정대건 장편소설 / 정대건 (대출 10)
-  2. 오늘 밤, 세계에서 이 사랑이 사라진다 해도 / 이치조 미사키 지음, 권영주 옮김 (대출 9)
-  3. 소년이 온다 :한강 장편소설 / 한강 (대출 8)
-  4. 종의 기원 =정유정 장편소설 /The origin of species / 정유정 (대출 8)
-  5. 홍학의 자리 :정해연 장편소설 / 정해연 (대출 7)
-[증평군 대출 베스트]
-  loanItemSrch 다시 시도 1/3: The read operation timed out
-  loanItemSrch 다시 시도 2/3: The read operation timed out
-  시도 전체 인기 도서로 대신함: 60권
-  1. 소년이 온다 :한강 장편소설 / 한강 (대출 74)
-  2. 흔한남매 / 원작: 흔한남매, 유난희 (대출 72)
-  3. 혼모노 :성해나 소설집 / 성해나 (대출 70)
-  4. 모순 :양귀자 장편소설 / 양귀자 (대출 67)
-  5. 한국사 이상현상 연구원 :최인서 소설 / 최인서 (대출 66)
   KOPIS 증평 아동공연 0건
   KOPIS 경기 전체 아동공연 21건
   KOPIS 증평 아동공연 0건
-  관광공사 응답: {'OpenAPI_ServiceResponse': {'cmmMsgHeader': {'errMsg': 'HTTP_ERROR', 'returnAuthMsg': 'HTTP 에러', 'returnReasonCode': '04'}}}
   관광공사 증평 축제·행사 0건
-  다시 시도 1/2: HTTP Error 429: Too Many Requests
-  다시 시도 2/2: HTTP Error 429: Too Many Requests
+  다시 시도 1/1: HTTP Error 429: Too Many Requests
   문화포털 건너뜀: 접속 실패: https://api.kcisa.kr/openapi/CNV_060/request
   문화포털 증평 가족 행사 0건
 공연·축제 0건, 체험·교육 0건 저장
