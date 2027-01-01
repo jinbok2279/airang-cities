@@ -1,63 +1,97 @@
-Traceback (most recent call last):
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1357, in do_open
-    h.request(req.get_method(), req.selector, req.data, headers,
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1386, in request
-    self._send_request(method, url, body, headers, encode_chunked)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1432, in _send_request
-    self.endheaders(body, encode_chunked=encode_chunked)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1381, in endheaders
-    self._send_output(message_body, encode_chunked=encode_chunked)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1141, in _send_output
-    self.send(msg)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1085, in send
-    self.connect()
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1520, in connect
-    super().connect()
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1051, in connect
-    self.sock = self._create_connection(
-                ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socket.py", line 841, in create_connection
-    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socket.py", line 978, in getaddrinfo
-    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-socket.gaierror: [Errno -3] Temporary failure in name resolution
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 189, in <module>
-    main()
-  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 118, in main
-    schools = find_schools()
-              ^^^^^^^^^^^^^^
-  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 55, in find_schools
-    rows += call("schoolInfo", ATPT_OFCDC_SC_CODE=OFFICE, SCHUL_KND_SC_NM=level)
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 30, in call
-    with urllib.request.urlopen(url, timeout=30) as res:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 215, in urlopen
-    return opener.open(url, data, timeout)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 515, in open
-    response = self._open(req, data)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 532, in _open
-    result = self._call_chain(self.handle_open, protocol, protocol +
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 492, in _call_chain
-    result = func(*args)
-             ^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1405, in https_open
-    return self.do_open(http.client.HTTPSConnection, req,
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1360, in do_open
-    raise URLError(err)
-urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
-  1쪽 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  1쪽 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+송파구 초등학교 41곳
+송파구 중학교 29곳
+송파구 고등학교 20곳
+  서울가동초등학교: 학교 일정 47건
+  서울가락초등학교: 학교 일정 40건
+  서울가원초등학교: 학교 일정 58건
+  서울가주초등학교: 학교 일정 31건
+  서울개롱초등학교: 학교 일정 44건
+  서울거여초등학교: 학교 일정 46건
+  서울거원초등학교: 학교 일정 55건
+  서울남천초등학교: 학교 일정 48건
+  서울마천초등학교: 학교 일정 58건
+  서울문덕초등학교: 학교 일정 51건
+  서울문정초등학교: 학교 일정 45건
+  서울문현초등학교: 학교 일정 45건
+  서울방산초등학교: 학교 일정 48건
+  서울방이초등학교: 학교 일정 56건
+  서울버들초등학교: 학교 일정 58건
+  서울삼전초등학교: 학교 일정 55건
+  서울석촌초등학교: 학교 일정 32건
+  서울세륜초등학교: 학교 일정 58건
+  서울송례초등학교: 학교 일정 58건
+  서울송전초등학교: 학교 일정 54건
+  서울송파초등학교: 학교 일정 50건
+  서울신가초등학교: 학교 일정 58건
+  서울신천초등학교: 학교 일정 3건
+  서울아주초등학교: 학교 일정 44건
+  서울영풍초등학교: 학교 일정 45건
+  서울오금초등학교: 학교 일정 58건
+  서울오륜초등학교: 학교 일정 45건
+  서울위례별초등학교: 학교 일정 38건
+  서울위례솔초등학교: 학교 일정 46건
+  서울잠동초등학교: 학교 일정 35건
+  서울잠신초등학교: 학교 일정 58건
+  서울잠실초등학교: 학교 일정 44건
+  서울잠일초등학교: 학교 일정 45건
+  서울잠전초등학교: 학교 일정 50건
+  서울잠현초등학교: 학교 일정 53건
+  서울중대초등학교: 학교 일정 62건
+  서울토성초등학교: 학교 일정 54건
+  서울평화초등학교: 학교 일정 45건
+  서울풍납초등학교: 학교 일정 58건
+  서울풍성초등학교: 학교 일정 53건
+  서울해누리초등학교: 학교 일정 55건
+  가락중학교: 학교 일정 2건
+  가원중학교: 학교 일정 54건
+  거원중학교: 학교 일정 54건
+  문정중학교: 학교 일정 50건
+  문현중학교: 학교 일정 54건
+  방산중학교: 학교 일정 54건
+  방이중학교: 학교 일정 54건
+  배명중학교: 학교 일정 55건
+  보성중학교: 학교 일정 55건
+  보인중학교: 학교 일정 54건
+  서울체육중학교: 학교 일정 54건
+  석촌중학교: 학교 일정 54건
+  세륜중학교: 학교 일정 53건
+  송례중학교: 학교 일정 57건
+  송파중학교: 학교 일정 56건
+  신천중학교: 학교 일정 54건
+  아주중학교: 학교 일정 53건
+  영파여자중학교: 학교 일정 56건
+  오금중학교: 학교 일정 34건
+  오륜중학교: 학교 일정 58건
+  오주중학교: 학교 일정 58건
+  위례솔중학교: 학교 일정 0건
+  잠신중학교: 학교 일정 59건
+  잠실여자중학교: 학교 일정 24건
+  잠실중학교: 학교 일정 57건
+  정신여자중학교: 학교 일정 54건
+  풍납중학교: 학교 일정 58건
+  풍성중학교: 학교 일정 37건
+  해누리중학교: 학교 일정 54건
+  가락고등학교: 학교 일정 59건
+  덕수고등학교: 학교 일정 3건
+  문정고등학교: 학교 일정 51건
+  문현고등학교: 학교 일정 39건
+  방산고등학교: 학교 일정 51건
+  배명고등학교: 학교 일정 54건
+  보성고등학교: 학교 일정 51건
+  보인고등학교: 학교 일정 57건
+  서울인공지능고등학교: 학교 일정 2건
+  서울체육고등학교: 학교 일정 55건
+  영동일고등학교: 학교 일정 48건
+  영파여자고등학교: 학교 일정 71건
+  오금고등학교: 학교 일정 2건
+  일신여자상업고등학교: 학교 일정 35건
+  잠신고등학교: 학교 일정 58건
+  잠실고등학교: 학교 일정 56건
+  잠실여자고등학교: 학교 일정 44건
+  잠일고등학교: 학교 일정 57건
+  정신여자고등학교: 학교 일정 34건
+  창덕여자고등학교: 학교 일정 54건
+저장 완료: 주요 일정 4167건, 공휴일 96건
 송파구 1쪽: 1000건 (전체 1974)
 송파구 2쪽: 974건 (전체 1974)
 개원 학원·교습소 1974곳 저장: {'구 미상': 1974}
@@ -68,37 +102,19 @@ urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resol
   basicInfo2.do 11710 다시 시도 3/3: HTTP Error 400: Bad Request
  일반현황을 가져오지 못했습니다
 학교 90곳 중 90곳 확인 (실패 0), 식단 있는 학교 43곳
-[초등 인기 도서]
-  : 60권
-  1. 암행어사 박아지 / 천효정 글, 호산 그림 (대출 9)
-  2. 흔한남매 과학 탐험대 / 원작: 흔한남매, 임혜영 (대출 9)
-  3. 흔한남매 이상한 나라의 고전 읽기 / 최재훈 글, 정주연 그림 (대출 9)
-  4. (처음 읽는) 삼국지 / 원작: 나관중, 한현동 (대출 9)
-  5. 아이돌 구드래곤 / 박현숙 글, 이경석 그림 (대출 8)
-[청소년 인기 도서]
-  : 60권
-  1. 소년이 온다 :한강 장편소설 / 한강 (대출 5)
-  2. 1차원이 되고 싶어 :박상영 장편소설 / 박상영 (대출 4)
-  3. 앨리스 죽이기 / 고바야시 야스미 지음, 김은모 옮김 (대출 3)
-  4. 가녀장의 시대 :이슬아 장편소설 / 이슬아 (대출 3)
-  5. 숨결이 바람 될 때 :서른여섯 젊은 의사의 마지막 순간 / 폴 칼라니티 지음, 이종인 옮김 (대출 3)
-[송파구 대출 베스트]
-  : 60권
-  1. 찌니주의보 :정지아 장편소설 / 정지아 (대출 32)
-  2. 안녕이라 그랬어 :김애란 소설 / 김애란 (대출 32)
-  3. 소년이 온다 :한강 장편소설 / 한강 (대출 31)
-  4. 테오 :앨런 레비 장편소설 / 앨런 레비, 노지양 (대출 31)
-  5. 서리꽃 :조정래 장편소설 / 조정래 (대출 30)
   서울시 문화행사 송파구 아이·가족 6건, 엄마·아빠 6건
   KOPIS 송파 아동공연 4건
   KOPIS 송파 아동공연 4건
+  다시 시도 1/2: <urlopen error timed out>
+  다시 시도 2/2: <urlopen error timed out>
+  관광공사 실패: 접속 실패: https://apis.data.go.kr/B551011/KorService2/searchFestival2
   관광공사 송파 축제·행사 0건
   다시 시도 1/2: HTTP Error 429: Too Many Requests
   다시 시도 2/2: HTTP Error 429: Too Many Requests
   문화포털 건너뜀: 접속 실패: https://api.kcisa.kr/openapi/CNV_060/request
   문화포털 송파 가족 행사 0건
-  서울시 공공서비스예약 송파구 아이·가족 18건 (키즈카페 6곳), 엄마·아빠 11건
-공연·축제 10건, 체험·교육 18건 저장
+  서울시 공공서비스예약 송파구 아이·가족 17건 (키즈카페 6곳), 엄마·아빠 10건
+공연·축제 10건, 체험·교육 17건 저장
   [행사] 2026-11-17 [서울백제어린이박물관] 특별전시 [DIMA: 아기 매머드 디마와 함께하는 빙하기 탐험] | 서울백제어린이박물관  | 어린이를 동반한 전 연령 
   [행사] 2026-12-04 [한성백제박물관] 특별전 연계 청소년 자율체험 활동지 [펼쳐라! 삼국의 기록] | 안내데스크, 기획전시실, 중층 필사공간 | 초등학생~고등학생(초등학생 고학년 이상 권장) 
   [행사] 2026-12-24 콩쥐팥쥐 [서울 송파] | 롯데월드 | 아동공연 
@@ -108,13 +124,13 @@ urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resol
   [행사] 2027-01-09 [서울시립교향악단] 2027 서울시향 신년 음악회 | 롯데콘서트홀 | 초등학생 이상 관람가 R 120,000원 S 90,000원 A 60,000원 B 40,000원
   [행사] 2027-01-09 사랑의 하츄핑: 고래보석의 전설 [서울 송파] | 올림픽공원 | 아동공연 
   [교육] 접수중 [다 이루어져라!] 새해 소원 카드 만들기 | 제한없음 2027-01-03
-  [교육] 접수중 [서울백제어린이박물관] 어린이 동반 가족 대상  겨울방학 교육1 ＂쿵쿵! 매머드와 함께 떠나는 구석기 시간 여행＂ | 가족(초등 1-3학년 어린이 동반 가족) 2027-01-08
   [교육] 접수중 서울형 키즈카페 송파구 잠실근린공원점(하하호호놀이터 송파구1호점) | 유아 2027-01-11
   [교육] 접수중 서울형 키즈카페 송파구 여성문화회관점(하하호호놀이터 송파구2호점) | 유아 2027-01-11
   [교육] 접수중 서울형 키즈카페 송파구 위례동점(하하호호놀이터 송파구3호점) | 유아 2027-01-11
   [교육] 접수중 서울형 키즈카페 송파구 방이2동점(하하호호놀이터 송파구4호점) | 유아 2027-01-11
   [교육] 접수중 서울형 키즈카페 송파구 장지동점(하하호호놀이터 송파구5호점) | 유아 2027-01-11
   [교육] 접수중 서울형 키즈카페 송파구 어린이문화회관점(하하호호놀이터 송파구6호점) | 유아 2027-01-11
+  [교육] 접수중 [서울백제어린이박물관] 서울형 키즈카페 한성백제박물관점 2027년 1월 운영 안내 | 유아(영아(36개월 미만) 동반 가족) 2027-01-30
 경기도가 아니라 채용 정보는 건너뜀
 송파 : 운동교실 준비 중
   검색 실패 web '송파사랑상품권 할인': <urlopen error timed out>
