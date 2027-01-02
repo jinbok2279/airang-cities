@@ -89,8 +89,12 @@ RuntimeError: 1쪽을 가져오지 못했습니다
   서울시 문화행사 강동구 아이·가족 0건, 엄마·아빠 0건
   KOPIS 강동 아동공연 3건
   KOPIS 강동 아동공연 3건
+  다시 시도 1/2: <urlopen error timed out>
+  다시 시도 2/2: <urlopen error timed out>
+  관광공사 실패: 접속 실패: https://apis.data.go.kr/B551011/KorService2/searchFestival2
   관광공사 강동 축제·행사 0건
-  다시 시도 1/1: HTTP Error 429: Too Many Requests
+  다시 시도 1/2: HTTP Error 429: Too Many Requests
+  다시 시도 2/2: HTTP Error 429: Too Many Requests
   문화포털 건너뜀: 접속 실패: https://api.kcisa.kr/openapi/CNV_060/request
   문화포털 강동 가족 행사 0건
   서울시 공공서비스예약 강동구 아이·가족 18건 (키즈카페 6곳), 엄마·아빠 3건
@@ -108,6 +112,10 @@ RuntimeError: 1쪽을 가져오지 못했습니다
   [교육] 접수중 (고덕)(일)초보자를 위한 가족탐조교실 | 가족 2027-01-17
 경기도가 아니라 채용 정보는 건너뜀
 강동 : 운동교실 준비 중
+  검색 실패 web '강동사랑상품권 할인': <urlopen error timed out>
+  검색 실패 web '강동사랑상품권 할인': <urlopen error timed out>
+  검색 실패 blog '강동사랑상품권 할인': <urlopen error timed out>
+  검색 실패 blog '강동사랑상품권 할인': <urlopen error timed out>
   동네 가게 할인 0건
 저장: 강동 할인 0건 (지역화폐 0, 백화점 0)
 gangdong: 좌석 연결 없음 (건너뜀)
