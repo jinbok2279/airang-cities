@@ -141,6 +141,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+      - name: 나이스 주소 찾기   # 2027-01-02
+        run: bash tools/neisdns.sh
       - name: 수집
         timeout-minutes: 80   # 2026-12-15: 작업 전체(90분)가 끊기기 전에 멈춰서 아래 '저장'이 꼭 돌게
         run: |
