@@ -1,91 +1,56 @@
-Traceback (most recent call last):
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1357, in do_open
-    h.request(req.get_method(), req.selector, req.data, headers,
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1386, in request
-    self._send_request(method, url, body, headers, encode_chunked)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1432, in _send_request
-    self.endheaders(body, encode_chunked=encode_chunked)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1381, in endheaders
-    self._send_output(message_body, encode_chunked=encode_chunked)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1141, in _send_output
-    self.send(msg)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1085, in send
-    self.connect()
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1520, in connect
-    super().connect()
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1051, in connect
-    self.sock = self._create_connection(
-                ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socket.py", line 841, in create_connection
-    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socket.py", line 978, in getaddrinfo
-    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-socket.gaierror: [Errno -3] Temporary failure in name resolution
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 189, in <module>
-    main()
-  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 118, in main
-    schools = find_schools()
-              ^^^^^^^^^^^^^^
-  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 55, in find_schools
-    rows += call("schoolInfo", ATPT_OFCDC_SC_CODE=OFFICE, SCHUL_KND_SC_NM=level)
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 30, in call
-    with urllib.request.urlopen(url, timeout=30) as res:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 215, in urlopen
-    return opener.open(url, data, timeout)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 515, in open
-    response = self._open(req, data)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 532, in _open
-    result = self._call_chain(self.handle_open, protocol, protocol +
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 492, in _call_chain
-    result = func(*args)
-             ^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1405, in https_open
-    return self.do_open(http.client.HTTPSConnection, req,
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1360, in do_open
-    raise URLError(err)
-urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
-  1쪽 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  1쪽 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  1쪽 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-Traceback (most recent call last):
-  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 200, in <module>
-    main()
-  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 143, in main
-    total, got = fetch_page(page, zone)
-                 ^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 40, in fetch_page
-    raise RuntimeError(f"{page}쪽을 가져오지 못했습니다")
-RuntimeError: 1쪽을 가져오지 못했습니다
+성동구 초등학교 21곳
+성동구 중학교 11곳
+성동구 고등학교 7곳
+  서울경동초등학교: 학교 일정 58건
+  서울경수초등학교: 학교 일정 58건
+  서울경일초등학교: 학교 일정 58건
+  서울금북초등학교: 학교 일정 58건
+  서울금옥초등학교: 학교 일정 56건
+  서울금호초등학교: 학교 일정 51건
+  서울동명초등학교: 학교 일정 51건
+  서울동호초등학교: 학교 일정 54건
+  서울마장초등학교: 학교 일정 58건
+  서울무학초등학교: 학교 일정 39건
+  서울사근초등학교: 학교 일정 46건
+  서울성수초등학교: 학교 일정 54건
+  서울송원초등학교: 학교 일정 50건
+  서울숭신초등학교: 학교 일정 27건
+  서울옥수초등학교: 학교 일정 53건
+  서울옥정초등학교: 학교 일정 54건
+  서울용답초등학교: 학교 일정 58건
+  서울응봉초등학교: 학교 일정 2건
+  서울행당초등학교: 학교 일정 41건
+  서울행현초등학교: 학교 일정 56건
+  한양초등학교: 학교 일정 43건
+  경수중학교: 학교 일정 0건
+  경일중학교: 학교 일정 2건
+  광희중학교: 학교 일정 52건
+  동마중학교: 학교 일정 49건
+  마장중학교: 학교 일정 0건
+  무학중학교: 학교 일정 54건
+  성수중학교: 학교 일정 49건
+  성원중학교: 학교 일정 53건
+  옥정중학교: 학교 일정 51건
+  한양대학교사범대학부속중학교: 학교 일정 56건
+  행당중학교: 학교 일정 40건
+  경일고등학교: 학교 일정 56건
+  금호고등학교: 학교 일정 47건
+  도선고등학교: 학교 일정 54건
+  무학여자고등학교: 학교 일정 56건
+  서울방송고등학교: 학교 일정 50건
+  성수고등학교: 학교 일정 52건
+  한양대학교사범대학부속고등학교: 학교 일정 56건
+저장 완료: 주요 일정 1766건, 공휴일 84건
+성동구 1쪽: 581건 (전체 581)
+개원 학원·교습소 581곳 저장: {'구 미상': 581}
+동 모름: 2 곳
+수강료 공개: 164 곳
   basicInfo2.do 11200 다시 시도 1/3: HTTP Error 400: Bad Request
   basicInfo2.do 11200 다시 시도 2/3: HTTP Error 400: Bad Request
   basicInfo2.do 11200 다시 시도 3/3: HTTP Error 400: Bad Request
  일반현황을 가져오지 못했습니다
-  7134078 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7134078 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7134078 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7134079 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7134079 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7134079 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7134080 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7134080 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7134080 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7134086 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7134086 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7134086 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  나이스가 응답하지 않아 나머지 학교는 지난번 식단을 그대로 씀
-급식 정보를 하나도 받지 못했습니다
+학교 39곳 중 39곳 확인 (실패 0), 식단 있는 학교 21곳
+  libSrch 다시 시도 1/3: <urlopen error timed out>
 : 도서관 7곳
   표준데이터로 더한 도서관 4곳
 성동구 도서관 11곳 저장
@@ -102,7 +67,6 @@ RuntimeError: 1쪽을 가져오지 못했습니다
   4. 파도 수영 교실 / 신현경 (지은이), 노예지 (그림) (대출 5)
   5. 스토리버스 :융합과학 / 만화: 유기영,신재환 (대출 4)
 [청소년 인기 도서]
-  loanItemSrch 다시 시도 1/3: <urlopen error [Errno 111] Connection refused>
   : 60권
   1. 율의 시선 :김민서 장편소설 / 김민서 (대출 3)
   2. (니키의) 도크 다이어리 / 레이첼 르네 러셀, 함희영 (대출 3)
