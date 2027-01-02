@@ -1,97 +1,151 @@
-Traceback (most recent call last):
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1357, in do_open
-    h.request(req.get_method(), req.selector, req.data, headers,
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1386, in request
-    self._send_request(method, url, body, headers, encode_chunked)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1432, in _send_request
-    self.endheaders(body, encode_chunked=encode_chunked)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1381, in endheaders
-    self._send_output(message_body, encode_chunked=encode_chunked)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1141, in _send_output
-    self.send(msg)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1085, in send
-    self.connect()
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1520, in connect
-    super().connect()
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1051, in connect
-    self.sock = self._create_connection(
-                ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socket.py", line 841, in create_connection
-    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socket.py", line 978, in getaddrinfo
-    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-socket.gaierror: [Errno -3] Temporary failure in name resolution
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 189, in <module>
-    main()
-  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 118, in main
-    schools = find_schools()
-              ^^^^^^^^^^^^^^
-  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 55, in find_schools
-    rows += call("schoolInfo", ATPT_OFCDC_SC_CODE=OFFICE, SCHUL_KND_SC_NM=level)
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 30, in call
-    with urllib.request.urlopen(url, timeout=30) as res:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 215, in urlopen
-    return opener.open(url, data, timeout)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 515, in open
-    response = self._open(req, data)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 532, in _open
-    result = self._call_chain(self.handle_open, protocol, protocol +
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 492, in _call_chain
-    result = func(*args)
-             ^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1405, in https_open
-    return self.do_open(http.client.HTTPSConnection, req,
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1360, in do_open
-    raise URLError(err)
-urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
-  1쪽 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  1쪽 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  1쪽 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-Traceback (most recent call last):
-  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 200, in <module>
-    main()
-  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 143, in main
-    total, got = fetch_page(page, zone)
-                 ^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 40, in fetch_page
-    raise RuntimeError(f"{page}쪽을 가져오지 못했습니다")
-RuntimeError: 1쪽을 가져오지 못했습니다
+부천시 초등학교 64곳
+부천시 중학교 34곳
+부천시 고등학교 29곳
+  도원초등학교: 학교 일정 58건
+  범박초등학교: 학교 일정 58건
+  복사초등학교: 학교 일정 58건
+  부원초등학교: 학교 일정 58건
+  부천남초등학교: 학교 일정 0건
+  부천부안초등학교: 학교 일정 58건
+  부천송일초등학교: 학교 일정 58건
+  부천양지초등학교: 학교 일정 58건
+  부천일신초등학교: 학교 일정 58건
+  성주초등학교: 학교 일정 58건
+  소사초등학교: 학교 일정 58건
+  소안초등학교: 학교 일정 58건
+  소일초등학교: 학교 일정 58건
+  솔안초등학교: 학교 일정 58건
+  송내초등학교: 학교 일정 58건
+  옥길버들초등학교: 학교 일정 58건
+  옥길산들초등학교: 학교 일정 58건
+  창영초등학교: 학교 일정 58건
+  고강초등학교: 학교 일정 58건
+  고리울초등학교: 학교 일정 58건
+  까치울초등학교: 학교 일정 58건
+  동산초등학교: 학교 일정 58건
+  부천대명초등학교: 학교 일정 58건
+  부천덕산초등학교: 학교 일정 57건
+  부천삼정초등학교: 학교 일정 56건
+  부천수주초등학교: 학교 일정 58건
+  부천여월초등학교: 학교 일정 58건
+  부천원일초등학교: 학교 일정 58건
+  성곡초등학교: 학교 일정 58건
+  오정초등학교: 학교 일정 58건
+  원종초등학교: 학교 일정 58건
+  계남초등학교: 학교 일정 58건
+  도당초등학교: 학교 일정 55건
+  동곡초등학교: 학교 일정 58건
+  부광초등학교: 학교 일정 58건
+  부명초등학교: 학교 일정 58건
+  부인초등학교: 학교 일정 58건
+  부일초등학교: 학교 일정 58건
+  부천동초등학교: 학교 일정 58건
+  부천부곡초등학교: 학교 일정 58건
+  부천부흥초등학교: 학교 일정 36건
+  부천북초등학교: 학교 일정 58건
+  부천서초등학교: 학교 일정 58건
+  부천신흥초등학교: 학교 일정 58건
+  부천역곡초등학교: 학교 일정 54건
+  부천중앙초등학교: 학교 일정 58건
+  부천중원초등학교: 학교 일정 0건
+  부천초등학교: 학교 일정 58건
+  상도초등학교: 학교 일정 58건
+  상동초등학교: 학교 일정 58건
+  상미초등학교: 학교 일정 53건
+  상원초등학교: 학교 일정 40건
+  상인초등학교: 학교 일정 58건
+  상일초등학교: 학교 일정 58건
+  상지초등학교: 학교 일정 40건
+  석천초등학교: 학교 일정 58건
+  신도초등학교: 학교 일정 58건
+  심곡초등학교: 학교 일정 58건
+  심원초등학교: 학교 일정 58건
+  약대초등학교: 학교 일정 58건
+  옥산초등학교: 학교 일정 58건
+  원미초등학교: 학교 일정 58건
+  중동초등학교: 학교 일정 58건
+  중흥초등학교: 학교 일정 58건
+  범박중학교: 학교 일정 55건
+  부일중학교: 학교 일정 52건
+  부천남중학교: 학교 일정 55건
+  부천동여자중학교: 학교 일정 56건
+  부천동중학교: 학교 일정 55건
+  부천여자중학교: 학교 일정 53건
+  부천일신중학교: 학교 일정 56건
+  성주중학교: 학교 일정 54건
+  소사중학교: 학교 일정 40건
+  옥길새길중학교: 학교 일정 59건
+  옥길중학교: 학교 일정 55건
+  까치울중학교: 학교 일정 0건
+  내동중학교: 학교 일정 51건
+  덕산중학교: 학교 일정 48건
+  부천여월중학교: 학교 일정 58건
+  성곡중학교: 학교 일정 0건
+  수주중학교: 학교 일정 55건
+  계남중학교: 학교 일정 58건
+  도당중학교: 학교 일정 54건
+  부명중학교: 학교 일정 56건
+  부인중학교: 학교 일정 56건
+  부천부곡중학교: 학교 일정 58건
+  부천부흥중학교: 학교 일정 58건
+  부천중학교: 학교 일정 53건
+  상도중학교: 학교 일정 58건
+  상동중학교: 학교 일정 0건
+  상일중학교: 학교 일정 0건
+  석천중학교: 학교 일정 58건
+  소명여자중학교: 학교 일정 53건
+  심원중학교: 학교 일정 54건
+  역곡중학교: 학교 일정 1건
+  원미중학교: 학교 일정 53건
+  중원중학교: 학교 일정 0건
+  중흥중학교: 학교 일정 56건
+  경기경영고등학교: 학교 일정 53건
+  범박고등학교: 학교 일정 56건
+  부천고등학교: 학교 일정 0건
+  부천공업고등학교: 학교 일정 2건
+  소사고등학교: 학교 일정 55건
+  송내고등학교: 학교 일정 53건
+  시온고등학교: 학교 일정 54건
+  옥길새길고등학교: 학교 일정 55건
+  정명고등학교: 학교 일정 3건
+  덕산고등학교: 학교 일정 55건
+  수주고등학교: 학교 일정 58건
+  원종고등학교: 학교 일정 58건
+  경기국제통상고등학교: 학교 일정 38건
+  경기예술고등학교: 학교 일정 38건
+  계남고등학교: 학교 일정 58건
+  도당고등학교: 학교 일정 38건
+  부명고등학교: 학교 일정 55건
+  부천북고등학교: 학교 일정 1건
+  부천여자고등학교: 학교 일정 56건
+  부천정보산업고등학교: 학교 일정 52건
+  상동고등학교: 학교 일정 40건
+  상원고등학교: 학교 일정 57건
+  상일고등학교: 학교 일정 58건
+  소명여자고등학교: 학교 일정 105건
+  심원고등학교: 학교 일정 59건
+  역곡고등학교: 학교 일정 63건
+  원미고등학교: 학교 일정 39건
+  중원고등학교: 학교 일정 39건
+  중흥고등학교: 학교 일정 56건
+저장 완료: 주요 일정 6361건, 공휴일 188건
+부천시 1쪽: 1000건 (전체 2000)
+부천시 2쪽: 1000건 (전체 2000)
+개원 학원·교습소 2000곳 저장: {'소사구': 662, '원미구': 1168, '오정구': 164, '구 미상': 6}
+동 모름: 6 곳
+수강료 공개: 444 곳
   basicInfo2.do 41192 다시 시도 1/3: HTTP Error 400: Bad Request
   basicInfo2.do 41192 다시 시도 2/3: HTTP Error 400: Bad Request
   basicInfo2.do 41192 다시 시도 3/3: HTTP Error 400: Bad Request
 원미구 일반현황을 가져오지 못했습니다
-  7581047 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7581047 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7581047 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7581049 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7581049 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7581049 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7581050 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7581050 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7581050 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7581053 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7581053 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7581053 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  나이스가 응답하지 않아 나머지 학교는 지난번 식단을 그대로 씀
-급식 정보를 하나도 받지 못했습니다
+학교 127곳 중 127곳 확인 (실패 0), 식단 있는 학교 45곳
   KOPIS 부천 아동공연 4건
   KOPIS 부천 아동공연 3건
   관광공사 부천 축제·행사 0건
-  다시 시도 1/1: HTTP Error 429: Too Many Requests
+  다시 시도 1/2: HTTP Error 429: Too Many Requests
+  다시 시도 2/2: HTTP Error 429: Too Many Requests
   문화포털 건너뜀: 접속 실패: https://api.kcisa.kr/openapi/CNV_060/request
-  문화포털 부천 가족 행사 0건
+  문화포털 부천 가족 행사 1건
 공연·축제 4건, 체험·교육 0건 저장
   [행사] 2027-01-09 피터팬 [부천] | 오정아트홀 | 아동공연 
   [행사] 2027-01-17 제2회 세브란스페스티벌오케스트라 정기연주회 | 부천아트센터 콘서트홀 |  
@@ -100,11 +154,7 @@ RuntimeError: 1쪽을 가져오지 못했습니다
   교육청 기간제·사립교원: 0건
   교육청 시간강사·방과후: 0건
   교육청 교육공무직: 0건
-  다시 시도 1/3: <urlopen error timed out>
-  다시 시도 2/3: <urlopen error timed out>
-  다시 시도 3/3: <urlopen error timed out>
-  어린이집 목록 실패: 접속 실패: https://gyeonggi.childcare.go.kr/ccef/job/JobOfferSlPL.jsp
-어린이집 구인 실패: 접속 실패: https://gyeonggi.childcare.go.kr/ccef/job/JobOfferSlPL.jsp
+  어린이집 구인: 5건
 학교·유치원 0건, 어린이집 5건 저장
   [어린이집] 일루미별빛어린이집 보육교사 범박동 2027-01-15 보육사업 지침 준용
   [어린이집] 소새울어린이집 보육교사 소사본동 2027-01-15 보육사업 지침 준용
@@ -113,15 +163,15 @@ RuntimeError: 1쪽을 가져오지 못했습니다
   [어린이집] 스타필드시티부천어린이집 보육교사 옥길동 2027-01-06 보육사업 지침 준용
 부천 : 운동교실 준비 중
   동네 가게 할인 0건
-  현대백화점 중동점: 3건 중 3건
+  현대백화점 중동점: 4건 중 3건
   롯데백화점 중동점: 2건 중 2건
 저장: 부천 할인 8건 (지역화폐 3, 백화점 5)
+  [지역화폐] 2027-01-02 2027년 1월 부천페이 후캐시백 전환 총정리｜결제 중단 일정·2월 설 13% 혜택·전환캐
+  [지역화폐] 2027-01-02 부천페이 캐시백 1월 6일 시작, 그 전 이틀은 결제가 안 돼요
   [지역화폐] 2027-01-01 부천페이 인센티브, 내년 1월 6일부터 '충전' 아닌 '결제' 때 지급
-  [지역화폐] 2027-01-01 2027년 지역화폐 개편, 수원페이 월 30만 원·부천페이 1월 6일 후캐시백…김포는 명절
-  [지역화폐] 2026-12-31 부천시, 2027년 달라지는 생활정책 발표…부천페이 캐시백 전환·청년 임대료 지원
+  [백화점] 2027-01-02 2027 백화점 신년 정기세일 1월 2~17일, 롯데·신세계·현대 할인과 앱 쿠폰 비교
   [백화점] 2027-01-01 2027년 백화점 신년 정기세일 총정리 | 롯데·신세계·현대 최대 70%, 1월 1일 휴점
   [백화점] 2026-12-19 👟👧 아이와 함께 가기 좋은 현대프리미엄아울렛 대전점...스토어·챔피언1250부터 키즈 &
-  [백화점] 2026-12-16 [부천 아이와 가볼만한곳] 현대백화점 중동점 드림닥터 어린이 의사 직업체험 — 6,000원
   [백화점] 2027-01-01 롯데백화점 세일 2027, 신년 세일 1월 2일~17일 — 상품권은 10일까지, 폴로·빈폴
   [백화점] 2026-12-15 타요키즈카페 롯데백화점 중동점 방문후기
 bucheon: 좌석 연결 없음 (건너뜀)
