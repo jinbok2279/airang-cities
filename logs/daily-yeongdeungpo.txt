@@ -87,13 +87,8 @@ RuntimeError: 1쪽을 가져오지 못했습니다
   나이스가 응답하지 않아 나머지 학교는 지난번 식단을 그대로 씀
 급식 정보를 하나도 받지 못했습니다
   서울시 문화행사 영등포구 아이·가족 2건, 엄마·아빠 0건
-  다시 시도 1/2: <urlopen error timed out>
-  다시 시도 2/2: <urlopen error timed out>
-  다시 시도 1/1: <urlopen error timed out>
-  KOPIS 실패: 접속 실패: http://kopis.or.kr/openApi/restful/pblprfr
-  다시 시도 1/2: <urlopen error timed out>
-  다시 시도 2/2: <urlopen error timed out>
-  관광공사 실패: 접속 실패: https://apis.data.go.kr/B551011/KorService2/searchFestival2
+  KOPIS 영등포 아동공연 2건
+  KOPIS 영등포 아동공연 2건
   관광공사 영등포 축제·행사 0건
   다시 시도 1/1: HTTP Error 429: Too Many Requests
   문화포털 건너뜀: 접속 실패: https://api.kcisa.kr/openapi/CNV_060/request
@@ -115,10 +110,7 @@ RuntimeError: 1쪽을 가져오지 못했습니다
   [교육] 접수중 [강서습지] 한강공원의 새(강서습지) | 성인, 청소년, 초등학생(초등4학년 이상 ) 2027-01-31
 경기도가 아니라 채용 정보는 건너뜀
 영등포 : 운동교실 준비 중
-  검색 실패 web '영등포사랑상품권 할인': <urlopen error timed out>
-  검색 실패 web '영등포사랑상품권 할인': <urlopen error timed out>
-  검색 실패 blog '영등포사랑상품권 할인': <urlopen error timed out>
-  검색 실패 blog '영등포사랑상품권 할인': <urlopen error timed out>
   동네 가게 할인 0건
-저장: 영등포 할인 0건 (지역화폐 0, 백화점 0)
+저장: 영등포 할인 1건 (지역화폐 1, 백화점 0)
+  [지역화폐] 2026-12-30 영등포사랑상품권 할인율·구매한도 한눈에 보기
 yeongdeungpo: 좌석 연결 없음 (건너뜀)
