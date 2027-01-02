@@ -1,91 +1,44 @@
-Traceback (most recent call last):
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1357, in do_open
-    h.request(req.get_method(), req.selector, req.data, headers,
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1386, in request
-    self._send_request(method, url, body, headers, encode_chunked)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1432, in _send_request
-    self.endheaders(body, encode_chunked=encode_chunked)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1381, in endheaders
-    self._send_output(message_body, encode_chunked=encode_chunked)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1141, in _send_output
-    self.send(msg)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1085, in send
-    self.connect()
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1520, in connect
-    super().connect()
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1051, in connect
-    self.sock = self._create_connection(
-                ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socket.py", line 841, in create_connection
-    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socket.py", line 978, in getaddrinfo
-    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-socket.gaierror: [Errno -3] Temporary failure in name resolution
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 189, in <module>
-    main()
-  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 118, in main
-    schools = find_schools()
-              ^^^^^^^^^^^^^^
-  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 55, in find_schools
-    rows += call("schoolInfo", ATPT_OFCDC_SC_CODE=OFFICE, SCHUL_KND_SC_NM=level)
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 30, in call
-    with urllib.request.urlopen(url, timeout=30) as res:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 215, in urlopen
-    return opener.open(url, data, timeout)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 515, in open
-    response = self._open(req, data)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 532, in _open
-    result = self._call_chain(self.handle_open, protocol, protocol +
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 492, in _call_chain
-    result = func(*args)
-             ^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1405, in https_open
-    return self.do_open(http.client.HTTPSConnection, req,
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1360, in do_open
-    raise URLError(err)
-urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
-  1쪽 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  1쪽 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  1쪽 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-Traceback (most recent call last):
-  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 200, in <module>
-    main()
-  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 143, in main
-    total, got = fetch_page(page, zone)
-                 ^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 40, in fetch_page
-    raise RuntimeError(f"{page}쪽을 가져오지 못했습니다")
-RuntimeError: 1쪽을 가져오지 못했습니다
+진천군 초등학교 15곳
+진천군 중학교 7곳
+진천군 고등학교 6곳
+  구정초등학교: 학교 일정 53건
+  금구초등학교: 학교 일정 55건
+  만승초등학교: 학교 일정 58건
+  문백초등학교: 학교 일정 54건
+  문상초등학교: 학교 일정 54건
+  백곡초등학교: 학교 일정 58건
+  성암초등학교: 학교 일정 49건
+  옥동초등학교: 학교 일정 39건
+  이월초등학교: 학교 일정 39건
+  진천삼수초등학교: 학교 일정 56건
+  진천상산초등학교: 학교 일정 55건
+  진천상신초등학교: 학교 일정 56건
+  초평초등학교: 학교 일정 40건
+  학성초등학교: 학교 일정 53건
+  한천초등학교: 학교 일정 38건
+  광혜원중학교: 학교 일정 45건
+  덕산중학교: 학교 일정 34건
+  서전중학교: 학교 일정 53건
+  이월중학교: 학교 일정 56건
+  진천여자중학교: 학교 일정 54건
+  진천중학교: 학교 일정 39건
+  충북체육중학교: 학교 일정 58건
+  광혜원고등학교: 학교 일정 50건
+  서전고등학교: 학교 일정 58건
+  진천고등학교: 학교 일정 39건
+  진천상업고등학교: 학교 일정 58건
+  충북체육고등학교: 학교 일정 54건
+  한국바이오마이스터고등학교: 학교 일정 37건
+저장 완료: 주요 일정 1374건, 공휴일 7건
+진천군 1쪽: 145건 (전체 145)
+개원 학원·교습소 145곳 저장: {'구 미상': 145}
+동 모름: 0 곳
+수강료 공개: 21 곳
   basicInfo2.do 43750 다시 시도 1/3: HTTP Error 400: Bad Request
   basicInfo2.do 43750 다시 시도 2/3: HTTP Error 400: Bad Request
   basicInfo2.do 43750 다시 시도 3/3: HTTP Error 400: Bad Request
  일반현황을 가져오지 못했습니다
-  8081010 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8081010 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8081010 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8081011 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8081011 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8081011 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8081012 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8081012 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8081012 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8081013 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8081013 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  8081013 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  나이스가 응답하지 않아 나머지 학교는 지난번 식단을 그대로 씀
-급식 정보를 하나도 받지 못했습니다
+학교 28곳 중 28곳 확인 (실패 0), 식단 있는 학교 17곳
   KOPIS 진천 아동공연 3건
   KOPIS 진천 아동공연 0건
   관광공사 진천 축제·행사 0건
