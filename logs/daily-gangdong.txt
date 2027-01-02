@@ -1,100 +1,84 @@
-Traceback (most recent call last):
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1357, in do_open
-    h.request(req.get_method(), req.selector, req.data, headers,
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1386, in request
-    self._send_request(method, url, body, headers, encode_chunked)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1432, in _send_request
-    self.endheaders(body, encode_chunked=encode_chunked)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1381, in endheaders
-    self._send_output(message_body, encode_chunked=encode_chunked)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1141, in _send_output
-    self.send(msg)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1085, in send
-    self.connect()
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1520, in connect
-    super().connect()
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1051, in connect
-    self.sock = self._create_connection(
-                ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socket.py", line 841, in create_connection
-    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socket.py", line 978, in getaddrinfo
-    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-socket.gaierror: [Errno -3] Temporary failure in name resolution
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 189, in <module>
-    main()
-  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 118, in main
-    schools = find_schools()
-              ^^^^^^^^^^^^^^
-  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 55, in find_schools
-    rows += call("schoolInfo", ATPT_OFCDC_SC_CODE=OFFICE, SCHUL_KND_SC_NM=level)
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 30, in call
-    with urllib.request.urlopen(url, timeout=30) as res:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 215, in urlopen
-    return opener.open(url, data, timeout)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 515, in open
-    response = self._open(req, data)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 532, in _open
-    result = self._call_chain(self.handle_open, protocol, protocol +
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 492, in _call_chain
-    result = func(*args)
-             ^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1405, in https_open
-    return self.do_open(http.client.HTTPSConnection, req,
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1360, in do_open
-    raise URLError(err)
-urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
-  1쪽 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  1쪽 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  1쪽 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-Traceback (most recent call last):
-  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 200, in <module>
-    main()
-  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 143, in main
-    total, got = fetch_page(page, zone)
-                 ^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 40, in fetch_page
-    raise RuntimeError(f"{page}쪽을 가져오지 못했습니다")
-RuntimeError: 1쪽을 가져오지 못했습니다
+강동구 초등학교 29곳
+강동구 중학교 19곳
+강동구 고등학교 14곳
+  서울강덕초등학교: 학교 일정 50건
+  서울강동초등학교: 학교 일정 58건
+  서울강명초등학교: 학교 일정 56건
+  서울강빛초등학교: 학교 일정 53건
+  서울강솔초등학교: 학교 일정 46건
+  서울강일초등학교: 학교 일정 58건
+  서울고덕초등학교: 학교 일정 50건
+  서울고명초등학교: 학교 일정 53건
+  서울고일초등학교: 학교 일정 50건
+  서울고현초등학교: 학교 일정 50건
+  서울길동초등학교: 학교 일정 50건
+  서울대명초등학교: 학교 일정 53건
+  서울둔촌초등학교: 학교 일정 51건
+  서울명덕초등학교: 학교 일정 43건
+  서울명원초등학교: 학교 일정 60건
+  서울명일초등학교: 학교 일정 40건
+  서울묘곡초등학교: 학교 일정 44건
+  서울상일초등학교: 학교 일정 46건
+  서울선린초등학교: 학교 일정 51건
+  서울선사초등학교: 학교 일정 58건
+  서울성내초등학교: 학교 일정 58건
+  서울성일초등학교: 학교 일정 58건
+  서울신명초등학교: 학교 일정 45건
+  서울신암초등학교: 학교 일정 53건
+  서울위례초등학교: 학교 일정 36건
+  서울천동초등학교: 학교 일정 40건
+  서울천일초등학교: 학교 일정 53건
+  서울천호초등학교: 학교 일정 54건
+  서울한산초등학교: 학교 일정 58건
+  강동중학교: 학교 일정 54건
+  강명중학교: 학교 일정 7건
+  강빛중학교: 학교 일정 55건
+  강일중학교: 학교 일정 50건
+  고덕중학교: 학교 일정 55건
+  동북중학교: 학교 일정 52건
+  동신중학교: 학교 일정 54건
+  둔촌중학교: 학교 일정 53건
+  명일중학교: 학교 일정 54건
+  배재중학교: 학교 일정 36건
+  상일중학교: 학교 일정 57건
+  성내중학교: 학교 일정 52건
+  성덕여자중학교: 학교 일정 56건
+  신명중학교: 학교 일정 56건
+  신암중학교: 학교 일정 51건
+  천일중학교: 학교 일정 56건
+  천호중학교: 학교 일정 55건
+  한산중학교: 학교 일정 58건
+  한영중학교: 학교 일정 54건
+  강동고등학교: 학교 일정 57건
+  강일고등학교: 학교 일정 56건
+  광문고등학교: 학교 일정 58건
+  동북고등학교: 학교 일정 51건
+  둔촌고등학교: 학교 일정 56건
+  명일여자고등학교: 학교 일정 54건
+  배재고등학교: 학교 일정 40건
+  상일미디어고등학교: 학교 일정 46건
+  상일여자고등학교: 학교 일정 3건
+  서울컨벤션고등학교: 학교 일정 54건
+  선사고등학교: 학교 일정 48건
+  성덕고등학교: 학교 일정 45건
+  한영고등학교: 학교 일정 47건
+  한영외국어고등학교: 학교 일정 51건
+저장 완료: 주요 일정 3054건, 공휴일 49건
+강동구 1쪽: 1000건 (전체 1421)
+강동구 2쪽: 421건 (전체 1421)
+개원 학원·교습소 1421곳 저장: {'구 미상': 1421}
+동 모름: 2 곳
+수강료 공개: 355 곳
   basicInfo2.do 11740 다시 시도 1/3: HTTP Error 400: Bad Request
   basicInfo2.do 11740 다시 시도 2/3: HTTP Error 400: Bad Request
   basicInfo2.do 11740 다시 시도 3/3: HTTP Error 400: Bad Request
  일반현황을 가져오지 못했습니다
-  7130105 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7130105 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7130105 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7130106 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7130106 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7130106 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7130107 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7130107 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7130107 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7130266 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7130266 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7130266 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  나이스가 응답하지 않아 나머지 학교는 지난번 식단을 그대로 씀
-급식 정보를 하나도 받지 못했습니다
+학교 62곳 중 62곳 확인 (실패 0), 식단 있는 학교 23곳
   서울시 문화행사 강동구 아이·가족 0건, 엄마·아빠 0건
   KOPIS 강동 아동공연 3건
   KOPIS 강동 아동공연 3건
-  다시 시도 1/2: <urlopen error timed out>
-  다시 시도 2/2: <urlopen error timed out>
-  관광공사 실패: 접속 실패: https://apis.data.go.kr/B551011/KorService2/searchFestival2
   관광공사 강동 축제·행사 0건
-  다시 시도 1/2: HTTP Error 429: Too Many Requests
-  다시 시도 2/2: HTTP Error 429: Too Many Requests
+  다시 시도 1/1: HTTP Error 429: Too Many Requests
   문화포털 건너뜀: 접속 실패: https://api.kcisa.kr/openapi/CNV_060/request
   문화포털 강동 가족 행사 0건
   서울시 공공서비스예약 강동구 아이·가족 18건 (키즈카페 6곳), 엄마·아빠 3건
@@ -112,10 +96,6 @@ RuntimeError: 1쪽을 가져오지 못했습니다
   [교육] 접수중 (고덕)(일)초보자를 위한 가족탐조교실 | 가족 2027-01-17
 경기도가 아니라 채용 정보는 건너뜀
 강동 : 운동교실 준비 중
-  검색 실패 web '강동사랑상품권 할인': <urlopen error timed out>
-  검색 실패 web '강동사랑상품권 할인': <urlopen error timed out>
-  검색 실패 blog '강동사랑상품권 할인': <urlopen error timed out>
-  검색 실패 blog '강동사랑상품권 할인': <urlopen error timed out>
   동네 가게 할인 0건
 저장: 강동 할인 0건 (지역화폐 0, 백화점 0)
 gangdong: 좌석 연결 없음 (건너뜀)
