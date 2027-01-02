@@ -1,91 +1,98 @@
-Traceback (most recent call last):
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1357, in do_open
-    h.request(req.get_method(), req.selector, req.data, headers,
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1386, in request
-    self._send_request(method, url, body, headers, encode_chunked)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1432, in _send_request
-    self.endheaders(body, encode_chunked=encode_chunked)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1381, in endheaders
-    self._send_output(message_body, encode_chunked=encode_chunked)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1141, in _send_output
-    self.send(msg)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1085, in send
-    self.connect()
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1520, in connect
-    super().connect()
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1051, in connect
-    self.sock = self._create_connection(
-                ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socket.py", line 841, in create_connection
-    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socket.py", line 978, in getaddrinfo
-    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-socket.gaierror: [Errno -3] Temporary failure in name resolution
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 189, in <module>
-    main()
-  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 118, in main
-    schools = find_schools()
-              ^^^^^^^^^^^^^^
-  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 55, in find_schools
-    rows += call("schoolInfo", ATPT_OFCDC_SC_CODE=OFFICE, SCHUL_KND_SC_NM=level)
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 30, in call
-    with urllib.request.urlopen(url, timeout=30) as res:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 215, in urlopen
-    return opener.open(url, data, timeout)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 515, in open
-    response = self._open(req, data)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 532, in _open
-    result = self._call_chain(self.handle_open, protocol, protocol +
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 492, in _call_chain
-    result = func(*args)
-             ^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1405, in https_open
-    return self.do_open(http.client.HTTPSConnection, req,
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1360, in do_open
-    raise URLError(err)
-urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
-  1쪽 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  1쪽 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  1쪽 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-Traceback (most recent call last):
-  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 200, in <module>
-    main()
-  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 143, in main
-    total, got = fetch_page(page, zone)
-                 ^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 40, in fetch_page
-    raise RuntimeError(f"{page}쪽을 가져오지 못했습니다")
-RuntimeError: 1쪽을 가져오지 못했습니다
+강남구 초등학교 34곳
+강남구 중학교 24곳
+강남구 고등학교 21곳
+  서울개원초등학교: 학교 일정 53건
+  서울개일초등학교: 학교 일정 50건
+  서울개포초등학교: 학교 일정 54건
+  서울개현초등학교: 학교 일정 44건
+  서울구룡초등학교: 학교 일정 58건
+  서울논현초등학교: 학교 일정 58건
+  서울대곡초등학교: 학교 일정 33건
+  서울대도초등학교: 학교 일정 51건
+  서울대모초등학교: 학교 일정 54건
+  서울대왕초등학교: 학교 일정 35건
+  서울대진초등학교: 학교 일정 53건
+  서울대청초등학교: 학교 일정 51건
+  서울대치초등학교: 학교 일정 55건
+  서울대현초등학교: 학교 일정 40건
+  서울도곡초등학교: 학교 일정 38건
+  서울도성초등학교: 학교 일정 46건
+  서울봉은초등학교: 학교 일정 58건
+  서울삼릉초등학교: 학교 일정 57건
+  서울세명초등학교: 학교 일정 53건
+  서울수서초등학교: 학교 일정 44건
+  서울신구초등학교: 학교 일정 55건
+  서울압구정초등학교: 학교 일정 53건
+  서울양전초등학교: 학교 일정 49건
+  서울언북초등학교: 학교 일정 37건
+  서울언주초등학교: 학교 일정 45건
+  서울역삼초등학교: 학교 일정 51건
+  서울영희초등학교: 학교 일정 58건
+  서울왕북초등학교: 학교 일정 53건
+  서울율현초등학교: 학교 일정 51건
+  서울일원초등학교: 학교 일정 50건
+  서울자곡초등학교: 학교 일정 48건
+  서울청담초등학교: 학교 일정 58건
+  서울포이초등학교: 학교 일정 54건
+  서울학동초등학교: 학교 일정 37건
+  개원중학교: 학교 일정 49건
+  개포중학교: 학교 일정 54건
+  구룡중학교: 학교 일정 53건
+  단국대학교사범대학부속중학교: 학교 일정 65건
+  대명중학교: 학교 일정 52건
+  대왕중학교: 학교 일정 0건
+  대청중학교: 학교 일정 52건
+  대치중학교: 학교 일정 51건
+  도곡중학교: 학교 일정 58건
+  봉은중학교: 학교 일정 55건
+  세곡중학교: 학교 일정 54건
+  수서중학교: 학교 일정 49건
+  숙명여자중학교: 학교 일정 57건
+  신구중학교: 학교 일정 54건
+  신사중학교: 학교 일정 54건
+  압구정중학교: 학교 일정 54건
+  언북중학교: 학교 일정 6건
+  언주중학교: 학교 일정 3건
+  역삼중학교: 학교 일정 5건
+  은성중학교: 학교 일정 54건
+  중동중학교: 학교 일정 49건
+  진선여자중학교: 학교 일정 54건
+  청담중학교: 학교 일정 58건
+  휘문중학교: 학교 일정 0건
+  개포고등학교: 학교 일정 44건
+  경기고등학교: 학교 일정 51건
+  경기여자고등학교: 학교 일정 58건
+  국립국악고등학교: 학교 일정 51건
+  단국대학교부속소프트웨어고등학교: 학교 일정 57건
+  단국대학교사범대학부속고등학교: 학교 일정 60건
+  대진디자인고등학교: 학교 일정 52건
+  서울로봇고등학교: 학교 일정 38건
+  서울세종고등학교: 학교 일정 58건
+  수도전기공업고등학교: 학교 일정 49건
+  숙명여자고등학교: 학교 일정 54건
+  압구정고등학교: 학교 일정 54건
+  영동고등학교: 학교 일정 50건
+  은광여자고등학교: 학교 일정 48건
+  중동고등학교: 학교 일정 80건
+  중산고등학교: 학교 일정 58건
+  중앙대학교사범대학부속고등학교: 학교 일정 54건
+  진선여자고등학교: 학교 일정 56건
+  풍문고등학교: 학교 일정 54건
+  현대고등학교: 학교 일정 55건
+  휘문고등학교: 학교 일정 52건
+저장 완료: 주요 일정 3753건, 공휴일 68건
+강남구 1쪽: 1000건 (전체 3439)
+강남구 2쪽: 1000건 (전체 3439)
+강남구 3쪽: 1000건 (전체 3439)
+강남구 4쪽: 439건 (전체 3439)
+개원 학원·교습소 3439곳 저장: {'구 미상': 3439}
+동 모름: 16 곳
+수강료 공개: 507 곳
   basicInfo2.do 11680 다시 시도 1/3: HTTP Error 400: Bad Request
   basicInfo2.do 11680 다시 시도 2/3: HTTP Error 400: Bad Request
   basicInfo2.do 11680 다시 시도 3/3: HTTP Error 400: Bad Request
  일반현황을 가져오지 못했습니다
-  7091369 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7091369 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7091369 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7091370 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7091370 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7091370 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7091371 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7091371 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7091371 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7091496 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7091496 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7091496 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  나이스가 응답하지 않아 나머지 학교는 지난번 식단을 그대로 씀
-급식 정보를 하나도 받지 못했습니다
+학교 79곳 중 79곳 확인 (실패 0), 식단 있는 학교 41곳
 [초등 인기 도서]
   : 60권
   1. Harry Potter and the Half-Blood Prince (Audio CD) - 해리포터 6, Read by Jim Dale / 짐 데일, 조앤 K. 롤링, J. K. Rowling (지은이) (대출 17)
@@ -105,13 +112,11 @@ RuntimeError: 1쪽을 가져오지 못했습니다
   1. 그랬다고 적었다 :김애란 산문 / 김애란 (대출 55)
   2. 모순 :양귀자 장편소설 / 양귀자 (대출 47)
   3. 혼모노 :성해나 소설집 / 성해나 (대출 41)
-  4. 프로젝트 헤일메리 / 앤디 위어 지음, 강동혁 옮김 (대출 39)
-  5. 안녕이라 그랬어 :김애란 소설 / 김애란 (대출 39)
+  4. 프로젝트 헤일메리 / 앤디 위어 지음, 강동혁 옮김 (대출 40)
+  5. 안녕이라 그랬어 :김애란 소설 / 김애란 (대출 40)
   서울시 문화행사 강남구 아이·가족 0건, 엄마·아빠 4건
-  다시 시도 1/2: <urlopen error timed out>
-  다시 시도 2/2: <urlopen error timed out>
-  다시 시도 1/1: <urlopen error timed out>
-  KOPIS 실패: 접속 실패: http://kopis.or.kr/openApi/restful/pblprfr
+  KOPIS 강남 아동공연 3건
+  KOPIS 강남 아동공연 2건
   다시 시도 1/2: <urlopen error timed out>
   다시 시도 2/2: <urlopen error timed out>
   관광공사 실패: 접속 실패: https://apis.data.go.kr/B551011/KorService2/searchFestival2
