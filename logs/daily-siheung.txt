@@ -86,8 +86,13 @@ RuntimeError: 1쪽을 가져오지 못했습니다
   7781020 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
   나이스가 응답하지 않아 나머지 학교는 지난번 식단을 그대로 씀
 급식 정보를 하나도 받지 못했습니다
-  KOPIS 시흥 아동공연 4건
-  KOPIS 시흥 아동공연 4건
+  다시 시도 1/2: <urlopen error timed out>
+  다시 시도 2/2: <urlopen error timed out>
+  다시 시도 1/1: <urlopen error timed out>
+  KOPIS 실패: 접속 실패: http://kopis.or.kr/openApi/restful/pblprfr
+  다시 시도 1/2: <urlopen error timed out>
+  다시 시도 2/2: <urlopen error timed out>
+  관광공사 실패: 접속 실패: https://apis.data.go.kr/B551011/KorService2/searchFestival2
   관광공사 시흥 축제·행사 0건
   다시 시도 1/2: HTTP Error 429: Too Many Requests
   다시 시도 2/2: HTTP Error 429: Too Many Requests
@@ -101,7 +106,11 @@ RuntimeError: 1쪽을 가져오지 못했습니다
   교육청 기간제·사립교원: 0건
   교육청 시간강사·방과후: 0건
   교육청 교육공무직: 0건
-  어린이집 구인: 15건
+  다시 시도 1/3: <urlopen error timed out>
+  다시 시도 2/3: <urlopen error timed out>
+  다시 시도 3/3: <urlopen error timed out>
+  어린이집 목록 실패: 접속 실패: https://gyeonggi.childcare.go.kr/ccef/job/JobOfferSlPL.jsp
+어린이집 구인 실패: 접속 실패: https://gyeonggi.childcare.go.kr/ccef/job/JobOfferSlPL.jsp
 학교·유치원 0건, 어린이집 15건 저장
   [어린이집] 시립은계한양수자인어린이집 보육교사 은행동 2027-01-31 보육사업 지침 준용
   [어린이집] 시립배곧센텀베이2차어린이집 보육교사 배곧1동 2027-01-15 보육사업 지침 준용
@@ -109,6 +118,10 @@ RuntimeError: 1쪽을 가져오지 못했습니다
   [어린이집] 시립호반더프라임어린이집 보육교사 정왕동 2027-02-20 보육사업 지침 준용
   [어린이집] 시립월곶어울림어린이집 보육교사 월곶동 2027-01-09 보육사업 지침 준용
 시흥 : 운동교실 준비 중
+  검색 실패 web '시루 할인': <urlopen error timed out>
+  검색 실패 web '시루 할인': <urlopen error timed out>
+  검색 실패 blog '시루 할인': <urlopen error timed out>
+  검색 실패 blog '시루 할인': <urlopen error timed out>
   동네 가게 할인 0건
 저장: 시흥 할인 0건 (지역화폐 0, 백화점 0)
 siheung: 좌석 연결 없음 (건너뜀)
