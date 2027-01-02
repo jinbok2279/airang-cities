@@ -91,8 +91,7 @@ RuntimeError: 1쪽을 가져오지 못했습니다
   KOPIS 경기 전체 아동공연 60건
   KOPIS 동작 아동공연 0건
   관광공사 동작 축제·행사 0건
-  다시 시도 1/2: HTTP Error 429: Too Many Requests
-  다시 시도 2/2: HTTP Error 429: Too Many Requests
+  다시 시도 1/1: HTTP Error 429: Too Many Requests
   문화포털 건너뜀: 접속 실패: https://api.kcisa.kr/openapi/CNV_060/request
   문화포털 동작 가족 행사 0건
   서울시 공공서비스예약 동작구 아이·가족 19건 (키즈카페 18곳), 엄마·아빠 0건
@@ -107,6 +106,10 @@ RuntimeError: 1쪽을 가져오지 못했습니다
   [교육] 접수중 서울형 키즈카페 동작구 상도2동점(동작키즈카페) | 유아 2027-01-11
 경기도가 아니라 채용 정보는 건너뜀
 동작 : 운동교실 준비 중
+  검색 실패 web '동작사랑상품권 할인': <urlopen error timed out>
+  검색 실패 web '동작사랑상품권 할인': <urlopen error timed out>
+  검색 실패 blog '동작사랑상품권 할인': <urlopen error timed out>
+  검색 실패 blog '동작사랑상품권 할인': <urlopen error timed out>
   동네 가게 할인 0건
 저장: 동작 할인 0건 (지역화폐 0, 백화점 0)
 dongjak: 좌석 연결 없음 (건너뜀)
