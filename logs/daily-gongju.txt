@@ -107,9 +107,14 @@ RuntimeError: 1쪽을 가져오지 못했습니다
   3. 모순 :양귀자 장편소설 / 양귀자 (대출 91)
   4. 흔한남매 / 원작: 흔한남매, 유난희 (대출 91)
   5. 빵충 사육 준수 사항 :김혜영 장편소설 / 김혜영 (대출 82)
-  KOPIS 공주 아동공연 1건
-  KOPIS 공주 아동공연 1건
-  관광공사 공주 축제·행사 1건
+  다시 시도 1/2: <urlopen error timed out>
+  다시 시도 2/2: <urlopen error timed out>
+  다시 시도 1/1: <urlopen error timed out>
+  KOPIS 실패: 접속 실패: http://kopis.or.kr/openApi/restful/pblprfr
+  다시 시도 1/2: <urlopen error timed out>
+  다시 시도 2/2: <urlopen error timed out>
+  관광공사 실패: 접속 실패: https://apis.data.go.kr/B551011/KorService2/searchFestival2
+  관광공사 공주 축제·행사 0건
   다시 시도 1/2: HTTP Error 429: Too Many Requests
   다시 시도 2/2: HTTP Error 429: Too Many Requests
   문화포털 건너뜀: 접속 실패: https://api.kcisa.kr/openapi/CNV_060/request
