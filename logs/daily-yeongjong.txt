@@ -57,17 +57,35 @@ Traceback (most recent call last):
     raise URLError(err)
 urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
   1쪽 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-영종구 1쪽: 30건 (전체 30)
-중구 1쪽: 336건 (전체 336)
-  옛 구 중구에서 이 구 주소 304건
-개원 학원·교습소 334곳 저장: {'구 미상': 334}
-동 모름: 1 곳
-수강료 공개: 78 곳
+  1쪽 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  1쪽 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+Traceback (most recent call last):
+  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 200, in <module>
+    main()
+  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 143, in main
+    total, got = fetch_page(page, zone)
+                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 40, in fetch_page
+    raise RuntimeError(f"{page}쪽을 가져오지 못했습니다")
+RuntimeError: 1쪽을 가져오지 못했습니다
   basicInfo2.do 28155 다시 시도 1/3: HTTP Error 400: Bad Request
   basicInfo2.do 28155 다시 시도 2/3: HTTP Error 400: Bad Request
   basicInfo2.do 28155 다시 시도 3/3: HTTP Error 400: Bad Request
  일반현황을 가져오지 못했습니다
-학교 26곳 중 26곳 확인 (실패 0), 식단 있는 학교 12곳
+  7321019 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321019 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321019 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321238 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321238 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321238 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321228 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321228 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321228 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321027 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321027 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7321027 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  나이스가 응답하지 않아 나머지 학교는 지난번 식단을 그대로 씀
+급식 정보를 하나도 받지 못했습니다
   KOPIS 영종 아동공연 0건
   KOPIS 경기 전체 아동공연 19건
   KOPIS 영종 아동공연 0건
