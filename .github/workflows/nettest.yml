@@ -1,0 +1,17 @@
+name: nettest (나이스 주소 찾기 시험 — 읽기만)
+on: workflow_dispatch
+permissions: { contents: read }
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    strategy: { fail-fast: false, matrix: { n: [1, 2, 3, 4] } }
+    steps:
+      - run: |
+          H=open.neis.go.kr
+          for i in 1 2 3; do getent ahostsv4 $H | head -1 || true; sleep 2; done; echo "기본 끝"
+          for s in 8.8.8.8 1.1.1.1 168.126.63.1 9.9.9.9; do echo "RES $s: $(dig +time=4 +tries=2 +short A $H @$s | tr '\n' ' ') $(dig +time=4 +tries=1 A $H @$s | grep -E 'status|timed' | head -1)"; done
+          echo "DOH $(curl -s -m 8 "https://dns.google/resolve?name=$H&type=A" | head -c 300)"
+          echo "NS $(dig +short NS neis.go.kr @8.8.8.8 | tr '\n' ' ')"
+          IP=$(curl -s -m 8 "https://dns.google/resolve?name=$H&type=A" | grep -oE '"data":"[0-9.]+"' | grep -oE '[0-9.]+' | head -1)
+          [ -n "$IP" ] && curl -s -m 15 -o /dev/null -w "접속 %{http_code} %{time_total}\n" --resolve $H:443:$IP "https://$H/hub/schoolInfo?Type=json&pSize=1" || echo "주소 없음"
