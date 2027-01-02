@@ -1,101 +1,65 @@
-Traceback (most recent call last):
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1357, in do_open
-    h.request(req.get_method(), req.selector, req.data, headers,
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1386, in request
-    self._send_request(method, url, body, headers, encode_chunked)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1432, in _send_request
-    self.endheaders(body, encode_chunked=encode_chunked)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1381, in endheaders
-    self._send_output(message_body, encode_chunked=encode_chunked)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1141, in _send_output
-    self.send(msg)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1085, in send
-    self.connect()
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1520, in connect
-    super().connect()
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1051, in connect
-    self.sock = self._create_connection(
-                ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socket.py", line 841, in create_connection
-    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socket.py", line 978, in getaddrinfo
-    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-socket.gaierror: [Errno -3] Temporary failure in name resolution
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 189, in <module>
-    main()
-  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 118, in main
-    schools = find_schools()
-              ^^^^^^^^^^^^^^
-  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 55, in find_schools
-    rows += call("schoolInfo", ATPT_OFCDC_SC_CODE=OFFICE, SCHUL_KND_SC_NM=level)
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 30, in call
-    with urllib.request.urlopen(url, timeout=30) as res:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 215, in urlopen
-    return opener.open(url, data, timeout)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 515, in open
-    response = self._open(req, data)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 532, in _open
-    result = self._call_chain(self.handle_open, protocol, protocol +
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 492, in _call_chain
-    result = func(*args)
-             ^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1405, in https_open
-    return self.do_open(http.client.HTTPSConnection, req,
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1360, in do_open
-    raise URLError(err)
-urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
-  1쪽 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  1쪽 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  1쪽 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-Traceback (most recent call last):
-  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 200, in <module>
-    main()
-  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 143, in main
-    total, got = fetch_page(page, zone)
-                 ^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 40, in fetch_page
-    raise RuntimeError(f"{page}쪽을 가져오지 못했습니다")
-RuntimeError: 1쪽을 가져오지 못했습니다
+종로구 초등학교 13곳
+종로구 중학교 9곳
+종로구 고등학교 14곳
+  상명대학교사범대학부속초등학교: 학교 일정 48건
+  서울교동초등학교: 학교 일정 49건
+  서울대학교사범대학부설초등학교: 학교 일정 54건
+  서울독립문초등학교: 학교 일정 54건
+  서울매동초등학교: 학교 일정 50건
+  서울명신초등학교: 학교 일정 47건
+  서울세검정초등학교: 학교 일정 2건
+  서울재동초등학교: 학교 일정 58건
+  서울창신초등학교: 학교 일정 43건
+  서울청운초등학교: 학교 일정 56건
+  서울혜화초등학교: 학교 일정 58건
+  서울효제초등학교: 학교 일정 49건
+  운현초등학교: 학교 일정 39건
+  경신중학교: 학교 일정 52건
+  대신중학교: 학교 일정 54건
+  덕성여자중학교: 학교 일정 56건
+  동성중학교: 학교 일정 45건
+  배화여자중학교: 학교 일정 56건
+  상명대학교사범대학부속여자중학교: 학교 일정 0건
+  서울대학교사범대학부설여자중학교: 학교 일정 55건
+  중앙중학교: 학교 일정 53건
+  청운중학교: 학교 일정 0건
+  경기상업고등학교: 학교 일정 2건
+  경복고등학교: 학교 일정 54건
+  경신고등학교: 학교 일정 52건
+  대동세무고등학교: 학교 일정 55건
+  대신고등학교: 학교 일정 56건
+  덕성여자고등학교: 학교 일정 52건
+  동성고등학교: 학교 일정 53건
+  배화여자고등학교: 학교 일정 52건
+  상명대학교사범대학부속여자고등학교: 학교 일정 57건
+  서울과학고등학교: 학교 일정 16건
+  서울국제고등학교: 학교 일정 52건
+  서울예술고등학교: 학교 일정 56건
+  서일문화예술고등학교: 학교 일정 53건
+  중앙고등학교: 학교 일정 58건
+저장 완료: 주요 일정 1580건, 공휴일 64건
+종로구 1쪽: 279건 (전체 279)
+개원 학원·교습소 279곳 저장: {'구 미상': 279}
+동 모름: 5 곳
+수강료 공개: 68 곳
   basicInfo2.do 11110 다시 시도 1/3: HTTP Error 400: Bad Request
   basicInfo2.do 11110 다시 시도 2/3: HTTP Error 400: Bad Request
   basicInfo2.do 11110 다시 시도 3/3: HTTP Error 400: Bad Request
  일반현황을 가져오지 못했습니다
-  7061056 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7061056 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7061056 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7061058 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7061058 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7061058 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7061128 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7061128 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7061128 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7061063 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7061063 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7061063 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  나이스가 응답하지 않아 나머지 학교는 지난번 식단을 그대로 씀
-급식 정보를 하나도 받지 못했습니다
+학교 36곳 중 36곳 확인 (실패 0), 식단 있는 학교 18곳
   서울시 문화행사 종로구 아이·가족 22건, 엄마·아빠 23건
   KOPIS 종로 아동공연 11건
   KOPIS 종로 아동공연 2건
-  관광공사 종로 축제·행사 3건
+  다시 시도 1/2: <urlopen error timed out>
+  다시 시도 2/2: <urlopen error timed out>
+  관광공사 실패: 접속 실패: https://apis.data.go.kr/B551011/KorService2/searchFestival2
+  관광공사 종로 축제·행사 0건
   다시 시도 1/2: HTTP Error 429: Too Many Requests
   다시 시도 2/2: HTTP Error 429: Too Many Requests
   문화포털 건너뜀: 접속 실패: https://api.kcisa.kr/openapi/CNV_060/request
   문화포털 종로 가족 행사 1건
-  서울시 공공서비스예약 종로구 아이·가족 10건 (키즈카페 2곳), 엄마·아빠 7건
-공연·축제 28건, 체험·교육 10건 저장
+  서울시 공공서비스예약 종로구 아이·가족 9건 (키즈카페 2곳), 엄마·아빠 6건
+공연·축제 28건, 체험·교육 9건 저장
   [행사] 2026-12-11 2026 광화문마켓 | 광화문광장 및 세종로공원 일대 | 누구나 
   [행사] 2026-12-11 2026 서울빛초롱축제 | 청계천 일대(청계광장 ~ 삼일교)  | 누구나 
   [행사] 2027-01-02 2026 서울윈터페스티벌 [시민건강챌린지] | 광화문광장 잔디마당 | 시민 누구나 
@@ -108,12 +72,16 @@ RuntimeError: 1쪽을 가져오지 못했습니다
   [교육] 접수중 서울형 키즈카페 종로구 숭인1동점(소담누리 놀이터) | 유아 2027-01-11
   [교육] 접수중 인사도시유적전시관 전시해설 | 제한없음(유아 및 노인 등 동반시 보호자 필수 참석) 2027-01-29
   [교육] 접수중 옛 서울시장 공관의 역사와 한양도성의 의미(2027년 1월) | 성인, 청소년, 초등학생(3학년 이상) 2027-01-31
-  [교육] 접수중 (토)광화문역사탐험대 | 어린이(주요 대상 : 초등학생 (※ 보호자 동반)) 2027-02-27
   [교육] 접수중 북촌전통공예체험관 프로그램(Bukchon Traditional Crafts Experience Center Program) | 제한없음(초등학생 이상) 2027-04-30
   [교육] 접수중 서울역사박물관 어린이박물관 관람 안내 (개인) | 가족(6~13세 어린이를 동반한 가족) 2027-12-30
   [교육] 접수중 북촌문화센터 해설(한국어) | 성인(13세 이상), 청소년(13세 이상) 2027-12-30
+  [교육] 접수전 2027년 우리 가족 박물관 여행(겨울방학) 수강생 모집 (17~24회차) | 가족(초등학생을 동반한 가족(미취학 아동 및 중고생 참여 불가)) 2027-01-10
 경기도가 아니라 채용 정보는 건너뜀
 종로 : 운동교실 준비 중
+  검색 실패 web '종로사랑상품권 할인': <urlopen error timed out>
+  검색 실패 web '종로사랑상품권 할인': <urlopen error timed out>
+  검색 실패 blog '종로사랑상품권 할인': <urlopen error timed out>
+  검색 실패 blog '종로사랑상품권 할인': <urlopen error timed out>
   동네 가게 할인 0건
 저장: 종로 할인 0건 (지역화폐 0, 백화점 0)
 jongno: 좌석 연결 없음 (건너뜀)
