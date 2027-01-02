@@ -56,38 +56,21 @@ Traceback (most recent call last):
   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1360, in do_open
     raise URLError(err)
 urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
-  1쪽 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  1쪽 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  1쪽 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-Traceback (most recent call last):
-  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 200, in <module>
-    main()
-  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 143, in main
-    total, got = fetch_page(page, zone)
-                 ^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 40, in fetch_page
-    raise RuntimeError(f"{page}쪽을 가져오지 못했습니다")
-RuntimeError: 1쪽을 가져오지 못했습니다
+의정부시 1쪽: 1000건 (전체 1148)
+의정부시 2쪽: 148건 (전체 1148)
+개원 학원·교습소 1148곳 저장: {'구 미상': 1148}
+동 모름: 1 곳
+수강료 공개: 271 곳
   basicInfo2.do 41150 다시 시도 1/3: HTTP Error 400: Bad Request
   basicInfo2.do 41150 다시 시도 2/3: HTTP Error 400: Bad Request
   basicInfo2.do 41150 다시 시도 3/3: HTTP Error 400: Bad Request
  일반현황을 가져오지 못했습니다
-  7561020 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7561020 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7561020 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7561023 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7561023 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7561023 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7561019 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7561019 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7561019 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7561021 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7561021 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7561021 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  나이스가 응답하지 않아 나머지 학교는 지난번 식단을 그대로 씀
-급식 정보를 하나도 받지 못했습니다
+학교 70곳 중 70곳 확인 (실패 0), 식단 있는 학교 40곳
   KOPIS 의정부 아동공연 3건
   KOPIS 의정부 아동공연 3건
+  다시 시도 1/2: <urlopen error timed out>
+  다시 시도 2/2: <urlopen error timed out>
+  관광공사 실패: 접속 실패: https://apis.data.go.kr/B551011/KorService2/searchFestival2
   관광공사 의정부 축제·행사 0건
   다시 시도 1/2: HTTP Error 429: Too Many Requests
   다시 시도 2/2: HTTP Error 429: Too Many Requests
@@ -100,11 +83,19 @@ RuntimeError: 1쪽을 가져오지 못했습니다
   교육청 기간제·사립교원: 0건
   교육청 시간강사·방과후: 0건
   교육청 교육공무직: 0건
-  어린이집 구인: 0건
+  다시 시도 1/3: <urlopen error timed out>
+  다시 시도 2/3: <urlopen error timed out>
+  다시 시도 3/3: <urlopen error timed out>
+  어린이집 목록 실패: 접속 실패: https://gyeonggi.childcare.go.kr/ccef/job/JobOfferSlPL.jsp
+어린이집 구인 실패: 접속 실패: https://gyeonggi.childcare.go.kr/ccef/job/JobOfferSlPL.jsp
 학교·유치원 2건, 어린이집 0건 저장
   [학교] 시간강사·방과후 회룡중학교 회룡중학교 특수교육 협력강사 채용 공고 2027-01-05
   [학교] 교육공무직 경민중학교 [경민중] 2026학년도 유도부코치 채용 공고 2027-02-28
 의정부 : 운동교실 준비 중
+  검색 실패 web '의정부사랑카드 할인': <urlopen error timed out>
+  검색 실패 web '의정부사랑카드 할인': <urlopen error timed out>
+  검색 실패 blog '의정부사랑카드 할인': <urlopen error timed out>
+  검색 실패 blog '의정부사랑카드 할인': <urlopen error timed out>
   동네 가게 할인 0건
 저장: 의정부 할인 0건 (지역화폐 0, 백화점 0)
 uijeongbu: 좌석 연결 없음 (건너뜀)
