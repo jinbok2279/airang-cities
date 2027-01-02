@@ -1,93 +1,83 @@
-Traceback (most recent call last):
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1357, in do_open
-    h.request(req.get_method(), req.selector, req.data, headers,
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1386, in request
-    self._send_request(method, url, body, headers, encode_chunked)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1432, in _send_request
-    self.endheaders(body, encode_chunked=encode_chunked)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1381, in endheaders
-    self._send_output(message_body, encode_chunked=encode_chunked)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1141, in _send_output
-    self.send(msg)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1085, in send
-    self.connect()
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1520, in connect
-    super().connect()
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1051, in connect
-    self.sock = self._create_connection(
-                ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socket.py", line 841, in create_connection
-    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socket.py", line 978, in getaddrinfo
-    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-socket.gaierror: [Errno -3] Temporary failure in name resolution
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 189, in <module>
-    main()
-  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 118, in main
-    schools = find_schools()
-              ^^^^^^^^^^^^^^
-  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 55, in find_schools
-    rows += call("schoolInfo", ATPT_OFCDC_SC_CODE=OFFICE, SCHUL_KND_SC_NM=level)
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 30, in call
-    with urllib.request.urlopen(url, timeout=30) as res:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 215, in urlopen
-    return opener.open(url, data, timeout)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 515, in open
-    response = self._open(req, data)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 532, in _open
-    result = self._call_chain(self.handle_open, protocol, protocol +
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 492, in _call_chain
-    result = func(*args)
-             ^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1405, in https_open
-    return self.do_open(http.client.HTTPSConnection, req,
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1360, in do_open
-    raise URLError(err)
-urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
-  1쪽 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  1쪽 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  1쪽 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-Traceback (most recent call last):
-  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 200, in <module>
-    main()
-  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 143, in main
-    total, got = fetch_page(page, zone)
-                 ^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 40, in fetch_page
-    raise RuntimeError(f"{page}쪽을 가져오지 못했습니다")
-RuntimeError: 1쪽을 가져오지 못했습니다
+양주시 초등학교 41곳
+양주시 중학교 13곳
+양주시 고등학교 8곳
+  가납초등학교: 학교 일정 58건
+  고암초등학교: 학교 일정 58건
+  광사초등학교: 학교 일정 58건
+  광숭초등학교: 학교 일정 55건
+  남면초등학교: 학교 일정 58건
+  남면초등학교양덕분교장: 학교 일정 45건
+  덕계초등학교: 학교 일정 55건
+  덕도초등학교: 학교 일정 55건
+  덕정초등학교: 학교 일정 58건
+  도둔초등학교: 학교 일정 55건
+  만송초등학교: 학교 일정 56건
+  봉암초등학교: 학교 일정 58건
+  산북초등학교: 학교 일정 58건
+  삼상초등학교: 학교 일정 58건
+  삼숭초등학교: 학교 일정 40건
+  상수초등학교: 학교 일정 55건
+  상패초등학교: 학교 일정 38건
+  송추초등학교: 학교 일정 0건
+  신지초등학교: 학교 일정 58건
+  양주덕산초등학교: 학교 일정 2건
+  양주덕현초등학교: 학교 일정 55건
+  양주백석초등학교: 학교 일정 58건
+  연곡초등학교: 학교 일정 58건
+  연푸른초등학교: 학교 일정 58건
+  옥빛초등학교: 학교 일정 58건
+  옥정초등학교: 학교 일정 58건
+  옥정호수초등학교: 학교 일정 58건
+  유양초등학교: 학교 일정 58건
+  율빛초등학교: 학교 일정 58건
+  율정초등학교: 학교 일정 56건
+  은봉초등학교: 학교 일정 58건
+  은현초등학교: 학교 일정 56건
+  주원초등학교: 학교 일정 58건
+  천보초등학교: 학교 일정 40건
+  칠봉초등학교: 학교 일정 56건
+  푸른샘초등학교: 학교 일정 40건
+  회암초등학교: 학교 일정 58건
+  회정초등학교: 학교 일정 38건
+  회천새봄초등학교: 학교 일정 40건
+  회천초등학교: 학교 일정 58건
+  효촌초등학교: 학교 일정 56건
+  고암중학교: 학교 일정 53건
+  남문중학교: 학교 일정 2건
+  덕계중학교: 학교 일정 58건
+  덕정중학교: 학교 일정 58건
+  덕현중학교: 학교 일정 56건
+  삼숭중학교: 학교 일정 50건
+  양주백석중학교: 학교 일정 1건
+  옥빛중학교: 학교 일정 54건
+  옥정중학교: 학교 일정 55건
+  율정중학교: 학교 일정 54건
+  조양중학교: 학교 일정 54건
+  회암중학교: 학교 일정 57건
+  회천중학교: 학교 일정 54건
+  덕계고등학교: 학교 일정 39건
+  덕정고등학교: 학교 일정 58건
+  덕현고등학교: 학교 일정 54건
+  양주고등학교: 학교 일정 57건
+  양주백석고등학교: 학교 일정 55건
+  옥빛고등학교: 학교 일정 85건
+  옥정고등학교: 학교 일정 57건
+  한국외식과학고등학교: 학교 일정 39건
+저장 완료: 주요 일정 3123건, 공휴일 70건
+양주시 1쪽: 613건 (전체 613)
+개원 학원·교습소 613곳 저장: {'구 미상': 613}
+동 모름: 0 곳
+수강료 공개: 93 곳
   basicInfo2.do 41630 다시 시도 1/3: HTTP Error 400: Bad Request
   basicInfo2.do 41630 다시 시도 2/3: HTTP Error 400: Bad Request
   basicInfo2.do 41630 다시 시도 3/3: HTTP Error 400: Bad Request
  일반현황을 가져오지 못했습니다
-  7602003 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7602003 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7602003 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7602006 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7602006 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7602006 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7602120 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7602120 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7602120 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7602008 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7602008 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7602008 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  나이스가 응답하지 않아 나머지 학교는 지난번 식단을 그대로 씀
-급식 정보를 하나도 받지 못했습니다
+학교 62곳 중 62곳 확인 (실패 0), 식단 있는 학교 32곳
   KOPIS 양주 아동공연 1건
   KOPIS 양주 아동공연 0건
+  다시 시도 1/2: <urlopen error timed out>
+  다시 시도 2/2: <urlopen error timed out>
+  관광공사 실패: 접속 실패: https://apis.data.go.kr/B551011/KorService2/searchFestival2
   관광공사 양주 축제·행사 0건
   다시 시도 1/1: HTTP Error 429: Too Many Requests
   문화포털 건너뜀: 접속 실패: https://api.kcisa.kr/openapi/CNV_060/request
@@ -97,7 +87,11 @@ RuntimeError: 1쪽을 가져오지 못했습니다
   교육청 기간제·사립교원: 0건
   교육청 시간강사·방과후: 0건
   교육청 교육공무직: 0건
-  어린이집 구인: 0건
+  다시 시도 1/3: <urlopen error timed out>
+  다시 시도 2/3: <urlopen error timed out>
+  다시 시도 3/3: <urlopen error timed out>
+  어린이집 목록 실패: 접속 실패: https://gyeonggi.childcare.go.kr/ccef/job/JobOfferSlPL.jsp
+어린이집 구인 실패: 접속 실패: https://gyeonggi.childcare.go.kr/ccef/job/JobOfferSlPL.jsp
 지금 올라온 채용 공고가 없어요 (접속은 정상) — 빈 목록으로 저장
 학교·유치원 0건, 어린이집 0건 저장
 양주 : 운동교실 준비 중
