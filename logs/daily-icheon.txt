@@ -1,91 +1,75 @@
-Traceback (most recent call last):
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1357, in do_open
-    h.request(req.get_method(), req.selector, req.data, headers,
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1386, in request
-    self._send_request(method, url, body, headers, encode_chunked)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1432, in _send_request
-    self.endheaders(body, encode_chunked=encode_chunked)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1381, in endheaders
-    self._send_output(message_body, encode_chunked=encode_chunked)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1141, in _send_output
-    self.send(msg)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1085, in send
-    self.connect()
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1520, in connect
-    super().connect()
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1051, in connect
-    self.sock = self._create_connection(
-                ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socket.py", line 841, in create_connection
-    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socket.py", line 978, in getaddrinfo
-    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-socket.gaierror: [Errno -3] Temporary failure in name resolution
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 189, in <module>
-    main()
-  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 118, in main
-    schools = find_schools()
-              ^^^^^^^^^^^^^^
-  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 55, in find_schools
-    rows += call("schoolInfo", ATPT_OFCDC_SC_CODE=OFFICE, SCHUL_KND_SC_NM=level)
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 30, in call
-    with urllib.request.urlopen(url, timeout=30) as res:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 215, in urlopen
-    return opener.open(url, data, timeout)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 515, in open
-    response = self._open(req, data)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 532, in _open
-    result = self._call_chain(self.handle_open, protocol, protocol +
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 492, in _call_chain
-    result = func(*args)
-             ^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1405, in https_open
-    return self.do_open(http.client.HTTPSConnection, req,
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1360, in do_open
-    raise URLError(err)
-urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
-  1쪽 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  1쪽 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  1쪽 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-Traceback (most recent call last):
-  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 200, in <module>
-    main()
-  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 143, in main
-    total, got = fetch_page(page, zone)
-                 ^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 40, in fetch_page
-    raise RuntimeError(f"{page}쪽을 가져오지 못했습니다")
-RuntimeError: 1쪽을 가져오지 못했습니다
+이천시 초등학교 32곳
+이천시 중학교 15곳
+이천시 고등학교 12곳
+  나래초등학교: 학교 일정 58건
+  대서초등학교: 학교 일정 58건
+  대월초등학교: 학교 일정 58건
+  도암초등학교: 학교 일정 58건
+  도지초등학교: 학교 일정 58건
+  마장초등학교: 학교 일정 58건
+  백사초등학교: 학교 일정 58건
+  부발초등학교: 학교 일정 58건
+  설봉초등학교: 학교 일정 58건
+  설성초등학교: 학교 일정 55건
+  송곡초등학교: 학교 일정 36건
+  신둔초등학교: 학교 일정 58건
+  신하초등학교: 학교 일정 56건
+  아미초등학교: 학교 일정 58건
+  안흥초등학교: 학교 일정 58건
+  율면초등학교: 학교 일정 55건
+  이천가산초등학교: 학교 일정 58건
+  이천남초등학교: 학교 일정 58건
+  이천단월초등학교: 학교 일정 54건
+  이천매곡초등학교: 학교 일정 58건
+  이천사동초등학교: 학교 일정 40건
+  이천송정초등학교: 학교 일정 58건
+  이천중리초등학교: 학교 일정 58건
+  이천초등학교: 학교 일정 40건
+  이황초등학교: 학교 일정 57건
+  장천초등학교: 학교 일정 55건
+  장호원초등학교: 학교 일정 58건
+  증포초등학교: 학교 일정 58건
+  진가초등학교: 학교 일정 53건
+  표교초등학교: 학교 일정 58건
+  한내초등학교: 학교 일정 40건
+  호법초등학교: 학교 일정 40건
+  대월중학교: 학교 일정 54건
+  마장중학교: 학교 일정 51건
+  모가중학교: 학교 일정 51건
+  백사중학교: 학교 일정 55건
+  부발중학교: 학교 일정 54건
+  설봉중학교: 학교 일정 0건
+  율면중학교: 학교 일정 55건
+  이천경남중학교: 학교 일정 2건
+  이천사동중학교: 학교 일정 53건
+  이천송정중학교: 학교 일정 55건
+  이천양정여자중학교: 학교 일정 53건
+  이천중학교: 학교 일정 2건
+  장호원중학교: 학교 일정 2건
+  증포중학교: 학교 일정 53건
+  효양중학교: 학교 일정 53건
+  다산고등학교: 학교 일정 56건
+  마장고등학교: 학교 일정 52건
+  부원고등학교: 학교 일정 39건
+  율면고등학교: 학교 일정 54건
+  이천고등학교: 학교 일정 54건
+  이천세무고등학교: 학교 일정 101건
+  이천양정여자고등학교: 학교 일정 56건
+  이천제일고등학교: 학교 일정 58건
+  이현고등학교: 학교 일정 51건
+  장호원고등학교: 학교 일정 38건
+  한국도예고등학교: 학교 일정 54건
+  효양고등학교: 학교 일정 56건
+저장 완료: 주요 일정 2982건, 공휴일 118건
+이천시 1쪽: 576건 (전체 576)
+개원 학원·교습소 576곳 저장: {'구 미상': 576}
+동 모름: 13 곳
+수강료 공개: 84 곳
   basicInfo2.do 41500 다시 시도 1/3: HTTP Error 400: Bad Request
   basicInfo2.do 41500 다시 시도 2/3: HTTP Error 400: Bad Request
   basicInfo2.do 41500 다시 시도 3/3: HTTP Error 400: Bad Request
  일반현황을 가져오지 못했습니다
-  7741016 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7741016 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7741016 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7741017 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7741017 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7741017 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7741018 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7741018 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7741018 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7741019 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7741019 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7741019 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  나이스가 응답하지 않아 나머지 학교는 지난번 식단을 그대로 씀
-급식 정보를 하나도 받지 못했습니다
+학교 59곳 중 59곳 확인 (실패 0), 식단 있는 학교 29곳
 [초등 인기 도서]
   : 60권
   1. 흔한남매의 흔한 호기심 :일상에서 만나는 과학 상식 / 원작: 흔한남매, 유난희 (대출 6)
@@ -109,9 +93,11 @@ RuntimeError: 1쪽을 가져오지 못했습니다
   5. 서리꽃 :조정래 장편소설 / 조정래 (대출 10)
   KOPIS 이천 아동공연 1건
   KOPIS 이천 아동공연 1건
+  다시 시도 1/2: <urlopen error timed out>
+  다시 시도 2/2: <urlopen error timed out>
+  관광공사 실패: 접속 실패: https://apis.data.go.kr/B551011/KorService2/searchFestival2
   관광공사 이천 축제·행사 0건
-  다시 시도 1/2: HTTP Error 429: Too Many Requests
-  다시 시도 2/2: HTTP Error 429: Too Many Requests
+  다시 시도 1/1: HTTP Error 429: Too Many Requests
   문화포털 건너뜀: 접속 실패: https://api.kcisa.kr/openapi/CNV_060/request
   문화포털 이천 가족 행사 0건
 공연·축제 1건, 체험·교육 0건 저장
@@ -119,7 +105,11 @@ RuntimeError: 1쪽을 가져오지 못했습니다
   교육청 기간제·사립교원: 0건
   교육청 시간강사·방과후: 0건
   교육청 교육공무직: 0건
-  어린이집 구인: 2건
+  다시 시도 1/3: <urlopen error timed out>
+  다시 시도 2/3: <urlopen error timed out>
+  다시 시도 3/3: <urlopen error timed out>
+  어린이집 목록 실패: 접속 실패: https://gyeonggi.childcare.go.kr/ccef/job/JobOfferSlPL.jsp
+어린이집 구인 실패: 접속 실패: https://gyeonggi.childcare.go.kr/ccef/job/JobOfferSlPL.jsp
 학교·유치원 1건, 어린이집 2건 저장
   [학교] 시간강사·방과후 다원학교 2026학년도 계약제교원 시간강사(중등) 채용 공고(2026.12.3.자 공고) 2027-01-07
   [어린이집] 에스케이하이닉스어린이집 대체교사 대월면 2027-01-08 보육사업 지침 준용
