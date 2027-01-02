@@ -1,109 +1,231 @@
-Traceback (most recent call last):
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1357, in do_open
-    h.request(req.get_method(), req.selector, req.data, headers,
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1386, in request
-    self._send_request(method, url, body, headers, encode_chunked)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1432, in _send_request
-    self.endheaders(body, encode_chunked=encode_chunked)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1381, in endheaders
-    self._send_output(message_body, encode_chunked=encode_chunked)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1141, in _send_output
-    self.send(msg)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1085, in send
-    self.connect()
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1520, in connect
-    super().connect()
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1051, in connect
-    self.sock = self._create_connection(
-                ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socket.py", line 841, in create_connection
-    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socket.py", line 978, in getaddrinfo
-    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-socket.gaierror: [Errno -3] Temporary failure in name resolution
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 189, in <module>
-    main()
-  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 118, in main
-    schools = find_schools()
-              ^^^^^^^^^^^^^^
-  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 55, in find_schools
-    rows += call("schoolInfo", ATPT_OFCDC_SC_CODE=OFFICE, SCHUL_KND_SC_NM=level)
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 30, in call
-    with urllib.request.urlopen(url, timeout=30) as res:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 215, in urlopen
-    return opener.open(url, data, timeout)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 515, in open
-    response = self._open(req, data)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 532, in _open
-    result = self._call_chain(self.handle_open, protocol, protocol +
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 492, in _call_chain
-    result = func(*args)
-             ^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1405, in https_open
-    return self.do_open(http.client.HTTPSConnection, req,
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1360, in do_open
-    raise URLError(err)
-urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
-  1쪽 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  1쪽 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  1쪽 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-Traceback (most recent call last):
-  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 200, in <module>
-    main()
-  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 143, in main
-    total, got = fetch_page(page, zone)
-                 ^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 40, in fetch_page
-    raise RuntimeError(f"{page}쪽을 가져오지 못했습니다")
-RuntimeError: 1쪽을 가져오지 못했습니다
+용인시 초등학교 108곳
+용인시 중학교 55곳
+용인시 고등학교 33곳
+  갈곡초등학교: 학교 일정 54건
+  공세초등학교: 학교 일정 58건
+  관곡초등학교: 학교 일정 53건
+  교동초등학교: 학교 일정 58건
+  구갈초등학교: 학교 일정 54건
+  구성초등학교: 학교 일정 58건
+  기흥초등학교: 학교 일정 58건
+  나곡초등학교: 학교 일정 58건
+  나산초등학교: 학교 일정 58건
+  독정초등학교: 학교 일정 55건
+  동막초등학교: 학교 일정 58건
+  동백초등학교: 학교 일정 58건
+  마북초등학교: 학교 일정 58건
+  마성초등학교: 학교 일정 58건
+  보라초등학교: 학교 일정 58건
+  보정초등학교: 학교 일정 58건
+  산양초등학교: 학교 일정 56건
+  상갈초등학교: 학교 일정 58건
+  상하초등학교: 학교 일정 58건
+  샘말초등학교: 학교 일정 39건
+  서농초등학교: 학교 일정 58건
+  서천초등학교: 학교 일정 58건
+  석성초등학교: 학교 일정 56건
+  석현초등학교: 학교 일정 55건
+  성지초등학교: 학교 일정 55건
+  신갈초등학교: 학교 일정 55건
+  어정초등학교: 학교 일정 58건
+  언남초등학교: 학교 일정 54건
+  언동초등학교: 학교 일정 58건
+  용인백현초등학교: 학교 일정 58건
+  용인신릉초등학교: 학교 일정 55건
+  용인초당초등학교: 학교 일정 56건
+  용인한얼초등학교: 학교 일정 55건
+  용인한일초등학교: 학교 일정 58건
+  이현초등학교: 학교 일정 58건
+  중일초등학교: 학교 일정 58건
+  지곡초등학교: 학교 일정 40건
+  지석초등학교: 학교 일정 58건
+  청곡초등학교: 학교 일정 58건
+  청덕초등학교: 학교 일정 58건
+  흥덕초등학교: 학교 일정 40건
+  고기초등학교: 학교 일정 58건
+  대지초등학교: 학교 일정 58건
+  대청초등학교: 학교 일정 56건
+  대현초등학교: 학교 일정 58건
+  동천초등학교: 학교 일정 58건
+  매봉초등학교: 학교 일정 58건
+  상현초등학교: 학교 일정 58건
+  새빛초등학교: 학교 일정 40건
+  서원초등학교: 학교 일정 55건
+  성복초등학교: 학교 일정 58건
+  성서초등학교: 학교 일정 38건
+  소현초등학교: 학교 일정 58건
+  손곡초등학교: 학교 일정 58건
+  솔개초등학교: 학교 일정 58건
+  수지초등학교: 학교 일정 58건
+  신리초등학교: 학교 일정 58건
+  신월초등학교: 학교 일정 58건
+  신일초등학교: 학교 일정 58건
+  용인대덕초등학교: 학교 일정 58건
+  용인대일초등학교: 학교 일정 56건
+  용인신봉초등학교: 학교 일정 58건
+  용인신촌초등학교: 학교 일정 40건
+  용인심곡초등학교: 학교 일정 58건
+  용인한빛초등학교: 학교 일정 58건
+  정평초등학교: 학교 일정 58건
+  죽전초등학교: 학교 일정 58건
+  토월초등학교: 학교 일정 58건
+  풍덕초등학교: 학교 일정 58건
+  풍천초등학교: 학교 일정 58건
+  현암초등학교: 학교 일정 58건
+  홍천초등학교: 학교 일정 40건
+  효자초등학교: 학교 일정 58건
+  고림초등학교: 학교 일정 58건
+  고진초등학교: 학교 일정 58건
+  남곡초등학교: 학교 일정 0건
+  남사초등학교: 학교 일정 58건
+  남촌초등학교: 학교 일정 58건
+  능원초등학교: 학교 일정 58건
+  도현초등학교: 학교 일정 54건
+  두창초등학교: 학교 일정 58건
+  둔전제일초등학교: 학교 일정 58건
+  모현초등학교: 학교 일정 58건
+  백봉초등학교: 학교 일정 58건
+  백암초등학교: 학교 일정 58건
+  백암초등학교수정분교장: 학교 일정 58건
+  삼가초등학교: 학교 일정 48건
+  서룡초등학교: 학교 일정 55건
+  송전초등학교: 학교 일정 58건
+  양지초등학교: 학교 일정 58건
+  역북초등학교: 학교 일정 58건
+  왕산초등학교: 학교 일정 58건
+  용마초등학교: 학교 일정 58건
+  용인둔전초등학교: 학교 일정 58건
+  용인성산초등학교: 학교 일정 58건
+  용인솔빛초등학교: 학교 일정 38건
+  용인이동초등학교: 학교 일정 58건
+  용인초등학교: 학교 일정 0건
+  용천초등학교: 학교 일정 58건
+  운학초등학교: 학교 일정 40건
+  원삼초등학교: 학교 일정 54건
+  장평초등학교: 학교 일정 58건
+  제일초등학교: 학교 일정 40건
+  좌항초등학교: 학교 일정 58건
+  처인초등학교: 학교 일정 56건
+  포곡초등학교: 학교 일정 58건
+  한터초등학교: 학교 일정 54건
+  함박초등학교: 학교 일정 58건
+  구갈중학교: 학교 일정 54건
+  구성중학교: 학교 일정 52건
+  기흥중학교: 학교 일정 54건
+  나곡중학교: 학교 일정 56건
+  동백중학교: 학교 일정 52건
+  보라중학교: 학교 일정 55건
+  상갈중학교: 학교 일정 54건
+  상하중학교: 학교 일정 55건
+  서천중학교: 학교 일정 54건
+  성지중학교: 학교 일정 53건
+  소현중학교: 학교 일정 51건
+  신갈중학교: 학교 일정 54건
+  어정중학교: 학교 일정 2건
+  언동중학교: 학교 일정 1건
+  용인백현중학교: 학교 일정 0건
+  용인신릉중학교: 학교 일정 48건
+  용인신촌중학교: 학교 일정 58건
+  청덕중학교: 학교 일정 39건
+  초당중학교: 학교 일정 54건
+  흥덕중학교: 학교 일정 1건
+  대지중학교: 학교 일정 0건
+  문정중학교: 학교 일정 51건
+  상현중학교: 학교 일정 52건
+  서원중학교: 학교 일정 58건
+  성복중학교: 학교 일정 58건
+  성서중학교: 학교 일정 55건
+  손곡중학교: 학교 일정 58건
+  수지중학교: 학교 일정 58건
+  신봉중학교: 학교 일정 52건
+  용인대덕중학교: 학교 일정 54건
+  용인한빛중학교: 학교 일정 53건
+  이현중학교: 학교 일정 52건
+  정평중학교: 학교 일정 57건
+  죽전중학교: 학교 일정 58건
+  현암중학교: 학교 일정 52건
+  홍천중학교: 학교 일정 55건
+  고림중학교: 학교 일정 55건
+  고진중학교: 학교 일정 55건
+  남사중학교: 학교 일정 53건
+  도현중학교: 학교 일정 55건
+  모현중학교: 학교 일정 54건
+  백암중학교: 학교 일정 53건
+  송전중학교: 학교 일정 53건
+  영문중학교: 학교 일정 36건
+  용동중학교: 학교 일정 2건
+  용신중학교: 학교 일정 55건
+  용인솔빛중학교: 학교 일정 52건
+  용인중학교: 학교 일정 52건
+  용천중학교: 학교 일정 55건
+  원삼중학교: 학교 일정 2건
+  처인중학교: 학교 일정 53건
+  태성중학교: 학교 일정 58건
+  포곡중학교: 학교 일정 55건
+  한숲중학교: 학교 일정 51건
+  헌산중학교: 학교 일정 54건
+  구성고등학교: 학교 일정 54건
+  기흥고등학교: 학교 일정 0건
+  동백고등학교: 학교 일정 53건
+  보라고등학교: 학교 일정 54건
+  보정고등학교: 학교 일정 58건
+  서천고등학교: 학교 일정 55건
+  성지고등학교: 학교 일정 58건
+  신갈고등학교: 학교 일정 38건
+  용인백현고등학교: 학교 일정 55건
+  청덕고등학교: 학교 일정 55건
+  초당고등학교: 학교 일정 58건
+  흥덕고등학교: 학교 일정 58건
+  대지고등학교: 학교 일정 108건
+  상현고등학교: 학교 일정 53건
+  서원고등학교: 학교 일정 58건
+  성복고등학교: 학교 일정 49건
+  수지고등학교: 학교 일정 56건
+  신봉고등학교: 학교 일정 58건
+  용인홍천고등학교: 학교 일정 54건
+  죽전고등학교: 학교 일정 58건
+  풍덕고등학교: 학교 일정 49건
+  현암고등학교: 학교 일정 56건
+  고림고등학교: 학교 일정 57건
+  덕영고등학교: 학교 일정 28건
+  백암고등학교: 학교 일정 54건
+  용인고등학교: 학교 일정 55건
+  용인바이오고등학교: 학교 일정 53건
+  용인삼계고등학교: 학교 일정 54건
+  용인한국외국어대학교부설고등학교: 학교 일정 54건
+  진덕고등학교: 학교 일정 55건
+  처인고등학교: 학교 일정 54건
+  태성고등학교: 학교 일정 58건
+  포곡고등학교: 학교 일정 55건
+저장 완료: 주요 일정 10150건, 공휴일 130건
+용인시 1쪽: 1000건 (전체 3420)
+용인시 2쪽: 1000건 (전체 3420)
+용인시 3쪽: 1000건 (전체 3420)
+용인시 4쪽: 420건 (전체 3420)
+개원 학원·교습소 3420곳 저장: {'수지구': 1437, '처인구': 580, '기흥구': 1403}
+동 모름: 34 곳
+수강료 공개: 583 곳
   basicInfo2.do 41461 다시 시도 1/3: HTTP Error 400: Bad Request
   basicInfo2.do 41461 다시 시도 2/3: HTTP Error 400: Bad Request
   basicInfo2.do 41461 다시 시도 3/3: HTTP Error 400: Bad Request
 처인구 일반현황을 가져오지 못했습니다
-  7751054 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7751054 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7751054 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7751227 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7751227 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7751227 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7751069 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7751069 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7751069 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7751065 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7751065 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7751065 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  나이스가 응답하지 않아 나머지 학교는 지난번 식단을 그대로 씀
-급식 정보를 하나도 받지 못했습니다
+학교 196곳 중 196곳 확인 (실패 0), 식단 있는 학교 93곳
 도서관 8곳 (운영 8곳) 좌석 정보 저장
-  [처인구] 포곡도서관: 열람실 132/140
-  [기흥구] 기흥도서관: 일반열람실 132/148
-  [기흥구] 동백도서관: 열람실(일반) 144/156, 열람실(청소년) 102/102
-  [기흥구] 보라도서관: 보라도서관 열람실 128/134
-  [기흥구] 서농도서관: 열람실 70/80, 노트북실 29/32
-  [기흥구] 흥덕도서관: 열람실 174/180, 노트북실 51/56
-  [수지구] 상현도서관: 열람실 167/180, 노트북실 24/30
-  [수지구] 수지도서관: 디지털존 노트북석 69/69
-  다시 시도 1/1: <urlopen error timed out>
-  시청 목록 실패: 접속 실패: https://www.yongin.go.kr/partInfo/cultureArt/BD_selectCultureArtList.do
+  [처인구] 포곡도서관: 열람실 115/140
+  [기흥구] 기흥도서관: 일반열람실 108/148
+  [기흥구] 동백도서관: 열람실(일반) 121/156, 열람실(청소년) 92/102
+  [기흥구] 보라도서관: 보라도서관 열람실 103/134
+  [기흥구] 서농도서관: 열람실 43/80, 노트북실 22/32
+  [기흥구] 흥덕도서관: 열람실 160/180, 노트북실 38/56
+  [수지구] 상현도서관: 열람실 119/180, 노트북실 5/30
+  [수지구] 수지도서관: 디지털존 노트북석 33/69
   문화포털 결과코드 0000 · 전체 69801건
   문화포털 1쪽: 기간 20260618 ~ 20270226 · 용인 가족 0건
   다시 시도 1/3: HTTP Error 429: Too Many Requests
   다시 시도 2/3: HTTP Error 429: Too Many Requests
   다시 시도 3/3: HTTP Error 429: Too Many Requests
   문화포털 실패: 접속 실패: https://api.kcisa.kr/openapi/CNV_060/request
-시청 가족 행사 7건, 도서관 어린이·가족 프로그램 6건
+시청 가족 행사 8건, 도서관 어린이·가족 프로그램 6건
   [시청] 2027-01-06 2027년 용인문화재단 신년음악회 < 다시, 시작> | 용인포은아트홀 | 전체관람등급 전석무료(사전예약)
   [시청] 2027-01-09 마술사 제이티의 과학실험실 < 과학마술쇼> | 마루홀 | 전체관람등급 전석 25,000원
   [시청] 2027-01-16 가족뮤지컬 〈뽀로로와 타요 : 올스타 어드벤처〉 - 용인 | 용인포은아트홀 | 만 24개월 이상 1층(R석) 77,000원 / 2층(S석) 66,000원
@@ -119,11 +241,7 @@ RuntimeError: 1쪽을 가져오지 못했습니다
   교육청 기간제·사립교원: 0건
   교육청 시간강사·방과후: 0건
   교육청 교육공무직: 0건
-  다시 시도 1/3: <urlopen error timed out>
-  다시 시도 2/3: <urlopen error timed out>
-  다시 시도 3/3: <urlopen error timed out>
-  어린이집 목록 실패: 접속 실패: https://gyeonggi.childcare.go.kr/ccef/job/JobOfferSlPL.jsp
-어린이집 구인 실패: 접속 실패: https://gyeonggi.childcare.go.kr/ccef/job/JobOfferSlPL.jsp
+  어린이집 구인: 118건
 학교·유치원 0건, 어린이집 118건 저장
   [어린이집] 금호어울림어린이집 보육교사 중앙동 2027-02-28 보육사업 지침 준용
   [어린이집] 또래마을어린이집 보육교사 유림동 2027-01-15 2600000원/월
@@ -147,32 +265,17 @@ RuntimeError: 1쪽을 가져오지 못했습니다
   다시 시도: https://www.namsasportscenter.or.kr/ <urlopen error timed out>
  남사스포츠센터 실패: 홈페이지를 열지 못함 → 지난번 정보 사용
 저장: 강좌 51개 (아이 7개)
-  검색 실패 web '용인와이페이 인센티브': <urlopen error timed out>
-  검색 실패 web '용인와이페이 인센티브': <urlopen error timed out>
-  검색 실패 blog '용인와이페이 인센티브': <urlopen error timed out>
-  검색 실패 blog '용인와이페이 인센티브': <urlopen error timed out>
   동네 가게 할인 0건
-  검색 실패 web '신세계백화점 경기점 행사': <urlopen error timed out>
-  검색 실패 web '신세계백화점 경기점 행사': <urlopen error timed out>
-  검색 실패 blog '신세계백화점 경기점 행사': <urlopen error timed out>
-  검색 실패 blog '신세계백화점 경기점 행사': <urlopen error timed out>
-  검색 실패 blog '신세계백화점 경기점 키즈 체험': <urlopen error timed out>
-  검색 실패 blog '신세계백화점 경기점 키즈 체험': <urlopen error timed out>
   신세계백화점 경기점: 0건 중 0건
-  검색 실패 web 'AK플라자 기흥 행사': <urlopen error timed out>
-  검색 실패 web 'AK플라자 기흥 행사': <urlopen error timed out>
-  검색 실패 blog 'AK플라자 기흥 행사': <urlopen error timed out>
-  검색 실패 blog 'AK플라자 기흥 행사': <urlopen error timed out>
-  검색 실패 blog 'AK플라자 기흥 키즈 체험': <urlopen error timed out>
-  검색 실패 blog 'AK플라자 기흥 키즈 체험': <urlopen error timed out>
-  AK플라자 기흥: 0건 중 0건
-  검색 실패 web '롯데프리미엄아울렛 기흥점 행사': <urlopen error timed out>
-  검색 실패 web '롯데프리미엄아울렛 기흥점 행사': <urlopen error timed out>
-  검색 실패 blog '롯데프리미엄아울렛 기흥점 행사': <urlopen error timed out>
-  검색 실패 blog '롯데프리미엄아울렛 기흥점 행사': <urlopen error timed out>
-  검색 실패 blog '롯데프리미엄아울렛 기흥점 키즈 체험': <urlopen error timed out>
-  검색 실패 blog '롯데프리미엄아울렛 기흥점 키즈 체험': <urlopen error timed out>
-  롯데프리미엄아울렛 기흥점: 0건 중 0건
-저장: 용인 할인 1건 (지역화폐 1, 백화점 0)
+  AK플라자 기흥: 1건 중 1건
+  롯데프리미엄아울렛 기흥점: 5건 중 3건
+저장: 용인 할인 8건 (지역화폐 4, 백화점 4)
   [지역화폐] 2026-10-15 용인와이페이 충전하면 10% 더
+  [지역화폐] 2027-01-01 2027년 1월 용인와이페이 10% 인센티브 충전 성공 후기 (대기 26,696명, 소요시
+  [지역화폐] 2026-12-31 용인와이페이 사용처 및 착한가격업소 5% 캐시백 혜택 정리
+  [지역화폐] 2026-12-31 2027년 1월 용인와이페이 충전 혜택 총정리! 10% 인센티브와 충전 한도 알아보기
+  [백화점] 2026-12-31 기흥 AK백화점 크리스마스 연말 행사! 생성형 #AI 드로잉로봇 #드로잉박스로 폭발적인 인
+  [백화점] 2027-01-02 새해 첫 주말 특가 총정리…이마트 방어회 1만9,990원·롯데마트 한우 반값, 백화점 아우
+  [백화점] 2027-01-02 "김해 롯데아울렛" 아울렛 가격에 또 +30%? 최대 70% 세일 + 골드바 5돈 경품! 
+  [백화점] 2027-01-02 함께 가기 좋은 롯데프리미엄아울렛 의왕점 총정리...파크·글라스빌부터 키즈 & 축구·스포츠
 yongin: 좌석 연결 없음 (건너뜀)
