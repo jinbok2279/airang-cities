@@ -1,97 +1,103 @@
-Traceback (most recent call last):
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1357, in do_open
-    h.request(req.get_method(), req.selector, req.data, headers,
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1386, in request
-    self._send_request(method, url, body, headers, encode_chunked)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1432, in _send_request
-    self.endheaders(body, encode_chunked=encode_chunked)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1381, in endheaders
-    self._send_output(message_body, encode_chunked=encode_chunked)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1141, in _send_output
-    self.send(msg)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1085, in send
-    self.connect()
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1520, in connect
-    super().connect()
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1051, in connect
-    self.sock = self._create_connection(
-                ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socket.py", line 841, in create_connection
-    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socket.py", line 978, in getaddrinfo
-    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-socket.gaierror: [Errno -3] Temporary failure in name resolution
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 189, in <module>
-    main()
-  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 118, in main
-    schools = find_schools()
-              ^^^^^^^^^^^^^^
-  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 55, in find_schools
-    rows += call("schoolInfo", ATPT_OFCDC_SC_CODE=OFFICE, SCHUL_KND_SC_NM=level)
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 30, in call
-    with urllib.request.urlopen(url, timeout=30) as res:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 215, in urlopen
-    return opener.open(url, data, timeout)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 515, in open
-    response = self._open(req, data)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 532, in _open
-    result = self._call_chain(self.handle_open, protocol, protocol +
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 492, in _call_chain
-    result = func(*args)
-             ^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1405, in https_open
-    return self.do_open(http.client.HTTPSConnection, req,
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1360, in do_open
-    raise URLError(err)
-urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
-  1쪽 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  1쪽 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  1쪽 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-Traceback (most recent call last):
-  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 200, in <module>
-    main()
-  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 143, in main
-    total, got = fetch_page(page, zone)
-                 ^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 40, in fetch_page
-    raise RuntimeError(f"{page}쪽을 가져오지 못했습니다")
-RuntimeError: 1쪽을 가져오지 못했습니다
+부평구 초등학교 42곳
+부평구 중학교 21곳
+부평구 고등학교 19곳
+  인천갈산초등학교: 학교 일정 53건
+  인천갈월초등학교: 학교 일정 54건
+  인천개흥초등학교: 학교 일정 58건
+  인천구산초등학교: 학교 일정 58건
+  인천굴포초등학교: 학교 일정 58건
+  인천금마초등학교: 학교 일정 55건
+  인천대정초등학교: 학교 일정 54건
+  인천동수초등학교: 학교 일정 58건
+  인천동암초등학교: 학교 일정 53건
+  인천마곡초등학교: 학교 일정 55건
+  인천마장초등학교: 학교 일정 33건
+  인천미산초등학교: 학교 일정 58건
+  인천백운초등학교: 학교 일정 41건
+  인천부개서초등학교: 학교 일정 38건
+  인천부개초등학교: 학교 일정 58건
+  인천부곡초등학교: 학교 일정 56건
+  인천부광초등학교: 학교 일정 56건
+  인천부내초등학교: 학교 일정 58건
+  인천부마초등학교: 학교 일정 55건
+  인천부원초등학교: 학교 일정 54건
+  인천부일초등학교: 학교 일정 58건
+  인천부평남초등학교: 학교 일정 53건
+  인천부평동초등학교: 학교 일정 56건
+  인천부평북초등학교: 학교 일정 55건
+  인천부평서초등학교: 학교 일정 58건
+  인천부흥초등학교: 학교 일정 58건
+  인천산곡남초등학교: 학교 일정 58건
+  인천산곡북초등학교: 학교 일정 58건
+  인천산곡초등학교: 학교 일정 58건
+  인천삼산초등학교: 학교 일정 55건
+  인천상정초등학교: 학교 일정 54건
+  인천신촌초등학교: 학교 일정 58건
+  인천십정초등학교: 학교 일정 56건
+  인천영선초등학교: 학교 일정 56건
+  인천용마초등학교: 학교 일정 49건
+  인천일신초등학교: 학교 일정 58건
+  인천진산초등학교: 학교 일정 32건
+  인천청천초등학교: 학교 일정 55건
+  인천하정초등학교: 학교 일정 56건
+  인천한길초등학교: 학교 일정 46건
+  인천후정초등학교: 학교 일정 54건
+  한일초등학교: 학교 일정 53건
+  갈산중학교: 학교 일정 53건
+  구산중학교: 학교 일정 51건
+  동암중학교: 학교 일정 54건
+  부광중학교: 학교 일정 51건
+  부원여자중학교: 학교 일정 54건
+  부원중학교: 학교 일정 53건
+  부일중학교: 학교 일정 49건
+  부평동중학교: 학교 일정 58건
+  부평서여자중학교: 학교 일정 50건
+  부평서중학교: 학교 일정 53건
+  부평여자중학교: 학교 일정 53건
+  부평중학교: 학교 일정 47건
+  부흥중학교: 학교 일정 49건
+  산곡남중학교: 학교 일정 50건
+  산곡여자중학교: 학교 일정 51건
+  산곡중학교: 학교 일정 54건
+  삼산중학교: 학교 일정 53건
+  인천동수중학교: 학교 일정 54건
+  인천상정중학교: 학교 일정 35건
+  진산중학교: 학교 일정 54건
+  청천중학교: 학교 일정 51건
+  명신여자고등학교: 학교 일정 60건
+  부개고등학교: 학교 일정 57건
+  부개여자고등학교: 학교 일정 54건
+  부광고등학교: 학교 일정 50건
+  부광여자고등학교: 학교 일정 58건
+  부평고등학교: 학교 일정 58건
+  부평공업고등학교: 학교 일정 41건
+  부평여자고등학교: 학교 일정 55건
+  삼산고등학교: 학교 일정 50건
+  세일고등학교: 학교 일정 70건
+  인천미래생활고등학교: 학교 일정 54건
+  인천부흥고등학교: 학교 일정 56건
+  인천산곡고등학교: 학교 일정 58건
+  인천상정고등학교: 학교 일정 39건
+  인천영선고등학교: 학교 일정 57건
+  인천외국어고등학교: 학교 일정 48건
+  인천진산과학고등학교: 학교 일정 57건
+  인평자동차고등학교: 학교 일정 55건
+  제일고등학교: 학교 일정 38건
+저장 완료: 주요 일정 4299건, 공휴일 14건
+부평구 1쪽: 940건 (전체 940)
+개원 학원·교습소 940곳 저장: {'구 미상': 940}
+동 모름: 2 곳
+수강료 공개: 221 곳
   basicInfo2.do 28237 다시 시도 1/3: HTTP Error 400: Bad Request
   basicInfo2.do 28237 다시 시도 2/3: HTTP Error 400: Bad Request
   basicInfo2.do 28237 다시 시도 3/3: HTTP Error 400: Bad Request
  일반현황을 가져오지 못했습니다
-  7331011 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7331011 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7331011 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7331012 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7331012 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7331012 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7331013 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7331013 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7331013 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7331014 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7331014 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  7331014 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
-  나이스가 응답하지 않아 나머지 학교는 지난번 식단을 그대로 씀
-급식 정보를 하나도 받지 못했습니다
+학교 82곳 중 82곳 확인 (실패 0), 식단 있는 학교 53곳
   KOPIS 부평 아동공연 0건
   KOPIS 경기 전체 아동공연 19건
   KOPIS 부평 아동공연 0건
   관광공사 부평 축제·행사 0건
-  다시 시도 1/2: HTTP Error 429: Too Many Requests
-  다시 시도 2/2: HTTP Error 429: Too Many Requests
+  다시 시도 1/1: HTTP Error 429: Too Many Requests
   문화포털 건너뜀: 접속 실패: https://api.kcisa.kr/openapi/CNV_060/request
   문화포털 부평 가족 행사 0건
 공연·축제 0건, 체험·교육 0건 저장
